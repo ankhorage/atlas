@@ -1,9 +1,9 @@
 'use client';
 import { type ColorHarmony, parseHexColorOrThrow } from '@ankhorage/color-theory';
 import { Popover } from '@ankhorage/surface/browser';
-import type { ColorPickerTab, ColorToneDefinition } from '@ankhorage/zora';
 import { Button } from '@ankhorage/zora/web/button';
-import { ColorPicker } from '@ankhorage/zora/web/color-picker';
+import { ColorPicker, type ColorToneDefinition } from '@ankhorage/zora/web/color-picker';
+import { Dialog } from '@ankhorage/zora/web/dialog';
 import { useState } from 'react';
 
 import { repositoryColor } from '@/constants/repositoryColor';
@@ -11,6 +11,8 @@ import type { WorkspaceRepositoryOption } from '@/features/workspace/composition
 import type { SettingsContextValue } from '@/types/settings';
 
 import styles from './WorkspaceHeader.module.css';
+
+const PICKER_TONE = 'jewel-on-neutral-light';
 
 interface RepositoryColorControlProps {
   readonly repository: WorkspaceRepositoryOption;
@@ -31,32 +33,87 @@ export function RepositoryColorControl({
   const [picker, setPicker] = useState<RepositoryColorPickerState>(
     createRepositoryColorPickerState
   );
+  const [insufficientSpace, setInsufficientSpace] = useState(false);
+  const [popoverOpen, setPopoverOpen] = useState(false);
 
+  const handleInsufficientSpaceChange = (insufficient: boolean) => {
+    if (insufficient) setPopoverOpen(false);
+    setInsufficientSpace(insufficient);
+  };
+
+  return (
+    <RepositoryColorPickerOverlay
+      color={color}
+      hasOverride={hasOverride}
+      insufficientSpace={insufficientSpace}
+      picker={picker}
+      popoverOpen={popoverOpen}
+      repository={repository}
+      repositoryColorTones={repositoryColorTones}
+      settings={settings}
+      setInsufficientSpace={setInsufficientSpace}
+      setPicker={setPicker}
+      setPopoverOpen={setPopoverOpen}
+      onInsufficientSpaceChange={handleInsufficientSpaceChange}
+    />
+  );
+}
+
+/*** Renders the measured popover and larger dialog hosts for one repository picker. */
+function RepositoryColorPickerOverlay(props: RepositoryColorPickerOverlayProps) {
+  return (
+    <>
+      <RepositoryColorPickerPopover {...props} />
+      <RepositoryColorPickerDialog {...props} />
+    </>
+  );
+}
+
+/*** Opens the picker beside its repository swatch while the measured host is sufficient. */
+function RepositoryColorPickerPopover(props: RepositoryColorPickerOverlayProps) {
   return (
     <Popover
       placement="bottom-start"
+      open={props.popoverOpen}
+      onOpenChange={props.setPopoverOpen}
       anchor={({ toggle }) => (
         <button
-          aria-label={`Change color for ${repository.owner}/${repository.name}`}
+          aria-label={`Change color for ${props.repository.owner}/${props.repository.name}`}
           className={styles.repositoryColorSwatch}
-          style={{ backgroundColor: color }}
+          style={{ backgroundColor: props.color }}
           type="button"
           onClick={toggle}
         />
       )}
     >
-      <div onPointerDown={event => event.stopPropagation()}>
+      <div style={COLOR_PICKER_HOST_STYLE} onPointerDown={event => event.stopPropagation()}>
         <RepositoryColorPicker
-          color={color}
-          hasOverride={hasOverride}
-          picker={picker}
-          repository={repository}
-          repositoryColorTones={repositoryColorTones}
-          settings={settings}
-          setPicker={setPicker}
+          {...props}
+          onDismiss={() => props.setPopoverOpen(false)}
+          onInsufficientSpaceChange={props.onInsufficientSpaceChange}
         />
       </div>
     </Popover>
+  );
+}
+
+/*** Presents the picker in Atlas's existing wide dialog when a popover cannot contain it. */
+function RepositoryColorPickerDialog(props: RepositoryColorPickerOverlayProps) {
+  return (
+    <Dialog
+      closeOnBackdrop
+      visible={props.insufficientSpace}
+      width="wide"
+      onDismiss={() => props.setInsufficientSpace(false)}
+    >
+      <div style={COLOR_PICKER_HOST_STYLE}>
+        <RepositoryColorPicker
+          {...props}
+          onDismiss={() => props.setInsufficientSpace(false)}
+          onInsufficientSpaceChange={() => undefined}
+        />
+      </div>
+    </Dialog>
   );
 }
 
@@ -69,19 +126,22 @@ function RepositoryColorPicker({
   repositoryColorTones,
   settings,
   setPicker,
+  onDismiss,
+  onInsufficientSpaceChange,
 }: RepositoryColorPickerProps) {
   return (
-    <div style={COLOR_PICKER_STYLE}>
+    <div>
       <ColorPicker
-        activeTab={picker.activeTab}
         harmony={picker.harmony}
+        height={620}
         primaryColor={color}
-        tabs={['grid', 'wheel']}
+        tabs={['wheel']}
         testID={`repository-color-picker-${repository.id}`}
         tone={picker.tone}
         tones={repositoryColorTones}
         width={560}
-        onActiveTabChange={activeTab => setPicker({ ...picker, activeTab })}
+        onDismiss={onDismiss}
+        onInsufficientSpaceChange={onInsufficientSpaceChange}
         onValueChange={nextValue => {
           setPicker({ ...picker, harmony: nextValue.harmony, tone: nextValue.tone });
           settings.setRepositoryColor(repository.id, nextValue.primaryColor.toUpperCase());
@@ -111,11 +171,10 @@ function resetRepositoryColor(
 
 /*** Create the locally controlled presentation state around Atlas's persisted primary color. */
 function createRepositoryColorPickerState(): RepositoryColorPickerState {
-  return { activeTab: 'grid' };
+  return { tone: PICKER_TONE };
 }
 
 interface RepositoryColorPickerState {
-  readonly activeTab: ColorPickerTab;
   readonly harmony?: ColorHarmony;
   readonly tone?: string;
 }
@@ -128,10 +187,22 @@ interface RepositoryColorPickerProps {
   readonly repositoryColorTones: readonly ColorToneDefinition[];
   readonly settings: SettingsContextValue;
   readonly setPicker: (picker: RepositoryColorPickerState) => void;
+  readonly onDismiss: () => void;
+  readonly onInsufficientSpaceChange: (insufficient: boolean) => void;
 }
 
-const COLOR_PICKER_STYLE = {
-  maxHeight: 360,
-  overflowY: 'auto',
-  padding: 8,
+interface RepositoryColorPickerOverlayProps extends Omit<
+  RepositoryColorPickerProps,
+  'onDismiss' | 'onInsufficientSpaceChange'
+> {
+  readonly insufficientSpace: boolean;
+  readonly popoverOpen: boolean;
+  readonly setInsufficientSpace: (insufficient: boolean) => void;
+  readonly setPopoverOpen: (open: boolean) => void;
+  readonly onInsufficientSpaceChange: (insufficient: boolean) => void;
+}
+
+const COLOR_PICKER_HOST_STYLE = {
+  height: 'min(620px, calc(100vh - 16px))',
+  width: 'min(560px, calc(100vw - 16px))',
 } as const;
