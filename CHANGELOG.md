@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.24.0
+
+### Minor Changes
+
+- 8893847: Add lazy per-repository GitHub branch selection for workspaces.
+- 08120cc: Persist immutable authorized GitHub repository analysis snapshots through HydraDB.
+
 ## 0.23.1
 
 ### Patch Changes

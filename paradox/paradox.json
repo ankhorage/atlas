@@ -14,7 +14,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.23.1",
+      "value": "v0.24.0",
       "color": "cb3837"
     },
     {
@@ -182,6 +182,18 @@
       "dependencies": [],
       "exports": [
         "POST"
+      ]
+    },
+    {
+      "path": "src/app/api/workspace/branches/route.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/github-auth/adapters/inbound/next/readGitHubAuthViewAsync.ts",
+        "src/features/workspace/adapters/inbound/next/createWorkspaceBranchesRoute.ts",
+        "src/features/workspace/composition/discoverWorkspaceRepositoryBranchesAsync.ts"
+      ],
+      "exports": [
+        "GET"
       ]
     },
     {
@@ -1668,6 +1680,17 @@
       ]
     },
     {
+      "path": "src/features/workspace/adapters/inbound/next/createWorkspaceBranchesRoute.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/workspace/application/use-cases/isWorkspaceSelectionSource.ts"
+      ],
+      "exports": [
+        "createWorkspaceBranchesRoute",
+        "WorkspaceBranchesAsync"
+      ]
+    },
+    {
       "path": "src/features/workspace/adapters/inbound/next/createWorkspaceInventoryRoute.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -1704,6 +1727,7 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/workspace/adapters/inbound/next/createWorkspaceProgressResponse.ts",
+        "src/features/workspace/application/use-cases/isWorkspaceBranchName.ts",
         "src/features/workspace/application/use-cases/isWorkspaceSelectionSource.ts",
         "src/features/workspace/composition/createWorkspaceRepositoryRuntime.ts",
         "src/types/workspace.ts"
@@ -1765,6 +1789,7 @@
       "path": "src/features/workspace/adapters/inbound/react/ProjectSourceControls.tsx",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/workspace/adapters/inbound/react/RepositoryBranchControl.tsx",
         "src/features/workspace/adapters/inbound/react/RepositoryColorControl.tsx",
         "src/features/workspace/adapters/inbound/react/WorkspaceControls.tsx",
         "src/features/workspace/adapters/inbound/react/workspaceControlTypes.ts",
@@ -1793,6 +1818,16 @@
       "exports": [
         "ProjectSourceForm",
         "WorkspaceSelectionEventDetail"
+      ]
+    },
+    {
+      "path": "src/features/workspace/adapters/inbound/react/RepositoryBranchControl.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/workspace/composition/loadWorkspaceProjectSourceAsync.ts"
+      ],
+      "exports": [
+        "RepositoryBranchControl"
       ]
     },
     {
@@ -2111,6 +2146,14 @@
       ]
     },
     {
+      "path": "src/features/workspace/adapters/outbound/hydradb/createHydraDbWorkspaceGraphPersistence.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "createHydraDbWorkspaceGraphPersistence"
+      ]
+    },
+    {
       "path": "src/features/workspace/application/use-cases/classifyWorkspaceRepositoryFailure.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -2141,6 +2184,16 @@
       "exports": [
         "createWorkspaceAnalysisCache",
         "WorkspaceAnalysisCache"
+      ]
+    },
+    {
+      "path": "src/features/workspace/application/use-cases/createWorkspaceRepositoryAnalysisPersistence.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/workspace.ts"
+      ],
+      "exports": [
+        "createWorkspaceRepositoryAnalysisPersistence"
       ]
     },
     {
@@ -2201,6 +2254,14 @@
       ]
     },
     {
+      "path": "src/features/workspace/application/use-cases/isWorkspaceBranchName.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "isWorkspaceBranchName"
+      ]
+    },
+    {
       "path": "src/features/workspace/application/use-cases/isWorkspaceSelectionSource.ts",
       "isEntrypoint": false,
       "dependencies": [],
@@ -2246,6 +2307,7 @@
       "path": "src/features/workspace/application/use-cases/validateWorkspaceDefinitions.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/workspace/application/use-cases/isWorkspaceBranchName.ts",
         "src/types/workspace.ts",
         "src/utils/isRepositoryColors.ts",
         "src/utils/isRepositoryId.ts"
@@ -2283,9 +2345,10 @@
         "src/features/project-source/application/use-cases/parseProjectSource.ts",
         "src/features/project-source/composition/loadProjectSourceAsync.ts",
         "src/features/workspace/application/use-cases/createWorkspaceAnalysisCache.ts",
+        "src/features/workspace/application/use-cases/createWorkspaceRepositoryAnalysisPersistence.ts",
         "src/features/workspace/application/use-cases/diagnoseWorkspaceRepositoryOperationAsync.ts",
-        "src/features/workspace/composition/composeWorkspaceRepositoryRuntimeResult.ts",
-        "src/features/workspace/composition/createWorkspaceRepositoryRuntime.ts"
+        "src/features/workspace/composition/createWorkspaceRepositoryRuntime.ts",
+        "src/types/workspace.ts"
       ],
       "exports": [
         "analyzeWorkspaceRepositoryAsync"
@@ -2300,15 +2363,12 @@
         "src/features/project-tree/application/use-cases/addSourceFeatureNavigation.ts",
         "src/features/project-tree/application/use-cases/buildProjectTree.ts",
         "src/features/workspace/application/use-cases/hydrateWorkspaceSnapshot.ts",
-        "src/types/parserSelection.ts",
         "src/types/projectAnalysis.ts",
-        "src/types/projectFiles.ts",
         "src/types/workspace.ts"
       ],
       "exports": [
         "composeWorkspaceRepositoryRuntimeResult",
         "ComposeWorkspaceRepositoryRuntimeResultInput",
-        "RepositoryAnalysis",
         "WorkspaceRepositoryRuntimeResult"
       ]
     },
@@ -2321,7 +2381,8 @@
         "src/features/workspace/composition/composeWorkspaceRepositoryRuntimeResult.ts",
         "src/features/workspace/composition/loadWorkspaceRepositoryBatchAsync.ts",
         "src/features/workspace/composition/updateWorkspaceRepositoryRuntimeAsync.ts",
-        "src/types/projectSource.ts"
+        "src/types/projectSource.ts",
+        "src/types/workspace.ts"
       ],
       "exports": [
         "createWorkspaceRepositoryRuntime",
@@ -2343,6 +2404,17 @@
       ],
       "exports": [
         "createWorkspaceRepositoryStatus"
+      ]
+    },
+    {
+      "path": "src/features/workspace/composition/discoverWorkspaceRepositoryBranchesAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/project-source/composition/discoverWorkspaceGitHubSourcesAsync.ts",
+        "src/features/workspace/composition/createWorkspaceRepositoryRuntime.ts"
+      ],
+      "exports": [
+        "discoverWorkspaceRepositoryBranchesAsync"
       ]
     },
     {
@@ -2379,11 +2451,13 @@
         "src/features/project-source/adapters/outbound/repository/createGitHubProjectMaterializer.ts",
         "src/features/project-source/composition/discoverWorkspaceGitHubSourcesAsync.ts",
         "src/features/project-source/composition/loadProjectSourceAsync.ts",
+        "src/features/workspace/adapters/outbound/hydradb/createHydraDbWorkspaceGraphPersistence.ts",
         "src/features/workspace/application/use-cases/createEmptyWorkspaceProjectSourceResult.ts",
         "src/features/workspace/composition/createWorkspaceRepositoryRuntime.ts",
         "src/features/workspace/composition/loadWorkspaceAsync.ts",
         "src/features/workspace/composition/loadWorkspaceRepositoryBatchAsync.ts",
         "src/features/workspace/composition/resolveWorkspaceStartupSource.ts",
+        "src/features/workspace/composition/selectWorkspaceInventoryRepositories.ts",
         "src/types/projectSource.ts",
         "src/types/workspace.ts",
         "src/utils/getProjectName.ts",
@@ -2423,13 +2497,24 @@
       ]
     },
     {
+      "path": "src/features/workspace/composition/selectWorkspaceInventoryRepositories.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/workspace/composition/createWorkspaceRepositoryRuntime.ts"
+      ],
+      "exports": [
+        "selectWorkspaceInventoryRepositories"
+      ]
+    },
+    {
       "path": "src/features/workspace/composition/updateWorkspaceRepositoryRuntimeAsync.ts",
       "isEntrypoint": false,
       "dependencies": [
         "src/features/workspace/application/use-cases/createWorkspaceAnalysisCache.ts",
         "src/features/workspace/composition/composeWorkspaceRepositoryRuntimeResult.ts",
         "src/features/workspace/composition/createWorkspaceRepositoryRuntime.ts",
-        "src/features/workspace/composition/loadWorkspaceRepositoryBatchAsync.ts"
+        "src/features/workspace/composition/loadWorkspaceRepositoryBatchAsync.ts",
+        "src/types/workspace.ts"
       ],
       "exports": [
         "updateWorkspaceRepositoryRuntimeAsync",
@@ -2609,10 +2694,13 @@
       "dependencies": [
         "src/types/audit.ts",
         "src/types/dependencyAnalysis.ts",
+        "src/types/parserSelection.ts",
+        "src/types/projectFiles.ts",
         "src/types/projectTree.ts"
       ],
       "exports": [
         "ProjectOverview",
+        "RepositoryAnalysis",
         "WorkspaceAnalysisCacheKey",
         "WorkspaceDefinition",
         "WorkspaceLoadResult",
@@ -3686,6 +3774,14 @@
         "src/features/workspace/application/use-cases/reconcileWorkspaceDefinitions.ts",
         "src/features/workspace/application/use-cases/validateWorkspaceDefinitions.ts",
         "src/types/workspace.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "test/src/features/workspace/workspaceRepositoryHydraDbPersistence.spec.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/workspace/composition/createWorkspaceRepositoryRuntime.ts"
       ],
       "exports": []
     },
@@ -8923,6 +9019,28 @@
       }
     },
     {
+      "name": "createWorkspaceBranchesRoute",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/next/createWorkspaceBranchesRoute.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "isRepositoryId",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/next/createWorkspaceBranchesRoute.ts",
+        "line": 22,
+        "column": 1
+      }
+    },
+    {
       "name": "createWorkspaceInventoryRoute",
       "description": "Expose only the credential-free repository inventory authorized for one normalized GitHub source.",
       "see": [],
@@ -9039,7 +9157,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/next/createWorkspaceSelectionRoute.ts",
-        "line": 12,
+        "line": 13,
         "column": 1
       }
     },
@@ -9050,7 +9168,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/next/createWorkspaceSelectionRoute.ts",
-        "line": 33,
+        "line": 34,
+        "column": 1
+      }
+    },
+    {
+      "name": "isBranchSelections",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/next/createWorkspaceSelectionRoute.ts",
+        "line": 58,
         "column": 1
       }
     },
@@ -9061,7 +9190,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/next/createWorkspaceSelectionRoute.ts",
-        "line": 55,
+        "line": 69,
         "column": 1
       }
     },
@@ -9072,7 +9201,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/next/createWorkspaceSelectionRoute.ts",
-        "line": 60,
+        "line": 74,
         "column": 1
       }
     },
@@ -9083,7 +9212,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/next/createWorkspaceSelectionRoute.ts",
-        "line": 67,
+        "line": 81,
         "column": 1
       }
     },
@@ -9094,7 +9223,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/next/createWorkspaceSelectionRoute.ts",
-        "line": 77,
+        "line": 91,
         "column": 1
       }
     },
@@ -9171,7 +9300,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/createWorkspaceDefinition.ts",
-        "line": 19,
+        "line": 28,
         "column": 1
       }
     },
@@ -9182,7 +9311,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/createWorkspaceDefinition.ts",
-        "line": 50,
+        "line": 59,
         "column": 1
       }
     },
@@ -9193,7 +9322,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/createWorkspaceDefinition.ts",
-        "line": 66,
+        "line": 75,
         "column": 1
       }
     },
@@ -9226,7 +9355,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/ProjectSourceControls.tsx",
-        "line": 19,
+        "line": 20,
         "column": 1
       }
     },
@@ -9237,7 +9366,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/ProjectSourceControls.tsx",
-        "line": 56,
+        "line": 57,
         "column": 1
       }
     },
@@ -9248,7 +9377,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/ProjectSourceControls.tsx",
-        "line": 86,
+        "line": 90,
         "column": 1
       }
     },
@@ -9259,7 +9388,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/ProjectSourceControls.tsx",
-        "line": 97,
+        "line": 101,
         "column": 1
       }
     },
@@ -9270,7 +9399,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/ProjectSourceControls.tsx",
-        "line": 122,
+        "line": 127,
         "column": 1
       }
     },
@@ -9281,7 +9410,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/ProjectSourceControls.tsx",
-        "line": 133,
+        "line": 138,
         "column": 1
       }
     },
@@ -9292,7 +9421,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/ProjectSourceControls.tsx",
-        "line": 190,
+        "line": 200,
         "column": 1
       }
     },
@@ -9303,7 +9432,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/ProjectSourceControls.tsx",
-        "line": 224,
+        "line": 234,
         "column": 1
       }
     },
@@ -9314,7 +9443,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/ProjectSourceControls.tsx",
-        "line": 247,
+        "line": 264,
         "column": 1
       }
     },
@@ -9385,13 +9514,57 @@
       }
     },
     {
+      "name": "selectSelectedRepositories",
+      "description": "Keep the staged selected option list available to copy and selection actions.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/react/ProjectSourceForm.tsx",
+        "line": 196,
+        "column": 1
+      }
+    },
+    {
       "name": "readSource",
       "description": "Remove query-only workspace selection state before displaying the editable source.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/ProjectSourceForm.tsx",
-        "line": 196,
+        "line": 204,
+        "column": 1
+      }
+    },
+    {
+      "name": "RepositoryBranchControl",
+      "description": "Lazy-load and select one repository branch without coupling it to selection or color.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/react/RepositoryBranchControl.tsx",
+        "line": 9,
+        "column": 1
+      }
+    },
+    {
+      "name": "load",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/react/RepositoryBranchControl.tsx",
+        "line": 14,
+        "column": 9
+      }
+    },
+    {
+      "name": "isBranchResponse",
+      "description": "Accept only the credential-free branch payload returned by the workspace boundary.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/react/RepositoryBranchControl.tsx",
+        "line": 56,
         "column": 1
       }
     },
@@ -9556,7 +9729,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/useProjectSourceFormState.ts",
-        "line": 34,
+        "line": 37,
         "column": 1
       }
     },
@@ -9765,7 +9938,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/useWorkspaceRepositorySelection.ts",
-        "line": 64,
+        "line": 65,
         "column": 1
       }
     },
@@ -9776,7 +9949,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/useWorkspaceRepositorySelection.ts",
-        "line": 81,
+        "line": 82,
         "column": 1
       }
     },
@@ -9787,7 +9960,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/useWorkspaceRepositorySelection.ts",
-        "line": 101,
+        "line": 102,
         "column": 1
       }
     },
@@ -9798,7 +9971,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/useWorkspaceRepositorySelection.ts",
-        "line": 118,
+        "line": 119,
         "column": 1
       }
     },
@@ -9809,7 +9982,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/useWorkspaceRepositorySelection.ts",
-        "line": 127,
+        "line": 128,
         "column": 1
       }
     },
@@ -9820,7 +9993,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/useWorkspaceRepositorySelection.ts",
-        "line": 176,
+        "line": 178,
         "column": 1
       }
     },
@@ -9831,7 +10004,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/useWorkspaceRepositorySelection.ts",
-        "line": 184,
+        "line": 186,
         "column": 1
       }
     },
@@ -9842,7 +10015,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/useWorkspaceRepositorySelection.ts",
-        "line": 211,
+        "line": 219,
         "column": 1
       }
     },
@@ -9853,7 +10026,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/useWorkspaceRepositorySelection.ts",
-        "line": 215,
+        "line": 223,
         "column": 1
       }
     },
@@ -9864,7 +10037,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/useWorkspaceRepositorySelection.ts",
-        "line": 224,
+        "line": 232,
         "column": 1
       }
     },
@@ -9875,7 +10048,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/useWorkspaceRepositorySelection.ts",
-        "line": 242,
+        "line": 250,
         "column": 1
       }
     },
@@ -9886,7 +10059,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/useWorkspaceRepositorySelection.ts",
-        "line": 277,
+        "line": 286,
         "column": 1
       }
     },
@@ -9897,7 +10070,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/useWorkspaceRepositorySelection.ts",
-        "line": 301,
+        "line": 310,
         "column": 1
       }
     },
@@ -9908,7 +10081,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/useWorkspaceRepositorySelection.ts",
-        "line": 311,
+        "line": 320,
         "column": 1
       }
     },
@@ -9919,7 +10092,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/useWorkspaceRepositorySelection.ts",
-        "line": 316,
+        "line": 325,
         "column": 1
       }
     },
@@ -9930,7 +10103,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/useWorkspaceRepositorySelection.ts",
-        "line": 321,
+        "line": 330,
         "column": 1
       }
     },
@@ -9974,7 +10147,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/WorkspaceControls.tsx",
-        "line": 88,
+        "line": 89,
         "column": 1
       }
     },
@@ -9985,7 +10158,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/WorkspaceControls.tsx",
-        "line": 99,
+        "line": 100,
         "column": 1
       }
     },
@@ -9996,7 +10169,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/WorkspaceControls.tsx",
-        "line": 115,
+        "line": 116,
         "column": 1
       }
     },
@@ -10007,7 +10180,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/WorkspaceControls.tsx",
-        "line": 152,
+        "line": 153,
         "column": 1
       }
     },
@@ -10018,7 +10191,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/WorkspaceControls.tsx",
-        "line": 182,
+        "line": 183,
         "column": 1
       }
     },
@@ -10029,7 +10202,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/WorkspaceControls.tsx",
-        "line": 210,
+        "line": 212,
         "column": 1
       }
     },
@@ -10040,7 +10213,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/WorkspaceControls.tsx",
-        "line": 224,
+        "line": 226,
         "column": 1
       }
     },
@@ -10051,7 +10224,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/WorkspaceControls.tsx",
-        "line": 243,
+        "line": 245,
         "column": 1
       }
     },
@@ -10062,7 +10235,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/WorkspaceControls.tsx",
-        "line": 259,
+        "line": 261,
         "column": 1
       }
     },
@@ -10073,7 +10246,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/WorkspaceControls.tsx",
-        "line": 269,
+        "line": 271,
         "column": 1
       }
     },
@@ -10760,6 +10933,17 @@
       }
     },
     {
+      "name": "createHydraDbWorkspaceGraphPersistence",
+      "description": "Compose optional server-side HydraDB persistence from secret server configuration.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/outbound/hydradb/createHydraDbWorkspaceGraphPersistence.ts",
+        "line": 5,
+        "column": 1
+      }
+    },
+    {
       "name": "classifyWorkspaceRepositoryFailure",
       "description": "Convert only observable transport facts into a bounded, browser-safe repository failure.",
       "see": [],
@@ -10987,6 +11171,83 @@
       "sourceLocation": {
         "filePath": "src/features/workspace/application/use-cases/createWorkspaceAnalysisCache.ts",
         "line": 43,
+        "column": 1
+      }
+    },
+    {
+      "name": "createWorkspaceRepositoryAnalysisPersistence",
+      "description": "Bind immutable Atlas analysis serialization to one canonical graph snapshot provider.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/application/use-cases/createWorkspaceRepositoryAnalysisPersistence.ts",
+        "line": 9,
+        "column": 1
+      }
+    },
+    {
+      "name": "loadAnalysisAsync",
+      "description": "Load one immutable authorized repository analysis from the canonical graph snapshot port.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/application/use-cases/createWorkspaceRepositoryAnalysisPersistence.ts",
+        "line": 19,
+        "column": 1
+      }
+    },
+    {
+      "name": "storeAnalysisAsync",
+      "description": "Persist one immutable authorized repository analysis through the canonical graph snapshot port.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/application/use-cases/createWorkspaceRepositoryAnalysisPersistence.ts",
+        "line": 38,
+        "column": 1
+      }
+    },
+    {
+      "name": "repositoryAnalysisGraph",
+      "description": "Build a portable graph envelope without leaking repository authorization into provider storage.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/application/use-cases/createWorkspaceRepositoryAnalysisPersistence.ts",
+        "line": 58,
+        "column": 1
+      }
+    },
+    {
+      "name": "repositoryAnalysisFromGraph",
+      "description": "Recover the one portable Atlas analysis document from a validated graph snapshot envelope.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/application/use-cases/createWorkspaceRepositoryAnalysisPersistence.ts",
+        "line": 75,
+        "column": 1
+      }
+    },
+    {
+      "name": "isRepositoryAnalysis",
+      "description": "Guard the persisted portable shape before reusing it as trusted workspace analysis data.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/application/use-cases/createWorkspaceRepositoryAnalysisPersistence.ts",
+        "line": 89,
+        "column": 1
+      }
+    },
+    {
+      "name": "snapshotRevision",
+      "description": "Derive an opaque, authorization-scoped immutable provider identity from the canonical cache key.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/application/use-cases/createWorkspaceRepositoryAnalysisPersistence.ts",
+        "line": 103,
         "column": 1
       }
     },
@@ -11387,6 +11648,17 @@
       }
     },
     {
+      "name": "isWorkspaceBranchName",
+      "description": "Validate a bounded Git branch name while preserving slash-containing branch paths.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/application/use-cases/isWorkspaceBranchName.ts",
+        "line": 2,
+        "column": 1
+      }
+    },
+    {
       "name": "isWorkspaceSelectionSource",
       "description": "Recognizes the single-owner source scope accepted by workspace discovery and selection.",
       "see": [],
@@ -11602,7 +11874,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/application/use-cases/validateWorkspaceDefinitions.ts",
-        "line": 12,
+        "line": 13,
         "column": 1
       }
     },
@@ -11613,7 +11885,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/application/use-cases/validateWorkspaceDefinitions.ts",
-        "line": 24,
+        "line": 25,
+        "column": 1
+      }
+    },
+    {
+      "name": "validateBranchSelections",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/application/use-cases/validateWorkspaceDefinitions.ts",
+        "line": 50,
         "column": 1
       }
     },
@@ -11624,7 +11907,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/application/use-cases/validateWorkspaceDefinitions.ts",
-        "line": 41,
+        "line": 61,
         "column": 1
       }
     },
@@ -11635,7 +11918,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/application/use-cases/validateWorkspaceDefinitions.ts",
-        "line": 55,
+        "line": 75,
         "column": 1
       }
     },
@@ -11646,7 +11929,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/application/use-cases/validateWorkspaceDefinitions.ts",
-        "line": 74,
+        "line": 94,
         "column": 1
       }
     },
@@ -11657,7 +11940,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/application/use-cases/validateWorkspaceDefinitions.ts",
-        "line": 114,
+        "line": 134,
         "column": 1
       }
     },
@@ -11668,7 +11951,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/application/use-cases/validateWorkspaceDefinitions.ts",
-        "line": 119,
+        "line": 139,
         "column": 1
       }
     },
@@ -11679,7 +11962,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/application/use-cases/validateWorkspaceDefinitions.ts",
-        "line": 124,
+        "line": 144,
         "column": 1
       }
     },
@@ -11690,7 +11973,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/application/use-cases/validateWorkspaceDefinitions.ts",
-        "line": 129,
+        "line": 149,
         "column": 1
       }
     },
@@ -11701,7 +11984,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/application/use-cases/validateWorkspaceDefinitions.ts",
-        "line": 148,
+        "line": 168,
         "column": 1
       }
     },
@@ -11712,7 +11995,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/application/use-cases/validateWorkspaceDefinitions.ts",
-        "line": 153,
+        "line": 173,
         "column": 1
       }
     },
@@ -11833,7 +12116,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/composition/analyzeWorkspaceRepositoryAsync.ts",
-        "line": 22,
+        "line": 23,
         "column": 1
       }
     },
@@ -11844,7 +12127,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/composition/analyzeWorkspaceRepositoryAsync.ts",
-        "line": 64,
+        "line": 75,
         "column": 1
       }
     },
@@ -11855,7 +12138,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/composition/analyzeWorkspaceRepositoryAsync.ts",
-        "line": 89,
+        "line": 100,
         "column": 1
       }
     },
@@ -11866,7 +12149,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/composition/composeWorkspaceRepositoryRuntimeResult.ts",
-        "line": 19,
+        "line": 20,
         "column": 1
       }
     },
@@ -11877,7 +12160,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/composition/composeWorkspaceRepositoryRuntimeResult.ts",
-        "line": 49,
+        "line": 50,
         "column": 1
       }
     },
@@ -11888,7 +12171,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/composition/composeWorkspaceRepositoryRuntimeResult.ts",
-        "line": 60,
+        "line": 61,
         "column": 1
       }
     },
@@ -11899,7 +12182,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/composition/composeWorkspaceRepositoryRuntimeResult.ts",
-        "line": 73,
+        "line": 74,
         "column": 1
       }
     },
@@ -11910,7 +12193,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/composition/composeWorkspaceRepositoryRuntimeResult.ts",
-        "line": 98,
+        "line": 99,
         "column": 1
       }
     },
@@ -11921,7 +12204,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/composition/composeWorkspaceRepositoryRuntimeResult.ts",
-        "line": 128,
+        "line": 129,
         "column": 1
       }
     },
@@ -11932,7 +12215,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/composition/composeWorkspaceRepositoryRuntimeResult.ts",
-        "line": 141,
+        "line": 142,
         "column": 1
       }
     },
@@ -11943,7 +12226,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/composition/composeWorkspaceRepositoryRuntimeResult.ts",
-        "line": 146,
+        "line": 147,
         "column": 1
       }
     },
@@ -11954,7 +12237,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/composition/composeWorkspaceRepositoryRuntimeResult.ts",
-        "line": 154,
+        "line": 155,
         "column": 1
       }
     },
@@ -11965,7 +12248,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/composition/composeWorkspaceRepositoryRuntimeResult.ts",
-        "line": 166,
+        "line": 167,
         "column": 1
       }
     },
@@ -11976,7 +12259,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/composition/createWorkspaceRepositoryRuntime.ts",
-        "line": 30,
+        "line": 29,
         "column": 1
       }
     },
@@ -11987,7 +12270,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/composition/createWorkspaceRepositoryRuntime.ts",
-        "line": 40,
+        "line": 39,
         "column": 1
       }
     },
@@ -11998,7 +12281,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/composition/createWorkspaceRepositoryRuntime.ts",
-        "line": 79,
+        "line": 78,
         "column": 1
       }
     },
@@ -12009,7 +12292,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/composition/createWorkspaceRepositoryRuntime.ts",
-        "line": 107,
+        "line": 106,
         "column": 1
       }
     },
@@ -12020,7 +12303,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/composition/createWorkspaceRepositoryRuntime.ts",
-        "line": 152,
+        "line": 151,
         "column": 1
       }
     },
@@ -12031,7 +12314,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/composition/createWorkspaceRepositoryRuntime.ts",
-        "line": 166,
+        "line": 165,
         "column": 1
       }
     },
@@ -12042,7 +12325,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/composition/createWorkspaceRepositoryRuntime.ts",
-        "line": 176,
+        "line": 175,
         "column": 1
       }
     },
@@ -12053,7 +12336,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/composition/createWorkspaceRepositoryRuntime.ts",
-        "line": 205,
+        "line": 204,
         "column": 1
       }
     },
@@ -12064,7 +12347,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/composition/createWorkspaceRepositoryRuntime.ts",
-        "line": 236,
+        "line": 235,
         "column": 1
       }
     },
@@ -12075,6 +12358,17 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/composition/createWorkspaceRepositoryStatus.ts",
+        "line": 10,
+        "column": 1
+      }
+    },
+    {
+      "name": "discoverWorkspaceRepositoryBranchesAsync",
+      "description": "Discover branches only for a repository still authorized by the current workspace source.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/composition/discoverWorkspaceRepositoryBranchesAsync.ts",
         "line": 10,
         "column": 1
       }
@@ -12135,24 +12429,13 @@
       }
     },
     {
-      "name": "selectedInventoryRepositories",
-      "description": "Resolve opaque browser IDs exclusively from the fresh authorized inventory.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/workspace/composition/loadWorkspaceProjectSourceAsync.ts",
-        "line": 126,
-        "column": 1
-      }
-    },
-    {
       "name": "loadWorkspaceProjectSourceAsync",
       "description": "Load the configured local project or discover GitHub sources supplied by the browser query.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/composition/loadWorkspaceProjectSourceAsync.ts",
-        "line": 143,
+        "line": 127,
         "column": 1
       }
     },
@@ -12163,7 +12446,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/composition/loadWorkspaceProjectSourceAsync.ts",
-        "line": 194,
+        "line": 178,
         "column": 1
       }
     },
@@ -12174,7 +12457,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/composition/loadWorkspaceProjectSourceAsync.ts",
-        "line": 242,
+        "line": 226,
         "column": 1
       }
     },
@@ -12185,7 +12468,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/composition/loadWorkspaceProjectSourceAsync.ts",
-        "line": 261,
+        "line": 245,
         "column": 1
       }
     },
@@ -12196,7 +12479,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/composition/loadWorkspaceProjectSourceAsync.ts",
-        "line": 271,
+        "line": 255,
         "column": 1
       }
     },
@@ -12207,7 +12490,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/composition/loadWorkspaceProjectSourceAsync.ts",
-        "line": 308,
+        "line": 292,
         "column": 1
       }
     },
@@ -12218,7 +12501,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/composition/loadWorkspaceRepositoryBatchAsync.ts",
-        "line": 28,
+        "line": 25,
         "column": 1
       }
     },
@@ -12229,7 +12512,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/composition/loadWorkspaceRepositoryBatchAsync.ts",
-        "line": 76,
+        "line": 73,
         "column": 1
       }
     },
@@ -12240,7 +12523,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/composition/loadWorkspaceRepositoryBatchAsync.ts",
-        "line": 95,
+        "line": 92,
         "column": 1
       }
     },
@@ -12252,6 +12535,28 @@
       "sourceLocation": {
         "filePath": "src/features/workspace/composition/resolveWorkspaceStartupSource.ts",
         "line": 2,
+        "column": 1
+      }
+    },
+    {
+      "name": "selectWorkspaceInventoryRepositories",
+      "description": "Resolve opaque selected IDs from current inventory and attach a requested branch URL.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/composition/selectWorkspaceInventoryRepositories.ts",
+        "line": 6,
+        "column": 1
+      }
+    },
+    {
+      "name": "branchUrl",
+      "description": "Encode a slash-containing branch through GitHub's canonical tree URL syntax.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/composition/selectWorkspaceInventoryRepositories.ts",
+        "line": 32,
         "column": 1
       }
     },
@@ -12655,6 +12960,16 @@
       {
         "fromPath": "src/types/workspace.ts",
         "toPath": "src/types/dependencyAnalysis.ts",
+        "sourcePath": "src/types/workspace.ts"
+      },
+      {
+        "fromPath": "src/types/workspace.ts",
+        "toPath": "src/types/parserSelection.ts",
+        "sourcePath": "src/types/workspace.ts"
+      },
+      {
+        "fromPath": "src/types/workspace.ts",
+        "toPath": "src/types/projectFiles.ts",
         "sourcePath": "src/types/workspace.ts"
       },
       {
@@ -13294,17 +13609,22 @@
       },
       {
         "fromPath": "src/features/workspace/composition/analyzeWorkspaceRepositoryAsync.ts",
+        "toPath": "src/features/workspace/application/use-cases/createWorkspaceRepositoryAnalysisPersistence.ts",
+        "sourcePath": "src/features/workspace/composition/analyzeWorkspaceRepositoryAsync.ts"
+      },
+      {
+        "fromPath": "src/features/workspace/composition/analyzeWorkspaceRepositoryAsync.ts",
         "toPath": "src/features/workspace/application/use-cases/diagnoseWorkspaceRepositoryOperationAsync.ts",
         "sourcePath": "src/features/workspace/composition/analyzeWorkspaceRepositoryAsync.ts"
       },
       {
         "fromPath": "src/features/workspace/composition/analyzeWorkspaceRepositoryAsync.ts",
-        "toPath": "src/features/workspace/composition/composeWorkspaceRepositoryRuntimeResult.ts",
+        "toPath": "src/features/workspace/composition/createWorkspaceRepositoryRuntime.ts",
         "sourcePath": "src/features/workspace/composition/analyzeWorkspaceRepositoryAsync.ts"
       },
       {
         "fromPath": "src/features/workspace/composition/analyzeWorkspaceRepositoryAsync.ts",
-        "toPath": "src/features/workspace/composition/createWorkspaceRepositoryRuntime.ts",
+        "toPath": "src/types/workspace.ts",
         "sourcePath": "src/features/workspace/composition/analyzeWorkspaceRepositoryAsync.ts"
       },
       {
@@ -13334,17 +13654,7 @@
       },
       {
         "fromPath": "src/features/workspace/composition/composeWorkspaceRepositoryRuntimeResult.ts",
-        "toPath": "src/types/parserSelection.ts",
-        "sourcePath": "src/features/workspace/composition/composeWorkspaceRepositoryRuntimeResult.ts"
-      },
-      {
-        "fromPath": "src/features/workspace/composition/composeWorkspaceRepositoryRuntimeResult.ts",
         "toPath": "src/types/projectAnalysis.ts",
-        "sourcePath": "src/features/workspace/composition/composeWorkspaceRepositoryRuntimeResult.ts"
-      },
-      {
-        "fromPath": "src/features/workspace/composition/composeWorkspaceRepositoryRuntimeResult.ts",
-        "toPath": "src/types/projectFiles.ts",
         "sourcePath": "src/features/workspace/composition/composeWorkspaceRepositoryRuntimeResult.ts"
       },
       {
@@ -13383,6 +13693,11 @@
         "sourcePath": "src/features/workspace/composition/createWorkspaceRepositoryRuntime.ts"
       },
       {
+        "fromPath": "src/features/workspace/composition/createWorkspaceRepositoryRuntime.ts",
+        "toPath": "src/types/workspace.ts",
+        "sourcePath": "src/features/workspace/composition/createWorkspaceRepositoryRuntime.ts"
+      },
+      {
         "fromPath": "src/features/workspace/composition/createWorkspaceRepositoryStatus.ts",
         "toPath": "src/features/workspace/application/use-cases/classifyWorkspaceRepositoryFailure.ts",
         "sourcePath": "src/features/workspace/composition/createWorkspaceRepositoryStatus.ts"
@@ -13391,6 +13706,16 @@
         "fromPath": "src/features/workspace/composition/createWorkspaceRepositoryStatus.ts",
         "toPath": "src/types/workspace.ts",
         "sourcePath": "src/features/workspace/composition/createWorkspaceRepositoryStatus.ts"
+      },
+      {
+        "fromPath": "src/features/workspace/composition/discoverWorkspaceRepositoryBranchesAsync.ts",
+        "toPath": "src/features/project-source/composition/discoverWorkspaceGitHubSourcesAsync.ts",
+        "sourcePath": "src/features/workspace/composition/discoverWorkspaceRepositoryBranchesAsync.ts"
+      },
+      {
+        "fromPath": "src/features/workspace/composition/discoverWorkspaceRepositoryBranchesAsync.ts",
+        "toPath": "src/features/workspace/composition/createWorkspaceRepositoryRuntime.ts",
+        "sourcePath": "src/features/workspace/composition/discoverWorkspaceRepositoryBranchesAsync.ts"
       },
       {
         "fromPath": "src/features/workspace/composition/loadEmbeddedWorkspaceSnapshot.ts",
@@ -13454,6 +13779,11 @@
       },
       {
         "fromPath": "src/features/workspace/composition/loadWorkspaceProjectSourceAsync.ts",
+        "toPath": "src/features/workspace/adapters/outbound/hydradb/createHydraDbWorkspaceGraphPersistence.ts",
+        "sourcePath": "src/features/workspace/composition/loadWorkspaceProjectSourceAsync.ts"
+      },
+      {
+        "fromPath": "src/features/workspace/composition/loadWorkspaceProjectSourceAsync.ts",
         "toPath": "src/features/workspace/application/use-cases/createEmptyWorkspaceProjectSourceResult.ts",
         "sourcePath": "src/features/workspace/composition/loadWorkspaceProjectSourceAsync.ts"
       },
@@ -13475,6 +13805,11 @@
       {
         "fromPath": "src/features/workspace/composition/loadWorkspaceProjectSourceAsync.ts",
         "toPath": "src/features/workspace/composition/resolveWorkspaceStartupSource.ts",
+        "sourcePath": "src/features/workspace/composition/loadWorkspaceProjectSourceAsync.ts"
+      },
+      {
+        "fromPath": "src/features/workspace/composition/loadWorkspaceProjectSourceAsync.ts",
+        "toPath": "src/features/workspace/composition/selectWorkspaceInventoryRepositories.ts",
         "sourcePath": "src/features/workspace/composition/loadWorkspaceProjectSourceAsync.ts"
       },
       {
@@ -13518,6 +13853,11 @@
         "sourcePath": "src/features/workspace/composition/loadWorkspaceRepositoryBatchAsync.ts"
       },
       {
+        "fromPath": "src/features/workspace/composition/selectWorkspaceInventoryRepositories.ts",
+        "toPath": "src/features/workspace/composition/createWorkspaceRepositoryRuntime.ts",
+        "sourcePath": "src/features/workspace/composition/selectWorkspaceInventoryRepositories.ts"
+      },
+      {
         "fromPath": "src/features/workspace/composition/updateWorkspaceRepositoryRuntimeAsync.ts",
         "toPath": "src/features/workspace/application/use-cases/createWorkspaceAnalysisCache.ts",
         "sourcePath": "src/features/workspace/composition/updateWorkspaceRepositoryRuntimeAsync.ts"
@@ -13535,6 +13875,11 @@
       {
         "fromPath": "src/features/workspace/composition/updateWorkspaceRepositoryRuntimeAsync.ts",
         "toPath": "src/features/workspace/composition/loadWorkspaceRepositoryBatchAsync.ts",
+        "sourcePath": "src/features/workspace/composition/updateWorkspaceRepositoryRuntimeAsync.ts"
+      },
+      {
+        "fromPath": "src/features/workspace/composition/updateWorkspaceRepositoryRuntimeAsync.ts",
+        "toPath": "src/types/workspace.ts",
         "sourcePath": "src/features/workspace/composition/updateWorkspaceRepositoryRuntimeAsync.ts"
       },
       {
@@ -14238,6 +14583,11 @@
         "sourcePath": "test/src/features/workspace/workspaceDefinitions.spec.ts"
       },
       {
+        "fromPath": "test/src/features/workspace/workspaceRepositoryHydraDbPersistence.spec.ts",
+        "toPath": "src/features/workspace/composition/createWorkspaceRepositoryRuntime.ts",
+        "sourcePath": "test/src/features/workspace/workspaceRepositoryHydraDbPersistence.spec.ts"
+      },
+      {
         "fromPath": "test/src/features/workspace/workspaceRepositoryRuntime.spec.ts",
         "toPath": "src/features/project-analysis/adapters/outbound/project-detector/inspectProjectForAnalysisAsync.ts",
         "sourcePath": "test/src/features/workspace/workspaceRepositoryRuntime.spec.ts"
@@ -14336,6 +14686,21 @@
         "fromPath": "test/src/utils/filter/filterVendorPackages.spec.ts",
         "toPath": "src/features/graph-view/utils/filterVendorPackages.ts",
         "sourcePath": "test/src/utils/filter/filterVendorPackages.spec.ts"
+      },
+      {
+        "fromPath": "src/app/api/workspace/branches/route.ts",
+        "toPath": "src/features/github-auth/adapters/inbound/next/readGitHubAuthViewAsync.ts",
+        "sourcePath": "src/app/api/workspace/branches/route.ts"
+      },
+      {
+        "fromPath": "src/app/api/workspace/branches/route.ts",
+        "toPath": "src/features/workspace/adapters/inbound/next/createWorkspaceBranchesRoute.ts",
+        "sourcePath": "src/app/api/workspace/branches/route.ts"
+      },
+      {
+        "fromPath": "src/app/api/workspace/branches/route.ts",
+        "toPath": "src/features/workspace/composition/discoverWorkspaceRepositoryBranchesAsync.ts",
+        "sourcePath": "src/app/api/workspace/branches/route.ts"
       },
       {
         "fromPath": "src/app/api/workspace/inventory/route.ts",
@@ -14533,6 +14898,11 @@
         "sourcePath": "src/features/workspace/application/use-cases/createWorkspaceAnalysisCache.ts"
       },
       {
+        "fromPath": "src/features/workspace/application/use-cases/createWorkspaceRepositoryAnalysisPersistence.ts",
+        "toPath": "src/types/workspace.ts",
+        "sourcePath": "src/features/workspace/application/use-cases/createWorkspaceRepositoryAnalysisPersistence.ts"
+      },
+      {
         "fromPath": "src/features/workspace/application/use-cases/createWorkspaceSnapshot.ts",
         "toPath": "src/features/audit/application/use-cases/createAuditFromSnapshot.ts",
         "sourcePath": "src/features/workspace/application/use-cases/createWorkspaceSnapshot.ts"
@@ -14611,6 +14981,11 @@
         "fromPath": "src/features/workspace/application/use-cases/validateAuditSnapshot.ts",
         "toPath": "src/types/language.ts",
         "sourcePath": "src/features/workspace/application/use-cases/validateAuditSnapshot.ts"
+      },
+      {
+        "fromPath": "src/features/workspace/application/use-cases/validateWorkspaceDefinitions.ts",
+        "toPath": "src/features/workspace/application/use-cases/isWorkspaceBranchName.ts",
+        "sourcePath": "src/features/workspace/application/use-cases/validateWorkspaceDefinitions.ts"
       },
       {
         "fromPath": "src/features/workspace/application/use-cases/validateWorkspaceDefinitions.ts",
@@ -15278,6 +15653,11 @@
         "sourcePath": "src/features/workspace/adapters/inbound/next/AtlasWorkspacePage.tsx"
       },
       {
+        "fromPath": "src/features/workspace/adapters/inbound/next/createWorkspaceBranchesRoute.ts",
+        "toPath": "src/features/workspace/application/use-cases/isWorkspaceSelectionSource.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/next/createWorkspaceBranchesRoute.ts"
+      },
+      {
         "fromPath": "src/features/workspace/adapters/inbound/next/createWorkspaceInventoryRoute.ts",
         "toPath": "src/features/workspace/application/use-cases/isWorkspaceSelectionSource.ts",
         "sourcePath": "src/features/workspace/adapters/inbound/next/createWorkspaceInventoryRoute.ts"
@@ -15300,6 +15680,11 @@
       {
         "fromPath": "src/features/workspace/adapters/inbound/next/createWorkspaceSelectionRoute.ts",
         "toPath": "src/features/workspace/adapters/inbound/next/createWorkspaceProgressResponse.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/next/createWorkspaceSelectionRoute.ts"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/next/createWorkspaceSelectionRoute.ts",
+        "toPath": "src/features/workspace/application/use-cases/isWorkspaceBranchName.ts",
         "sourcePath": "src/features/workspace/adapters/inbound/next/createWorkspaceSelectionRoute.ts"
       },
       {
@@ -15379,6 +15764,11 @@
       },
       {
         "fromPath": "src/features/workspace/adapters/inbound/react/ProjectSourceControls.tsx",
+        "toPath": "src/features/workspace/adapters/inbound/react/RepositoryBranchControl.tsx",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/ProjectSourceControls.tsx"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/ProjectSourceControls.tsx",
         "toPath": "src/features/workspace/adapters/inbound/react/RepositoryColorControl.tsx",
         "sourcePath": "src/features/workspace/adapters/inbound/react/ProjectSourceControls.tsx"
       },
@@ -15451,6 +15841,11 @@
         "fromPath": "src/features/workspace/adapters/inbound/react/ProjectSourceForm.tsx",
         "toPath": "src/features/workspace/composition/loadWorkspaceProjectSourceAsync.ts",
         "sourcePath": "src/features/workspace/adapters/inbound/react/ProjectSourceForm.tsx"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/RepositoryBranchControl.tsx",
+        "toPath": "src/features/workspace/composition/loadWorkspaceProjectSourceAsync.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/RepositoryBranchControl.tsx"
       },
       {
         "fromPath": "src/features/workspace/adapters/inbound/react/RepositoryColorControl.tsx",
@@ -20397,6 +20792,24 @@
       },
       {
         "fromSymbol": "analyzeWorkspaceRepositoryAsync",
+        "toSymbol": "createWorkspaceRepositoryAnalysisPersistence",
+        "callExpression": "createWorkspaceRepositoryAnalysisPersistence",
+        "sourcePath": "src/features/workspace/composition/analyzeWorkspaceRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "analyzeWorkspaceRepositoryAsync",
+        "toSymbol": "loadAsync",
+        "callExpression": "persistence.loadAsync",
+        "sourcePath": "src/features/workspace/composition/analyzeWorkspaceRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "analyzeWorkspaceRepositoryAsync",
+        "toSymbol": "setAnalysis",
+        "callExpression": "cache.setAnalysis",
+        "sourcePath": "src/features/workspace/composition/analyzeWorkspaceRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "analyzeWorkspaceRepositoryAsync",
         "toSymbol": "parseProjectSource",
         "callExpression": "parseProjectSource",
         "sourcePath": "src/features/workspace/composition/analyzeWorkspaceRepositoryAsync.ts"
@@ -20415,8 +20828,8 @@
       },
       {
         "fromSymbol": "analyzeWorkspaceRepositoryAsync",
-        "toSymbol": "setAnalysis",
-        "callExpression": "cache.setAnalysis",
+        "toSymbol": "storeAsync",
+        "callExpression": "persistence.storeAsync",
         "sourcePath": "src/features/workspace/composition/analyzeWorkspaceRepositoryAsync.ts"
       },
       {
@@ -20684,6 +21097,18 @@
         "sourcePath": "src/features/workspace/composition/createWorkspaceRepositoryStatus.ts"
       },
       {
+        "fromSymbol": "discoverWorkspaceRepositoryBranchesAsync",
+        "toSymbol": "discoverWorkspaceGitHubSourcesAsync",
+        "callExpression": "discoverWorkspaceGitHubSourcesAsync",
+        "sourcePath": "src/features/workspace/composition/discoverWorkspaceRepositoryBranchesAsync.ts"
+      },
+      {
+        "fromSymbol": "discoverWorkspaceRepositoryBranchesAsync",
+        "toSymbol": "discoverGitHubRepositoryBranchesAsync",
+        "callExpression": "discoverGitHubRepositoryBranchesAsync",
+        "sourcePath": "src/features/workspace/composition/discoverWorkspaceRepositoryBranchesAsync.ts"
+      },
+      {
         "fromSymbol": "loadEmbeddedWorkspaceSnapshot",
         "toSymbol": "hydrateWorkspaceSnapshot",
         "callExpression": "hydrateWorkspaceSnapshot",
@@ -20751,8 +21176,8 @@
       },
       {
         "fromSymbol": "createWorkspaceSelectionOperationAsync",
-        "toSymbol": "selectedInventoryRepositories",
-        "callExpression": "selectedInventoryRepositories",
+        "toSymbol": "selectWorkspaceInventoryRepositories",
+        "callExpression": "selectWorkspaceInventoryRepositories",
         "sourcePath": "src/features/workspace/composition/loadWorkspaceProjectSourceAsync.ts"
       },
       {
@@ -20882,6 +21307,12 @@
         "sourcePath": "src/features/workspace/composition/loadWorkspaceProjectSourceAsync.ts"
       },
       {
+        "fromSymbol": "src/features/workspace/composition/loadWorkspaceProjectSourceAsync.ts",
+        "toSymbol": "createHydraDbWorkspaceGraphPersistence",
+        "callExpression": "createHydraDbWorkspaceGraphPersistence",
+        "sourcePath": "src/features/workspace/composition/loadWorkspaceProjectSourceAsync.ts"
+      },
+      {
         "fromSymbol": "loadWorkspaceRepositoryBatchAsync",
         "toSymbol": "createWorkspaceRepositoryStatus",
         "callExpression": "createWorkspaceRepositoryStatus",
@@ -20934,6 +21365,12 @@
         "toSymbol": "composeWorkspaceRepositoryRuntimeResult",
         "callExpression": "composeWorkspaceRepositoryRuntimeResult",
         "sourcePath": "src/features/workspace/composition/loadWorkspaceRepositoryBatchAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/workspace/composition/selectWorkspaceInventoryRepositories.ts",
+        "toSymbol": "branchUrl",
+        "callExpression": "branchUrl",
+        "sourcePath": "src/features/workspace/composition/selectWorkspaceInventoryRepositories.ts"
       },
       {
         "fromSymbol": "updateWorkspaceRepositoryRuntimeAsync",
@@ -24224,6 +24661,84 @@
         "sourcePath": "test/src/features/workspace/workspaceDefinitions.spec.ts"
       },
       {
+        "fromSymbol": "test/src/features/workspace/workspaceRepositoryHydraDbPersistence.spec.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "test/src/features/workspace/workspaceRepositoryHydraDbPersistence.spec.ts"
+      },
+      {
+        "fromSymbol": "test/src/features/workspace/workspaceRepositoryHydraDbPersistence.spec.ts",
+        "toSymbol": "it",
+        "callExpression": "it",
+        "sourcePath": "test/src/features/workspace/workspaceRepositoryHydraDbPersistence.spec.ts"
+      },
+      {
+        "fromSymbol": "test/src/features/workspace/workspaceRepositoryHydraDbPersistence.spec.ts",
+        "toSymbol": "fixtureRepository",
+        "callExpression": "fixtureRepository",
+        "sourcePath": "test/src/features/workspace/workspaceRepositoryHydraDbPersistence.spec.ts"
+      },
+      {
+        "fromSymbol": "test/src/features/workspace/workspaceRepositoryHydraDbPersistence.spec.ts",
+        "toSymbol": "createSnapshotPersistence",
+        "callExpression": "createSnapshotPersistence",
+        "sourcePath": "test/src/features/workspace/workspaceRepositoryHydraDbPersistence.spec.ts"
+      },
+      {
+        "fromSymbol": "test/src/features/workspace/workspaceRepositoryHydraDbPersistence.spec.ts",
+        "toSymbol": "createWorkspaceRepositoryRuntime",
+        "callExpression": "createWorkspaceRepositoryRuntime",
+        "sourcePath": "test/src/features/workspace/workspaceRepositoryHydraDbPersistence.spec.ts"
+      },
+      {
+        "fromSymbol": "materializeAsync",
+        "toSymbol": "fixtureSource",
+        "callExpression": "fixtureSource",
+        "sourcePath": "test/src/features/workspace/workspaceRepositoryHydraDbPersistence.spec.ts"
+      },
+      {
+        "fromSymbol": "resolveRevisionAsync",
+        "toSymbol": "fixtureRevision",
+        "callExpression": "fixtureRevision",
+        "sourcePath": "test/src/features/workspace/workspaceRepositoryHydraDbPersistence.spec.ts"
+      },
+      {
+        "fromSymbol": "test/src/features/workspace/workspaceRepositoryHydraDbPersistence.spec.ts",
+        "toSymbol": "loadAsync",
+        "callExpression": "firstRuntime.loadAsync",
+        "sourcePath": "test/src/features/workspace/workspaceRepositoryHydraDbPersistence.spec.ts"
+      },
+      {
+        "fromSymbol": "test/src/features/workspace/workspaceRepositoryHydraDbPersistence.spec.ts",
+        "toSymbol": "loadAsync",
+        "callExpression": "restoredRuntime.loadAsync",
+        "sourcePath": "test/src/features/workspace/workspaceRepositoryHydraDbPersistence.spec.ts"
+      },
+      {
+        "fromSymbol": "test/src/features/workspace/workspaceRepositoryHydraDbPersistence.spec.ts",
+        "toSymbol": "corruptSnapshotGraph",
+        "callExpression": "corruptSnapshotGraph",
+        "sourcePath": "test/src/features/workspace/workspaceRepositoryHydraDbPersistence.spec.ts"
+      },
+      {
+        "fromSymbol": "test/src/features/workspace/workspaceRepositoryHydraDbPersistence.spec.ts",
+        "toSymbol": "loadAsync",
+        "callExpression": "runtime.loadAsync",
+        "sourcePath": "test/src/features/workspace/workspaceRepositoryHydraDbPersistence.spec.ts"
+      },
+      {
+        "fromSymbol": "executeAsync",
+        "toSymbol": "executeSnapshotOperationAsync",
+        "callExpression": "executeSnapshotOperationAsync",
+        "sourcePath": "test/src/features/workspace/workspaceRepositoryHydraDbPersistence.spec.ts"
+      },
+      {
+        "fromSymbol": "fixtureSource",
+        "toSymbol": "resolve",
+        "callExpression": "resolve",
+        "sourcePath": "test/src/features/workspace/workspaceRepositoryHydraDbPersistence.spec.ts"
+      },
+      {
         "fromSymbol": "test/src/features/workspace/workspaceRepositoryRuntime.spec.ts",
         "toSymbol": "describe",
         "callExpression": "describe",
@@ -24612,6 +25127,24 @@
         "toSymbol": "expect",
         "callExpression": "expect",
         "sourcePath": "test/src/utils/filter/filterVendorPackages.spec.ts"
+      },
+      {
+        "fromSymbol": "src/app/api/workspace/branches/route.ts",
+        "toSymbol": "createWorkspaceBranchesRoute",
+        "callExpression": "createWorkspaceBranchesRoute",
+        "sourcePath": "src/app/api/workspace/branches/route.ts"
+      },
+      {
+        "fromSymbol": "src/app/api/workspace/branches/route.ts",
+        "toSymbol": "readGitHubRepositoryAuthenticationAsync",
+        "callExpression": "readGitHubRepositoryAuthenticationAsync",
+        "sourcePath": "src/app/api/workspace/branches/route.ts"
+      },
+      {
+        "fromSymbol": "src/app/api/workspace/branches/route.ts",
+        "toSymbol": "discoverWorkspaceRepositoryBranchesAsync",
+        "callExpression": "discoverWorkspaceRepositoryBranchesAsync",
+        "sourcePath": "src/app/api/workspace/branches/route.ts"
       },
       {
         "fromSymbol": "src/app/api/workspace/inventory/route.ts",
@@ -25206,6 +25739,60 @@
         "toSymbol": "writeBounded",
         "callExpression": "writeBounded",
         "sourcePath": "src/features/workspace/application/use-cases/createWorkspaceAnalysisCache.ts"
+      },
+      {
+        "fromSymbol": "loadAsync",
+        "toSymbol": "loadAnalysisAsync",
+        "callExpression": "loadAnalysisAsync",
+        "sourcePath": "src/features/workspace/application/use-cases/createWorkspaceRepositoryAnalysisPersistence.ts"
+      },
+      {
+        "fromSymbol": "storeAsync",
+        "toSymbol": "storeAnalysisAsync",
+        "callExpression": "storeAnalysisAsync",
+        "sourcePath": "src/features/workspace/application/use-cases/createWorkspaceRepositoryAnalysisPersistence.ts"
+      },
+      {
+        "fromSymbol": "loadAnalysisAsync",
+        "toSymbol": "snapshotRevision",
+        "callExpression": "snapshotRevision",
+        "sourcePath": "src/features/workspace/application/use-cases/createWorkspaceRepositoryAnalysisPersistence.ts"
+      },
+      {
+        "fromSymbol": "loadAnalysisAsync",
+        "toSymbol": "repositoryAnalysisFromGraph",
+        "callExpression": "repositoryAnalysisFromGraph",
+        "sourcePath": "src/features/workspace/application/use-cases/createWorkspaceRepositoryAnalysisPersistence.ts"
+      },
+      {
+        "fromSymbol": "storeAnalysisAsync",
+        "toSymbol": "snapshotRevision",
+        "callExpression": "snapshotRevision",
+        "sourcePath": "src/features/workspace/application/use-cases/createWorkspaceRepositoryAnalysisPersistence.ts"
+      },
+      {
+        "fromSymbol": "storeAnalysisAsync",
+        "toSymbol": "repositoryAnalysisGraph",
+        "callExpression": "repositoryAnalysisGraph",
+        "sourcePath": "src/features/workspace/application/use-cases/createWorkspaceRepositoryAnalysisPersistence.ts"
+      },
+      {
+        "fromSymbol": "repositoryAnalysisFromGraph",
+        "toSymbol": "isRepositoryAnalysis",
+        "callExpression": "isRepositoryAnalysis",
+        "sourcePath": "src/features/workspace/application/use-cases/createWorkspaceRepositoryAnalysisPersistence.ts"
+      },
+      {
+        "fromSymbol": "isRepositoryAnalysis",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/workspace/application/use-cases/createWorkspaceRepositoryAnalysisPersistence.ts"
+      },
+      {
+        "fromSymbol": "snapshotRevision",
+        "toSymbol": "createHash",
+        "callExpression": "createHash",
+        "sourcePath": "src/features/workspace/application/use-cases/createWorkspaceRepositoryAnalysisPersistence.ts"
       },
       {
         "fromSymbol": "createWorkspaceSnapshot",
@@ -25949,6 +26536,30 @@
         "fromSymbol": "validateWorkspaceDefinition",
         "toSymbol": "validateSettings",
         "callExpression": "validateSettings",
+        "sourcePath": "src/features/workspace/application/use-cases/validateWorkspaceDefinitions.ts"
+      },
+      {
+        "fromSymbol": "validateWorkspaceDefinition",
+        "toSymbol": "validateBranchSelections",
+        "callExpression": "validateBranchSelections",
+        "sourcePath": "src/features/workspace/application/use-cases/validateWorkspaceDefinitions.ts"
+      },
+      {
+        "fromSymbol": "validateBranchSelections",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/workspace/application/use-cases/validateWorkspaceDefinitions.ts"
+      },
+      {
+        "fromSymbol": "src/features/workspace/application/use-cases/validateWorkspaceDefinitions.ts",
+        "toSymbol": "isRepositoryId",
+        "callExpression": "isRepositoryId",
+        "sourcePath": "src/features/workspace/application/use-cases/validateWorkspaceDefinitions.ts"
+      },
+      {
+        "fromSymbol": "src/features/workspace/application/use-cases/validateWorkspaceDefinitions.ts",
+        "toSymbol": "isWorkspaceBranchName",
+        "callExpression": "isWorkspaceBranchName",
         "sourcePath": "src/features/workspace/application/use-cases/validateWorkspaceDefinitions.ts"
       },
       {
@@ -28676,6 +29287,24 @@
         "sourcePath": "src/features/workspace/adapters/inbound/next/AtlasWorkspacePage.tsx"
       },
       {
+        "fromSymbol": "src/features/workspace/adapters/inbound/next/createWorkspaceBranchesRoute.ts",
+        "toSymbol": "isWorkspaceSelectionSource",
+        "callExpression": "isWorkspaceSelectionSource",
+        "sourcePath": "src/features/workspace/adapters/inbound/next/createWorkspaceBranchesRoute.ts"
+      },
+      {
+        "fromSymbol": "src/features/workspace/adapters/inbound/next/createWorkspaceBranchesRoute.ts",
+        "toSymbol": "isRepositoryId",
+        "callExpression": "isRepositoryId",
+        "sourcePath": "src/features/workspace/adapters/inbound/next/createWorkspaceBranchesRoute.ts"
+      },
+      {
+        "fromSymbol": "src/features/workspace/adapters/inbound/next/createWorkspaceBranchesRoute.ts",
+        "toSymbol": "branchesAsync",
+        "callExpression": "branchesAsync",
+        "sourcePath": "src/features/workspace/adapters/inbound/next/createWorkspaceBranchesRoute.ts"
+      },
+      {
         "fromSymbol": "src/features/workspace/adapters/inbound/next/createWorkspaceInventoryRoute.ts",
         "toSymbol": "isWorkspaceSelectionSource",
         "callExpression": "isWorkspaceSelectionSource",
@@ -28797,6 +29426,12 @@
       },
       {
         "fromSymbol": "isSelectionRequest",
+        "toSymbol": "isBranchSelections",
+        "callExpression": "isBranchSelections",
+        "sourcePath": "src/features/workspace/adapters/inbound/next/createWorkspaceSelectionRoute.ts"
+      },
+      {
+        "fromSymbol": "isSelectionRequest",
         "toSymbol": "isIdentifierArray",
         "callExpression": "isIdentifierArray",
         "sourcePath": "src/features/workspace/adapters/inbound/next/createWorkspaceSelectionRoute.ts"
@@ -28805,6 +29440,24 @@
         "fromSymbol": "isSelectionRequest",
         "toSymbol": "isOpaqueIdentifier",
         "callExpression": "isOpaqueIdentifier",
+        "sourcePath": "src/features/workspace/adapters/inbound/next/createWorkspaceSelectionRoute.ts"
+      },
+      {
+        "fromSymbol": "isBranchSelections",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/workspace/adapters/inbound/next/createWorkspaceSelectionRoute.ts"
+      },
+      {
+        "fromSymbol": "src/features/workspace/adapters/inbound/next/createWorkspaceSelectionRoute.ts",
+        "toSymbol": "isOpaqueIdentifier",
+        "callExpression": "isOpaqueIdentifier",
+        "sourcePath": "src/features/workspace/adapters/inbound/next/createWorkspaceSelectionRoute.ts"
+      },
+      {
+        "fromSymbol": "src/features/workspace/adapters/inbound/next/createWorkspaceSelectionRoute.ts",
+        "toSymbol": "isWorkspaceBranchName",
+        "callExpression": "isWorkspaceBranchName",
         "sourcePath": "src/features/workspace/adapters/inbound/next/createWorkspaceSelectionRoute.ts"
       },
       {
@@ -28922,6 +29575,12 @@
         "sourcePath": "src/features/workspace/adapters/inbound/react/ProjectSourceControls.tsx"
       },
       {
+        "fromSymbol": "src/features/workspace/adapters/inbound/react/ProjectSourceControls.tsx",
+        "toSymbol": "onBranchSelection",
+        "callExpression": "props.onBranchSelection",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/ProjectSourceControls.tsx"
+      },
+      {
         "fromSymbol": "ProjectSourceForm",
         "toSymbol": "useProjectSourceForm",
         "callExpression": "useProjectSourceForm",
@@ -29001,9 +29660,57 @@
       },
       {
         "fromSymbol": "useProjectSourceForm",
+        "toSymbol": "selectSelectedRepositories",
+        "callExpression": "selectSelectedRepositories",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/ProjectSourceForm.tsx"
+      },
+      {
+        "fromSymbol": "useProjectSourceForm",
         "toSymbol": "useProjectSourceFormActions",
         "callExpression": "useProjectSourceFormActions",
         "sourcePath": "src/features/workspace/adapters/inbound/react/ProjectSourceForm.tsx"
+      },
+      {
+        "fromSymbol": "RepositoryBranchControl",
+        "toSymbol": "useState",
+        "callExpression": "useState",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/RepositoryBranchControl.tsx"
+      },
+      {
+        "fromSymbol": "load",
+        "toSymbol": "setLoading",
+        "callExpression": "setLoading",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/RepositoryBranchControl.tsx"
+      },
+      {
+        "fromSymbol": "load",
+        "toSymbol": "setError",
+        "callExpression": "setError",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/RepositoryBranchControl.tsx"
+      },
+      {
+        "fromSymbol": "load",
+        "toSymbol": "isBranchResponse",
+        "callExpression": "isBranchResponse",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/RepositoryBranchControl.tsx"
+      },
+      {
+        "fromSymbol": "load",
+        "toSymbol": "setBranches",
+        "callExpression": "setBranches",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/RepositoryBranchControl.tsx"
+      },
+      {
+        "fromSymbol": "load",
+        "toSymbol": "setDefaultBranch",
+        "callExpression": "setDefaultBranch",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/RepositoryBranchControl.tsx"
+      },
+      {
+        "fromSymbol": "src/features/workspace/adapters/inbound/react/RepositoryBranchControl.tsx",
+        "toSymbol": "load",
+        "callExpression": "load",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/RepositoryBranchControl.tsx"
       },
       {
         "fromSymbol": "RepositoryColorControl",
@@ -29223,6 +29930,12 @@
       },
       {
         "fromSymbol": "openWorkspace",
+        "toSymbol": "setBranchSelections",
+        "callExpression": "input.setBranchSelections",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/useProjectSourceActions.ts"
+      },
+      {
+        "fromSymbol": "openWorkspace",
         "toSymbol": "setSource",
         "callExpression": "input.setSource",
         "sourcePath": "src/features/workspace/adapters/inbound/react/useProjectSourceActions.ts"
@@ -29237,6 +29950,18 @@
         "fromSymbol": "setSelectedIds",
         "toSymbol": "select",
         "callExpression": "select",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/useProjectSourceActions.ts"
+      },
+      {
+        "fromSymbol": "setBranchSelection",
+        "toSymbol": "setBranchSelections",
+        "callExpression": "input.setBranchSelections",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/useProjectSourceActions.ts"
+      },
+      {
+        "fromSymbol": "setBranchSelection",
+        "toSymbol": "onSelection",
+        "callExpression": "input.onSelection",
         "sourcePath": "src/features/workspace/adapters/inbound/react/useProjectSourceActions.ts"
       },
       {
@@ -30294,6 +31019,12 @@
         "toSymbol": "load",
         "callExpression": "load",
         "sourcePath": "src/features/workspace/adapters/outbound/browser/createBrowserWorkspaceStore.ts"
+      },
+      {
+        "fromSymbol": "createHydraDbWorkspaceGraphPersistence",
+        "toSymbol": "createHydraDbGraphPersistence",
+        "callExpression": "createHydraDbGraphPersistence",
+        "sourcePath": "src/features/workspace/adapters/outbound/hydradb/createHydraDbWorkspaceGraphPersistence.ts"
       },
       {
         "fromSymbol": "test/e2e/next-fixture-app/app/api/workspace/inventory/route.ts",
