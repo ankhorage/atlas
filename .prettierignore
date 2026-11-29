@@ -5,3 +5,4 @@ paradox/
 .ankh/
 .agents/skills/
 test/e2e/next-fixture-app/build/
+ankh.project-revision.json
