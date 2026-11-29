@@ -1,5 +1,5 @@
-import type { GitHubRepositoryVisibility } from '@ankhorage/repository/github';
 import type { ProjectAnalysisSnapshot } from '@ankhorage/dependency-graph';
+import type { GitHubRepositoryVisibility } from '@ankhorage/repository/github';
 
 import type { Audit } from '@/types/audit';
 import type { PackageDependencyGraph } from '@/types/dependencyAnalysis';

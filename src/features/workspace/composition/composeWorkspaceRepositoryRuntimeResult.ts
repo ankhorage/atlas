@@ -1,6 +1,5 @@
 import {
   createSourceGraphFromProjectAnalysisSnapshots,
-  type ProjectAnalysisSnapshot,
   projectDependencyGraphFromProjectAnalysisSnapshots,
 } from '@ankhorage/dependency-graph';
 import type { GitHubRepositoryDiscoveryRepository } from '@ankhorage/repository/github';

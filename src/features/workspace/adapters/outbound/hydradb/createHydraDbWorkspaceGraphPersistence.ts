@@ -1,5 +1,5 @@
-import { createHydraDbGraphPersistence } from '@ankhorage/graph-hydradb';
 import type { GraphPersistencePort } from '@ankhorage/graph/persistence';
+import { createHydraDbGraphPersistence } from '@ankhorage/graph-hydradb';
 
 /*** Compose optional server-side HydraDB persistence from secret server configuration. */
 export function createHydraDbWorkspaceGraphPersistence(): GraphPersistencePort | undefined {

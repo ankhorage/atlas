@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 
-import { isRecord } from '@ankhorage/utility/object';
 import type { GraphPersistencePort, StoredGraph } from '@ankhorage/graph/persistence';
+import { isRecord } from '@ankhorage/utility/object';
 
 import type { RepositoryAnalysis, WorkspaceAnalysisCacheKey } from '@/types/workspace';
 
@@ -74,7 +74,7 @@ function repositoryAnalysisGraph(analysis: RepositoryAnalysis): StoredGraph {
 /*** Recover the one portable Atlas analysis document from a validated graph snapshot envelope. */
 function repositoryAnalysisFromGraph(graph: StoredGraph): RepositoryAnalysis | undefined {
   const [node] = graph.nodes;
-  const document = node?.id === 'analysis' ? node.data.document : undefined;
+  const document = node.id === 'analysis' ? node.data.document : undefined;
   const serialized = document?.analysis;
   if (typeof serialized !== 'string') return undefined;
   try {

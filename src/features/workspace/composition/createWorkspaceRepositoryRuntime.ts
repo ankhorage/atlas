@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 
-import type { ProjectInspection } from '@ankhorage/project-detector/types';
 import type { GraphPersistencePort } from '@ankhorage/graph/persistence';
+import type { ProjectInspection } from '@ankhorage/project-detector/types';
 import type {
   GitHubRepositoryAuthentication,
   GitHubRepositoryDiscoveryRepository,
