@@ -1,7 +1,10 @@
 import type { GitHubRepositoryVisibility } from '@ankhorage/repository/github';
+import type { ProjectAnalysisSnapshot } from '@ankhorage/dependency-graph';
 
 import type { Audit } from '@/types/audit';
 import type { PackageDependencyGraph } from '@/types/dependencyAnalysis';
+import type { ParserSelection } from '@/types/parserSelection';
+import type { ProjectFileTree } from '@/types/projectFiles';
 import type { ProjectTreeNode } from '@/types/projectTree';
 
 export interface ProjectOverview {
@@ -123,4 +126,11 @@ export interface WorkspaceAnalysisCacheKey {
   readonly repositoryId: string;
   readonly revision: string;
   readonly schemaVersion: number;
+}
+
+/*** A reusable, server-side repository analysis retained across workspace operations. */
+export interface RepositoryAnalysis {
+  readonly analysis: ProjectAnalysisSnapshot;
+  readonly files: ProjectFileTree;
+  readonly language: ParserSelection;
 }

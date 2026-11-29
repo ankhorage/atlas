@@ -3,8 +3,7 @@ import { createHash } from 'node:crypto';
 import { isRecord } from '@ankhorage/utility/object';
 import type { GraphPersistencePort, StoredGraph } from '@ankhorage/graph/persistence';
 
-import type { RepositoryAnalysis } from '@/features/workspace/composition/composeWorkspaceRepositoryRuntimeResult';
-import type { WorkspaceAnalysisCacheKey } from '@/types/workspace';
+import type { RepositoryAnalysis, WorkspaceAnalysisCacheKey } from '@/types/workspace';
 
 /*** Bind immutable Atlas analysis serialization to one canonical graph snapshot provider. */
 export function createWorkspaceRepositoryAnalysisPersistence(

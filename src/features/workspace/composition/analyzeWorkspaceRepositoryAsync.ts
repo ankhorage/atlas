@@ -16,8 +16,8 @@ import { loadProjectSourceAsync } from '@/features/project-source/composition/lo
 import type { WorkspaceAnalysisCache } from '@/features/workspace/application/use-cases/createWorkspaceAnalysisCache';
 import { diagnoseWorkspaceRepositoryOperationAsync } from '@/features/workspace/application/use-cases/diagnoseWorkspaceRepositoryOperationAsync';
 import { createWorkspaceRepositoryAnalysisPersistence } from '@/features/workspace/application/use-cases/createWorkspaceRepositoryAnalysisPersistence';
-import type { RepositoryAnalysis } from '@/features/workspace/composition/composeWorkspaceRepositoryRuntimeResult';
 import type { WorkspaceRepositoryRuntimeDependencies } from '@/features/workspace/composition/createWorkspaceRepositoryRuntime';
+import type { RepositoryAnalysis } from '@/types/workspace';
 
 /*** Resolve, cache, materialize, and analyze one immutable GitHub revision. */
 export async function analyzeWorkspaceRepositoryAsync(
