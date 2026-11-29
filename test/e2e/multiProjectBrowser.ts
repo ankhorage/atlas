@@ -1125,18 +1125,14 @@ const scenarios: readonly Scenario[] = [
       page.on('request', request => requests.push(request.url()));
       await page.getByLabel('Change color for owner-a/catalog').click();
       const picker = page.getByTestId('repository-color-picker-owner-a-catalog');
-      await picker.getByLabel('Color grid').waitFor();
+      const colorWheel = picker.getByRole('slider', { name: /Color wheel/u });
+      await colorWheel.waitFor();
       assert(
-        (await picker.getByRole('tab').count()) === 2,
-        'Repository color picker did not expose exactly Grid and Wheel.'
+        (await picker.getByRole('tab').count()) === 0,
+        'Repository color picker exposed a tab bar despite its wheel-only presentation.'
       );
-      await picker.getByRole('tab', { name: 'Wheel' }).click();
-      await picker.getByRole('slider', { name: /Color wheel/u }).waitFor();
-      await picker.getByRole('tab', { name: 'Grid' }).click();
-      await picker
-        .getByLabel(/^Select #/u)
-        .first()
-        .click();
+      await colorWheel.press('ArrowRight');
+      await picker.getByRole('textbox', { name: 'Color hex value' }).fill('#7C3AED');
       await page.waitForFunction(() =>
         Object.entries(localStorage).some(
           ([key, value]) =>
@@ -1147,7 +1143,7 @@ const scenarios: readonly Scenario[] = [
         )
       );
       assert(
-        (await picker.getByLabel('Color hex value').count()) === 1,
+        (await picker.getByRole('textbox', { name: 'Color hex value' }).count()) === 1,
         'Color picker did not expose its canonical HEX field.'
       );
       await settleGraphPresentationAsync(page);
@@ -1157,7 +1153,7 @@ const scenarios: readonly Scenario[] = [
         `Repository color update recomputed graph layout: expected 1, received ${afterColor.layoutCount}.`
       );
       // The source dialog correctly blocks background header actions while open.
-      await page.keyboard.press('Escape');
+      await picker.getByRole('button', { name: 'Close color picker' }).click();
       await picker.waitFor({ state: 'hidden' });
       await closeMobileRepositorySourceDialogAsync(page);
       await toggleThemeAsync(page);
