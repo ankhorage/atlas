@@ -10,6 +10,7 @@ import { toErrorMessage } from '@ankhorage/utility/error';
 
 import type { GitHubRepositoryAuthorization } from '@/features/github-auth/adapters/inbound/next/readGitHubAuthViewAsync';
 import { createGitHubProjectMaterializer } from '@/features/project-source/adapters/outbound/repository/createGitHubProjectMaterializer';
+import { createHydraDbWorkspaceGraphPersistence } from '@/features/workspace/adapters/outbound/hydradb/createHydraDbWorkspaceGraphPersistence';
 import { discoverWorkspaceGitHubSourcesAsync } from '@/features/project-source/composition/discoverWorkspaceGitHubSourcesAsync';
 import { loadProjectSourceAsync } from '@/features/project-source/composition/loadProjectSourceAsync';
 import { createEmptyWorkspaceProjectSourceResult } from '@/features/workspace/application/use-cases/createEmptyWorkspaceProjectSourceResult';
@@ -307,5 +308,6 @@ const defaultWorkspaceRepositoryRuntime = createWorkspaceRepositoryRuntime({
     );
     return { ...materialized, source };
   },
+  persistence: createHydraDbWorkspaceGraphPersistence(),
   resolveRevisionAsync: resolveGitHubRevisionAsync,
 });

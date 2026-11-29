@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 
 import type { ProjectInspection } from '@ankhorage/project-detector/types';
+import type { GraphPersistencePort } from '@ankhorage/graph/persistence';
 import type {
   GitHubRepositoryAuthentication,
   GitHubRepositoryDiscoveryRepository,
@@ -290,6 +291,7 @@ export interface WorkspaceRepositoryRuntimeDependencies {
     readonly repository: { readonly id: string };
     readonly revision: { readonly commitSha: string };
   }>;
+  readonly persistence?: GraphPersistencePort;
 }
 
 interface WorkspaceRepositoryRuntimeInput {
