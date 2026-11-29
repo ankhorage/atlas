@@ -1,13 +1,18 @@
 'use client';
 
 import type { ThemeConfig } from '@ankhorage/contracts';
+import { GradientRendererProvider } from '@ankhorage/zora/web/gradient-renderer-provider';
 import { ZoraProvider } from '@ankhorage/zora/web/runtime';
+
+import { ZoraGradientRenderer } from './ZoraGradientRenderer';
 
 /*** Installs the single ZORA theme runtime for the Atlas application. */
 export function ZoraRuntimeProvider({ children, initialMode, themeConfig }: ZoraRuntimeProps) {
   return (
     <ZoraProvider initialMode={initialMode} themeConfig={{ ...themeConfig }}>
-      {children}
+      <GradientRendererProvider renderer={ZoraGradientRenderer}>
+        {children}
+      </GradientRendererProvider>
     </ZoraProvider>
   );
 }
