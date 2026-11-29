@@ -1,13 +1,10 @@
 import type { GitHubRepositoryDiscoveryRepository } from '@ankhorage/repository/github';
 
-import type {
-  RepositoryAnalysis,
-  WorkspaceRepositoryRuntimeResult,
-} from '@/features/workspace/composition/composeWorkspaceRepositoryRuntimeResult';
+import type { WorkspaceRepositoryRuntimeResult } from '@/features/workspace/composition/composeWorkspaceRepositoryRuntimeResult';
 import { composeWorkspaceRepositoryRuntimeResult } from '@/features/workspace/composition/composeWorkspaceRepositoryRuntimeResult';
 import { createWorkspaceRepositoryStatus } from '@/features/workspace/composition/createWorkspaceRepositoryStatus';
 import { settleBoundedAsync } from '@/features/workspace/utils/settleBoundedAsync';
-import type { WorkspaceRepositoryLoadStatus } from '@/types/workspace';
+import type { RepositoryAnalysis, WorkspaceRepositoryLoadStatus } from '@/types/workspace';
 
 export interface WorkspaceRuntimeState {
   active: boolean;

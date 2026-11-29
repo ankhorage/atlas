@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 
+import type { GraphPersistencePort } from '@ankhorage/graph/persistence';
 import type { ProjectInspection } from '@ankhorage/project-detector/types';
 import type {
   GitHubRepositoryAuthentication,
@@ -11,10 +12,7 @@ import {
   type WorkspaceAnalysisCache,
 } from '@/features/workspace/application/use-cases/createWorkspaceAnalysisCache';
 import { analyzeWorkspaceRepositoryAsync } from '@/features/workspace/composition/analyzeWorkspaceRepositoryAsync';
-import type {
-  RepositoryAnalysis,
-  WorkspaceRepositoryRuntimeResult,
-} from '@/features/workspace/composition/composeWorkspaceRepositoryRuntimeResult';
+import type { WorkspaceRepositoryRuntimeResult } from '@/features/workspace/composition/composeWorkspaceRepositoryRuntimeResult';
 import type {
   WorkspaceRepositoryProgress,
   WorkspaceRuntimeState,
@@ -25,6 +23,7 @@ import {
   validateWorkspaceRepositoryRuntime,
 } from '@/features/workspace/composition/updateWorkspaceRepositoryRuntimeAsync';
 import type { ProjectSource, ResolvedProjectSource } from '@/types/projectSource';
+import type { RepositoryAnalysis } from '@/types/workspace';
 
 /*** Own process-local GitHub workspace state and revision-keyed portable analysis snapshots. */
 export function createWorkspaceRepositoryRuntime(
@@ -290,6 +289,7 @@ export interface WorkspaceRepositoryRuntimeDependencies {
     readonly repository: { readonly id: string };
     readonly revision: { readonly commitSha: string };
   }>;
+  readonly persistence?: GraphPersistencePort;
 }
 
 interface WorkspaceRepositoryRuntimeInput {

@@ -39,7 +39,7 @@ describe('[release provider discovery authentication]', () => {
     }
 
     const checkout = getReleaseStep(workflow, 'Checkout repository');
-    const versionPackages = getReleaseStep(workflow, 'Version packages directly on main');
+    const prepareReleaseCandidate = getReleaseStep(workflow, 'Prepare versioned release candidate');
     const publish = getReleaseStep(workflow, 'Publish unpublished packages');
     const verifyPublication = getReleaseStep(
       workflow,
@@ -48,7 +48,8 @@ describe('[release provider discovery authentication]', () => {
     const finalize = getReleaseStep(workflow, 'Finalize Changesets v3 tag and GitHub release');
 
     assert.equal(checkout.includes('token: ${{ steps.release-token.outputs.token }}'), true);
-    assert.equal(versionPackages.includes('git push origin HEAD:main'), true);
+    assert.equal(prepareReleaseCandidate.includes('bun run version-packages'), true);
+    assert.equal(prepareReleaseCandidate.includes('git push origin HEAD:main'), false);
     assert.equal(publish.includes('bun run changeset -- publish'), true);
     assert.equal(verifyPublication.includes('npm view "$package_spec"'), true);
     assert.equal(verifyPublication.includes('EXPECTED_INTEGRITY="$integrity"'), true);

@@ -1,7 +1,6 @@
 import type { WorkspaceAnalysisCache } from '@/features/workspace/application/use-cases/createWorkspaceAnalysisCache';
 import {
   composeWorkspaceRepositoryRuntimeResult,
-  type RepositoryAnalysis,
   type WorkspaceRepositoryRuntimeResult,
 } from '@/features/workspace/composition/composeWorkspaceRepositoryRuntimeResult';
 import type {
@@ -15,6 +14,7 @@ import {
   WorkspaceRepositoryRuntimeError,
 } from '@/features/workspace/composition/createWorkspaceRepositoryRuntime';
 import type { WorkspaceRuntimeState } from '@/features/workspace/composition/loadWorkspaceRepositoryBatchAsync';
+import type { RepositoryAnalysis } from '@/types/workspace';
 
 /*** Apply a selection diff without re-analyzing retained repositories or reviving stale results. */
 export async function updateWorkspaceRepositoryRuntimeAsync(

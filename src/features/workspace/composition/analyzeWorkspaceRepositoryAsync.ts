@@ -14,9 +14,10 @@ import { createProjectFileTreeAsync } from '@/features/project-analysis/composit
 import { parseProjectSource } from '@/features/project-source/application/use-cases/parseProjectSource';
 import { loadProjectSourceAsync } from '@/features/project-source/composition/loadProjectSourceAsync';
 import type { WorkspaceAnalysisCache } from '@/features/workspace/application/use-cases/createWorkspaceAnalysisCache';
+import { createWorkspaceRepositoryAnalysisPersistence } from '@/features/workspace/application/use-cases/createWorkspaceRepositoryAnalysisPersistence';
 import { diagnoseWorkspaceRepositoryOperationAsync } from '@/features/workspace/application/use-cases/diagnoseWorkspaceRepositoryOperationAsync';
-import type { RepositoryAnalysis } from '@/features/workspace/composition/composeWorkspaceRepositoryRuntimeResult';
 import type { WorkspaceRepositoryRuntimeDependencies } from '@/features/workspace/composition/createWorkspaceRepositoryRuntime';
+import type { RepositoryAnalysis } from '@/types/workspace';
 
 /*** Resolve, cache, materialize, and analyze one immutable GitHub revision. */
 export async function analyzeWorkspaceRepositoryAsync(
@@ -34,6 +35,15 @@ export async function analyzeWorkspaceRepositoryAsync(
   const key = cacheKey(revision, authorizationScope);
   const cached = cache.getAnalysis(key);
   if (cached !== undefined) return cached;
+  const persistence =
+    dependencies.persistence === undefined
+      ? undefined
+      : createWorkspaceRepositoryAnalysisPersistence(dependencies.persistence);
+  const persisted = persistence === undefined ? undefined : await persistence.loadAsync(key);
+  if (persisted !== undefined) {
+    cache.setAnalysis(key, persisted);
+    return persisted;
+  }
   const source = parseProjectSource(repository.url);
   if (source.kind !== 'github') throw new Error('Workspace repositories must be GitHub sources.');
   const resolved = await diagnoseWorkspaceRepositoryOperationAsync(
@@ -53,6 +63,7 @@ export async function analyzeWorkspaceRepositoryAsync(
       resolved.rootPath,
       dependencies
     );
+    if (persistence !== undefined) await persistence.storeAsync(key, value);
     cache.setAnalysis(key, value);
     return value;
   } finally {

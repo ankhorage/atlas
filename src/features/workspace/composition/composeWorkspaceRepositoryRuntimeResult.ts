@@ -1,6 +1,5 @@
 import {
   createSourceGraphFromProjectAnalysisSnapshots,
-  type ProjectAnalysisSnapshot,
   projectDependencyGraphFromProjectAnalysisSnapshots,
 } from '@ankhorage/dependency-graph';
 import type { GitHubRepositoryDiscoveryRepository } from '@ankhorage/repository/github';
@@ -10,10 +9,12 @@ import { projectDependencyGraph } from '@/features/dependency-analysis/applicati
 import { addSourceFeatureNavigation } from '@/features/project-tree/application/use-cases/addSourceFeatureNavigation';
 import { buildProjectTree } from '@/features/project-tree/application/use-cases/buildProjectTree';
 import { hydrateWorkspaceSnapshot } from '@/features/workspace/application/use-cases/hydrateWorkspaceSnapshot';
-import type { ParserSelection } from '@/types/parserSelection';
 import type { ProjectSnapshot } from '@/types/projectAnalysis';
-import type { ProjectFileTree } from '@/types/projectFiles';
-import type { WorkspaceLoadResult, WorkspaceRepositoryLoadStatus } from '@/types/workspace';
+import type {
+  RepositoryAnalysis,
+  WorkspaceLoadResult,
+  WorkspaceRepositoryLoadStatus,
+} from '@/types/workspace';
 
 /*** Recompose the client-safe workspace view from retained portable repository analyses. */
 export function composeWorkspaceRepositoryRuntimeResult(
@@ -187,12 +188,6 @@ export interface ComposeWorkspaceRepositoryRuntimeResultInput {
   readonly runtimeId: string;
   readonly source: string;
   readonly statuses: ReadonlyMap<string, WorkspaceRepositoryLoadStatus>;
-}
-
-export interface RepositoryAnalysis {
-  readonly analysis: ProjectAnalysisSnapshot;
-  readonly files: ProjectFileTree;
-  readonly language: ParserSelection;
 }
 
 interface RepositoryEntry {

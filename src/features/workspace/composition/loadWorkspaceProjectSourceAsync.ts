@@ -12,6 +12,7 @@ import type { GitHubRepositoryAuthorization } from '@/features/github-auth/adapt
 import { createGitHubProjectMaterializer } from '@/features/project-source/adapters/outbound/repository/createGitHubProjectMaterializer';
 import { discoverWorkspaceGitHubSourcesAsync } from '@/features/project-source/composition/discoverWorkspaceGitHubSourcesAsync';
 import { loadProjectSourceAsync } from '@/features/project-source/composition/loadProjectSourceAsync';
+import { createHydraDbWorkspaceGraphPersistence } from '@/features/workspace/adapters/outbound/hydradb/createHydraDbWorkspaceGraphPersistence';
 import { createEmptyWorkspaceProjectSourceResult } from '@/features/workspace/application/use-cases/createEmptyWorkspaceProjectSourceResult';
 import {
   createWorkspaceRepositoryRuntime,
@@ -307,5 +308,6 @@ const defaultWorkspaceRepositoryRuntime = createWorkspaceRepositoryRuntime({
     );
     return { ...materialized, source };
   },
+  persistence: createHydraDbWorkspaceGraphPersistence(),
   resolveRevisionAsync: resolveGitHubRevisionAsync,
 });
