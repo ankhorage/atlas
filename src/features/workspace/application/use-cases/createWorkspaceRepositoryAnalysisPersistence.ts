@@ -78,8 +78,12 @@ function repositoryAnalysisFromGraph(graph: StoredGraph): RepositoryAnalysis | u
   const document = node?.id === 'analysis' ? node.data.document : undefined;
   const serialized = document?.analysis;
   if (typeof serialized !== 'string') return undefined;
-  const value = JSON.parse(serialized) as unknown;
-  return isRepositoryAnalysis(value) ? value : undefined;
+  try {
+    const value = JSON.parse(serialized) as unknown;
+    return isRepositoryAnalysis(value) ? value : undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 /*** Guard the persisted portable shape before reusing it as trusted workspace analysis data. */

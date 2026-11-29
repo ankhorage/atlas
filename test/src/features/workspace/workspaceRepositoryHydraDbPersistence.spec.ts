@@ -45,16 +45,36 @@ describe('[workspace repository HydraDB persistence]', () => {
     assert.equal(restored.workspace.ok, true);
     assert.deepEqual(restored.workspace, stored.workspace);
   });
+
+  it('materializes a revision when its persisted analysis document is corrupt', async () => {
+    const repository = fixtureRepository();
+    let materializations = 0;
+    const runtime = createWorkspaceRepositoryRuntime({
+      materializeAsync: async source => {
+        if (source.kind !== 'github') throw new Error('Fixture requires a GitHub source.');
+        materializations += 1;
+        return fixtureSource(repository, source);
+      },
+      persistence: createSnapshotPersistence(corruptSnapshotGraph()),
+      resolveRevisionAsync: async () => fixtureRevision(repository),
+    });
+
+    const result = await runtime.loadAsync({ repositories: [repository], source: 'owner' });
+
+    assert.equal(result.workspace.ok, true);
+    assert.equal(materializations, 1);
+  });
 });
 
 /*** Model the provider snapshot capability without coupling runtime behavior to a provider SDK. */
-function createSnapshotPersistence(): GraphPersistencePort {
+function createSnapshotPersistence(initialGraph?: StoredGraph): GraphPersistencePort {
   const snapshots = new Map<string, StoredGraph>();
   return {
     openAsync: async () => ({
       capabilities: ['snapshots'],
       closeAsync: async () => {},
-      executeAsync: async operation => executeSnapshotOperationAsync(snapshots, operation),
+      executeAsync: async operation =>
+        executeSnapshotOperationAsync(snapshots, operation, initialGraph),
     }),
   };
 }
@@ -62,15 +82,33 @@ function createSnapshotPersistence(): GraphPersistencePort {
 /*** Apply the two canonical snapshot operations with the same immutable behavior as the provider port. */
 function executeSnapshotOperationAsync(
   snapshots: Map<string, StoredGraph>,
-  operation: GraphPersistenceOperation
+  operation: GraphPersistenceOperation,
+  initialGraph?: StoredGraph
 ): Promise<GraphPersistenceResult> {
   if (operation.kind === 'loadSnapshot')
-    return Promise.resolve({ kind: 'snapshot', graph: snapshots.get(operation.revision) });
+    return Promise.resolve({
+      kind: 'snapshot',
+      graph: snapshots.get(operation.revision) ?? initialGraph,
+    });
   if (operation.kind === 'storeSnapshot') {
     snapshots.set(operation.revision, operation.graph);
     return Promise.resolve({ kind: 'snapshot', graph: operation.graph });
   }
   throw new Error('Fixture persistence supports immutable snapshots only.');
+}
+
+/*** Provide a malformed stored analysis document to verify cache recovery at the runtime boundary. */
+function corruptSnapshotGraph(): StoredGraph {
+  return {
+    edges: [],
+    nodes: [
+      {
+        data: { document: { analysis: '{not valid JSON' }, properties: { schemaVersion: 1 } },
+        id: 'analysis',
+        labels: ['AtlasRepositoryAnalysis'],
+      },
+    ],
+  };
 }
 
 /*** Create one stable public source identity for repository-runtime persistence coverage. */
