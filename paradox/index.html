@@ -757,6 +757,11 @@
       <small>2 functions</small>
     </button>
   </li><li>
+    <button class="nav-button" type="button" data-target="src/features/theme/adapters/inbound/react/ZoraGradientRenderer.tsx">
+      src/features/theme/adapters/inbound/react/ZoraGradientRenderer.tsx
+      <small>6 functions</small>
+    </button>
+  </li><li>
     <button class="nav-button" type="button" data-target="src/features/theme/adapters/inbound/react/ZoraRuntimeProvider.tsx">
       src/features/theme/adapters/inbound/react/ZoraRuntimeProvider.tsx
       <small>1 function</small>
@@ -829,7 +834,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/workspace/adapters/inbound/react/RepositoryColorControl.tsx">
       src/features/workspace/adapters/inbound/react/RepositoryColorControl.tsx
-      <small>4 functions</small>
+      <small>8 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/workspace/adapters/inbound/react/RepositoryLoadFailures.tsx">
@@ -1138,7 +1143,7 @@
       <div class="summary">
         <div><strong>2</strong><span class="muted">public exports</span></div>
         <div><strong>0</strong><span class="muted">components</span></div>
-        <div><strong>363</strong><span class="muted">modules</span></div>
+        <div><strong>364</strong><span class="muted">modules</span></div>
         <div><strong>1</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
@@ -1910,10 +1915,15 @@ The canonical CLI surface is exposed through Ankh. Use `audit` for rule evaluati
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>readSettingsEnvironment</code></p>
-  </article><article class="item" data-search="src/features/theme/adapters/inbound/react/ZoraRuntimeProvider.tsx ZoraRuntimeProvider">
-    <h3>src/features/theme/adapters/inbound/react/ZoraRuntimeProvider.tsx</h3>
+  </article><article class="item" data-search="src/features/theme/adapters/inbound/react/ZoraGradientRenderer.tsx ZoraGradientRenderer">
+    <h3>src/features/theme/adapters/inbound/react/ZoraGradientRenderer.tsx</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <code>ZoraGradientRenderer</code></p>
+  </article><article class="item" data-search="src/features/theme/adapters/inbound/react/ZoraRuntimeProvider.tsx src/features/theme/adapters/inbound/react/ZoraGradientRenderer.tsx ZoraRuntimeProvider">
+    <h3>src/features/theme/adapters/inbound/react/ZoraRuntimeProvider.tsx</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/theme/adapters/inbound/react/ZoraGradientRenderer.tsx</code></p>
     <p><strong>Exports:</strong> <code>ZoraRuntimeProvider</code></p>
   </article><article class="item" data-search="src/features/workspace/adapters/inbound/next/AtlasWorkspacePage.tsx src/app/actions/audit.actions.ts src/features/github-auth/adapters/inbound/next/readGitHubAuthViewAsync.ts src/features/workspace/adapters/inbound/react/WorkspaceView.tsx src/features/workspace/composition/loadWorkspaceProjectSourceAsync.ts AtlasWorkspacePage">
     <h3>src/features/workspace/adapters/inbound/next/AtlasWorkspacePage.tsx</h3>
@@ -3602,8 +3612,11 @@ The canonical CLI surface is exposed through Ankh. Use `audit` for rule evaluati
   module_src_features_settings_adapters_inbound_react_useSettings_ts --&gt; module_src_features_settings_adapters_inbound_react_SettingsContext_ts
   module_src_features_settings_utils_readSettingsEnvironment_ts[&quot;src/features/settings/utils/readSettingsEnvironment.ts&quot;]
   package__ankhorage_atlas -.-&gt; module_src_features_settings_utils_readSettingsEnvironment_ts
+  module_src_features_theme_adapters_inbound_react_ZoraGradientRenderer_tsx[&quot;src/features/theme/adapters/inbound/react/ZoraGradientRenderer.tsx&quot;]
+  package__ankhorage_atlas -.-&gt; module_src_features_theme_adapters_inbound_react_ZoraGradientRenderer_tsx
   module_src_features_theme_adapters_inbound_react_ZoraRuntimeProvider_tsx[&quot;src/features/theme/adapters/inbound/react/ZoraRuntimeProvider.tsx&quot;]
   package__ankhorage_atlas -.-&gt; module_src_features_theme_adapters_inbound_react_ZoraRuntimeProvider_tsx
+  module_src_features_theme_adapters_inbound_react_ZoraRuntimeProvider_tsx --&gt; module_src_features_theme_adapters_inbound_react_ZoraGradientRenderer_tsx
   module_src_features_workspace_adapters_inbound_next_AtlasWorkspacePage_tsx[&quot;src/features/workspace/adapters/inbound/next/AtlasWorkspacePage.tsx&quot;]
   package__ankhorage_atlas -.-&gt; module_src_features_workspace_adapters_inbound_next_AtlasWorkspacePage_tsx
   module_src_features_workspace_adapters_inbound_next_AtlasWorkspacePage_tsx --&gt; module_src_app_actions_audit_actions_ts
@@ -5056,8 +5069,11 @@ The canonical CLI surface is exposed through Ankh. Use `audit` for rule evaluati
   module_src_features_settings_adapters_inbound_react_useSettings_ts --&gt; module_src_features_settings_adapters_inbound_react_SettingsContext_ts
   module_src_features_settings_utils_readSettingsEnvironment_ts[&quot;src/features/settings/utils/readSettingsEnvironment.ts&quot;]
   package__ankhorage_atlas -.-&gt; module_src_features_settings_utils_readSettingsEnvironment_ts
+  module_src_features_theme_adapters_inbound_react_ZoraGradientRenderer_tsx[&quot;src/features/theme/adapters/inbound/react/ZoraGradientRenderer.tsx&quot;]
+  package__ankhorage_atlas -.-&gt; module_src_features_theme_adapters_inbound_react_ZoraGradientRenderer_tsx
   module_src_features_theme_adapters_inbound_react_ZoraRuntimeProvider_tsx[&quot;src/features/theme/adapters/inbound/react/ZoraRuntimeProvider.tsx&quot;]
   package__ankhorage_atlas -.-&gt; module_src_features_theme_adapters_inbound_react_ZoraRuntimeProvider_tsx
+  module_src_features_theme_adapters_inbound_react_ZoraRuntimeProvider_tsx --&gt; module_src_features_theme_adapters_inbound_react_ZoraGradientRenderer_tsx
   module_src_features_workspace_adapters_inbound_next_AtlasWorkspacePage_tsx[&quot;src/features/workspace/adapters/inbound/next/AtlasWorkspacePage.tsx&quot;]
   package__ankhorage_atlas -.-&gt; module_src_features_workspace_adapters_inbound_next_AtlasWorkspacePage_tsx
   module_src_features_workspace_adapters_inbound_next_AtlasWorkspacePage_tsx --&gt; module_src_app_actions_audit_actions_ts
@@ -6096,6 +6112,7 @@ The canonical CLI surface is exposed through Ankh. Use `audit` for rule evaluati
   module_src_features_settings_adapters_inbound_react_SettingsProvider_tsx[&quot;src/features/settings/adapters/inbound/react/SettingsProvider.tsx&quot;]
   module_src_features_settings_adapters_inbound_react_useSettings_ts[&quot;src/features/settings/adapters/inbound/react/useSettings.ts&quot;]
   module_src_features_settings_utils_readSettingsEnvironment_ts[&quot;src/features/settings/utils/readSettingsEnvironment.ts&quot;]
+  module_src_features_theme_adapters_inbound_react_ZoraGradientRenderer_tsx[&quot;src/features/theme/adapters/inbound/react/ZoraGradientRenderer.tsx&quot;]
   module_src_features_theme_adapters_inbound_react_ZoraRuntimeProvider_tsx[&quot;src/features/theme/adapters/inbound/react/ZoraRuntimeProvider.tsx&quot;]
   module_src_features_workspace_adapters_inbound_next_AtlasWorkspacePage_tsx[&quot;src/features/workspace/adapters/inbound/next/AtlasWorkspacePage.tsx&quot;]
   module_src_features_workspace_adapters_inbound_next_createWorkspaceBranchesRoute_ts[&quot;src/features/workspace/adapters/inbound/next/createWorkspaceBranchesRoute.ts&quot;]
@@ -6579,6 +6596,7 @@ The canonical CLI surface is exposed through Ankh. Use `audit` for rule evaluati
   module_src_features_settings_adapters_inbound_react_SettingsProvider_tsx --&gt; module_src_utils_isRepositoryColors_ts
   module_src_features_settings_adapters_inbound_react_SettingsProvider_tsx --&gt; module_src_utils_isRepositoryId_ts
   module_src_features_settings_adapters_inbound_react_useSettings_ts --&gt; module_src_features_settings_adapters_inbound_react_SettingsContext_ts
+  module_src_features_theme_adapters_inbound_react_ZoraRuntimeProvider_tsx --&gt; module_src_features_theme_adapters_inbound_react_ZoraGradientRenderer_tsx
   module_src_features_workspace_adapters_inbound_next_AtlasWorkspacePage_tsx --&gt; module_src_app_actions_audit_actions_ts
   module_src_features_workspace_adapters_inbound_next_AtlasWorkspacePage_tsx --&gt; module_src_features_github_auth_adapters_inbound_next_readGitHubAuthViewAsync_ts
   module_src_features_workspace_adapters_inbound_next_AtlasWorkspacePage_tsx --&gt; module_src_features_workspace_adapters_inbound_react_WorkspaceView_tsx
@@ -7185,6 +7203,7 @@ The canonical CLI surface is exposed through Ankh. Use `audit` for rule evaluati
   module_src_features_settings_adapters_inbound_react_SettingsProvider_tsx[&quot;src/features/settings/adapters/inbound/react/SettingsProvider.tsx&quot;]
   module_src_features_settings_adapters_inbound_react_useSettings_ts[&quot;src/features/settings/adapters/inbound/react/useSettings.ts&quot;]
   module_src_features_settings_utils_readSettingsEnvironment_ts[&quot;src/features/settings/utils/readSettingsEnvironment.ts&quot;]
+  module_src_features_theme_adapters_inbound_react_ZoraGradientRenderer_tsx[&quot;src/features/theme/adapters/inbound/react/ZoraGradientRenderer.tsx&quot;]
   module_src_features_theme_adapters_inbound_react_ZoraRuntimeProvider_tsx[&quot;src/features/theme/adapters/inbound/react/ZoraRuntimeProvider.tsx&quot;]
   module_src_features_workspace_adapters_inbound_next_AtlasWorkspacePage_tsx[&quot;src/features/workspace/adapters/inbound/next/AtlasWorkspacePage.tsx&quot;]
   module_src_features_workspace_adapters_inbound_next_createWorkspaceBranchesRoute_ts[&quot;src/features/workspace/adapters/inbound/next/createWorkspaceBranchesRoute.ts&quot;]
@@ -7668,6 +7687,7 @@ The canonical CLI surface is exposed through Ankh. Use `audit` for rule evaluati
   module_src_features_settings_adapters_inbound_react_SettingsProvider_tsx --&gt; module_src_utils_isRepositoryColors_ts
   module_src_features_settings_adapters_inbound_react_SettingsProvider_tsx --&gt; module_src_utils_isRepositoryId_ts
   module_src_features_settings_adapters_inbound_react_useSettings_ts --&gt; module_src_features_settings_adapters_inbound_react_SettingsContext_ts
+  module_src_features_theme_adapters_inbound_react_ZoraRuntimeProvider_tsx --&gt; module_src_features_theme_adapters_inbound_react_ZoraGradientRenderer_tsx
   module_src_features_workspace_adapters_inbound_next_AtlasWorkspacePage_tsx --&gt; module_src_app_actions_audit_actions_ts
   module_src_features_workspace_adapters_inbound_next_AtlasWorkspacePage_tsx --&gt; module_src_features_github_auth_adapters_inbound_next_readGitHubAuthViewAsync_ts
   module_src_features_workspace_adapters_inbound_next_AtlasWorkspacePage_tsx --&gt; module_src_features_workspace_adapters_inbound_react_WorkspaceView_tsx
@@ -8276,6 +8296,7 @@ The canonical CLI surface is exposed through Ankh. Use `audit` for rule evaluati
   module_src_features_settings_adapters_inbound_react_SettingsProvider_tsx[&quot;src/features/settings/adapters/inbound/react/SettingsProvider.tsx&quot;]
   module_src_features_settings_adapters_inbound_react_useSettings_ts[&quot;src/features/settings/adapters/inbound/react/useSettings.ts&quot;]
   module_src_features_settings_utils_readSettingsEnvironment_ts[&quot;src/features/settings/utils/readSettingsEnvironment.ts&quot;]
+  module_src_features_theme_adapters_inbound_react_ZoraGradientRenderer_tsx[&quot;src/features/theme/adapters/inbound/react/ZoraGradientRenderer.tsx&quot;]
   module_src_features_theme_adapters_inbound_react_ZoraRuntimeProvider_tsx[&quot;src/features/theme/adapters/inbound/react/ZoraRuntimeProvider.tsx&quot;]
   module_src_features_workspace_adapters_inbound_next_AtlasWorkspacePage_tsx[&quot;src/features/workspace/adapters/inbound/next/AtlasWorkspacePage.tsx&quot;]
   module_src_features_workspace_adapters_inbound_next_createWorkspaceBranchesRoute_ts[&quot;src/features/workspace/adapters/inbound/next/createWorkspaceBranchesRoute.ts&quot;]
@@ -8647,6 +8668,7 @@ The canonical CLI surface is exposed through Ankh. Use `audit` for rule evaluati
   module_src_features_settings_adapters_inbound_react_SettingsProvider_tsx[&quot;src/features/settings/adapters/inbound/react/SettingsProvider.tsx&quot;]
   module_src_features_settings_adapters_inbound_react_useSettings_ts[&quot;src/features/settings/adapters/inbound/react/useSettings.ts&quot;]
   module_src_features_settings_utils_readSettingsEnvironment_ts[&quot;src/features/settings/utils/readSettingsEnvironment.ts&quot;]
+  module_src_features_theme_adapters_inbound_react_ZoraGradientRenderer_tsx[&quot;src/features/theme/adapters/inbound/react/ZoraGradientRenderer.tsx&quot;]
   module_src_features_theme_adapters_inbound_react_ZoraRuntimeProvider_tsx[&quot;src/features/theme/adapters/inbound/react/ZoraRuntimeProvider.tsx&quot;]
   module_src_features_workspace_adapters_inbound_next_AtlasWorkspacePage_tsx[&quot;src/features/workspace/adapters/inbound/next/AtlasWorkspacePage.tsx&quot;]
   module_src_features_workspace_adapters_inbound_next_createWorkspaceBranchesRoute_ts[&quot;src/features/workspace/adapters/inbound/next/createWorkspaceBranchesRoute.ts&quot;]
@@ -11818,12 +11840,47 @@ Entries are removed after success or failure so later loads observe source chang
     
   </article>
     </section>
+  </section><section id="view-src-features-theme-adapters-inbound-react-zoragradientrenderer-tsx" class="view" data-view="src/features/theme/adapters/inbound/react/ZoraGradientRenderer.tsx" hidden>
+    <section class="panel">
+      <h2>src/features/theme/adapters/inbound/react/ZoraGradientRenderer.tsx</h2>
+      <article class="item" data-search="ZoraGradientRenderer src/features/theme/adapters/inbound/react/ZoraGradientRenderer.tsx Renders ZORA gradients with the browser&#39;s native linear-gradient implementation.">
+    <h3>ZoraGradientRenderer</h3>
+    <p class="muted"><code>src/features/theme/adapters/inbound/react/ZoraGradientRenderer.tsx:10:1</code></p>
+    <p>Renders ZORA gradients with the browser&#39;s native linear-gradient implementation.</p>
+    
+  </article><article class="item" data-search="resolveGradientLayout src/features/theme/adapters/inbound/react/ZoraGradientRenderer.tsx Flattens the browser-relevant ZORA layout props without importing a native runtime.">
+    <h3>resolveGradientLayout</h3>
+    <p class="muted"><code>src/features/theme/adapters/inbound/react/ZoraGradientRenderer.tsx:37:1</code></p>
+    <p>Flattens the browser-relevant ZORA layout props without importing a native runtime.</p>
+    
+  </article><article class="item" data-search="isGradientLayout src/features/theme/adapters/inbound/react/ZoraGradientRenderer.tsx Narrows the renderer style surface to the layout dimensions supported by browser CSS.">
+    <h3>isGradientLayout</h3>
+    <p class="muted"><code>src/features/theme/adapters/inbound/react/ZoraGradientRenderer.tsx:49:1</code></p>
+    <p>Narrows the renderer style surface to the layout dimensions supported by browser CSS.</p>
+    
+  </article><article class="item" data-search="resolveCssLength src/features/theme/adapters/inbound/react/ZoraGradientRenderer.tsx Keeps only browser-compatible scalar lengths from React Native layout styles.">
+    <h3>resolveCssLength</h3>
+    <p class="muted"><code>src/features/theme/adapters/inbound/react/ZoraGradientRenderer.tsx:54:1</code></p>
+    <p>Keeps only browser-compatible scalar lengths from React Native layout styles.</p>
+    
+  </article><article class="item" data-search="createGradientBackground src/features/theme/adapters/inbound/react/ZoraGradientRenderer.tsx Resolves the CSS direction and stop sequence for ZORA&#39;s normalized gradient points.">
+    <h3>createGradientBackground</h3>
+    <p class="muted"><code>src/features/theme/adapters/inbound/react/ZoraGradientRenderer.tsx:69:1</code></p>
+    <p>Resolves the CSS direction and stop sequence for ZORA&#39;s normalized gradient points.</p>
+    
+  </article><article class="item" data-search="createGradientDirection src/features/theme/adapters/inbound/react/ZoraGradientRenderer.tsx Converts ZORA&#39;s normalized start and end points into the CSS linear-gradient angle.">
+    <h3>createGradientDirection</h3>
+    <p class="muted"><code>src/features/theme/adapters/inbound/react/ZoraGradientRenderer.tsx:84:1</code></p>
+    <p>Converts ZORA&#39;s normalized start and end points into the CSS linear-gradient angle.</p>
+    
+  </article>
+    </section>
   </section><section id="view-src-features-theme-adapters-inbound-react-zoraruntimeprovider-tsx" class="view" data-view="src/features/theme/adapters/inbound/react/ZoraRuntimeProvider.tsx" hidden>
     <section class="panel">
       <h2>src/features/theme/adapters/inbound/react/ZoraRuntimeProvider.tsx</h2>
       <article class="item" data-search="ZoraRuntimeProvider src/features/theme/adapters/inbound/react/ZoraRuntimeProvider.tsx Installs the single ZORA theme runtime for the Atlas application.">
     <h3>ZoraRuntimeProvider</h3>
-    <p class="muted"><code>src/features/theme/adapters/inbound/react/ZoraRuntimeProvider.tsx:7:1</code></p>
+    <p class="muted"><code>src/features/theme/adapters/inbound/react/ZoraRuntimeProvider.tsx:10:1</code></p>
     <p>Installs the single ZORA theme runtime for the Atlas application.</p>
     
   </article>
@@ -12178,22 +12235,42 @@ Entries are removed after success or failure so later loads observe source chang
       <h2>src/features/workspace/adapters/inbound/react/RepositoryColorControl.tsx</h2>
       <article class="item" data-search="RepositoryColorControl src/features/workspace/adapters/inbound/react/RepositoryColorControl.tsx Edits one repository&#39;s persisted graph color without participating in repository selection.">
     <h3>RepositoryColorControl</h3>
-    <p class="muted"><code>src/features/workspace/adapters/inbound/react/RepositoryColorControl.tsx:22:1</code></p>
+    <p class="muted"><code>src/features/workspace/adapters/inbound/react/RepositoryColorControl.tsx:24:1</code></p>
     <p>Edits one repository&#39;s persisted graph color without participating in repository selection.</p>
+    
+  </article><article class="item" data-search="handleInsufficientSpaceChange src/features/workspace/adapters/inbound/react/RepositoryColorControl.tsx ">
+    <h3>handleInsufficientSpaceChange</h3>
+    <p class="muted"><code>src/features/workspace/adapters/inbound/react/RepositoryColorControl.tsx:39:9</code></p>
+    <p class="empty">No description available.</p>
+    
+  </article><article class="item" data-search="RepositoryColorPickerOverlay src/features/workspace/adapters/inbound/react/RepositoryColorControl.tsx Renders the measured popover and larger dialog hosts for one repository picker.">
+    <h3>RepositoryColorPickerOverlay</h3>
+    <p class="muted"><code>src/features/workspace/adapters/inbound/react/RepositoryColorControl.tsx:63:1</code></p>
+    <p>Renders the measured popover and larger dialog hosts for one repository picker.</p>
+    
+  </article><article class="item" data-search="RepositoryColorPickerPopover src/features/workspace/adapters/inbound/react/RepositoryColorControl.tsx Opens the picker beside its repository swatch while the measured host is sufficient.">
+    <h3>RepositoryColorPickerPopover</h3>
+    <p class="muted"><code>src/features/workspace/adapters/inbound/react/RepositoryColorControl.tsx:73:1</code></p>
+    <p>Opens the picker beside its repository swatch while the measured host is sufficient.</p>
+    
+  </article><article class="item" data-search="RepositoryColorPickerDialog src/features/workspace/adapters/inbound/react/RepositoryColorControl.tsx Presents the picker in Atlas&#39;s existing wide dialog when a popover cannot contain it.">
+    <h3>RepositoryColorPickerDialog</h3>
+    <p class="muted"><code>src/features/workspace/adapters/inbound/react/RepositoryColorControl.tsx:101:1</code></p>
+    <p>Presents the picker in Atlas&#39;s existing wide dialog when a popover cannot contain it.</p>
     
   </article><article class="item" data-search="RepositoryColorPicker src/features/workspace/adapters/inbound/react/RepositoryColorControl.tsx Renders the ZORA-controlled picker while Atlas persists only its canonical primary color.">
     <h3>RepositoryColorPicker</h3>
-    <p class="muted"><code>src/features/workspace/adapters/inbound/react/RepositoryColorControl.tsx:64:1</code></p>
+    <p class="muted"><code>src/features/workspace/adapters/inbound/react/RepositoryColorControl.tsx:121:1</code></p>
     <p>Renders the ZORA-controlled picker while Atlas persists only its canonical primary color.</p>
     
   </article><article class="item" data-search="resetRepositoryColor src/features/workspace/adapters/inbound/react/RepositoryColorControl.tsx Clear a saved repository color and return its controlled picker to the canonical default.">
     <h3>resetRepositoryColor</h3>
-    <p class="muted"><code>src/features/workspace/adapters/inbound/react/RepositoryColorControl.tsx:103:1</code></p>
+    <p class="muted"><code>src/features/workspace/adapters/inbound/react/RepositoryColorControl.tsx:163:1</code></p>
     <p>Clear a saved repository color and return its controlled picker to the canonical default.</p>
     
   </article><article class="item" data-search="createRepositoryColorPickerState src/features/workspace/adapters/inbound/react/RepositoryColorControl.tsx Create the locally controlled presentation state around Atlas&#39;s persisted primary color.">
     <h3>createRepositoryColorPickerState</h3>
-    <p class="muted"><code>src/features/workspace/adapters/inbound/react/RepositoryColorControl.tsx:113:1</code></p>
+    <p class="muted"><code>src/features/workspace/adapters/inbound/react/RepositoryColorControl.tsx:173:1</code></p>
     <p>Create the locally controlled presentation state around Atlas&#39;s persisted primary color.</p>
     
   </article>

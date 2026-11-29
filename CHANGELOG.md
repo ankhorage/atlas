@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.24.1
+
+### Patch Changes
+
+- a88696e: Integrate the released wheel-only ZORA ColorPicker for repository graph colors.
+
 ## 0.24.0
 
 ### Minor Changes

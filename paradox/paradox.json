@@ -14,7 +14,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.24.0",
+      "value": "v0.24.1",
       "color": "cb3837"
     },
     {
@@ -1659,9 +1659,19 @@
       ]
     },
     {
-      "path": "src/features/theme/adapters/inbound/react/ZoraRuntimeProvider.tsx",
+      "path": "src/features/theme/adapters/inbound/react/ZoraGradientRenderer.tsx",
       "isEntrypoint": false,
       "dependencies": [],
+      "exports": [
+        "ZoraGradientRenderer"
+      ]
+    },
+    {
+      "path": "src/features/theme/adapters/inbound/react/ZoraRuntimeProvider.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/theme/adapters/inbound/react/ZoraGradientRenderer.tsx"
+      ],
       "exports": [
         "ZoraRuntimeProvider"
       ]
@@ -8942,13 +8952,79 @@
       }
     },
     {
+      "name": "ZoraGradientRenderer",
+      "description": "Renders ZORA gradients with the browser's native linear-gradient implementation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/theme/adapters/inbound/react/ZoraGradientRenderer.tsx",
+        "line": 10,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveGradientLayout",
+      "description": "Flattens the browser-relevant ZORA layout props without importing a native runtime.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/theme/adapters/inbound/react/ZoraGradientRenderer.tsx",
+        "line": 37,
+        "column": 1
+      }
+    },
+    {
+      "name": "isGradientLayout",
+      "description": "Narrows the renderer style surface to the layout dimensions supported by browser CSS.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/theme/adapters/inbound/react/ZoraGradientRenderer.tsx",
+        "line": 49,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveCssLength",
+      "description": "Keeps only browser-compatible scalar lengths from React Native layout styles.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/theme/adapters/inbound/react/ZoraGradientRenderer.tsx",
+        "line": 54,
+        "column": 1
+      }
+    },
+    {
+      "name": "createGradientBackground",
+      "description": "Resolves the CSS direction and stop sequence for ZORA's normalized gradient points.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/theme/adapters/inbound/react/ZoraGradientRenderer.tsx",
+        "line": 69,
+        "column": 1
+      }
+    },
+    {
+      "name": "createGradientDirection",
+      "description": "Converts ZORA's normalized start and end points into the CSS linear-gradient angle.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/theme/adapters/inbound/react/ZoraGradientRenderer.tsx",
+        "line": 84,
+        "column": 1
+      }
+    },
+    {
       "name": "ZoraRuntimeProvider",
       "description": "Installs the single ZORA theme runtime for the Atlas application.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/theme/adapters/inbound/react/ZoraRuntimeProvider.tsx",
-        "line": 7,
+        "line": 10,
         "column": 1
       }
     },
@@ -9575,7 +9651,51 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositoryColorControl.tsx",
-        "line": 22,
+        "line": 24,
+        "column": 1
+      }
+    },
+    {
+      "name": "handleInsufficientSpaceChange",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/react/RepositoryColorControl.tsx",
+        "line": 39,
+        "column": 9
+      }
+    },
+    {
+      "name": "RepositoryColorPickerOverlay",
+      "description": "Renders the measured popover and larger dialog hosts for one repository picker.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/react/RepositoryColorControl.tsx",
+        "line": 63,
+        "column": 1
+      }
+    },
+    {
+      "name": "RepositoryColorPickerPopover",
+      "description": "Opens the picker beside its repository swatch while the measured host is sufficient.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/react/RepositoryColorControl.tsx",
+        "line": 73,
+        "column": 1
+      }
+    },
+    {
+      "name": "RepositoryColorPickerDialog",
+      "description": "Presents the picker in Atlas's existing wide dialog when a popover cannot contain it.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/react/RepositoryColorControl.tsx",
+        "line": 101,
         "column": 1
       }
     },
@@ -9586,7 +9706,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositoryColorControl.tsx",
-        "line": 64,
+        "line": 121,
         "column": 1
       }
     },
@@ -9597,7 +9717,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositoryColorControl.tsx",
-        "line": 103,
+        "line": 163,
         "column": 1
       }
     },
@@ -9608,7 +9728,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositoryColorControl.tsx",
-        "line": 113,
+        "line": 173,
         "column": 1
       }
     },
@@ -15631,6 +15751,11 @@
         "fromPath": "src/features/settings/adapters/inbound/react/useSettings.ts",
         "toPath": "src/features/settings/adapters/inbound/react/SettingsContext.ts",
         "sourcePath": "src/features/settings/adapters/inbound/react/useSettings.ts"
+      },
+      {
+        "fromPath": "src/features/theme/adapters/inbound/react/ZoraRuntimeProvider.tsx",
+        "toPath": "src/features/theme/adapters/inbound/react/ZoraGradientRenderer.tsx",
+        "sourcePath": "src/features/theme/adapters/inbound/react/ZoraRuntimeProvider.tsx"
       },
       {
         "fromPath": "src/features/workspace/adapters/inbound/next/AtlasWorkspacePage.tsx",
@@ -29227,6 +29352,42 @@
         "sourcePath": "src/features/settings/adapters/inbound/react/useSettings.ts"
       },
       {
+        "fromSymbol": "ZoraGradientRenderer",
+        "toSymbol": "resolveGradientLayout",
+        "callExpression": "resolveGradientLayout",
+        "sourcePath": "src/features/theme/adapters/inbound/react/ZoraGradientRenderer.tsx"
+      },
+      {
+        "fromSymbol": "ZoraGradientRenderer",
+        "toSymbol": "createGradientBackground",
+        "callExpression": "createGradientBackground",
+        "sourcePath": "src/features/theme/adapters/inbound/react/ZoraGradientRenderer.tsx"
+      },
+      {
+        "fromSymbol": "ZoraGradientRenderer",
+        "toSymbol": "resolveCssLength",
+        "callExpression": "resolveCssLength",
+        "sourcePath": "src/features/theme/adapters/inbound/react/ZoraGradientRenderer.tsx"
+      },
+      {
+        "fromSymbol": "src/features/theme/adapters/inbound/react/ZoraGradientRenderer.tsx",
+        "toSymbol": "resolveGradientLayout",
+        "callExpression": "resolveGradientLayout",
+        "sourcePath": "src/features/theme/adapters/inbound/react/ZoraGradientRenderer.tsx"
+      },
+      {
+        "fromSymbol": "resolveGradientLayout",
+        "toSymbol": "isGradientLayout",
+        "callExpression": "isGradientLayout",
+        "sourcePath": "src/features/theme/adapters/inbound/react/ZoraGradientRenderer.tsx"
+      },
+      {
+        "fromSymbol": "createGradientBackground",
+        "toSymbol": "createGradientDirection",
+        "callExpression": "createGradientDirection",
+        "sourcePath": "src/features/theme/adapters/inbound/react/ZoraGradientRenderer.tsx"
+      },
+      {
         "fromSymbol": "AtlasWorkspacePage",
         "toSymbol": "connection",
         "callExpression": "connection",
@@ -29722,6 +29883,30 @@
         "fromSymbol": "RepositoryColorControl",
         "toSymbol": "useState",
         "callExpression": "useState",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/RepositoryColorControl.tsx"
+      },
+      {
+        "fromSymbol": "handleInsufficientSpaceChange",
+        "toSymbol": "setPopoverOpen",
+        "callExpression": "setPopoverOpen",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/RepositoryColorControl.tsx"
+      },
+      {
+        "fromSymbol": "handleInsufficientSpaceChange",
+        "toSymbol": "setInsufficientSpace",
+        "callExpression": "setInsufficientSpace",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/RepositoryColorControl.tsx"
+      },
+      {
+        "fromSymbol": "src/features/workspace/adapters/inbound/react/RepositoryColorControl.tsx",
+        "toSymbol": "setPopoverOpen",
+        "callExpression": "props.setPopoverOpen",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/RepositoryColorControl.tsx"
+      },
+      {
+        "fromSymbol": "src/features/workspace/adapters/inbound/react/RepositoryColorControl.tsx",
+        "toSymbol": "setInsufficientSpace",
+        "callExpression": "props.setInsufficientSpace",
         "sourcePath": "src/features/workspace/adapters/inbound/react/RepositoryColorControl.tsx"
       },
       {
