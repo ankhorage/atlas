@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.24.2
+
+### Patch Changes
+
+- b95e7d1: Consume the separated HydraDB graph persistence adapter release.
+
 ## 0.24.1
 
 ### Patch Changes
