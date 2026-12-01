@@ -94,13 +94,8 @@
       "root": { "id": "workspace-root", "type": "AppShell" },
       "dataLoaders": [
         {
-          "kind": "operation",
-          "id": "dependency-graph",
-          "operation": {
-            "apiId": "dependency-graph",
-            "endpointId": "actions",
-            "operationId": "dependency-graph"
-          }
+          "capability": "api.dependency-graph.dependency-graph",
+          "result": "dependency-graph"
         }
       ]
     }
