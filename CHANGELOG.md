@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.24.3
+
+### Patch Changes
+
+- 21af14e: Update the Infra dependency to the release that uses canonical provider identities and migrate the
+  workspace dependency-graph loader to the canonical Runtime capability invocation.
+
 ## 0.24.2
 
 ### Patch Changes
