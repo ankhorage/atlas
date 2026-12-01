@@ -266,15 +266,31 @@
                   "value": "repositorySource.repositoryOptions"
                 },
                 "value": {
-                  "kind": "fallback",
-                  "value": {
-                    "capability": "repository.discover",
-                    "result": "repository-source-discovery",
-                    "path": "repositoryOptions"
+                  "kind": "lookup",
+                  "source": {
+                    "capability": "textInput.changeText",
+                    "path": "payload.value"
                   },
+                  "cases": [
+                    {
+                      "key": "",
+                      "value": {
+                        "kind": "literal",
+                        "value": []
+                      }
+                    }
+                  ],
                   "fallback": {
-                    "kind": "literal",
-                    "value": []
+                    "kind": "fallback",
+                    "value": {
+                      "capability": "repository.discover",
+                      "result": "repository-source-discovery",
+                      "path": "repositoryOptions"
+                    },
+                    "fallback": {
+                      "kind": "literal",
+                      "value": []
+                    }
                   }
                 }
               }
@@ -401,15 +417,31 @@
                   "value": "repositorySource.branchOptions"
                 },
                 "value": {
-                  "kind": "fallback",
-                  "value": {
-                    "capability": "repository.branches",
-                    "result": "repository-source-branches",
-                    "path": "branchOptions"
+                  "kind": "lookup",
+                  "source": {
+                    "capability": "select.valueChange",
+                    "path": "payload.value"
                   },
+                  "cases": [
+                    {
+                      "key": "",
+                      "value": {
+                        "kind": "literal",
+                        "value": []
+                      }
+                    }
+                  ],
                   "fallback": {
-                    "kind": "literal",
-                    "value": []
+                    "kind": "fallback",
+                    "value": {
+                      "capability": "repository.branches",
+                      "result": "repository-source-branches",
+                      "path": "branchOptions"
+                    },
+                    "fallback": {
+                      "kind": "literal",
+                      "value": []
+                    }
                   }
                 }
               }
@@ -434,15 +466,31 @@
                   "value": "repositorySource.branch"
                 },
                 "value": {
-                  "kind": "fallback",
-                  "value": {
-                    "capability": "repository.branches",
-                    "result": "repository-source-branches",
-                    "path": "repository.defaultBranch"
+                  "kind": "lookup",
+                  "source": {
+                    "capability": "select.valueChange",
+                    "path": "payload.value"
                   },
+                  "cases": [
+                    {
+                      "key": "",
+                      "value": {
+                        "kind": "literal",
+                        "value": ""
+                      }
+                    }
+                  ],
                   "fallback": {
-                    "kind": "literal",
-                    "value": ""
+                    "kind": "fallback",
+                    "value": {
+                      "capability": "repository.branches",
+                      "result": "repository-source-branches",
+                      "path": "repository.defaultBranch"
+                    },
+                    "fallback": {
+                      "kind": "literal",
+                      "value": ""
+                    }
                   }
                 }
               }

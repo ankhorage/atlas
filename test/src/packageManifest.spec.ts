@@ -99,6 +99,38 @@ describe('[package manifest]', () => {
       replicas: 1,
     });
   });
+  it('declares the repository-source control slice with canonical event bindings', async () => {
+    const manifest: unknown = JSON.parse(await readFile('ankh.config.json', 'utf8'));
+
+    assert.equal(isAppManifest(manifest), true);
+    if (!isAppManifest(manifest)) return;
+    assert.equal(manifest.state?.provider, 'legend');
+    const source = manifest.screens['repository-source'];
+    assert.deepEqual(
+      source?.root.children?.map(node => [node.id, node.type]),
+      [
+        ['repository-source-owner', 'TextInput'],
+        ['repository-source-repository', 'Select'],
+        ['repository-source-branch', 'Select'],
+      ]
+    );
+    const ownerBindings = manifest.dataBindings?.['repository-source-owner']?.events?.changeText;
+    const repositoryBindings =
+      manifest.dataBindings?.['repository-source-repository']?.events?.valueChange;
+    assert.equal(
+      ownerBindings?.some(binding => binding.target.capability === 'repository.discover'),
+      true
+    );
+    assert.equal(
+      repositoryBindings?.some(binding => binding.target.capability === 'repository.branches'),
+      true
+    );
+    assert.equal(
+      manifest.dataBindings?.['repository-source-branch']?.events?.valueChange?.[0]?.target
+        .capability,
+      'state.set'
+    );
+  });
 });
 
 interface PackageManifest {
