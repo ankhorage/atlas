@@ -1,4 +1,5 @@
 'use client';
+import { Popover } from '@ankhorage/surface/browser';
 import type { ColorToneDefinition } from '@ankhorage/zora';
 import { Button } from '@ankhorage/zora/web/button';
 import { Checkbox } from '@ankhorage/zora/web/checkbox';
@@ -6,7 +7,6 @@ import { IconButton } from '@ankhorage/zora/web/icon-button';
 import { Surface } from '@ankhorage/zora/web/surface';
 import { TextInput } from '@ankhorage/zora/web/text-input';
 import { View } from '@ankhorage/zora/web/view';
-import { useState } from 'react';
 
 import { RepositoryBranchControl } from '@/features/workspace/adapters/inbound/react/RepositoryBranchControl';
 import { RepositoryColorControl } from '@/features/workspace/adapters/inbound/react/RepositoryColorControl';
@@ -205,39 +205,35 @@ interface RepositoryPickerProps {
 
 /*** Renders one searchable multi-select rather than a header action for every repository. */
 function RepositoryPicker(props: RepositoryPickerProps) {
-  const [open, setOpen] = useState(Boolean(props.initiallyOpen));
-
   return (
-    <View style={REPOSITORY_PICKER_ANCHOR_STYLE}>
-      <Button
-        disabled={!props.selectionSupported}
-        size="s"
-        variant="outline"
-        onPress={() => setOpen(current => !current)}
-      >
-        Repositories ({props.selectedIds.size}/{props.totalCount})
-      </Button>
-      {open ? (
-        <Surface style={REPOSITORY_PICKER_STYLE}>
-          <TextInput
-            accessibilityLabel="Search repositories"
-            placeholder="Search repositories"
-            size="s"
-            value={props.search}
-            onChangeText={props.onSearchChange}
-          />
-          <View direction="row" gap="xs" style={{ marginBlock: 8 }}>
-            <Button size="s" variant="ghost" onPress={props.onSelectAll}>
-              Select all
-            </Button>
-            <Button size="s" variant="ghost" onPress={props.onDeselectAll}>
-              Deselect all
-            </Button>
-          </View>
-          <RepositoryChoices {...props} />
-        </Surface>
-      ) : null}
-    </View>
+    <Popover
+      defaultOpen={props.initiallyOpen}
+      placement="bottom-start"
+      anchor={({ toggle }) => (
+        <Button disabled={!props.selectionSupported} size="s" variant="outline" onPress={toggle}>
+          Repositories ({props.selectedIds.size}/{props.totalCount})
+        </Button>
+      )}
+    >
+      <Surface style={REPOSITORY_PICKER_STYLE}>
+        <TextInput
+          accessibilityLabel="Search repositories"
+          placeholder="Search repositories"
+          size="s"
+          value={props.search}
+          onChangeText={props.onSearchChange}
+        />
+        <View direction="row" gap="xs" style={{ marginBlock: 8 }}>
+          <Button size="s" variant="ghost" onPress={props.onSelectAll}>
+            Select all
+          </Button>
+          <Button size="s" variant="ghost" onPress={props.onDeselectAll}>
+            Deselect all
+          </Button>
+        </View>
+        <RepositoryChoices {...props} />
+      </Surface>
+    </Popover>
   );
 }
 
@@ -285,16 +281,9 @@ function setRepositorySelected(
   return next;
 }
 
-const REPOSITORY_PICKER_ANCHOR_STYLE = { position: 'relative' } as const;
-
 const REPOSITORY_PICKER_STYLE = {
-  left: 0,
-  marginTop: 8,
   maxHeight: 360,
   minWidth: 280,
   overflowY: 'auto',
   padding: 8,
-  position: 'absolute',
-  top: '100%',
-  zIndex: 1,
 } as const;
