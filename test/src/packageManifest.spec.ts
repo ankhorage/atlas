@@ -71,6 +71,12 @@ describe('[package manifest]', () => {
       'action'
     );
     assert.deepEqual(manifest.infra.apis?.['dependency-graph'], dependencyGraphApi.definition);
+    assert.deepEqual(manifest.screens.workspace?.dataLoaders, [
+      {
+        capability: 'api.dependency-graph.dependency-graph',
+        result: 'dependency-graph',
+      },
+    ]);
     assert.equal(manifest.themes[manifest.activeThemeId]?.id, manifest.metadata.themeId);
     assert.equal(manifest.infra.environments.local.deployment.compute.provider, 'local');
     assert.equal(manifest.infra.environments.local.deployment.runtime.provider, 'minikube');
