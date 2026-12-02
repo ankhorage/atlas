@@ -3,6 +3,7 @@
 import type { ThemeConfig } from '@ankhorage/contracts';
 import { GradientRendererProvider } from '@ankhorage/zora/web/gradient-renderer-provider';
 import { ZoraProvider } from '@ankhorage/zora/web/runtime';
+import { ZoraWebStyleSheet } from '@ankhorage/zora/web/zora-web-style-sheet';
 
 import { ZoraGradientRenderer } from './ZoraGradientRenderer';
 
@@ -13,6 +14,7 @@ export function ZoraRuntimeProvider({ children, initialMode, themeConfig }: Zora
       <GradientRendererProvider renderer={ZoraGradientRenderer}>
         {children}
       </GradientRendererProvider>
+      <ZoraWebStyleSheet />
     </ZoraProvider>
   );
 }
