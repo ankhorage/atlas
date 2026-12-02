@@ -1,7 +1,6 @@
 import '@/app/globals.css';
 
 import { parseAppManifest } from '@ankhorage/contracts';
-import { ZoraWebStyleSheet } from '@ankhorage/zora/web/zora-web-style-sheet';
 import type { Metadata } from 'next';
 
 import { ZoraRuntimeProvider } from '@/features/theme/adapters/inbound/react/ZoraRuntimeProvider';
@@ -28,7 +27,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           {children}
         </ZoraRuntimeProvider>
-        <ZoraWebStyleSheet />
       </body>
     </html>
   );
