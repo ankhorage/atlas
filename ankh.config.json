@@ -134,12 +134,267 @@
               "options": [],
               "value": ""
             }
+          },
+          {
+            "id": "repository-source-repositories",
+            "type": "View",
+            "props": { "direction": "column", "gap": "xs" },
+            "repeat": {
+              "source": {
+                "kind": "state",
+                "path": {
+                  "kind": "literal",
+                  "value": "repositorySource.repositories"
+                }
+              },
+              "itemAlias": "repository",
+              "keyPath": "id"
+            },
+            "children": [
+              {
+                "id": "repository-source-repository-selection",
+                "type": "Checkbox",
+                "props": { "size": "s" }
+              },
+              {
+                "id": "repository-source-repository-branch",
+                "type": "Select",
+                "props": {
+                  "placeholder": "Select branch",
+                  "searchable": true,
+                  "searchPlaceholder": "Search branches",
+                  "options": [],
+                  "value": ""
+                }
+              }
+            ]
           }
         ]
       }
     }
   },
   "dataBindings": {
+    "repository-source-repository-selection": {
+      "componentId": "repository-source-repository-selection",
+      "componentType": "Checkbox",
+      "props": {
+        "checked": {
+          "value": {
+            "kind": "fallback",
+            "value": {
+              "kind": "state",
+              "path": {
+                "kind": "array",
+                "items": [
+                  { "kind": "literal", "value": "repositorySource" },
+                  { "kind": "literal", "value": "selected" },
+                  { "capability": "context.repository", "path": "id" }
+                ]
+              }
+            },
+            "fallback": { "kind": "literal", "value": false }
+          }
+        },
+        "children": {
+          "value": { "capability": "context.repository", "path": "name" }
+        }
+      },
+      "events": {
+        "checkedChange": [
+          {
+            "target": {
+              "capability": "state.set",
+              "input": {
+                "path": {
+                  "kind": "array",
+                  "items": [
+                    { "kind": "literal", "value": "repositorySource" },
+                    { "kind": "literal", "value": "selected" },
+                    { "capability": "context.repository", "path": "id" }
+                  ]
+                },
+                "value": {
+                  "capability": "checkbox.checkedChange",
+                  "path": "payload.checked"
+                }
+              }
+            }
+          },
+          {
+            "target": {
+              "capability": "repository.branches",
+              "input": {
+                "url": { "capability": "context.repository", "path": "url" }
+              },
+              "result": "repository-source-repeated-branches"
+            },
+            "when": {
+              "source": {
+                "capability": "checkbox.checkedChange",
+                "path": "payload.checked"
+              },
+              "operator": "eq",
+              "value": { "kind": "literal", "value": true }
+            }
+          },
+          {
+            "target": {
+              "capability": "state.set",
+              "input": {
+                "path": {
+                  "kind": "array",
+                  "items": [
+                    { "kind": "literal", "value": "repositorySource" },
+                    { "kind": "literal", "value": "branches" },
+                    { "capability": "context.repository", "path": "id" },
+                    { "kind": "literal", "value": "options" }
+                  ]
+                },
+                "value": {
+                  "kind": "fallback",
+                  "value": {
+                    "capability": "repository.branches",
+                    "result": "repository-source-repeated-branches",
+                    "path": "branchOptions"
+                  },
+                  "fallback": { "kind": "literal", "value": [] }
+                }
+              }
+            },
+            "when": {
+              "source": {
+                "capability": "checkbox.checkedChange",
+                "path": "payload.checked"
+              },
+              "operator": "eq",
+              "value": { "kind": "literal", "value": true }
+            }
+          },
+          {
+            "target": {
+              "capability": "state.set",
+              "input": {
+                "path": {
+                  "kind": "array",
+                  "items": [
+                    { "kind": "literal", "value": "repositorySource" },
+                    { "kind": "literal", "value": "branches" },
+                    { "capability": "context.repository", "path": "id" },
+                    { "kind": "literal", "value": "branch" }
+                  ]
+                },
+                "value": {
+                  "kind": "fallback",
+                  "value": {
+                    "capability": "repository.branches",
+                    "result": "repository-source-repeated-branches",
+                    "path": "repository.defaultBranch"
+                  },
+                  "fallback": { "kind": "literal", "value": "" }
+                }
+              }
+            },
+            "when": {
+              "source": {
+                "capability": "checkbox.checkedChange",
+                "path": "payload.checked"
+              },
+              "operator": "eq",
+              "value": { "kind": "literal", "value": true }
+            }
+          },
+          {
+            "target": {
+              "capability": "state.delete",
+              "input": {
+                "path": {
+                  "kind": "array",
+                  "items": [
+                    { "kind": "literal", "value": "repositorySource" },
+                    { "kind": "literal", "value": "branches" },
+                    { "capability": "context.repository", "path": "id" }
+                  ]
+                }
+              }
+            },
+            "when": {
+              "source": {
+                "capability": "checkbox.checkedChange",
+                "path": "payload.checked"
+              },
+              "operator": "eq",
+              "value": { "kind": "literal", "value": false }
+            }
+          }
+        ]
+      }
+    },
+    "repository-source-repository-branch": {
+      "componentId": "repository-source-repository-branch",
+      "componentType": "Select",
+      "props": {
+        "value": {
+          "value": {
+            "kind": "fallback",
+            "value": {
+              "kind": "state",
+              "path": {
+                "kind": "array",
+                "items": [
+                  { "kind": "literal", "value": "repositorySource" },
+                  { "kind": "literal", "value": "branches" },
+                  { "capability": "context.repository", "path": "id" },
+                  { "kind": "literal", "value": "branch" }
+                ]
+              }
+            },
+            "fallback": { "kind": "literal", "value": "" }
+          }
+        },
+        "options": {
+          "value": {
+            "kind": "fallback",
+            "value": {
+              "kind": "state",
+              "path": {
+                "kind": "array",
+                "items": [
+                  { "kind": "literal", "value": "repositorySource" },
+                  { "kind": "literal", "value": "branches" },
+                  { "capability": "context.repository", "path": "id" },
+                  { "kind": "literal", "value": "options" }
+                ]
+              }
+            },
+            "fallback": { "kind": "literal", "value": [] }
+          }
+        }
+      },
+      "events": {
+        "valueChange": [
+          {
+            "target": {
+              "capability": "state.set",
+              "input": {
+                "path": {
+                  "kind": "array",
+                  "items": [
+                    { "kind": "literal", "value": "repositorySource" },
+                    { "kind": "literal", "value": "branches" },
+                    { "capability": "context.repository", "path": "id" },
+                    { "kind": "literal", "value": "branch" }
+                  ]
+                },
+                "value": {
+                  "capability": "select.valueChange",
+                  "path": "payload.value"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
     "repository-source-owner": {
       "componentId": "repository-source-owner",
       "componentType": "TextInput",
@@ -299,6 +554,34 @@
               "source": {
                 "capability": "state.repositorySource.owner"
               },
+              "operator": "eq",
+              "value": {
+                "capability": "textInput.changeText",
+                "path": "payload.value"
+              }
+            }
+          },
+          {
+            "target": {
+              "capability": "state.set",
+              "input": {
+                "path": {
+                  "kind": "literal",
+                  "value": "repositorySource.repositories"
+                },
+                "value": {
+                  "kind": "fallback",
+                  "value": {
+                    "capability": "repository.discover",
+                    "result": "repository-source-discovery",
+                    "path": "repositories"
+                  },
+                  "fallback": { "kind": "literal", "value": [] }
+                }
+              }
+            },
+            "when": {
+              "source": { "capability": "state.repositorySource.owner" },
               "operator": "eq",
               "value": {
                 "capability": "textInput.changeText",

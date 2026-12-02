@@ -112,6 +112,7 @@ describe('[package manifest]', () => {
         ['repository-source-owner', 'TextInput'],
         ['repository-source-repository', 'Select'],
         ['repository-source-branch', 'Select'],
+        ['repository-source-repositories', 'View'],
       ]
     );
     const ownerBindings = manifest.dataBindings?.['repository-source-owner']?.events?.changeText;
@@ -130,6 +131,43 @@ describe('[package manifest]', () => {
         .capability,
       'state.set'
     );
+    const repositoryRows = source?.root.children?.find(
+      node => node.id === 'repository-source-repositories'
+    );
+    assert.equal(repositoryRows?.repeat?.itemAlias, 'repository');
+    assert.equal(repositoryRows?.repeat?.keyPath, 'id');
+    assert.deepEqual(repositoryRows?.repeat?.source, {
+      kind: 'state',
+      path: { kind: 'literal', value: 'repositorySource.repositories' },
+    });
+    const selectionBindings =
+      manifest.dataBindings?.['repository-source-repository-selection']?.events?.checkedChange;
+    assert.equal(
+      selectionBindings?.some(binding => binding.target.capability === 'repository.branches'),
+      true
+    );
+    assert.equal(
+      selectionBindings?.some(binding => binding.target.capability === 'state.delete'),
+      true
+    );
+    const repeatedBranchValue =
+      manifest.dataBindings?.['repository-source-repository-branch']?.props?.value?.value;
+    assert.deepEqual(repeatedBranchValue, {
+      kind: 'fallback',
+      value: {
+        kind: 'state',
+        path: {
+          kind: 'array',
+          items: [
+            { kind: 'literal', value: 'repositorySource' },
+            { kind: 'literal', value: 'branches' },
+            { capability: 'context.repository', path: 'id' },
+            { kind: 'literal', value: 'branch' },
+          ],
+        },
+      },
+      fallback: { kind: 'literal', value: '' },
+    });
   });
 });
 
