@@ -503,6 +503,11 @@ function repositoryPickerButton(page: Page): Locator {
   return page.getByRole('button', { name: /^Repositories \(\d+\/\d+\)$/, exact: true });
 }
 
+/*** Selects the manifest-owned repository source field by its declared owner prompt. */
+function repositorySourceInput(page: Page): Locator {
+  return page.getByPlaceholder('@me or GitHub owner', { exact: true });
+}
+
 /*** Selects the saved-workspace trigger by its complete accessible button name. */
 function workspaceButton(page: Page): Locator {
   return page.getByRole('button', { name: 'Workspace', exact: true });
@@ -518,7 +523,7 @@ async function openRepositorySourceDialogAsync(page: Page): Promise<void> {
     await dialog.waitFor();
     return;
   }
-  await page.getByLabel('GitHub owner').waitFor();
+  await repositorySourceInput(page).waitFor();
 }
 
 /*** Closes the picker and then its mobile dialog so subsequent controls are no longer obscured. */
@@ -737,19 +742,19 @@ const scenarios: readonly Scenario[] = [
     async page => {
       await page.goto(url, { waitUntil: 'networkidle' });
       await openRepositorySourceDialogAsync(page);
-      const source = page.getByLabel('GitHub owner');
+      const source = repositorySourceInput(page);
       await source.fill('@');
       await source.fill('@!');
       assert(
         (await source.inputValue()) === '@',
         'The owner input accepted an invalid special character.'
       );
-      await page.getByLabel('GitHub owner').fill('owner-delayed');
-      await page.getByLabel('GitHub owner').fill('owner-empty');
+      await repositorySourceInput(page).fill('owner-delayed');
+      await repositorySourceInput(page).fill('owner-empty');
       await repositoryPickerButton(page).click();
       await page.getByText('No repositories match this search.').waitFor();
       await repositoryPickerButton(page).click();
-      await page.getByLabel('GitHub owner').fill('owner-a');
+      await repositorySourceInput(page).fill('owner-a');
       await repositoryPickerButton(page).waitFor();
       await repositoryPickerButton(page).click();
       await page.getByRole('checkbox', { name: 'owner-a/catalog' }).click();
@@ -760,7 +765,7 @@ const scenarios: readonly Scenario[] = [
       );
       await page.getByRole('application', { name: 'Graph' }).waitFor();
       assert(
-        (await page.getByLabel('GitHub owner').inputValue()) === 'owner-a',
+        (await repositorySourceInput(page).inputValue()) === 'owner-a',
         'Shorthand repository owner was not normalized.'
       );
       assert(
@@ -1531,7 +1536,7 @@ const scenarios: readonly Scenario[] = [
       await page.getByRole('application', { name: 'Graph' }).waitFor();
       await openRepositorySourceDialogAsync(page);
       assert(
-        (await page.getByLabel('GitHub owner').inputValue()) === 'owner-a',
+        (await repositorySourceInput(page).inputValue()) === 'owner-a',
         'Owner was not restored after the auth redirect.'
       );
       await repositoryPickerButton(page).click();
