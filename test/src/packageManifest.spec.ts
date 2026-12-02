@@ -112,28 +112,15 @@ describe('[package manifest]', () => {
       source?.root.children?.map(node => [node.id, node.type]),
       [
         ['repository-source-owner', 'TextInput'],
-        ['repository-source-repository', 'Select'],
-        ['repository-source-branch', 'Select'],
         ['repository-source-select-all', 'Button'],
         ['repository-source-deselect-all', 'Button'],
         ['repository-source-repositories', 'View'],
       ]
     );
     const ownerBindings = manifest.dataBindings?.['repository-source-owner']?.events?.changeText;
-    const repositoryBindings =
-      manifest.dataBindings?.['repository-source-repository']?.events?.valueChange;
     assert.equal(
       ownerBindings?.some(binding => binding.target.capability === 'repository.discover'),
       true
-    );
-    assert.equal(
-      repositoryBindings?.some(binding => binding.target.capability === 'repository.branches'),
-      true
-    );
-    assert.equal(
-      manifest.dataBindings?.['repository-source-branch']?.events?.valueChange?.[0]?.target
-        .capability,
-      'state.set'
     );
     const repositoryRows = source?.root.children?.find(
       node => node.id === 'repository-source-repositories'
@@ -153,6 +140,11 @@ describe('[package manifest]', () => {
     assert.equal(
       selectionBindings?.some(binding => binding.target.capability === 'state.delete'),
       true
+    );
+    assert.equal(
+      manifest.dataBindings?.['repository-source-repository-branch']?.events?.valueChange?.[0]
+        ?.target.capability,
+      'state.set'
     );
     const repeatedBranchValue =
       manifest.dataBindings?.['repository-source-repository-branch']?.props?.value?.value;

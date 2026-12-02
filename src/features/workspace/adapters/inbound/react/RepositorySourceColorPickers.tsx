@@ -77,7 +77,63 @@ function RepositoryColorPickerHosts(props: {
 }) {
   const setPresentation = (key: 'dialogOpen' | 'popoverOpen', value: boolean) =>
     props.stateAdapter.set(['repositorySource', 'colors', props.repository.id, key], value);
-  const picker = (
+  const pickerProps = { ...props, setPresentation };
+  return (
+    <>
+      <RepositoryColorPopover {...pickerProps} />
+      <RepositoryColorDialog {...pickerProps} />
+    </>
+  );
+}
+
+/*** Host the picker in its normal anchored presentation. */
+function RepositoryColorPopover(props: RepositoryColorPickerHostProps) {
+  return (
+    <Popover
+      placement="bottom-start"
+      open={props.color.popoverOpen}
+      anchor={({ toggle }) => (
+        <button
+          aria-label={`Change color for ${props.repository.owner}/${props.repository.name}`}
+          style={{ backgroundColor: props.color.primaryColor, height: 20, width: 20 }}
+          type="button"
+          onClick={toggle}
+        />
+      )}
+      onOpenChange={open => props.setPresentation('popoverOpen', open)}
+    >
+      <RepositoryColorPickerContent {...props} />
+    </Popover>
+  );
+}
+
+/*** Host the picker in its fallback dialog when the popover lacks space. */
+function RepositoryColorDialog(props: RepositoryColorPickerHostProps) {
+  return (
+    <Dialog
+      closeOnBackdrop
+      visible={props.color.dialogOpen}
+      width="wide"
+      onDismiss={() => props.setPresentation('dialogOpen', false)}
+    >
+      <RepositoryColorPickerContent {...props} />
+    </Dialog>
+  );
+}
+
+/*** Render the shared wheel and reset control for each supported presentation. */
+function RepositoryColorPickerContent(props: RepositoryColorPickerHostProps) {
+  return (
+    <>
+      <RepositoryColorPicker {...props} />
+      <RepositoryColorReset repositoryId={props.repository.id} stateAdapter={props.stateAdapter} />
+    </>
+  );
+}
+
+/*** Render the wheel-only ZORA control using only Runtime-backed values. */
+function RepositoryColorPicker(props: RepositoryColorPickerHostProps) {
+  return (
     <ColorPicker
       harmony={props.color.harmony}
       height={620}
@@ -88,46 +144,11 @@ function RepositoryColorPickerHosts(props: {
       tones={props.tones}
       width={560}
       onInsufficientSpaceChange={insufficient => {
-        if (insufficient) setPresentation('popoverOpen', false);
-        setPresentation('dialogOpen', insufficient);
+        if (insufficient) props.setPresentation('popoverOpen', false);
+        props.setPresentation('dialogOpen', insufficient);
       }}
       onValueChange={value => setPickerValue(props.stateAdapter, props.repository.id, value)}
     />
-  );
-  return (
-    <>
-      <Popover
-        placement="bottom-start"
-        open={props.color.popoverOpen}
-        anchor={({ toggle }) => (
-          <button
-            aria-label={`Change color for ${props.repository.owner}/${props.repository.name}`}
-            style={{ backgroundColor: props.color.primaryColor, height: 20, width: 20 }}
-            type="button"
-            onClick={toggle}
-          />
-        )}
-        onOpenChange={open => setPresentation('popoverOpen', open)}
-      >
-        {picker}
-        <RepositoryColorReset
-          stateAdapter={props.stateAdapter}
-          repositoryId={props.repository.id}
-        />
-      </Popover>
-      <Dialog
-        closeOnBackdrop
-        visible={props.color.dialogOpen}
-        width="wide"
-        onDismiss={() => setPresentation('dialogOpen', false)}
-      >
-        {picker}
-        <RepositoryColorReset
-          stateAdapter={props.stateAdapter}
-          repositoryId={props.repository.id}
-        />
-      </Dialog>
-    </>
   );
 }
 
@@ -261,4 +282,12 @@ interface RepositoryColorPickerState {
   readonly popoverOpen: boolean;
   readonly primaryColor: NonNullable<ReturnType<typeof parseHexColor>>;
   readonly tone?: string;
+}
+
+interface RepositoryColorPickerHostProps {
+  readonly color: RepositoryColorPickerState;
+  readonly repository: WorkspaceRepositoryOption;
+  readonly setPresentation: (key: 'dialogOpen' | 'popoverOpen', value: boolean) => unknown;
+  readonly stateAdapter: StateAdapter;
+  readonly tones: readonly ColorToneDefinition[];
 }
