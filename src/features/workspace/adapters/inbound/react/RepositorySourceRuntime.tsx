@@ -1,4 +1,5 @@
 'use client';
+import { COLOR_HARMONIES, parseHexColor } from '@ankhorage/color-theory';
 import {
   type BindingValue,
   type DataSourceDiagnostic,
@@ -13,7 +14,6 @@ import {
   RuntimeRendererConfigProvider,
   RuntimeScreen,
 } from '@ankhorage/runtime';
-import { COLOR_HARMONIES, parseHexColor } from '@ankhorage/color-theory';
 import { Button } from '@ankhorage/zora/web/button';
 import { Checkbox } from '@ankhorage/zora/web/checkbox';
 import { ColorPicker, type ColorToneDefinition } from '@ankhorage/zora/web/color-picker';
@@ -24,9 +24,9 @@ import { TextInput } from '@ankhorage/zora/web/text-input';
 import { View } from '@ankhorage/zora/web/view';
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 
+import { repositoryColor } from '@/constants/repositoryColor';
 import type { WorkspaceSelectionEventDetail } from '@/features/workspace/adapters/inbound/react/ProjectSourceForm';
 import type { WorkspaceRepositoryOption } from '@/features/workspace/composition/loadWorkspaceProjectSourceAsync';
-import { repositoryColor } from '@/constants/repositoryColor';
 import type { SettingsContextValue } from '@/types/settings';
 
 import appManifest from '../../../../../../ankh.config.json';
