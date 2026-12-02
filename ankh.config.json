@@ -10,30 +10,53 @@
     "atlas": {
       "id": "atlas",
       "name": "Atlas",
-      "light": { "primaryColor": "#075cc8", "harmony": "analogous" },
-      "dark": { "primaryColor": "#8ab6ff", "harmony": "analogous" }
+      "light": {
+        "primaryColor": "#075cc8",
+        "harmony": "analogous"
+      },
+      "dark": {
+        "primaryColor": "#8ab6ff",
+        "harmony": "analogous"
+      }
     }
   },
   "activeThemeId": "atlas",
   "activeThemeMode": "light",
-  "state": { "provider": "legend" },
+  "state": {
+    "provider": "legend"
+  },
   "infra": {
     "environments": {
       "local": {
         "deployment": {
-          "compute": { "provider": "local" },
-          "runtime": { "provider": "minikube" }
+          "compute": {
+            "provider": "local"
+          },
+          "runtime": {
+            "provider": "minikube"
+          }
         },
-        "networking": { "domain": "atlas.local" },
+        "networking": {
+          "domain": "atlas.local"
+        },
         "workloads": {
           "atlas-web": {
             "id": "atlas-web",
-            "artifact": { "kind": "image", "image": "atlas-web:local" },
+            "artifact": {
+              "kind": "image",
+              "image": "atlas-web:local"
+            },
             "ports": {
-              "http": { "port": 3000, "publishedPort": 3000 }
+              "http": {
+                "port": 3000,
+                "publishedPort": 3000
+              }
             },
             "environment": {
-              "ATLAS_PROJECT_PATH": { "kind": "literal", "value": "/workspace" }
+              "ATLAS_PROJECT_PATH": {
+                "kind": "literal",
+                "value": "/workspace"
+              }
             },
             "health": {
               "kind": "http",
@@ -92,7 +115,10 @@
       "id": "workspace",
       "name": "Workspace",
       "title": "Atlas",
-      "root": { "id": "workspace-root", "type": "AppShell" },
+      "root": {
+        "id": "workspace-root",
+        "type": "AppShell"
+      },
       "dataLoaders": [
         {
           "capability": "api.dependency-graph.dependency-graph",
@@ -106,49 +132,43 @@
       "root": {
         "id": "repository-source-controls",
         "type": "View",
-        "props": { "direction": "row", "gap": "s", "align": "center", "wrap": "wrap" },
+        "props": {
+          "direction": "row",
+          "gap": "s",
+          "align": "center",
+          "wrap": "wrap"
+        },
         "children": [
           {
             "id": "repository-source-owner",
             "type": "TextInput",
-            "props": { "placeholder": "@me or GitHub owner", "size": "s", "value": "" }
-          },
-          {
-            "id": "repository-source-repository",
-            "type": "Select",
             "props": {
-              "placeholder": "Select repository",
-              "searchable": true,
-              "searchPlaceholder": "Search repositories",
-              "options": [],
-              "value": ""
-            }
-          },
-          {
-            "id": "repository-source-branch",
-            "type": "Select",
-            "props": {
-              "placeholder": "Select branch",
-              "searchable": true,
-              "searchPlaceholder": "Search branches",
-              "options": [],
+              "placeholder": "@me or GitHub owner",
+              "size": "s",
               "value": ""
             }
           },
           {
             "id": "repository-source-select-all",
             "type": "Button",
-            "props": { "children": "Select all" }
+            "props": {
+              "children": "Select all"
+            }
           },
           {
             "id": "repository-source-deselect-all",
             "type": "Button",
-            "props": { "children": "Deselect all" }
+            "props": {
+              "children": "Deselect all"
+            }
           },
           {
             "id": "repository-source-repositories",
             "type": "View",
-            "props": { "direction": "column", "gap": "xs" },
+            "props": {
+              "direction": "column",
+              "gap": "xs"
+            },
             "repeat": {
               "source": {
                 "kind": "state",
@@ -164,7 +184,9 @@
               {
                 "id": "repository-source-repository-selection",
                 "type": "Checkbox",
-                "props": { "size": "s" }
+                "props": {
+                  "size": "s"
+                }
               },
               {
                 "id": "repository-source-repository-branch",
@@ -196,20 +218,35 @@
               "path": {
                 "kind": "array",
                 "items": [
-                  { "kind": "literal", "value": "repositorySource" },
-                  { "kind": "literal", "value": "selectionOverrides" },
-                  { "capability": "context.repository", "path": "id" }
+                  {
+                    "kind": "literal",
+                    "value": "repositorySource"
+                  },
+                  {
+                    "kind": "literal",
+                    "value": "selectionOverrides"
+                  },
+                  {
+                    "capability": "context.repository",
+                    "path": "id"
+                  }
                 ]
               }
             },
             "fallback": {
               "kind": "state",
-              "path": { "kind": "literal", "value": "repositorySource.selectionDefault" }
+              "path": {
+                "kind": "literal",
+                "value": "repositorySource.selectionDefault"
+              }
             }
           }
         },
         "children": {
-          "value": { "capability": "context.repository", "path": "name" }
+          "value": {
+            "capability": "context.repository",
+            "path": "name"
+          }
         }
       },
       "events": {
@@ -221,9 +258,18 @@
                 "path": {
                   "kind": "array",
                   "items": [
-                    { "kind": "literal", "value": "repositorySource" },
-                    { "kind": "literal", "value": "selectionOverrides" },
-                    { "capability": "context.repository", "path": "id" }
+                    {
+                      "kind": "literal",
+                      "value": "repositorySource"
+                    },
+                    {
+                      "kind": "literal",
+                      "value": "selectionOverrides"
+                    },
+                    {
+                      "capability": "context.repository",
+                      "path": "id"
+                    }
                   ]
                 },
                 "value": {
@@ -237,7 +283,10 @@
             "target": {
               "capability": "repository.branches",
               "input": {
-                "url": { "capability": "context.repository", "path": "url" }
+                "url": {
+                  "capability": "context.repository",
+                  "path": "url"
+                }
               },
               "result": "repository-source-repeated-branches"
             },
@@ -247,7 +296,10 @@
                 "path": "payload.checked"
               },
               "operator": "eq",
-              "value": { "kind": "literal", "value": true }
+              "value": {
+                "kind": "literal",
+                "value": true
+              }
             }
           },
           {
@@ -257,10 +309,22 @@
                 "path": {
                   "kind": "array",
                   "items": [
-                    { "kind": "literal", "value": "repositorySource" },
-                    { "kind": "literal", "value": "branches" },
-                    { "capability": "context.repository", "path": "id" },
-                    { "kind": "literal", "value": "options" }
+                    {
+                      "kind": "literal",
+                      "value": "repositorySource"
+                    },
+                    {
+                      "kind": "literal",
+                      "value": "branches"
+                    },
+                    {
+                      "capability": "context.repository",
+                      "path": "id"
+                    },
+                    {
+                      "kind": "literal",
+                      "value": "options"
+                    }
                   ]
                 },
                 "value": {
@@ -270,7 +334,10 @@
                     "result": "repository-source-repeated-branches",
                     "path": "branchOptions"
                   },
-                  "fallback": { "kind": "literal", "value": [] }
+                  "fallback": {
+                    "kind": "literal",
+                    "value": []
+                  }
                 }
               }
             },
@@ -280,7 +347,10 @@
                 "path": "payload.checked"
               },
               "operator": "eq",
-              "value": { "kind": "literal", "value": true }
+              "value": {
+                "kind": "literal",
+                "value": true
+              }
             }
           },
           {
@@ -290,10 +360,22 @@
                 "path": {
                   "kind": "array",
                   "items": [
-                    { "kind": "literal", "value": "repositorySource" },
-                    { "kind": "literal", "value": "branches" },
-                    { "capability": "context.repository", "path": "id" },
-                    { "kind": "literal", "value": "branch" }
+                    {
+                      "kind": "literal",
+                      "value": "repositorySource"
+                    },
+                    {
+                      "kind": "literal",
+                      "value": "branches"
+                    },
+                    {
+                      "capability": "context.repository",
+                      "path": "id"
+                    },
+                    {
+                      "kind": "literal",
+                      "value": "branch"
+                    }
                   ]
                 },
                 "value": {
@@ -303,7 +385,10 @@
                     "result": "repository-source-repeated-branches",
                     "path": "repository.defaultBranch"
                   },
-                  "fallback": { "kind": "literal", "value": "" }
+                  "fallback": {
+                    "kind": "literal",
+                    "value": ""
+                  }
                 }
               }
             },
@@ -313,7 +398,10 @@
                 "path": "payload.checked"
               },
               "operator": "eq",
-              "value": { "kind": "literal", "value": true }
+              "value": {
+                "kind": "literal",
+                "value": true
+              }
             }
           },
           {
@@ -323,9 +411,18 @@
                 "path": {
                   "kind": "array",
                   "items": [
-                    { "kind": "literal", "value": "repositorySource" },
-                    { "kind": "literal", "value": "branches" },
-                    { "capability": "context.repository", "path": "id" }
+                    {
+                      "kind": "literal",
+                      "value": "repositorySource"
+                    },
+                    {
+                      "kind": "literal",
+                      "value": "branches"
+                    },
+                    {
+                      "capability": "context.repository",
+                      "path": "id"
+                    }
                   ]
                 }
               }
@@ -336,7 +433,10 @@
                 "path": "payload.checked"
               },
               "operator": "eq",
-              "value": { "kind": "literal", "value": false }
+              "value": {
+                "kind": "literal",
+                "value": false
+              }
             }
           }
         ]
@@ -351,8 +451,14 @@
             "target": {
               "capability": "state.set",
               "input": {
-                "path": { "kind": "literal", "value": "repositorySource.selectionDefault" },
-                "value": { "kind": "literal", "value": true }
+                "path": {
+                  "kind": "literal",
+                  "value": "repositorySource.selectionDefault"
+                },
+                "value": {
+                  "kind": "literal",
+                  "value": true
+                }
               }
             }
           },
@@ -360,8 +466,14 @@
             "target": {
               "capability": "state.set",
               "input": {
-                "path": { "kind": "literal", "value": "repositorySource.selectionOverrides" },
-                "value": { "kind": "literal", "value": {} }
+                "path": {
+                  "kind": "literal",
+                  "value": "repositorySource.selectionOverrides"
+                },
+                "value": {
+                  "kind": "literal",
+                  "value": {}
+                }
               }
             }
           }
@@ -377,8 +489,14 @@
             "target": {
               "capability": "state.set",
               "input": {
-                "path": { "kind": "literal", "value": "repositorySource.selectionDefault" },
-                "value": { "kind": "literal", "value": false }
+                "path": {
+                  "kind": "literal",
+                  "value": "repositorySource.selectionDefault"
+                },
+                "value": {
+                  "kind": "literal",
+                  "value": false
+                }
               }
             }
           },
@@ -386,8 +504,14 @@
             "target": {
               "capability": "state.set",
               "input": {
-                "path": { "kind": "literal", "value": "repositorySource.selectionOverrides" },
-                "value": { "kind": "literal", "value": {} }
+                "path": {
+                  "kind": "literal",
+                  "value": "repositorySource.selectionOverrides"
+                },
+                "value": {
+                  "kind": "literal",
+                  "value": {}
+                }
               }
             }
           }
@@ -406,14 +530,29 @@
               "path": {
                 "kind": "array",
                 "items": [
-                  { "kind": "literal", "value": "repositorySource" },
-                  { "kind": "literal", "value": "branches" },
-                  { "capability": "context.repository", "path": "id" },
-                  { "kind": "literal", "value": "branch" }
+                  {
+                    "kind": "literal",
+                    "value": "repositorySource"
+                  },
+                  {
+                    "kind": "literal",
+                    "value": "branches"
+                  },
+                  {
+                    "capability": "context.repository",
+                    "path": "id"
+                  },
+                  {
+                    "kind": "literal",
+                    "value": "branch"
+                  }
                 ]
               }
             },
-            "fallback": { "kind": "literal", "value": "" }
+            "fallback": {
+              "kind": "literal",
+              "value": ""
+            }
           }
         },
         "options": {
@@ -424,14 +563,29 @@
               "path": {
                 "kind": "array",
                 "items": [
-                  { "kind": "literal", "value": "repositorySource" },
-                  { "kind": "literal", "value": "branches" },
-                  { "capability": "context.repository", "path": "id" },
-                  { "kind": "literal", "value": "options" }
+                  {
+                    "kind": "literal",
+                    "value": "repositorySource"
+                  },
+                  {
+                    "kind": "literal",
+                    "value": "branches"
+                  },
+                  {
+                    "capability": "context.repository",
+                    "path": "id"
+                  },
+                  {
+                    "kind": "literal",
+                    "value": "options"
+                  }
                 ]
               }
             },
-            "fallback": { "kind": "literal", "value": [] }
+            "fallback": {
+              "kind": "literal",
+              "value": []
+            }
           }
         }
       },
@@ -444,10 +598,22 @@
                 "path": {
                   "kind": "array",
                   "items": [
-                    { "kind": "literal", "value": "repositorySource" },
-                    { "kind": "literal", "value": "branches" },
-                    { "capability": "context.repository", "path": "id" },
-                    { "kind": "literal", "value": "branch" }
+                    {
+                      "kind": "literal",
+                      "value": "repositorySource"
+                    },
+                    {
+                      "kind": "literal",
+                      "value": "branches"
+                    },
+                    {
+                      "capability": "context.repository",
+                      "path": "id"
+                    },
+                    {
+                      "kind": "literal",
+                      "value": "branch"
+                    }
                   ]
                 },
                 "value": {
@@ -686,12 +852,17 @@
                     "result": "repository-source-discovery",
                     "path": "repositories"
                   },
-                  "fallback": { "kind": "literal", "value": [] }
+                  "fallback": {
+                    "kind": "literal",
+                    "value": []
+                  }
                 }
               }
             },
             "when": {
-              "source": { "capability": "state.repositorySource.owner" },
+              "source": {
+                "capability": "state.repositorySource.owner"
+              },
               "operator": "eq",
               "value": {
                 "capability": "textInput.changeText",
@@ -701,258 +872,14 @@
           }
         ]
       }
-    },
-    "repository-source-repository": {
-      "componentId": "repository-source-repository",
-      "componentType": "Select",
-      "props": {
-        "value": {
-          "value": {
-            "kind": "fallback",
-            "value": {
-              "capability": "state.repositorySource.repository"
-            },
-            "fallback": {
-              "kind": "literal",
-              "value": ""
-            }
-          }
-        },
-        "options": {
-          "value": {
-            "kind": "fallback",
-            "value": {
-              "capability": "state.repositorySource.repositoryOptions"
-            },
-            "fallback": {
-              "kind": "literal",
-              "value": []
-            }
-          }
-        }
-      },
-      "events": {
-        "valueChange": [
-          {
-            "target": {
-              "capability": "state.set",
-              "input": {
-                "path": {
-                  "kind": "literal",
-                  "value": "repositorySource.repository"
-                },
-                "value": {
-                  "capability": "select.valueChange",
-                  "path": "payload.value"
-                }
-              }
-            }
-          },
-          {
-            "target": {
-              "capability": "state.set",
-              "input": {
-                "path": {
-                  "kind": "literal",
-                  "value": "repositorySource.branch"
-                },
-                "value": {
-                  "kind": "literal",
-                  "value": ""
-                }
-              }
-            }
-          },
-          {
-            "target": {
-              "capability": "state.set",
-              "input": {
-                "path": {
-                  "kind": "literal",
-                  "value": "repositorySource.branchOptions"
-                },
-                "value": {
-                  "kind": "literal",
-                  "value": []
-                }
-              }
-            }
-          },
-          {
-            "target": {
-              "capability": "repository.branches",
-              "input": {
-                "url": {
-                  "capability": "select.valueChange",
-                  "path": "payload.value"
-                }
-              },
-              "result": "repository-source-branches"
-            },
-            "when": {
-              "source": {
-                "capability": "select.valueChange",
-                "path": "payload.value"
-              },
-              "operator": "neq",
-              "value": {
-                "kind": "literal",
-                "value": ""
-              }
-            }
-          },
-          {
-            "target": {
-              "capability": "state.set",
-              "input": {
-                "path": {
-                  "kind": "literal",
-                  "value": "repositorySource.branchOptions"
-                },
-                "value": {
-                  "kind": "lookup",
-                  "source": {
-                    "capability": "select.valueChange",
-                    "path": "payload.value"
-                  },
-                  "cases": [
-                    {
-                      "key": "",
-                      "value": {
-                        "kind": "literal",
-                        "value": []
-                      }
-                    }
-                  ],
-                  "fallback": {
-                    "kind": "fallback",
-                    "value": {
-                      "capability": "repository.branches",
-                      "result": "repository-source-branches",
-                      "path": "branchOptions"
-                    },
-                    "fallback": {
-                      "kind": "literal",
-                      "value": []
-                    }
-                  }
-                }
-              }
-            },
-            "when": {
-              "source": {
-                "capability": "state.repositorySource.repository"
-              },
-              "operator": "eq",
-              "value": {
-                "capability": "select.valueChange",
-                "path": "payload.value"
-              }
-            }
-          },
-          {
-            "target": {
-              "capability": "state.set",
-              "input": {
-                "path": {
-                  "kind": "literal",
-                  "value": "repositorySource.branch"
-                },
-                "value": {
-                  "kind": "lookup",
-                  "source": {
-                    "capability": "select.valueChange",
-                    "path": "payload.value"
-                  },
-                  "cases": [
-                    {
-                      "key": "",
-                      "value": {
-                        "kind": "literal",
-                        "value": ""
-                      }
-                    }
-                  ],
-                  "fallback": {
-                    "kind": "fallback",
-                    "value": {
-                      "capability": "repository.branches",
-                      "result": "repository-source-branches",
-                      "path": "repository.defaultBranch"
-                    },
-                    "fallback": {
-                      "kind": "literal",
-                      "value": ""
-                    }
-                  }
-                }
-              }
-            },
-            "when": {
-              "source": {
-                "capability": "state.repositorySource.repository"
-              },
-              "operator": "eq",
-              "value": {
-                "capability": "select.valueChange",
-                "path": "payload.value"
-              }
-            }
-          }
-        ]
-      }
-    },
-    "repository-source-branch": {
-      "componentId": "repository-source-branch",
-      "componentType": "Select",
-      "props": {
-        "value": {
-          "value": {
-            "kind": "fallback",
-            "value": {
-              "capability": "state.repositorySource.branch"
-            },
-            "fallback": {
-              "kind": "literal",
-              "value": ""
-            }
-          }
-        },
-        "options": {
-          "value": {
-            "kind": "fallback",
-            "value": {
-              "capability": "state.repositorySource.branchOptions"
-            },
-            "fallback": {
-              "kind": "literal",
-              "value": []
-            }
-          }
-        }
-      },
-      "events": {
-        "valueChange": [
-          {
-            "target": {
-              "capability": "state.set",
-              "input": {
-                "path": {
-                  "kind": "literal",
-                  "value": "repositorySource.branch"
-                },
-                "value": {
-                  "capability": "select.valueChange",
-                  "path": "payload.value"
-                }
-              }
-            }
-          }
-        ]
-      }
     }
   },
   "settings": {
-    "localization": { "defaultLocale": "en", "locales": ["en"] }
+    "localization": {
+      "defaultLocale": "en",
+      "locales": [
+        "en"
+      ]
+    }
   }
 }

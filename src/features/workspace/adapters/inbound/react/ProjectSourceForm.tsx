@@ -4,67 +4,64 @@ import { Button } from '@ankhorage/zora/web/button';
 import { Dialog } from '@ankhorage/zora/web/dialog';
 import { IconButton } from '@ankhorage/zora/web/icon-button';
 import { View } from '@ankhorage/zora/web/view';
-import { type ReactNode, useState } from 'react';
+import { type ReactNode, useMemo, useState } from 'react';
 
 import { useSettings } from '@/features/settings/adapters/inbound/react/useSettings';
 import { ProjectSourceControls } from '@/features/workspace/adapters/inbound/react/ProjectSourceControls';
+import { useBrowserWorkspaceSession } from '@/features/workspace/adapters/inbound/react/useBrowserWorkspaceSession';
+import { useProjectSourceFormActions } from '@/features/workspace/adapters/inbound/react/useProjectSourceFormActions';
+import { useProjectSourceFormState } from '@/features/workspace/adapters/inbound/react/useProjectSourceFormState';
+import { useRepositoryInventory } from '@/features/workspace/adapters/inbound/react/useRepositoryInventory';
 import { WorkspaceSettingsRestore } from '@/features/workspace/adapters/inbound/react/WorkspaceControls';
-import type { WorkspaceOpenDetail } from '@/features/workspace/adapters/inbound/react/workspaceControlTypes';
 import { WorkspaceDialogTitle } from '@/features/workspace/adapters/inbound/react/WorkspaceDialogTitle';
 import type { WorkspaceRepositoryOption } from '@/features/workspace/composition/loadWorkspaceProjectSourceAsync';
 
 import styles from './WorkspaceHeader.module.css';
 
-/*** Hosts the Runtime-owned repository picker alongside the existing workspace management controls. */
+/*** Edits a GitHub source while applying repository selection changes immediately. */
 export function ProjectSourceForm(props: ProjectSourceFormProps) {
-  const settings = useSettings();
+  const sourceForm = useProjectSourceForm(props);
   const [sourceOpen, setSourceOpen] = useState(false);
   const [workspaceOpen, setWorkspaceOpen] = useState(false);
-  const [sourceState, setSourceState] = useState(() => createSourceState(props));
   const authControls = props.renderAuthControls?.(() => setWorkspaceOpen(true));
-  const sourceForm = createSourceFormModel(sourceState, settings, setSourceState);
-  const onStateChange = (state: RuntimeSourceState) =>
-    setSourceState(current => ({
-      ...current,
-      branchSelections: state.branchSelections,
-      repositories: state.repositories,
-      selectedIds: new Set(state.selectedIds),
-      source: state.source,
-    }));
-  const controls = {
-    authControls,
-    sourceForm,
-    visibleRepositories: sourceState.repositories,
-    onSelection: props.onSelection,
-    onStateChange,
-    workspaceOpen,
-    onWorkspaceOpenChange: setWorkspaceOpen,
-  };
+  const visibleRepositories = useVisibleRepositories(sourceForm.repositories, sourceForm.search);
 
   return (
     <>
       <WorkspaceSettingsRestore
-        activeWorkspaceId={sourceState.activeWorkspaceId}
-        settings={settings}
+        activeWorkspaceId={sourceForm.activeWorkspaceId}
+        settings={sourceForm.settings}
       />
       <div className={styles.desktopSourceControls}>
         {authControls}
-        <ProjectSourceControls {...controls} showSelectionNotice={false} />
+        <ProjectSourceControls
+          initiallyOpen={props.selectionRequired && sourceForm.selectionSupported}
+          showSelectionNotice={false}
+          sourceForm={sourceForm}
+          visibleRepositories={visibleRepositories}
+          workspaceOpen={workspaceOpen}
+          onWorkspaceOpenChange={setWorkspaceOpen}
+        />
       </div>
       <div className={styles.mobileSourceControls}>
         <RepositorySourceEntry onOpen={() => setSourceOpen(true)} />
         <ProjectSourceDialog
-          {...controls}
+          authControls={authControls}
+          initiallyOpen={props.selectionRequired}
           open={sourceOpen}
+          sourceForm={sourceForm}
+          visibleRepositories={visibleRepositories}
+          workspaceOpen={workspaceOpen}
           onDismiss={() => setSourceOpen(false)}
+          onWorkspaceOpenChange={setWorkspaceOpen}
         />
       </div>
     </>
   );
 }
 
-/*** Open the Runtime-owned source controls from the compact workspace header. */
-function RepositorySourceEntry({ onOpen }: { readonly onOpen: () => void }) {
+/*** Opens the repository workflow from the compact workspace header. */
+function RepositorySourceEntry({ onOpen }: RepositorySourceEntryProps) {
   return (
     <IconButton
       icon={{ name: 'settings-outline' }}
@@ -76,15 +73,14 @@ function RepositorySourceEntry({ onOpen }: { readonly onOpen: () => void }) {
   );
 }
 
-/*** Keep the same mobile source dialog while Runtime owns its repository controls. */
+/*** Keeps repository choices in a focused ZORA dialog while staging the same selection. */
 function ProjectSourceDialog({
   authControls,
+  initiallyOpen,
   open,
   sourceForm,
   visibleRepositories,
   onDismiss,
-  onSelection,
-  onStateChange,
   onWorkspaceOpenChange,
   workspaceOpen,
 }: ProjectSourceDialogProps) {
@@ -107,93 +103,113 @@ function ProjectSourceDialog({
       <View direction="column" gap="s">
         {authControls}
         <ProjectSourceControls
+          initiallyOpen={initiallyOpen && sourceForm.selectionSupported}
           sourceForm={sourceForm}
           visibleRepositories={visibleRepositories}
-          workspaceOpen={workspaceOpen}
-          onSelection={onSelection}
-          onStateChange={onStateChange}
           onWorkspaceOpenChange={onWorkspaceOpenChange}
+          workspaceOpen={workspaceOpen}
         />
       </View>
     </Dialog>
   );
 }
 
-/*** Materialize the ancillary workspace-control view from the Runtime state snapshot. */
-function createSourceFormModel(
-  state: RepositorySourceState,
-  settings: ReturnType<typeof useSettings>,
-  setState: (
-    value: RepositorySourceState | ((current: RepositorySourceState) => RepositorySourceState)
-  ) => void
-) {
-  const selectedRepositories = state.repositories.filter(repository =>
-    state.selectedIds.has(repository.id)
+/*** Filters the server-discovered repository inventory without changing staged selection. */
+function useVisibleRepositories(
+  repositories: readonly WorkspaceRepositoryOption[] | undefined,
+  search: string
+): readonly WorkspaceRepositoryOption[] {
+  return useMemo(
+    () =>
+      repositories?.filter(repository =>
+        `${repository.owner}/${repository.name}`
+          .toLocaleLowerCase()
+          .includes(search.toLocaleLowerCase())
+      ) ?? [],
+    [repositories, search]
   );
+}
+
+/*** Keeps inventory discovery independent from selection-driven workspace changes. */
+function useProjectSourceForm(props: ProjectSourceFormProps) {
+  const settings = useSettings();
+  const initial = readSource(props.currentSource);
+  const state = useProjectSourceFormState(
+    initial.owner,
+    props.repositories,
+    props.activeWorkspaceId
+  );
+  useBrowserWorkspaceSession({ ...state, onRestoreSelection: props.onSelection });
+  const {
+    inventoryError,
+    inventoryLoaded,
+    inventoryOwner,
+    repositories: inventory,
+    selectionSupported,
+  } = useRepositoryInventory(initial.owner, props.repositories, state.source);
+  const owner = state.source.trim().toLowerCase();
+  const repositories = selectRepositories(inventory, initial.owner, owner, state.selectedIds);
+  const selectedRepositories = selectSelectedRepositories(repositories, state.selectedIds);
+  const actions = useProjectSourceFormActions({
+    onSelection: props.onSelection,
+    inventoryLoaded,
+    inventoryOwner,
+    repositories,
+    selectionSupported,
+    selectedRepositories,
+    state,
+  });
   return {
-    activeWorkspaceId: state.activeWorkspaceId,
+    activeWorkspaceId: state.activeId,
     branchSelections: state.branchSelections,
-    copyRepositoryLinks: () =>
-      void navigator.clipboard.writeText(
-        selectedRepositories.map(repository => repository.url).join('\n')
-      ),
-    deleteWorkspace: () => setState(current => ({ ...current, activeWorkspaceId: undefined })),
-    openWorkspace: (detail: WorkspaceOpenDetail) => {
-      setState(current => ({ ...current, activeWorkspaceId: detail.id }));
-      window.history.pushState(null, '', detail.href);
-    },
-    repositories: state.repositories,
+    copyRepositoryLinks: actions.copyRepositoryLinks,
+    deleteWorkspace: actions.deleteWorkspace,
+    inventoryError,
+    openWorkspace: actions.openWorkspace,
+    repositories,
+    repositoryColorTones: props.repositoryColorTones ?? [],
+    search: state.search,
     selectedIds: state.selectedIds,
     selectedRepositories,
-    selectionSupported: true,
+    selectionSupported,
     settings,
+    setSearch: state.setSearch,
+    setSelectedIds: actions.setSelectedIds,
+    setBranchSelection: actions.setBranchSelection,
+    setSource: actions.setSource,
     source: state.source,
   };
 }
 
-/*** Initialize only the snapshot surrounding Runtime; selection behavior remains in Runtime. */
-function createSourceState(props: ProjectSourceFormProps): RepositorySourceState {
-  return {
-    activeWorkspaceId: props.activeWorkspaceId,
-    branchSelections: {},
-    repositories: props.repositories ?? [],
-    selectedIds: new Set(
-      props.repositories?.filter(repository => repository.selected).map(repository => repository.id)
-    ),
-    source: readSource(props.currentSource),
-  };
+/*** Reuses server-confirmed selection for the initial source and stages later single-owner inventory. */
+function selectRepositories(
+  inventory: readonly WorkspaceRepositoryOption[],
+  initialOwner: string,
+  owner: string,
+  selectedIds: ReadonlySet<string>
+): readonly WorkspaceRepositoryOption[] {
+  if (owner === initialOwner.toLowerCase()) return inventory;
+  return inventory.map(repository => ({ ...repository, selected: selectedIds.has(repository.id) }));
 }
 
-/*** Normalize the server source into the owner value shown by Runtime. */
-function readSource(currentSource: string | undefined): string {
+/*** Keep the staged selected option list available to copy and selection actions. */
+function selectSelectedRepositories(
+  repositories: readonly WorkspaceRepositoryOption[],
+  selectedIds: ReadonlySet<string>
+): readonly WorkspaceRepositoryOption[] {
+  return repositories.filter(repository => selectedIds.has(repository.id));
+}
+
+/*** Remove query-only workspace selection state before displaying the editable source. */
+function readSource(currentSource: string | undefined): { readonly owner: string } {
   const value = currentSource?.split('|')[0]?.trim() ?? '';
   try {
     const url = new URL(value);
-    return url.hostname === 'github.com' ? (url.pathname.split('/').find(Boolean) ?? '') : value;
+    if (url.hostname !== 'github.com') return { owner: value };
+    return { owner: url.pathname.split('/').find(Boolean) ?? '' };
   } catch {
-    return value.split('/').find(Boolean) ?? value;
+    return { owner: value.split('/').find(Boolean) ?? value };
   }
-}
-
-export interface WorkspaceSelectionEventDetail {
-  readonly branchSelections?: Readonly<Record<string, string>>;
-  readonly selectedIds: readonly string[];
-  readonly source: string;
-}
-
-interface RepositorySourceState {
-  readonly activeWorkspaceId?: string;
-  readonly branchSelections: Readonly<Record<string, string>>;
-  readonly repositories: readonly WorkspaceRepositoryOption[];
-  readonly selectedIds: ReadonlySet<string>;
-  readonly source: string;
-}
-
-interface RuntimeSourceState {
-  readonly branchSelections: Readonly<Record<string, string>>;
-  readonly repositories: readonly WorkspaceRepositoryOption[];
-  readonly selectedIds: readonly string[];
-  readonly source: string;
 }
 
 interface ProjectSourceFormProps {
@@ -208,12 +224,21 @@ interface ProjectSourceFormProps {
 
 interface ProjectSourceDialogProps {
   readonly authControls?: ReactNode;
+  readonly initiallyOpen?: boolean;
   readonly open: boolean;
-  readonly sourceForm: ReturnType<typeof createSourceFormModel>;
+  readonly sourceForm: ReturnType<typeof useProjectSourceForm>;
   readonly visibleRepositories: readonly WorkspaceRepositoryOption[];
-  readonly workspaceOpen: boolean;
   readonly onDismiss: () => void;
-  readonly onSelection: (detail: WorkspaceSelectionEventDetail) => void;
-  readonly onStateChange: (state: RuntimeSourceState) => void;
   readonly onWorkspaceOpenChange: (open: boolean) => void;
+  readonly workspaceOpen: boolean;
+}
+
+interface RepositorySourceEntryProps {
+  readonly onOpen: () => void;
+}
+
+export interface WorkspaceSelectionEventDetail {
+  readonly branchSelections?: Readonly<Record<string, string>>;
+  readonly selectedIds: readonly string[];
+  readonly source: string;
 }

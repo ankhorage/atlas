@@ -1,29 +1,45 @@
 'use client';
+import type { ColorToneDefinition } from '@ankhorage/zora';
+import { Button } from '@ankhorage/zora/web/button';
+import { Checkbox } from '@ankhorage/zora/web/checkbox';
 import { IconButton } from '@ankhorage/zora/web/icon-button';
+import { Popover } from '@ankhorage/zora/web/popover';
+import { Surface } from '@ankhorage/zora/web/surface';
+import { TextInput } from '@ankhorage/zora/web/text-input';
+import { View } from '@ankhorage/zora/web/view';
 
-import { RepositorySourceRuntime } from '@/features/workspace/adapters/inbound/react/RepositorySourceRuntime';
+import { RepositoryBranchControl } from '@/features/workspace/adapters/inbound/react/RepositoryBranchControl';
+import { RepositoryColorControl } from '@/features/workspace/adapters/inbound/react/RepositoryColorControl';
 import { WorkspaceControls } from '@/features/workspace/adapters/inbound/react/WorkspaceControls';
 import type { WorkspaceOpenDetail } from '@/features/workspace/adapters/inbound/react/workspaceControlTypes';
+import { isWorkspaceSelectionSource } from '@/features/workspace/application/use-cases/isWorkspaceSelectionSource';
 import type { WorkspaceRepositoryOption } from '@/features/workspace/composition/loadWorkspaceProjectSourceAsync';
 import type { SettingsContextValue } from '@/types/settings';
 
 /*** Compose the existing repository workflow so desktop and mobile share one staged selection. */
 export function ProjectSourceControls({
+  initiallyOpen,
   showSelectionNotice = true,
   sourceForm,
   visibleRepositories,
-  onSelection,
-  onStateChange,
   onWorkspaceOpenChange,
   workspaceOpen,
 }: ProjectSourceControlsProps) {
   return (
     <>
-      <RepositorySourceRuntime
-        repositories={visibleRepositories}
-        source={sourceForm.source}
-        onSelection={onSelection}
-        onStateChange={onStateChange}
+      <TextInput
+        accessibilityLabel="GitHub owner"
+        placeholder="@me or GitHub owner"
+        size="s"
+        value={sourceForm.source}
+        onChangeText={source => {
+          if (isGitHubSourceInput(source)) sourceForm.setSource(source);
+        }}
+      />
+      <SourceRepositoryPicker
+        initiallyOpen={initiallyOpen}
+        sourceForm={sourceForm}
+        visibleRepositories={visibleRepositories}
       />
       {showSelectionNotice ? <SelectionSourceNotice sourceForm={sourceForm} /> : null}
       {sourceForm.inventoryError ? <span role="status">{sourceForm.inventoryError}</span> : null}
@@ -34,6 +50,50 @@ export function ProjectSourceControls({
         onOpenChange={onWorkspaceOpenChange}
       />
     </>
+  );
+}
+
+/*** Connect the reusable picker to the staged source form without widening the header component. */
+function SourceRepositoryPicker({
+  initiallyOpen,
+  sourceForm,
+  visibleRepositories,
+}: {
+  readonly initiallyOpen?: boolean;
+  readonly sourceForm: ProjectSourceFormModel;
+  readonly visibleRepositories: readonly WorkspaceRepositoryOption[];
+}) {
+  return (
+    <RepositoryPicker
+      repositories={visibleRepositories}
+      repositoryColorTones={sourceForm.repositoryColorTones}
+      branchSelections={sourceForm.branchSelections}
+      search={sourceForm.search}
+      selectedIds={sourceForm.selectedIds}
+      settings={sourceForm.settings}
+      selectionSupported={sourceForm.selectionSupported}
+      totalCount={sourceForm.repositories.length}
+      initiallyOpen={initiallyOpen}
+      onDeselectAll={() => sourceForm.setSelectedIds(new Set())}
+      onSearchChange={sourceForm.setSearch}
+      onSelectAll={() =>
+        sourceForm.setSelectedIds(new Set(sourceForm.repositories.map(repository => repository.id)))
+      }
+      onSelectionChange={sourceForm.setSelectedIds}
+      onBranchSelection={sourceForm.setBranchSelection}
+      source={sourceForm.source}
+    />
+  );
+}
+
+/*** Allow GitHub owner input and the transient states required while typing @me. */
+function isGitHubSourceInput(value: string): boolean {
+  return (
+    value === '' ||
+    value === '@' ||
+    value === '@m' ||
+    isWorkspaceSelectionSource(value) ||
+    /^[A-Za-z\d](?:[A-Za-z\d-]{0,38})?$/u.test(value)
   );
 }
 
@@ -89,20 +149,10 @@ function RepositoryCopyButton({ sourceForm }: { readonly sourceForm: ProjectSour
 }
 
 interface ProjectSourceControlsProps {
+  readonly initiallyOpen?: boolean;
   readonly showSelectionNotice?: boolean;
   readonly sourceForm: ProjectSourceFormModel;
   readonly visibleRepositories: readonly WorkspaceRepositoryOption[];
-  readonly onSelection: (detail: {
-    readonly branchSelections?: Readonly<Record<string, string>>;
-    readonly selectedIds: readonly string[];
-    readonly source: string;
-  }) => void;
-  readonly onStateChange: (state: {
-    readonly branchSelections: Readonly<Record<string, string>>;
-    readonly repositories: readonly WorkspaceRepositoryOption[];
-    readonly selectedIds: readonly string[];
-    readonly source: string;
-  }) => void;
   readonly onWorkspaceOpenChange: (open: boolean) => void;
   readonly workspaceOpen: boolean;
 }
@@ -115,9 +165,116 @@ interface ProjectSourceFormModel {
   readonly inventoryError?: string;
   readonly openWorkspace: (detail: WorkspaceOpenDetail) => void;
   readonly repositories: readonly WorkspaceRepositoryOption[];
+  readonly repositoryColorTones: readonly ColorToneDefinition[];
+  readonly search: string;
   readonly selectedIds: ReadonlySet<string>;
   readonly selectedRepositories: readonly WorkspaceRepositoryOption[];
   readonly selectionSupported: boolean;
   readonly settings: SettingsContextValue;
+  readonly setSearch: (search: string) => void;
+  readonly setSelectedIds: (ids: Set<string>) => void;
+  readonly setBranchSelection: (repositoryId: string, branch: string) => void;
+  readonly setSource: (source: string) => void;
   readonly source: string;
 }
+
+interface RepositoryPickerProps {
+  readonly branchSelections: Readonly<Record<string, string>>;
+  readonly repositories: readonly WorkspaceRepositoryOption[];
+  readonly repositoryColorTones: readonly ColorToneDefinition[];
+  readonly search: string;
+  readonly selectedIds: ReadonlySet<string>;
+  readonly settings: SettingsContextValue;
+  readonly selectionSupported: boolean;
+  readonly totalCount: number;
+  readonly initiallyOpen?: boolean;
+  readonly onDeselectAll: () => void;
+  readonly onBranchSelection: (repositoryId: string, branch: string) => void;
+  readonly onSearchChange: (search: string) => void;
+  readonly onSelectAll: () => void;
+  readonly onSelectionChange: (ids: Set<string>) => void;
+  readonly source: string;
+}
+
+/*** Renders one searchable multi-select rather than a header action for every repository. */
+function RepositoryPicker(props: RepositoryPickerProps) {
+  return (
+    <Popover
+      defaultOpen={props.initiallyOpen}
+      placement="bottom-start"
+      anchor={({ toggle }) => (
+        <Button disabled={!props.selectionSupported} size="s" variant="outline" onPress={toggle}>
+          Repositories ({props.selectedIds.size}/{props.totalCount})
+        </Button>
+      )}
+    >
+      <Surface style={REPOSITORY_PICKER_STYLE}>
+        <TextInput
+          accessibilityLabel="Search repositories"
+          placeholder="Search repositories"
+          size="s"
+          value={props.search}
+          onChangeText={props.onSearchChange}
+        />
+        <View direction="row" gap="xs" style={{ marginBlock: 8 }}>
+          <Button size="s" variant="ghost" onPress={props.onSelectAll}>
+            Select all
+          </Button>
+          <Button size="s" variant="ghost" onPress={props.onDeselectAll}>
+            Deselect all
+          </Button>
+        </View>
+        <RepositoryChoices {...props} />
+      </Surface>
+    </Popover>
+  );
+}
+
+/*** Renders the searchable repository checkbox choices. */
+function RepositoryChoices(props: RepositoryPickerProps) {
+  if (props.repositories.length === 0) return <span>No repositories match this search.</span>;
+  return props.repositories.map(repository => (
+    <View align="center" direction="row" justify="space-between" key={repository.id}>
+      <Checkbox
+        accessibilityLabel={`${repository.owner}/${repository.name}`}
+        checked={props.selectedIds.has(repository.id)}
+        size="s"
+        onCheckedChange={(checked: boolean) =>
+          props.onSelectionChange(setRepositorySelected(props.selectedIds, repository.id, checked))
+        }
+      >
+        {repository.owner}/{repository.name}
+      </Checkbox>
+      <RepositoryBranchControl
+        branch={props.branchSelections[repository.id]}
+        repository={repository}
+        source={props.source}
+        onChange={branch => props.onBranchSelection(repository.id, branch)}
+      />
+      <RepositoryColorControl
+        repository={repository}
+        repositoryColorTones={props.repositoryColorTones}
+        settings={props.settings}
+      />
+    </View>
+  ));
+}
+
+/*** Apply the checkbox's resolved selection value to the staged repository identifiers. */
+function setRepositorySelected(
+  selectedIds: ReadonlySet<string>,
+  repositoryId: string,
+  checked: boolean
+): Set<string> {
+  const next = new Set(selectedIds);
+  if (checked) next.add(repositoryId);
+  else next.delete(repositoryId);
+  return next;
+}
+
+const REPOSITORY_PICKER_STYLE = {
+  maxHeight: 360,
+  minWidth: 280,
+  overflowY: 'auto',
+  padding: 8,
+} as const;
