@@ -136,6 +136,16 @@
             }
           },
           {
+            "id": "repository-source-select-all",
+            "type": "Button",
+            "props": { "children": "Select all" }
+          },
+          {
+            "id": "repository-source-deselect-all",
+            "type": "Button",
+            "props": { "children": "Deselect all" }
+          },
+          {
             "id": "repository-source-repositories",
             "type": "View",
             "props": { "direction": "column", "gap": "xs" },
@@ -187,12 +197,15 @@
                 "kind": "array",
                 "items": [
                   { "kind": "literal", "value": "repositorySource" },
-                  { "kind": "literal", "value": "selected" },
+                  { "kind": "literal", "value": "selectionOverrides" },
                   { "capability": "context.repository", "path": "id" }
                 ]
               }
             },
-            "fallback": { "kind": "literal", "value": false }
+            "fallback": {
+              "kind": "state",
+              "path": { "kind": "literal", "value": "repositorySource.selectionDefault" }
+            }
           }
         },
         "children": {
@@ -209,7 +222,7 @@
                   "kind": "array",
                   "items": [
                     { "kind": "literal", "value": "repositorySource" },
-                    { "kind": "literal", "value": "selected" },
+                    { "kind": "literal", "value": "selectionOverrides" },
                     { "capability": "context.repository", "path": "id" }
                   ]
                 },
@@ -324,6 +337,58 @@
               },
               "operator": "eq",
               "value": { "kind": "literal", "value": false }
+            }
+          }
+        ]
+      }
+    },
+    "repository-source-select-all": {
+      "componentId": "repository-source-select-all",
+      "componentType": "Button",
+      "events": {
+        "press": [
+          {
+            "target": {
+              "capability": "state.set",
+              "input": {
+                "path": { "kind": "literal", "value": "repositorySource.selectionDefault" },
+                "value": { "kind": "literal", "value": true }
+              }
+            }
+          },
+          {
+            "target": {
+              "capability": "state.set",
+              "input": {
+                "path": { "kind": "literal", "value": "repositorySource.selectionOverrides" },
+                "value": { "kind": "literal", "value": {} }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "repository-source-deselect-all": {
+      "componentId": "repository-source-deselect-all",
+      "componentType": "Button",
+      "events": {
+        "press": [
+          {
+            "target": {
+              "capability": "state.set",
+              "input": {
+                "path": { "kind": "literal", "value": "repositorySource.selectionDefault" },
+                "value": { "kind": "literal", "value": false }
+              }
+            }
+          },
+          {
+            "target": {
+              "capability": "state.set",
+              "input": {
+                "path": { "kind": "literal", "value": "repositorySource.selectionOverrides" },
+                "value": { "kind": "literal", "value": {} }
+              }
             }
           }
         ]
@@ -485,6 +550,51 @@
                 "value": {
                   "kind": "literal",
                   "value": []
+                }
+              }
+            }
+          },
+          {
+            "target": {
+              "capability": "state.set",
+              "input": {
+                "path": {
+                  "kind": "literal",
+                  "value": "repositorySource.selectionDefault"
+                },
+                "value": {
+                  "kind": "literal",
+                  "value": false
+                }
+              }
+            }
+          },
+          {
+            "target": {
+              "capability": "state.set",
+              "input": {
+                "path": {
+                  "kind": "literal",
+                  "value": "repositorySource.selectionOverrides"
+                },
+                "value": {
+                  "kind": "literal",
+                  "value": {}
+                }
+              }
+            }
+          },
+          {
+            "target": {
+              "capability": "state.set",
+              "input": {
+                "path": {
+                  "kind": "literal",
+                  "value": "repositorySource.branches"
+                },
+                "value": {
+                  "kind": "literal",
+                  "value": {}
                 }
               }
             }

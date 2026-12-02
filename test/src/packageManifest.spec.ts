@@ -112,6 +112,8 @@ describe('[package manifest]', () => {
         ['repository-source-owner', 'TextInput'],
         ['repository-source-repository', 'Select'],
         ['repository-source-branch', 'Select'],
+        ['repository-source-select-all', 'Button'],
+        ['repository-source-deselect-all', 'Button'],
         ['repository-source-repositories', 'View'],
       ]
     );

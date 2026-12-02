@@ -10,6 +10,7 @@ export async function buildOfflineWorkspaceBundleAsync() {
   const outputPath = resolve(moduleDirectory, '../../../../../../offline/atlas-workspace.js');
   await mkdir(dirname(outputPath), { recursive: true });
   const result = await build({
+    conditions: ['browser'],
     define: { 'process.env': '{}' },
     entrypoints: [resolve(moduleDirectory, '../../inbound/browser/bootstrapOfflineWorkspace.tsx')],
     format: 'iife',
