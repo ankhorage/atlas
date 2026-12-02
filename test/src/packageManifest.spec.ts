@@ -78,7 +78,9 @@ describe('[package manifest]', () => {
       },
     ]);
     assert.equal(manifest.themes[manifest.activeThemeId]?.id, manifest.metadata.themeId);
-    assert.equal(manifest.infra.environments.local.deployment.compute.provider, 'local');
+    const compute = manifest.infra.environments.local.deployment.compute;
+    if (compute === undefined) throw new Error('Atlas local deployment must declare its compute.');
+    assert.equal(compute.provider, 'local');
     assert.equal(manifest.infra.environments.local.deployment.runtime.provider, 'minikube');
     assert.deepEqual(manifest.infra.environments.local.workloads?.['atlas-web'], {
       id: 'atlas-web',

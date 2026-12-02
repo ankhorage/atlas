@@ -13,27 +13,41 @@ import {
   RuntimeRendererConfigProvider,
   RuntimeScreen,
 } from '@ankhorage/runtime';
+import { COLOR_HARMONIES, parseHexColor } from '@ankhorage/color-theory';
 import { Button } from '@ankhorage/zora/web/button';
 import { Checkbox } from '@ankhorage/zora/web/checkbox';
+import { ColorPicker, type ColorToneDefinition } from '@ankhorage/zora/web/color-picker';
+import { Dialog } from '@ankhorage/zora/web/dialog';
+import { Popover } from '@ankhorage/zora/web/popover';
 import { Select } from '@ankhorage/zora/web/select';
 import { TextInput } from '@ankhorage/zora/web/text-input';
 import { View } from '@ankhorage/zora/web/view';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 
 import type { WorkspaceSelectionEventDetail } from '@/features/workspace/adapters/inbound/react/ProjectSourceForm';
 import type { WorkspaceRepositoryOption } from '@/features/workspace/composition/loadWorkspaceProjectSourceAsync';
+import { repositoryColor } from '@/constants/repositoryColor';
+import type { SettingsContextValue } from '@/types/settings';
 
 import appManifest from '../../../../../../ankh.config.json';
 
 const manifest = readManifest();
 const screen = manifest.screens['repository-source'];
-const registry = createComponentRegistry({ Button, Checkbox, Select, TextInput, View });
+const registry = createComponentRegistry({
+  Button,
+  Checkbox,
+  ColorPicker,
+  Select,
+  TextInput,
+  View,
+});
 
 /*** Renders the manifest-owned repository controls through Runtime and its authorized host transport. */
 export function RepositorySourceRuntime(props: RepositorySourceRuntimeProps) {
   const [stateAdapter] = useState(() => createRepositorySourceStateAdapter(props));
   const onSelection = useLatestValue(props.onSelection);
   const onStateChange = useLatestValue(props.onStateChange);
+  const settings = useLatestValue(props.settings);
   const executeCapability = useCallback(
     (args: RuntimeCapabilityExecutionArgs) =>
       executeRepositorySourceCapabilityAsync(args, stateAdapter),
@@ -55,6 +69,15 @@ export function RepositorySourceRuntime(props: RepositorySourceRuntimeProps) {
     };
   }, [onSelection, onStateChange, stateAdapter]);
 
+  useEffect(() => {
+    const persist = () => persistRepositoryColors(stateAdapter, settings.current);
+    persist();
+    const subscription = stateAdapter.subscribe('repositorySource.colors', persist);
+    return () => {
+      if (subscription.ok) void subscription.data.unsubscribe();
+    };
+  }, [settings, stateAdapter]);
+
   return (
     <RuntimeRendererConfigProvider value={{ executeCapability: runtimeExecutor }}>
       <RuntimeScreen
@@ -63,6 +86,7 @@ export function RepositorySourceRuntime(props: RepositorySourceRuntimeProps) {
         screen={screen}
         stateAdapter={stateAdapter}
       />
+      <RepositorySourceColorPickers repositories={props.repositories} stateAdapter={stateAdapter} />
     </RuntimeRendererConfigProvider>
   );
 }
@@ -74,6 +98,10 @@ function createRepositorySourceStateAdapter(props: RepositorySourceRuntimeProps)
       repositorySource: {
         branches: {},
         owner: props.source,
+        colors: Object.fromEntries(
+          props.repositories.map(toRuntimeRepositoryColor(props.settings))
+        ),
+        colorTones: props.repositoryColorTones.map(toRuntimeColorTone),
         repositories: props.repositories.map(toRuntimeRepository),
         selectionDefault: false,
         selectionOverrides: Object.fromEntries(
@@ -84,6 +112,255 @@ function createRepositorySourceStateAdapter(props: RepositorySourceRuntimeProps)
       },
     },
   });
+}
+
+/*** Create one serializable Runtime picker value from the persisted repository override. */
+function toRuntimeRepositoryColor(settings: SettingsContextValue) {
+  return (repository: WorkspaceRepositoryOption) => {
+    const defaultColor = repositoryColor.default;
+    return [
+      repository.id,
+      {
+        defaultColor,
+        dialogOpen: false,
+        popoverOpen: false,
+        primaryColor: settings.repositoryColors[repository.id] ?? defaultColor,
+        tone: 'jewel-on-neutral-light',
+      },
+    ] as const;
+  };
+}
+
+/*** Render each preserved ZORA picker from the single Runtime-owned state snapshot. */
+function RepositorySourceColorPickers({
+  repositories,
+  stateAdapter,
+}: {
+  readonly repositories: readonly WorkspaceRepositoryOption[];
+  readonly stateAdapter: ReturnType<typeof createRuntimeMemoryStateAdapter>;
+}) {
+  useRuntimeRepositorySourceState(stateAdapter);
+  return repositories.map(repository => (
+    <RepositorySourceColorPicker
+      key={repository.id}
+      repository={repository}
+      stateAdapter={stateAdapter}
+    />
+  ));
+}
+
+/*** Subscribe React rendering to the StateAdapter without creating another state owner. */
+function useRuntimeRepositorySourceState(
+  stateAdapter: ReturnType<typeof createRuntimeMemoryStateAdapter>
+) {
+  return useSyncExternalStore(
+    listener => {
+      const subscription = stateAdapter.subscribe('repositorySource', listener);
+      return () => {
+        if (subscription.ok) void subscription.data.unsubscribe();
+      };
+    },
+    () => readRuntimeRepositorySourceState(stateAdapter),
+    () => readRuntimeRepositorySourceState(stateAdapter)
+  );
+}
+
+/*** Read the adapter root for React's external-store snapshot contract. */
+function readRuntimeRepositorySourceState(
+  stateAdapter: ReturnType<typeof createRuntimeMemoryStateAdapter>
+) {
+  const result = stateAdapter.get('repositorySource');
+  return result.ok ? result.data : undefined;
+}
+
+/*** Preserve the wheel-only picker and its hosts while Runtime remains the sole state authority. */
+function RepositorySourceColorPicker({
+  repository,
+  stateAdapter,
+}: {
+  readonly repository: WorkspaceRepositoryOption;
+  readonly stateAdapter: ReturnType<typeof createRuntimeMemoryStateAdapter>;
+}) {
+  const color = readRepositoryColorState(stateAdapter, repository.id);
+  const tones = readRuntimeColorTones(stateAdapter);
+  if (color === undefined) return null;
+  const setPresentation = (key: 'dialogOpen' | 'popoverOpen', value: boolean) =>
+    stateAdapter.set(['repositorySource', 'colors', repository.id, key], value);
+  const setPickerValue = (value: {
+    readonly harmony?: string;
+    readonly primaryColor: string;
+    readonly tone?: string;
+  }) => {
+    void stateAdapter.set(
+      ['repositorySource', 'colors', repository.id, 'primaryColor'],
+      value.primaryColor
+    );
+    if (value.harmony === undefined)
+      void stateAdapter.delete?.(['repositorySource', 'colors', repository.id, 'harmony']);
+    else
+      void stateAdapter.set(
+        ['repositorySource', 'colors', repository.id, 'harmony'],
+        value.harmony
+      );
+    if (value.tone === undefined)
+      void stateAdapter.delete?.(['repositorySource', 'colors', repository.id, 'tone']);
+    else void stateAdapter.set(['repositorySource', 'colors', repository.id, 'tone'], value.tone);
+  };
+  const picker = (
+    <ColorPicker
+      harmony={color.harmony}
+      height={620}
+      primaryColor={color.primaryColor}
+      tabs={['wheel']}
+      testID={`repository-color-picker-${repository.id}`}
+      tone={color.tone}
+      tones={tones}
+      width={560}
+      onInsufficientSpaceChange={insufficient => {
+        if (insufficient) setPresentation('popoverOpen', false);
+        setPresentation('dialogOpen', insufficient);
+      }}
+      onValueChange={setPickerValue}
+    />
+  );
+  return (
+    <>
+      <Popover
+        placement="bottom-start"
+        open={color.popoverOpen}
+        anchor={({ toggle }) => (
+          <button
+            aria-label={`Change color for ${repository.owner}/${repository.name}`}
+            style={{ backgroundColor: color.primaryColor, height: 20, width: 20 }}
+            type="button"
+            onClick={() => toggle?.()}
+          />
+        )}
+        onOpenChange={open => setPresentation('popoverOpen', open)}
+      >
+        {picker}
+        <Button
+          size="s"
+          variant="ghost"
+          onPress={() => resetRepositoryColor(stateAdapter, repository.id)}
+        >
+          Reset color
+        </Button>
+      </Popover>
+      <Dialog
+        closeOnBackdrop
+        visible={color.dialogOpen}
+        width="wide"
+        onDismiss={() => setPresentation('dialogOpen', false)}
+      >
+        {picker}
+        <Button
+          size="s"
+          variant="ghost"
+          onPress={() => resetRepositoryColor(stateAdapter, repository.id)}
+        >
+          Reset color
+        </Button>
+      </Dialog>
+    </>
+  );
+}
+
+/*** Read one valid Runtime picker value before passing it to ZORA. */
+function readRepositoryColorState(
+  stateAdapter: ReturnType<typeof createRuntimeMemoryStateAdapter>,
+  repositoryId: string
+) {
+  const result = stateAdapter.get(['repositorySource', 'colors', repositoryId]);
+  const value = result.ok ? result.data : undefined;
+  if (!isRepositoryColorState(value)) return undefined;
+  const defaultColor = parseHexColor(value.defaultColor);
+  const primaryColor = parseHexColor(value.primaryColor);
+  if (defaultColor === null || primaryColor === null) return undefined;
+  return {
+    defaultColor,
+    dialogOpen: value.dialogOpen === true,
+    harmony: isColorHarmony(value.harmony) ? value.harmony : undefined,
+    popoverOpen: value.popoverOpen === true,
+    primaryColor,
+    tone: typeof value.tone === 'string' ? value.tone : undefined,
+  } satisfies RepositoryColorPickerState;
+}
+
+/*** Read the serializable tone catalogue owned by Runtime for the controlled ZORA picker. */
+function readRuntimeColorTones(
+  stateAdapter: ReturnType<typeof createRuntimeMemoryStateAdapter>
+): readonly ColorToneDefinition[] {
+  const result = stateAdapter.get('repositorySource.colorTones');
+  return result.ok && Array.isArray(result.data) ? result.data.flatMap(toColorToneDefinition) : [];
+}
+
+/*** Narrow one serializable tone entry before it becomes a ZORA input. */
+function toColorToneDefinition(value: unknown): readonly ColorToneDefinition[] {
+  if (
+    !isRecord(value) ||
+    typeof value.id !== 'string' ||
+    typeof value.accent !== 'string' ||
+    !isRecord(value.accentTarget) ||
+    typeof value.accentTarget.chroma !== 'number' ||
+    typeof value.accentTarget.lightness !== 'number'
+  )
+    return [];
+  return [
+    {
+      accent: value.accent,
+      accentTarget: { chroma: value.accentTarget.chroma, lightness: value.accentTarget.lightness },
+      id: value.id,
+    },
+  ];
+}
+
+/*** Narrow a stored harmony to the released color-theory vocabulary. */
+function isColorHarmony(value: unknown): value is (typeof COLOR_HARMONIES)[number] {
+  return typeof value === 'string' && COLOR_HARMONIES.some(harmony => harmony === value);
+}
+
+/*** Return a repository picker to its configured default without bypassing Runtime state. */
+function resetRepositoryColor(
+  stateAdapter: ReturnType<typeof createRuntimeMemoryStateAdapter>,
+  repositoryId: string
+): void {
+  const color = readRepositoryColorState(stateAdapter, repositoryId);
+  if (color === undefined) return;
+  void stateAdapter.set(
+    ['repositorySource', 'colors', repositoryId, 'primaryColor'],
+    color.defaultColor
+  );
+  void stateAdapter.delete?.(['repositorySource', 'colors', repositoryId, 'harmony']);
+  void stateAdapter.set(
+    ['repositorySource', 'colors', repositoryId, 'tone'],
+    'jewel-on-neutral-light'
+  );
+}
+
+/*** Copy the consumer-owned tone catalogue into Runtime's serializable state. */
+function toRuntimeColorTone(tone: ColorToneDefinition) {
+  return {
+    accent: tone.accent,
+    accentTarget: { chroma: tone.accentTarget.chroma, lightness: tone.accentTarget.lightness },
+    id: tone.id,
+  };
+}
+
+/*** Mirrors Runtime's canonical picker selection into the established repository color persistence. */
+function persistRepositoryColors(
+  stateAdapter: ReturnType<typeof createRuntimeMemoryStateAdapter>,
+  settings: SettingsContextValue
+): void {
+  const colors = stateAdapter.get('repositorySource.colors');
+  if (!colors.ok || !isRecord(colors.data)) return;
+  for (const [repositoryId, value] of Object.entries(colors.data)) {
+    if (!isRepositoryColorState(value)) continue;
+    settings.setRepositoryColor(
+      repositoryId,
+      value.primaryColor === value.defaultColor ? undefined : value.primaryColor.toUpperCase()
+    );
+  }
 }
 /*** Delegate Repository capability requests through Atlas's authenticated same-origin routes. */
 async function executeRepositorySourceCapabilityAsync(
@@ -217,6 +494,35 @@ function isRepositoryOption(value: unknown): value is WorkspaceRepositoryOption 
   );
 }
 
+/*** Confirm one serialized picker value before it reaches repository color persistence. */
+function isRepositoryColorState(value: unknown): value is {
+  readonly defaultColor: string;
+  readonly dialogOpen?: boolean;
+  readonly harmony?: string;
+  readonly popoverOpen?: boolean;
+  readonly primaryColor: string;
+  readonly tone?: string;
+} {
+  return (
+    isRecord(value) &&
+    typeof value.defaultColor === 'string' &&
+    typeof value.primaryColor === 'string' &&
+    (value.dialogOpen === undefined || typeof value.dialogOpen === 'boolean') &&
+    (value.harmony === undefined || typeof value.harmony === 'string') &&
+    (value.popoverOpen === undefined || typeof value.popoverOpen === 'boolean') &&
+    (value.tone === undefined || typeof value.tone === 'string')
+  );
+}
+
+interface RepositoryColorPickerState {
+  readonly defaultColor: NonNullable<ReturnType<typeof parseHexColor>>;
+  readonly dialogOpen: boolean;
+  readonly harmony?: (typeof COLOR_HARMONIES)[number];
+  readonly popoverOpen: boolean;
+  readonly primaryColor: NonNullable<ReturnType<typeof parseHexColor>>;
+  readonly tone?: string;
+}
+
 /*** Copy the domain inventory fields into Runtime's explicitly serializable state boundary. */
 function toRuntimeRepository(repository: WorkspaceRepositoryOption) {
   return {
@@ -332,6 +638,8 @@ function isRepositorySourceState(value: unknown): value is {
 
 interface RepositorySourceRuntimeProps {
   readonly repositories: readonly WorkspaceRepositoryOption[];
+  readonly repositoryColorTones: readonly ColorToneDefinition[];
+  readonly settings: SettingsContextValue;
   readonly source: string;
   readonly onSelection: (detail: WorkspaceSelectionEventDetail) => void;
   readonly onStateChange: (state: RepositorySourceRuntimeState) => void;
