@@ -1,9 +1,9 @@
 'use client';
-import { Popover } from '@ankhorage/surface/browser';
 import type { ColorToneDefinition } from '@ankhorage/zora';
 import { Button } from '@ankhorage/zora/web/button';
 import { Checkbox } from '@ankhorage/zora/web/checkbox';
 import { IconButton } from '@ankhorage/zora/web/icon-button';
+import { Popover } from '@ankhorage/zora/web/popover';
 import { Surface } from '@ankhorage/zora/web/surface';
 import { TextInput } from '@ankhorage/zora/web/text-input';
 import { View } from '@ankhorage/zora/web/view';

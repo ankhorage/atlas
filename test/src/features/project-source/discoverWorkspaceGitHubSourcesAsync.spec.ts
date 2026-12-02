@@ -81,6 +81,7 @@ describe('[discoverWorkspaceGitHubSourcesAsync]', () => {
         return {
           owner: { login: 'ankhorage', type: 'organization', url: 'https://github.com/ankhorage' },
           repositories: [publicRepository],
+          repositoryOptions: [{ label: 'ankhorage/atlas', value: publicRepository.url }],
         };
       }
     );

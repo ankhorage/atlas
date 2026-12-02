@@ -1,9 +1,9 @@
 'use client';
 import { type ColorHarmony, parseHexColorOrThrow } from '@ankhorage/color-theory';
-import { Popover } from '@ankhorage/surface/browser';
 import { Button } from '@ankhorage/zora/web/button';
 import { ColorPicker, type ColorToneDefinition } from '@ankhorage/zora/web/color-picker';
 import { Dialog } from '@ankhorage/zora/web/dialog';
+import { Popover } from '@ankhorage/zora/web/popover';
 import { useState } from 'react';
 
 import { repositoryColor } from '@/constants/repositoryColor';
