@@ -33,9 +33,9 @@ function normalizeRepositoryOwnerInput(
   const next = readStringInput(input, 'source');
   const current = stateAdapter.get('repositorySource.owner');
   const previous = current.ok && typeof current.data === 'string' ? current.data : '';
-  const owner =
-    next === '@' || (next !== undefined && isWorkspaceSelectionSource(next)) ? next : previous;
-  return { data: { owner }, ok: true };
+  const accepted = next === '@' || (next !== undefined && isWorkspaceSelectionSource(next));
+  const owner = accepted ? next : previous;
+  return { data: { accepted, owner }, ok: true };
 }
 
 /*** Use the existing credential-free inventory response as the public Repository discovery result. */

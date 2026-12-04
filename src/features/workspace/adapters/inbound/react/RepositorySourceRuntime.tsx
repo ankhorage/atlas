@@ -37,7 +37,7 @@ const registry = createComponentRegistry({
 
 /*** Renders the manifest-owned repository controls through Runtime and its authorized host transport. */
 export function RepositorySourceRuntime(props: RepositorySourceRuntimeProps) {
-  useRuntimeRepositorySourceState(props.stateAdapter);
+  const repositorySource = useRuntimeRepositorySourceState(props.stateAdapter);
   const executeCapability = useCallback(
     (args: RuntimeCapabilityExecutionArgs) =>
       executeRepositorySourceCapabilityAsync(args, props.stateAdapter),
@@ -53,7 +53,7 @@ export function RepositorySourceRuntime(props: RepositorySourceRuntimeProps) {
   return (
     <RuntimeRendererConfigProvider
       value={{
-        bindingContext: createRepositorySourceBindingContext(props.stateAdapter),
+        bindingContext: createRepositorySourceBindingContext(repositorySource),
         executeCapability: runtimeExecutor,
       }}
     >
@@ -69,8 +69,8 @@ export function RepositorySourceRuntime(props: RepositorySourceRuntimeProps) {
 }
 
 /*** Re-render the manifest only when its Runtime-owned repository source snapshot changes. */
-function useRuntimeRepositorySourceState(stateAdapter: StateAdapter): void {
-  useSyncExternalStore(
+function useRuntimeRepositorySourceState(stateAdapter: StateAdapter): unknown {
+  return useSyncExternalStore(
     listener => {
       const subscription = stateAdapter.subscribe('repositorySource', listener);
       return () => {

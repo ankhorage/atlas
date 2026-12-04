@@ -174,6 +174,7 @@
                 "id": "repository-source-search",
                 "type": "TextInput",
                 "props": {
+                  "accessibilityLabel": "Search repositories",
                   "placeholder": "Search repositories",
                   "size": "s",
                   "value": ""
@@ -348,10 +349,10 @@
             }
           }
         },
-        "children": {
+        "label": {
           "value": {
             "capability": "context.repository",
-            "path": "name"
+            "path": "label"
           }
         }
       },
@@ -792,6 +793,15 @@
                   "value": ""
                 }
               }
+            },
+            "when": {
+              "source": {
+                "capability": "repository.ownerInput",
+                "result": "repository-source-owner-change",
+                "path": "accepted"
+              },
+              "operator": "eq",
+              "value": { "kind": "literal", "value": true }
             }
           },
           {
@@ -807,6 +817,15 @@
                   "value": ""
                 }
               }
+            },
+            "when": {
+              "source": {
+                "capability": "repository.ownerInput",
+                "result": "repository-source-owner-change",
+                "path": "accepted"
+              },
+              "operator": "eq",
+              "value": { "kind": "literal", "value": true }
             }
           },
           {
@@ -822,6 +841,15 @@
                   "value": []
                 }
               }
+            },
+            "when": {
+              "source": {
+                "capability": "repository.ownerInput",
+                "result": "repository-source-owner-change",
+                "path": "accepted"
+              },
+              "operator": "eq",
+              "value": { "kind": "literal", "value": true }
             }
           },
           {
@@ -837,6 +865,15 @@
                   "value": []
                 }
               }
+            },
+            "when": {
+              "source": {
+                "capability": "repository.ownerInput",
+                "result": "repository-source-owner-change",
+                "path": "accepted"
+              },
+              "operator": "eq",
+              "value": { "kind": "literal", "value": true }
             }
           },
           {
@@ -852,6 +889,15 @@
                   "value": false
                 }
               }
+            },
+            "when": {
+              "source": {
+                "capability": "repository.ownerInput",
+                "result": "repository-source-owner-change",
+                "path": "accepted"
+              },
+              "operator": "eq",
+              "value": { "kind": "literal", "value": true }
             }
           },
           {
@@ -867,6 +913,15 @@
                   "value": {}
                 }
               }
+            },
+            "when": {
+              "source": {
+                "capability": "repository.ownerInput",
+                "result": "repository-source-owner-change",
+                "path": "accepted"
+              },
+              "operator": "eq",
+              "value": { "kind": "literal", "value": true }
             }
           },
           {
@@ -882,6 +937,15 @@
                   "value": {}
                 }
               }
+            },
+            "when": {
+              "source": {
+                "capability": "repository.ownerInput",
+                "result": "repository-source-owner-change",
+                "path": "accepted"
+              },
+              "operator": "eq",
+              "value": { "kind": "literal", "value": true }
             }
           },
           {
@@ -900,12 +964,12 @@
               "source": {
                 "capability": "repository.ownerInput",
                 "result": "repository-source-owner-change",
-                "path": "owner"
+                "path": "accepted"
               },
-              "operator": "neq",
+              "operator": "eq",
               "value": {
                 "kind": "literal",
-                "value": ""
+                "value": true
               }
             }
           },

@@ -4,7 +4,7 @@ import { Button } from '@ankhorage/zora/web/button';
 import { Dialog } from '@ankhorage/zora/web/dialog';
 import { IconButton } from '@ankhorage/zora/web/icon-button';
 import { View } from '@ankhorage/zora/web/view';
-import { type ReactNode, useEffect, useState } from 'react';
+import { type ReactNode, useEffect, useRef, useState } from 'react';
 
 import { useSettings } from '@/features/settings/adapters/inbound/react/useSettings';
 import { createRepositorySourceRuntime } from '@/features/workspace/adapters/inbound/react/createRepositorySourceRuntime';
@@ -77,10 +77,14 @@ function useRepositorySourceRuntime(
       source: readSource(props.currentSource),
     })
   );
+  const publishedSelectionKey = useRef(createSelectionKey(sourceRuntime.materializeSelection()));
   useEffect(() => {
     const publish = () => {
       sourceRuntime.ensureRepositoryColors();
       const state = sourceRuntime.materializeSelection();
+      const selectionKey = createSelectionKey(state);
+      if (selectionKey === publishedSelectionKey.current) return;
+      publishedSelectionKey.current = selectionKey;
       onSelection(state);
       setSourceState(current => ({
         ...current,
@@ -106,6 +110,15 @@ function useRepositorySourceRuntime(
     };
   }, [sourceRuntime]);
   return sourceRuntime;
+}
+
+/*** Creates the request-relevant Runtime projection used to ignore presentation-only updates. */
+function createSelectionKey(detail: WorkspaceSelectionEventDetail): string {
+  return JSON.stringify({
+    branchSelections: detail.branchSelections,
+    selectedIds: detail.selectedIds,
+    source: detail.source,
+  });
 }
 
 /*** Open the Runtime-owned source controls from the compact workspace header. */
