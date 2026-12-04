@@ -52,7 +52,7 @@ function ensureRepositoryColors(
   if (!repositories.ok || !Array.isArray(repositories.data) || !colors.ok || !isRecord(colors.data))
     return;
   for (const repository of repositories.data) {
-    if (!isRepositoryOption(repository) || colors.data[repository.id] !== undefined) continue;
+    if (!isRepositoryOption(repository) || Object.hasOwn(colors.data, repository.id)) continue;
     void stateAdapter.set(
       ['repositorySource', 'colors', repository.id],
       createRuntimeRepositoryColor(repository, settings)
