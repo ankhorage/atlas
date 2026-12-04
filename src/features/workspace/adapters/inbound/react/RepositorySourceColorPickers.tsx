@@ -11,14 +11,12 @@ import type { WorkspaceRepositoryOption } from '@/features/workspace/composition
 
 /*** Render each preserved wheel-only ZORA picker from the Runtime state snapshot. */
 export function RepositorySourceColorPickers({
-  repositories,
   stateAdapter,
 }: {
-  readonly repositories: readonly WorkspaceRepositoryOption[];
   readonly stateAdapter: StateAdapter;
 }) {
-  useRuntimeRepositorySourceState(stateAdapter);
-  return repositories.map(repository => (
+  const state = useRuntimeRepositorySourceState(stateAdapter);
+  return readRuntimeRepositories(state).map(repository => (
     <RepositorySourceColorPicker
       key={repository.id}
       repository={repository}
@@ -45,6 +43,14 @@ function useRuntimeRepositorySourceState(stateAdapter: StateAdapter) {
 function readRuntimeRepositorySourceState(stateAdapter: StateAdapter) {
   const result = stateAdapter.get('repositorySource');
   return result.ok ? result.data : undefined;
+}
+
+/*** Read only valid Runtime repository rows for the current owner inventory. */
+function readRuntimeRepositories(value: unknown): readonly WorkspaceRepositoryOption[] {
+  if (!isRecord(value) || !Array.isArray(value.repositories)) return [];
+  return value.repositories.flatMap(repository =>
+    isWorkspaceRepositoryOption(repository) ? [repository] : []
+  );
 }
 
 /*** Preserve the picker hosts while Runtime owns all picker and presentation state. */
@@ -273,6 +279,19 @@ function isRepositoryColorState(value: unknown): value is {
 /*** Narrow serializable values to records. */
 function isRecord(value: unknown): value is Readonly<Record<string, unknown>> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+/*** Validate a Runtime repository row before it reaches interactive ZORA controls. */
+function isWorkspaceRepositoryOption(value: unknown): value is WorkspaceRepositoryOption {
+  return (
+    isRecord(value) &&
+    typeof value.id === 'string' &&
+    typeof value.name === 'string' &&
+    typeof value.owner === 'string' &&
+    typeof value.url === 'string' &&
+    typeof value.visibility === 'string' &&
+    typeof value.selected === 'boolean'
+  );
 }
 
 interface RepositoryColorPickerState {

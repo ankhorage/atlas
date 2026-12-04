@@ -5,6 +5,10 @@ import type {
 } from '@ankhorage/runtime';
 
 import { toRuntimeRepository } from '@/features/workspace/adapters/inbound/react/toRuntimeRepository';
+import {
+  isWorkspaceSelectionSource,
+  normalizeWorkspaceSelectionSource,
+} from '@/features/workspace/application/use-cases/isWorkspaceSelectionSource';
 import type { WorkspaceRepositoryOption } from '@/features/workspace/composition/loadWorkspaceProjectSourceAsync';
 
 /*** Delegate Repository capabilities through Atlas's authenticated same-origin routes. */
@@ -23,10 +27,10 @@ export async function executeRepositorySourceCapabilityAsync(
 async function discoverRepositoriesAsync(
   source: string | undefined
 ): Promise<RuntimeCapabilityExecutionResult> {
-  if (source === undefined) return invalidRepositoryInput('repository.discover');
-  const response = await fetch(
-    `/api/workspace/inventory?${new URLSearchParams({ owner: source })}`
-  );
+  if (source === undefined || !isWorkspaceSelectionSource(source))
+    return invalidRepositoryInput('repository.discover');
+  const owner = normalizeWorkspaceSelectionSource(source);
+  const response = await fetch(`/api/workspace/inventory?${new URLSearchParams({ owner })}`);
   if (!response.ok) return unavailableRepositoryTransport('repository.discover');
   const value: unknown = await response.json();
   if (!isRepositoryInventory(value)) return invalidRepositoryResponse('repository.discover');

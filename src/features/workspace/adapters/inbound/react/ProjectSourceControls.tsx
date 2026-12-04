@@ -1,4 +1,5 @@
 'use client';
+import type { StateAdapter } from '@ankhorage/contracts';
 import type { ColorToneDefinition } from '@ankhorage/zora';
 import { IconButton } from '@ankhorage/zora/web/icon-button';
 
@@ -12,22 +13,12 @@ import type { SettingsContextValue } from '@/types/settings';
 export function ProjectSourceControls({
   showSelectionNotice = true,
   sourceForm,
-  visibleRepositories,
-  onSelection,
-  onStateChange,
   onWorkspaceOpenChange,
   workspaceOpen,
 }: ProjectSourceControlsProps) {
   return (
     <>
-      <RepositorySourceRuntime
-        repositories={visibleRepositories}
-        repositoryColorTones={sourceForm.repositoryColorTones}
-        settings={sourceForm.settings}
-        source={sourceForm.source}
-        onSelection={onSelection}
-        onStateChange={onStateChange}
-      />
+      <RepositorySourceRuntime stateAdapter={sourceForm.stateAdapter} />
       {showSelectionNotice ? <SelectionSourceNotice sourceForm={sourceForm} /> : null}
       {sourceForm.inventoryError ? <span role="status">{sourceForm.inventoryError}</span> : null}
       <RepositoryCopyButton sourceForm={sourceForm} />
@@ -94,18 +85,6 @@ function RepositoryCopyButton({ sourceForm }: { readonly sourceForm: ProjectSour
 interface ProjectSourceControlsProps {
   readonly showSelectionNotice?: boolean;
   readonly sourceForm: ProjectSourceFormModel;
-  readonly visibleRepositories: readonly WorkspaceRepositoryOption[];
-  readonly onSelection: (detail: {
-    readonly branchSelections?: Readonly<Record<string, string>>;
-    readonly selectedIds: readonly string[];
-    readonly source: string;
-  }) => void;
-  readonly onStateChange: (state: {
-    readonly branchSelections: Readonly<Record<string, string>>;
-    readonly repositories: readonly WorkspaceRepositoryOption[];
-    readonly selectedIds: readonly string[];
-    readonly source: string;
-  }) => void;
   readonly onWorkspaceOpenChange: (open: boolean) => void;
   readonly workspaceOpen: boolean;
 }
@@ -123,5 +102,6 @@ interface ProjectSourceFormModel {
   readonly selectedRepositories: readonly WorkspaceRepositoryOption[];
   readonly selectionSupported: boolean;
   readonly settings: SettingsContextValue;
+  readonly stateAdapter: StateAdapter;
   readonly source: string;
 }
