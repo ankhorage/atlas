@@ -7,6 +7,15 @@ const require = createRequire(import.meta.url);
 const surfaceWebArtifactPath = require.resolve('@ankhorage/surface/web');
 const ioniconsFontPath = require.resolve('@react-native-vector-icons/ionicons/fonts/Ionicons.ttf');
 
+type WebpackCompilation = { emitAsset: (name: string, source: unknown) => void };
+type WebpackCompiler = {
+  readonly hooks: {
+    readonly thisCompilation: {
+      tap: (name: string, listener: (compilation: WebpackCompilation) => void) => void;
+    };
+  };
+};
+
 function ioniconsAssetNames(): readonly string[] {
   const names = new Set<string>();
   const contents = readFileSync(surfaceWebArtifactPath, 'utf8');
@@ -33,7 +42,7 @@ const nextConfig: NextConfig = {
     plugins: [
       ...(configuration.plugins ?? []),
       {
-        apply(compiler) {
+        apply(compiler: WebpackCompiler) {
           const assetNames = ioniconsAssetNames();
           compiler.hooks.thisCompilation.tap('AtlasZoraWebFontAssetsPlugin', compilation => {
             const source = new webpack.sources.RawSource(readFileSync(ioniconsFontPath));
