@@ -29,6 +29,8 @@ describe('[package manifest]', () => {
     ]);
     assert.equal(manifest.files.includes('.next'), false);
     assert.equal(manifest.name, '@ankhorage/atlas');
+    assert.equal('@ankhorage/templates' in manifest.dependencies, false);
+    assert.equal(manifest.dependencies['@ankhorage/color-theory'], '^0.4.0');
     assert.equal(manifest.bin.atlas, 'dist/bin/atlas.js');
     assert.equal(manifest.ankh.provider, './dist/cli/index.js');
     assert.equal(manifest.scripts['build:package'] !== undefined, true);
@@ -176,6 +178,7 @@ describe('[package manifest]', () => {
 });
 
 interface PackageManifest {
+  readonly dependencies: Readonly<Record<string, string>>;
   readonly ankh: {
     readonly capabilities: readonly Capability[];
     readonly provider: string;
