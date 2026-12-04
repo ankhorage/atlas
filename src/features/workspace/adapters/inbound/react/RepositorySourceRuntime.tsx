@@ -1,4 +1,5 @@
 'use client';
+import { isCapabilityId } from '@ankhorage/capability';
 import type { StateAdapter } from '@ankhorage/contracts';
 import { parseAppManifest } from '@ankhorage/contracts';
 import {
@@ -8,6 +9,7 @@ import {
   RuntimeRendererConfigProvider,
   RuntimeScreen,
 } from '@ankhorage/runtime';
+import { CAPABILITIES } from '@ankhorage/zora/capabilities';
 import { Button } from '@ankhorage/zora/web/button';
 import { Checkbox } from '@ankhorage/zora/web/checkbox';
 import { ColorPicker } from '@ankhorage/zora/web/color-picker';
@@ -55,6 +57,7 @@ export function RepositorySourceRuntime(props: RepositorySourceRuntimeProps) {
       value={{
         bindingContext: createRepositorySourceBindingContext(repositorySource),
         executeCapability: runtimeExecutor,
+        resolveEventCapability: resolveZoraEventCapability,
       }}
     >
       <RuntimeScreen
@@ -86,6 +89,22 @@ function useRuntimeRepositorySourceState(stateAdapter: StateAdapter): unknown {
 function readRepositorySourceSnapshot(stateAdapter: StateAdapter) {
   const result = stateAdapter.get('repositorySource');
   return result.ok ? result.data : undefined;
+}
+
+/*** Resolves manifest event references through the released ZORA capability catalogue. */
+function resolveZoraEventCapability({
+  eventName,
+  node,
+}: {
+  readonly eventName: string;
+  readonly node: { readonly type: string };
+}) {
+  const capabilityId = `${node.type.charAt(0).toLocaleLowerCase()}${node.type.slice(1)}.${eventName}`;
+  const capability = CAPABILITIES.find(({ id }) => id === capabilityId);
+  if (capability === undefined) return undefined;
+  return capability.binding.kind === 'event' && isCapabilityId(capability.id)
+    ? capability.id
+    : undefined;
 }
 
 /*** Parse the generated manifest once before the client runtime receives it. */
