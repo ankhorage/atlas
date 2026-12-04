@@ -11,11 +11,13 @@ import {
 import { Button } from '@ankhorage/zora/web/button';
 import { Checkbox } from '@ankhorage/zora/web/checkbox';
 import { ColorPicker } from '@ankhorage/zora/web/color-picker';
+import { Popover } from '@ankhorage/zora/web/popover';
 import { Select } from '@ankhorage/zora/web/select';
 import { TextInput } from '@ankhorage/zora/web/text-input';
 import { View } from '@ankhorage/zora/web/view';
-import { useCallback, useState } from 'react';
+import { useCallback, useState, useSyncExternalStore } from 'react';
 
+import { createRepositorySourceBindingContext } from '@/features/workspace/adapters/inbound/react/createRepositorySourceRuntime';
 import { executeRepositorySourceCapabilityAsync } from '@/features/workspace/adapters/inbound/react/executeRepositorySourceCapabilityAsync';
 import { RepositorySourceColorPickers } from '@/features/workspace/adapters/inbound/react/RepositorySourceColorPickers';
 
@@ -27,6 +29,7 @@ const registry = createComponentRegistry({
   Button,
   Checkbox,
   ColorPicker,
+  Popover,
   Select,
   TextInput,
   View,
@@ -34,6 +37,7 @@ const registry = createComponentRegistry({
 
 /*** Renders the manifest-owned repository controls through Runtime and its authorized host transport. */
 export function RepositorySourceRuntime(props: RepositorySourceRuntimeProps) {
+  useRuntimeRepositorySourceState(props.stateAdapter);
   const executeCapability = useCallback(
     (args: RuntimeCapabilityExecutionArgs) =>
       executeRepositorySourceCapabilityAsync(args, props.stateAdapter),
@@ -47,7 +51,12 @@ export function RepositorySourceRuntime(props: RepositorySourceRuntimeProps) {
   );
 
   return (
-    <RuntimeRendererConfigProvider value={{ executeCapability: runtimeExecutor }}>
+    <RuntimeRendererConfigProvider
+      value={{
+        bindingContext: createRepositorySourceBindingContext(props.stateAdapter),
+        executeCapability: runtimeExecutor,
+      }}
+    >
       <RuntimeScreen
         manifest={manifest}
         registry={registry}
@@ -57,6 +66,26 @@ export function RepositorySourceRuntime(props: RepositorySourceRuntimeProps) {
       <RepositorySourceColorPickers stateAdapter={props.stateAdapter} />
     </RuntimeRendererConfigProvider>
   );
+}
+
+/*** Re-render the manifest only when its Runtime-owned repository source snapshot changes. */
+function useRuntimeRepositorySourceState(stateAdapter: StateAdapter): void {
+  useSyncExternalStore(
+    listener => {
+      const subscription = stateAdapter.subscribe('repositorySource', listener);
+      return () => {
+        if (subscription.ok) void subscription.data.unsubscribe();
+      };
+    },
+    () => readRepositorySourceSnapshot(stateAdapter),
+    () => readRepositorySourceSnapshot(stateAdapter)
+  );
+}
+
+/*** Read the Runtime snapshot without widening StateAdapter failures into component state. */
+function readRepositorySourceSnapshot(stateAdapter: StateAdapter) {
+  const result = stateAdapter.get('repositorySource');
+  return result.ok ? result.data : undefined;
 }
 
 /*** Parse the generated manifest once before the client runtime receives it. */

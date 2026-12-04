@@ -18,7 +18,9 @@ export function createRepositorySourceRuntime(input: RepositorySourceRuntimeInpu
           input.repositories.map(toRuntimeRepositoryColor(input.settings))
         ),
         colorTones: input.repositoryColorTones.map(toRuntimeColorTone),
+        pickerOpen: false,
         repositories: input.repositories.map(toRuntimeRepository),
+        search: '',
         selectionDefault: false,
         selectionOverrides: Object.fromEntries(
           input.repositories
@@ -33,6 +35,36 @@ export function createRepositorySourceRuntime(input: RepositorySourceRuntimeInpu
     materializeSelection: () => materializeRepositorySelection(stateAdapter),
     persistColors: () => persistRepositoryColors(stateAdapter, input.settings),
     stateAdapter,
+  };
+}
+
+/*** Projects the Runtime-owned picker snapshot for declarative manifest reads. */
+export function createRepositorySourceBindingContext(
+  stateAdapter: ReturnType<typeof createRuntimeMemoryStateAdapter>
+): Record<string, unknown> {
+  const root = stateAdapter.get('repositorySource');
+  const value = root.ok ? root.data : undefined;
+  if (!isRepositorySourceState(value))
+    return {
+      selectedCount: 0,
+      totalCount: 0,
+      triggerLabel: 'Repositories (0/0)',
+      visibleRepositories: [],
+    };
+  const search = typeof value.search === 'string' ? value.search.toLocaleLowerCase() : '';
+  const visibleRepositories = value.repositories.filter(repository =>
+    `${repository.owner}/${repository.name}`.toLocaleLowerCase().includes(search)
+  );
+  const selectedCount = value.repositories.filter(
+    repository => value.selectionOverrides[repository.id] ?? value.selectionDefault
+  ).length;
+  const totalCount = value.repositories.length;
+  return {
+    selectedCount,
+    pickerDisabled: value.owner.includes(','),
+    totalCount,
+    triggerLabel: `Repositories (${selectedCount}/${totalCount})`,
+    visibleRepositories,
   };
 }
 
@@ -158,6 +190,7 @@ function isRepositorySourceState(value: unknown): value is {
   readonly branches: Readonly<Partial<Record<string, { readonly branch?: string }>>>;
   readonly owner: string;
   readonly repositories: readonly WorkspaceRepositoryOption[];
+  readonly search?: string;
   readonly selectionDefault: boolean;
   readonly selectionOverrides: Readonly<Record<string, boolean>>;
 } {

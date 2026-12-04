@@ -114,7 +114,7 @@ describe('[package manifest]', () => {
         ['repository-source-owner', 'TextInput'],
         ['repository-source-select-all', 'Button'],
         ['repository-source-deselect-all', 'Button'],
-        ['repository-source-repositories', 'View'],
+        ['repository-source-picker', 'Popover'],
       ]
     );
     const ownerBindings = manifest.dataBindings?.['repository-source-owner']?.events?.changeText;
@@ -122,15 +122,23 @@ describe('[package manifest]', () => {
       ownerBindings?.some(binding => binding.target.capability === 'repository.discover'),
       true
     );
-    const repositoryRows = source?.root.children?.find(
+    const picker = source?.root.children?.find(node => node.id === 'repository-source-picker');
+    assert.equal(picker?.type, 'Popover');
+    assert.deepEqual(
+      manifest.dataBindings?.['repository-source-picker']?.props?.triggerLabel?.value,
+      { capability: 'context.triggerLabel' }
+    );
+    const repositoryRows = picker?.children?.find(
       node => node.id === 'repository-source-repositories'
     );
     assert.equal(repositoryRows?.repeat?.itemAlias, 'repository');
     assert.equal(repositoryRows?.repeat?.keyPath, 'id');
-    assert.deepEqual(repositoryRows?.repeat?.source, {
-      kind: 'state',
-      path: { kind: 'literal', value: 'repositorySource.repositories' },
-    });
+    assert.deepEqual(repositoryRows?.repeat?.source, { capability: 'context.visibleRepositories' });
+    assert.equal(
+      manifest.dataBindings?.['repository-source-search']?.events?.changeText?.[0]?.target
+        .capability,
+      'state.set'
+    );
     const selectionBindings =
       manifest.dataBindings?.['repository-source-repository-selection']?.events?.checkedChange;
     assert.equal(

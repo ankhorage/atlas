@@ -163,41 +163,56 @@
             }
           },
           {
-            "id": "repository-source-repositories",
-            "type": "View",
+            "id": "repository-source-picker",
+            "type": "Popover",
             "props": {
-              "direction": "column",
-              "gap": "xs"
-            },
-            "repeat": {
-              "source": {
-                "kind": "state",
-                "path": {
-                  "kind": "literal",
-                  "value": "repositorySource.repositories"
-                }
-              },
-              "itemAlias": "repository",
-              "keyPath": "id"
+              "triggerLabel": "Repositories (0/0)",
+              "open": false
             },
             "children": [
               {
-                "id": "repository-source-repository-selection",
-                "type": "Checkbox",
+                "id": "repository-source-search",
+                "type": "TextInput",
                 "props": {
-                  "size": "s"
+                  "placeholder": "Search repositories",
+                  "size": "s",
+                  "value": ""
                 }
               },
               {
-                "id": "repository-source-repository-branch",
-                "type": "Select",
+                "id": "repository-source-repositories",
+                "type": "View",
                 "props": {
-                  "placeholder": "Select branch",
-                  "searchable": true,
-                  "searchPlaceholder": "Search branches",
-                  "options": [],
-                  "value": ""
-                }
+                  "direction": "column",
+                  "gap": "xs"
+                },
+                "repeat": {
+                  "source": {
+                    "capability": "context.visibleRepositories"
+                  },
+                  "itemAlias": "repository",
+                  "keyPath": "id"
+                },
+                "children": [
+                  {
+                    "id": "repository-source-repository-selection",
+                    "type": "Checkbox",
+                    "props": {
+                      "size": "s"
+                    }
+                  },
+                  {
+                    "id": "repository-source-repository-branch",
+                    "type": "Select",
+                    "props": {
+                      "placeholder": "Select branch",
+                      "searchable": true,
+                      "searchPlaceholder": "Search branches",
+                      "options": [],
+                      "value": ""
+                    }
+                  }
+                ]
               }
             ]
           }
@@ -206,6 +221,97 @@
     }
   },
   "dataBindings": {
+    "repository-source-picker": {
+      "componentId": "repository-source-picker",
+      "componentType": "Popover",
+      "props": {
+        "open": {
+          "value": {
+            "kind": "fallback",
+            "value": {
+              "capability": "state.repositorySource.pickerOpen"
+            },
+            "fallback": {
+              "kind": "literal",
+              "value": false
+            }
+          }
+        },
+        "triggerLabel": {
+          "value": {
+            "capability": "context.triggerLabel"
+          }
+        },
+        "disabled": {
+          "value": {
+            "kind": "fallback",
+            "value": {
+              "capability": "context.pickerDisabled"
+            },
+            "fallback": {
+              "kind": "literal",
+              "value": false
+            }
+          }
+        }
+      },
+      "events": {
+        "openChange": [
+          {
+            "target": {
+              "capability": "state.set",
+              "input": {
+                "path": {
+                  "kind": "literal",
+                  "value": "repositorySource.pickerOpen"
+                },
+                "value": {
+                  "capability": "popover.openChange",
+                  "path": "payload.open"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "repository-source-search": {
+      "componentId": "repository-source-search",
+      "componentType": "TextInput",
+      "props": {
+        "value": {
+          "value": {
+            "kind": "fallback",
+            "value": {
+              "capability": "state.repositorySource.search"
+            },
+            "fallback": {
+              "kind": "literal",
+              "value": ""
+            }
+          }
+        }
+      },
+      "events": {
+        "changeText": [
+          {
+            "target": {
+              "capability": "state.set",
+              "input": {
+                "path": {
+                  "kind": "literal",
+                  "value": "repositorySource.search"
+                },
+                "value": {
+                  "capability": "textInput.changeText",
+                  "path": "payload.value"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
     "repository-source-repository-selection": {
       "componentId": "repository-source-repository-selection",
       "componentType": "Checkbox",
@@ -647,6 +753,18 @@
         "changeText": [
           {
             "target": {
+              "capability": "repository.ownerInput",
+              "input": {
+                "source": {
+                  "capability": "textInput.changeText",
+                  "path": "payload.value"
+                }
+              },
+              "result": "repository-source-owner-change"
+            }
+          },
+          {
+            "target": {
               "capability": "state.set",
               "input": {
                 "path": {
@@ -654,8 +772,9 @@
                   "value": "repositorySource.owner"
                 },
                 "value": {
-                  "capability": "textInput.changeText",
-                  "path": "payload.value"
+                  "capability": "repository.ownerInput",
+                  "result": "repository-source-owner-change",
+                  "path": "owner"
                 }
               }
             }
@@ -770,16 +889,18 @@
               "capability": "repository.discover",
               "input": {
                 "source": {
-                  "capability": "textInput.changeText",
-                  "path": "payload.value"
+                  "capability": "repository.ownerInput",
+                  "result": "repository-source-owner-change",
+                  "path": "owner"
                 }
               },
               "result": "repository-source-discovery"
             },
             "when": {
               "source": {
-                "capability": "textInput.changeText",
-                "path": "payload.value"
+                "capability": "repository.ownerInput",
+                "result": "repository-source-owner-change",
+                "path": "owner"
               },
               "operator": "neq",
               "value": {
