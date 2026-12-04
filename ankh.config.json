@@ -778,15 +778,6 @@
                   "path": "owner"
                 }
               }
-            },
-            "when": {
-              "source": {
-                "capability": "repository.ownerInput",
-                "result": "repository-source-owner-change",
-                "path": "accepted"
-              },
-              "operator": "eq",
-              "value": { "kind": "literal", "value": true }
             }
           },
           {
