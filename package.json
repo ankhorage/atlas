@@ -101,7 +101,7 @@
     "@ankhorage/runtime": "^5.8.3",
     "@ankhorage/templates": "12.6.49",
     "@ankhorage/utility": "^1.9.85",
-    "@ankhorage/zora": "28.8.3",
+    "@ankhorage/zora": "28.9.0",
     "@artiphishle/testosterone": "^0.3.11",
     "ankh-hooks": "^1.5.2",
     "cytoscape": "^3.34.3",
