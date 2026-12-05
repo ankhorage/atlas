@@ -1,0 +1,120 @@
+'use client';
+import { isCapabilityId } from '@ankhorage/capability';
+import type { StateAdapter } from '@ankhorage/contracts';
+import { parseAppManifest } from '@ankhorage/contracts';
+import {
+  composeRuntimeCapabilityExecutor,
+  createComponentRegistry,
+  type RuntimeCapabilityExecutionArgs,
+  RuntimeRendererConfigProvider,
+  RuntimeScreen,
+} from '@ankhorage/runtime';
+import { CAPABILITIES } from '@ankhorage/zora/capabilities';
+import { Button } from '@ankhorage/zora/web/button';
+import { Checkbox } from '@ankhorage/zora/web/checkbox';
+import { ColorPicker } from '@ankhorage/zora/web/color-picker';
+import { Popover } from '@ankhorage/zora/web/popover';
+import { Select } from '@ankhorage/zora/web/select';
+import { Text } from '@ankhorage/zora/web/text';
+import { TextInput } from '@ankhorage/zora/web/text-input';
+import { View } from '@ankhorage/zora/web/view';
+import { useCallback, useState, useSyncExternalStore } from 'react';
+
+import { createRepositorySourceBindingContext } from '@/features/workspace/adapters/inbound/react/createRepositorySourceRuntime';
+import { executeRepositorySourceCapabilityAsync } from '@/features/workspace/adapters/inbound/react/executeRepositorySourceCapabilityAsync';
+import { RepositorySourceColorPickers } from '@/features/workspace/adapters/inbound/react/RepositorySourceColorPickers';
+
+import appManifest from '../../../../../../ankh.config.json';
+
+const manifest = readManifest();
+const screen = manifest.screens['repository-source'];
+const registry = createComponentRegistry({
+  Button,
+  Checkbox,
+  ColorPicker,
+  Popover,
+  Select,
+  Text,
+  TextInput,
+  View,
+});
+
+/*** Renders the manifest-owned repository controls through Runtime and its authorized host transport. */
+export function RepositorySourceRuntime(props: RepositorySourceRuntimeProps) {
+  const repositorySource = useRuntimeRepositorySourceState(props.stateAdapter);
+  const executeCapability = useCallback(
+    (args: RuntimeCapabilityExecutionArgs) =>
+      executeRepositorySourceCapabilityAsync(args, props.stateAdapter),
+    [props.stateAdapter]
+  );
+  const [runtimeExecutor] = useState(() =>
+    composeRuntimeCapabilityExecutor({
+      capabilityExecutor: executeCapability,
+      stateAdapter: props.stateAdapter,
+    })
+  );
+
+  return (
+    <RuntimeRendererConfigProvider
+      value={{
+        bindingContext: createRepositorySourceBindingContext(repositorySource),
+        executeCapability: runtimeExecutor,
+        resolveEventCapability: resolveZoraEventCapability,
+      }}
+    >
+      <RuntimeScreen
+        manifest={manifest}
+        registry={registry}
+        screen={screen}
+        stateAdapter={props.stateAdapter}
+      />
+      <RepositorySourceColorPickers stateAdapter={props.stateAdapter} />
+    </RuntimeRendererConfigProvider>
+  );
+}
+
+/*** Re-render the manifest only when its Runtime-owned repository source snapshot changes. */
+function useRuntimeRepositorySourceState(stateAdapter: StateAdapter): unknown {
+  return useSyncExternalStore(
+    listener => {
+      const subscription = stateAdapter.subscribe('repositorySource', listener);
+      return () => {
+        if (subscription.ok) void subscription.data.unsubscribe();
+      };
+    },
+    () => readRepositorySourceSnapshot(stateAdapter),
+    () => readRepositorySourceSnapshot(stateAdapter)
+  );
+}
+
+/*** Read the Runtime snapshot without widening StateAdapter failures into component state. */
+function readRepositorySourceSnapshot(stateAdapter: StateAdapter) {
+  const result = stateAdapter.get('repositorySource');
+  return result.ok ? result.data : undefined;
+}
+
+/*** Resolves manifest event references through the released ZORA capability catalogue. */
+function resolveZoraEventCapability({
+  eventName,
+  node,
+}: {
+  readonly eventName: string;
+  readonly node: { readonly type: string };
+}) {
+  const capabilityId = `${node.type.charAt(0).toLocaleLowerCase()}${node.type.slice(1)}.${eventName}`;
+  const capability = CAPABILITIES.find(({ id }) => id === capabilityId);
+  if (capability === undefined) return undefined;
+  return capability.binding.kind === 'event' && isCapabilityId(capability.id)
+    ? capability.id
+    : undefined;
+}
+
+/*** Parse the generated manifest once before the client runtime receives it. */
+function readManifest() {
+  const parsed = parseAppManifest(appManifest);
+  if (!parsed.ok) throw new Error(parsed.message);
+  return parsed.manifest;
+}
+interface RepositorySourceRuntimeProps {
+  readonly stateAdapter: StateAdapter;
+}

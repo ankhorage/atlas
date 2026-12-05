@@ -1,0 +1,202 @@
+import type { BindingValue, DataSourceDiagnostic, StateAdapter } from '@ankhorage/contracts';
+import type {
+  RuntimeCapabilityExecutionArgs,
+  RuntimeCapabilityExecutionResult,
+} from '@ankhorage/runtime';
+
+import { toRuntimeRepository } from '@/features/workspace/adapters/inbound/react/toRuntimeRepository';
+import {
+  isWorkspaceSelectionSource,
+  normalizeWorkspaceSelectionSource,
+} from '@/features/workspace/application/use-cases/isWorkspaceSelectionSource';
+import type { WorkspaceRepositoryOption } from '@/features/workspace/composition/loadWorkspaceProjectSourceAsync';
+
+/*** Delegate Repository capabilities through Atlas's authenticated same-origin routes. */
+export async function executeRepositorySourceCapabilityAsync(
+  args: RuntimeCapabilityExecutionArgs,
+  stateAdapter: StateAdapter
+): Promise<RuntimeCapabilityExecutionResult> {
+  if (args.capability === 'repository.discover')
+    return discoverRepositoriesAsync(readStringInput(args.input, 'source'));
+  if (args.capability === 'repository.ownerInput')
+    return normalizeRepositoryOwnerInput(args.input, stateAdapter);
+  if (args.capability === 'repository.branches')
+    return discoverRepositoryBranchesAsync(readStringInput(args.input, 'url'), stateAdapter);
+  return missingRepositoryCapability(args.capability);
+}
+
+/*** Retain the last valid owner while allowing the @me shorthand to be entered incrementally. */
+function normalizeRepositoryOwnerInput(
+  input: BindingValue | undefined,
+  stateAdapter: StateAdapter
+): RuntimeCapabilityExecutionResult {
+  const next = readStringInput(input, 'source');
+  const current = stateAdapter.get('repositorySource.owner');
+  const previous = current.ok && typeof current.data === 'string' ? current.data : '';
+  const accepted = next === '@' || (next !== undefined && isWorkspaceSelectionSource(next));
+  const owner = accepted ? next : previous;
+  return { data: { accepted, owner }, ok: true };
+}
+
+/*** Use the existing credential-free inventory response as the public Repository discovery result. */
+async function discoverRepositoriesAsync(
+  source: string | undefined
+): Promise<RuntimeCapabilityExecutionResult> {
+  if (source === undefined || !isWorkspaceSelectionSource(source))
+    return invalidRepositoryInput('repository.discover');
+  const owner = normalizeWorkspaceSelectionSource(source);
+  const response = await fetch(`/api/workspace/inventory?${new URLSearchParams({ owner })}`);
+  if (!response.ok) return unavailableRepositoryTransport('repository.discover');
+  const value: unknown = await response.json();
+  if (!isRepositoryInventory(value)) return invalidRepositoryResponse('repository.discover');
+  return {
+    data: {
+      owner: { login: value.owner, type: 'user', url: `https://github.com/${value.owner}` },
+      repositories: value.repositories.map(toRuntimeRepository),
+      repositoryOptions: value.repositories.map(repository => ({
+        label: `${repository.owner}/${repository.name}`,
+        value: repository.url,
+      })),
+    },
+    ok: true,
+  };
+}
+
+/*** Resolve a Runtime repository identity before calling the authorized branch route. */
+async function discoverRepositoryBranchesAsync(
+  url: string | undefined,
+  stateAdapter: StateAdapter
+): Promise<RuntimeCapabilityExecutionResult> {
+  if (url === undefined) return invalidRepositoryInput('repository.branches');
+  const source = stateAdapter.get('repositorySource.owner');
+  const repositories = stateAdapter.get('repositorySource.repositories');
+  const sourceValue = source.ok && typeof source.data === 'string' ? source.data : undefined;
+  const repository = readRepositoryWithUrl(repositories, url);
+  if (sourceValue === undefined || repository === undefined)
+    return invalidRepositoryInput('repository.branches');
+  const query = new URLSearchParams({ repositoryId: repository.id, source: sourceValue });
+  const response = await fetch(`/api/workspace/branches?${query}`);
+  if (!response.ok) return unavailableRepositoryTransport('repository.branches');
+  const value: unknown = await response.json();
+  if (!isBranchInventory(value)) return invalidRepositoryResponse('repository.branches');
+  return {
+    data: {
+      branchOptions: value.branches.map(branch => ({ label: branch, value: branch })),
+      branches: value.branches,
+      repository: value.repository,
+    },
+    ok: true,
+  };
+}
+
+/*** Read one string capability input without widening the trusted server boundary. */
+function readStringInput(
+  value: BindingValue | undefined,
+  key: 'source' | 'url'
+): string | undefined {
+  if (!isRecord(value)) return undefined;
+  const field = key === 'source' ? value.source : value.url;
+  return typeof field === 'string' ? field : undefined;
+}
+
+/*** Find the serialized repository corresponding to one declared Repository capability URL. */
+function readRepositoryWithUrl(
+  result: ReturnType<StateAdapter['get']>,
+  url: string
+): WorkspaceRepositoryOption | undefined {
+  if (!result.ok || !Array.isArray(result.data)) return undefined;
+  return result.data.reduce<WorkspaceRepositoryOption | undefined>(
+    (found, candidate) =>
+      found ?? (isRepositoryOption(candidate) && candidate.url === url ? candidate : undefined),
+    undefined
+  );
+}
+
+/*** Confirm an inventory row before it becomes Runtime-visible state. */
+function isRepositoryOption(value: unknown): value is WorkspaceRepositoryOption {
+  return (
+    isRecord(value) &&
+    typeof value.id === 'string' &&
+    typeof value.name === 'string' &&
+    typeof value.owner === 'string' &&
+    typeof value.url === 'string' &&
+    typeof value.visibility === 'string'
+  );
+}
+
+/*** Confirm the existing authorized inventory response shape. */
+function isRepositoryInventory(value: unknown): value is {
+  readonly owner: string;
+  readonly repositories: readonly WorkspaceRepositoryOption[];
+} {
+  return (
+    isRecord(value) &&
+    typeof value.owner === 'string' &&
+    Array.isArray(value.repositories) &&
+    value.repositories.every(isRepositoryOption)
+  );
+}
+
+/*** Confirm the existing authorized branch response shape. */
+function isBranchInventory(value: unknown): value is {
+  readonly branches: readonly string[];
+  readonly repository: { readonly defaultBranch: string };
+} {
+  return (
+    isRecord(value) &&
+    Array.isArray(value.branches) &&
+    value.branches.every(branch => typeof branch === 'string') &&
+    isRecord(value.repository) &&
+    typeof value.repository.defaultBranch === 'string'
+  );
+}
+
+/*** Narrow serializable values to records before field reads. */
+function isRecord(value: unknown): value is Readonly<Record<string, unknown>> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+/*** Preserve explicit Runtime diagnostics for an unsupported manifest capability. */
+function missingRepositoryCapability(capability: string): RuntimeCapabilityExecutionResult {
+  return repositoryCapabilityFailure(capability, 'missing-operation');
+}
+
+/*** Preserve explicit Runtime diagnostics for malformed capability input. */
+function invalidRepositoryInput(capability: string): RuntimeCapabilityExecutionResult {
+  return repositoryCapabilityFailure(capability, 'invalid-input');
+}
+
+/*** Preserve explicit Runtime diagnostics for a malformed authorized response. */
+function invalidRepositoryResponse(capability: string): RuntimeCapabilityExecutionResult {
+  return repositoryCapabilityFailure(capability, 'invalid-response');
+}
+
+/*** Preserve the server boundary's failure without exposing authentication details. */
+function unavailableRepositoryTransport(capability: string): RuntimeCapabilityExecutionResult {
+  return repositoryCapabilityFailure(capability, 'transport-error');
+}
+
+/*** Form one bounded diagnostic result for the Runtime capability boundary. */
+function repositoryCapabilityFailure(
+  capability: string,
+  code: DataSourceDiagnostic['code']
+): RuntimeCapabilityExecutionResult {
+  return {
+    diagnostics: [
+      { code, message: repositoryCapabilityMessage(capability, code), severity: 'error' },
+    ],
+    ok: false,
+  };
+}
+
+/*** Describe the bounded failure without exposing server or credential details. */
+function repositoryCapabilityMessage(
+  capability: string,
+  code: DataSourceDiagnostic['code']
+): string {
+  if (code === 'missing-operation') return `Unsupported Repository capability '${capability}'.`;
+  if (code === 'invalid-input') return `Capability '${capability}' received invalid input.`;
+  if (code === 'invalid-response')
+    return `Capability '${capability}' returned an invalid response.`;
+  return `Capability '${capability}' is unavailable.`;
+}
