@@ -171,47 +171,57 @@
             },
             "children": [
               {
-                "id": "repository-source-search",
-                "type": "TextInput",
-                "props": {
-                  "accessibilityLabel": "Search repositories",
-                  "placeholder": "Search repositories",
-                  "size": "s",
-                  "value": ""
-                }
-              },
-              {
-                "id": "repository-source-repositories",
+                "id": "repository-source-picker-content",
                 "type": "View",
                 "props": {
                   "direction": "column",
                   "gap": "xs"
                 },
-                "repeat": {
-                  "source": {
-                    "capability": "context.visibleRepositories"
-                  },
-                  "itemAlias": "repository",
-                  "keyPath": "id"
-                },
                 "children": [
                   {
-                    "id": "repository-source-repository-selection",
-                    "type": "Checkbox",
+                    "id": "repository-source-search",
+                    "type": "TextInput",
                     "props": {
-                      "size": "s"
+                      "accessibilityLabel": "Search repositories",
+                      "placeholder": "Search repositories",
+                      "size": "s",
+                      "value": ""
                     }
                   },
                   {
-                    "id": "repository-source-repository-branch",
-                    "type": "Select",
+                    "id": "repository-source-repositories",
+                    "type": "View",
                     "props": {
-                      "placeholder": "Select branch",
-                      "searchable": true,
-                      "searchPlaceholder": "Search branches",
-                      "options": [],
-                      "value": ""
-                    }
+                      "direction": "column",
+                      "gap": "xs"
+                    },
+                    "repeat": {
+                      "source": {
+                        "capability": "context.visibleRepositories"
+                      },
+                      "itemAlias": "repository",
+                      "keyPath": "id"
+                    },
+                    "children": [
+                      {
+                        "id": "repository-source-repository-selection",
+                        "type": "Checkbox",
+                        "props": {
+                          "size": "s"
+                        }
+                      },
+                      {
+                        "id": "repository-source-repository-branch",
+                        "type": "Select",
+                        "props": {
+                          "placeholder": "Select branch",
+                          "searchable": true,
+                          "searchPlaceholder": "Search branches",
+                          "options": [],
+                          "value": ""
+                        }
+                      }
+                    ]
                   }
                 ]
               }

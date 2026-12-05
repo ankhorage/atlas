@@ -130,9 +130,9 @@ describe('[package manifest]', () => {
       manifest.dataBindings?.['repository-source-picker']?.props?.triggerLabel?.value,
       { capability: 'context.triggerLabel' }
     );
-    const repositoryRows = picker?.children?.find(
-      node => node.id === 'repository-source-repositories'
-    );
+    const repositoryRows = picker?.children
+      ?.find(node => node.id === 'repository-source-picker-content')
+      ?.children?.find(node => node.id === 'repository-source-repositories');
     assert.equal(repositoryRows?.repeat?.itemAlias, 'repository');
     assert.equal(repositoryRows?.repeat?.keyPath, 'id');
     assert.deepEqual(repositoryRows?.repeat?.source, { capability: 'context.visibleRepositories' });
