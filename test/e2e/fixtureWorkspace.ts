@@ -79,6 +79,14 @@ export async function discoverFixtureWorkspaceInventoryAsync(source: string) {
   return { owner: source, repositories: discovery.repositories };
 }
 
+/** Return the deterministic branch inventory required by the manifest-owned picker. */
+export async function discoverFixtureWorkspaceBranchesAsync(source: string, repositoryId: string) {
+  const discovery = await discoverFixtureAsync(source, new Set(), undefined);
+  const repository = discovery.repositories.find(candidate => candidate.id === repositoryId);
+  if (repository === undefined) return Promise.reject(new Error('Unknown fixture repository.'));
+  return Promise.resolve({ branches: ['main'], repository: { defaultBranch: 'main' } });
+}
+
 /*** Compose fixture selection streaming through the same runtime boundary used by the browser page. */
 export async function createFixtureWorkspaceSelectionOperationAsync(
   input: WorkspaceSelectionRequest,
