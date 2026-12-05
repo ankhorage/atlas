@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.24.4
+
+### Patch Changes
+
+- d594546: Consume the canonical Color Theory tone-pair catalogue instead of the retired Templates export.
+
 ## 0.24.3
 
 ### Patch Changes
