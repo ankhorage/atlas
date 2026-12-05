@@ -1,4 +1,4 @@
-import { TONE_PAIR_CATALOG } from '@ankhorage/templates';
+import { TONE_PAIR_CATALOG } from '@ankhorage/color-theory';
 import type { ColorToneDefinition } from '@ankhorage/zora';
 import { connection } from 'next/server';
 
@@ -64,7 +64,7 @@ function readRepositoryIds(value: string | undefined): readonly string[] {
     .toSorted();
 }
 
-/*** Select the serializable Tone props required by ZORA from the published Templates catalog. */
+/*** Select the serializable Tone props required by ZORA from the published Color Theory catalog. */
 function createColorToneDefinitions(
   catalog: typeof TONE_PAIR_CATALOG
 ): readonly ColorToneDefinition[] {
