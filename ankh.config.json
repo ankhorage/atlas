@@ -200,7 +200,16 @@
                         "capability": "context.visibleRepositories"
                       },
                       "itemAlias": "repository",
-                      "keyPath": "id"
+                      "keyPath": "id",
+                      "empty": [
+                        {
+                          "id": "repository-source-repositories-empty",
+                          "type": "Text",
+                          "props": {
+                            "children": "No repositories match this search."
+                          }
+                        }
+                      ]
                     },
                     "children": [
                       {
@@ -359,7 +368,7 @@
             }
           }
         },
-        "label": {
+        "children": {
           "value": {
             "capability": "context.repository",
             "path": "label"

@@ -15,6 +15,7 @@ import { Checkbox } from '@ankhorage/zora/web/checkbox';
 import { ColorPicker } from '@ankhorage/zora/web/color-picker';
 import { Popover } from '@ankhorage/zora/web/popover';
 import { Select } from '@ankhorage/zora/web/select';
+import { Text } from '@ankhorage/zora/web/text';
 import { TextInput } from '@ankhorage/zora/web/text-input';
 import { View } from '@ankhorage/zora/web/view';
 import { useCallback, useState, useSyncExternalStore } from 'react';
@@ -33,6 +34,7 @@ const registry = createComponentRegistry({
   ColorPicker,
   Popover,
   Select,
+  Text,
   TextInput,
   View,
 });

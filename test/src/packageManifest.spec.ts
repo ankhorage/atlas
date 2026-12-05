@@ -137,12 +137,24 @@ describe('[package manifest]', () => {
     assert.equal(repositoryRows?.repeat?.keyPath, 'id');
     assert.deepEqual(repositoryRows?.repeat?.source, { capability: 'context.visibleRepositories' });
     assert.equal(
+      repositoryRows?.repeat?.empty?.[0]?.props?.children,
+      'No repositories match this search.'
+    );
+    assert.equal(
       manifest.dataBindings?.['repository-source-search']?.events?.changeText?.[0]?.target
         .capability,
       'state.set'
     );
     const selectionBindings =
       manifest.dataBindings?.['repository-source-repository-selection']?.events?.checkedChange;
+    assert.deepEqual(
+      manifest.dataBindings?.['repository-source-repository-selection']?.props?.children?.value,
+      { capability: 'context.repository', path: 'label' }
+    );
+    assert.equal(
+      manifest.dataBindings?.['repository-source-repository-selection']?.props?.label,
+      undefined
+    );
     assert.equal(
       selectionBindings?.some(binding => binding.target.capability === 'repository.branches'),
       true
