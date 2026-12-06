@@ -17,11 +17,19 @@ export async function executeRepositorySourceCapabilityAsync(
   stateAdapter: StateAdapter
 ): Promise<RuntimeCapabilityExecutionResult> {
   if (args.capability === 'repository.discover')
-    return discoverRepositoriesAsync(readStringInput(args.input, 'source'));
+    return discoverRepositoriesAsync(
+      readStringInput(args.input, 'source'),
+      stateAdapter,
+      args.signal
+    );
   if (args.capability === 'repository.ownerInput')
     return normalizeRepositoryOwnerInput(args.input, stateAdapter);
   if (args.capability === 'repository.branches')
-    return discoverRepositoryBranchesAsync(readStringInput(args.input, 'url'), stateAdapter);
+    return discoverRepositoryBranchesAsync(
+      readStringInput(args.input, 'url'),
+      stateAdapter,
+      args.signal
+    );
   return missingRepositoryCapability(args.capability);
 }
 
@@ -40,15 +48,25 @@ function normalizeRepositoryOwnerInput(
 
 /*** Use the existing credential-free inventory response as the public Repository discovery result. */
 async function discoverRepositoriesAsync(
-  source: string | undefined
+  source: string | undefined,
+  stateAdapter: StateAdapter,
+  signal: AbortSignal | undefined
 ): Promise<RuntimeCapabilityExecutionResult> {
   if (source === undefined || !isWorkspaceSelectionSource(source))
     return invalidRepositoryInput('repository.discover');
+  const blockedUntil = readRateLimitUntil(stateAdapter);
+  if (blockedUntil !== undefined && blockedUntil > Date.now())
+    return rateLimitedRepositoryTransport('repository.discover', blockedUntil - Date.now());
   const owner = normalizeWorkspaceSelectionSource(source);
-  const response = await fetch(`/api/workspace/inventory?${new URLSearchParams({ owner })}`);
-  if (!response.ok) return unavailableRepositoryTransport('repository.discover');
+  void stateAdapter.set('repositorySource.discovery', { message: 'Loading repositories…' });
+  const response = await fetch(`/api/workspace/inventory?${new URLSearchParams({ owner })}`, {
+    signal,
+  });
+  if (!response.ok)
+    return repositoryTransportFailureAsync('repository.discover', response, stateAdapter);
   const value: unknown = await response.json();
   if (!isRepositoryInventory(value)) return invalidRepositoryResponse('repository.discover');
+  void stateAdapter.set('repositorySource.discovery', { message: '' });
   return {
     data: {
       owner: { login: value.owner, type: 'user', url: `https://github.com/${value.owner}` },
@@ -65,7 +83,8 @@ async function discoverRepositoriesAsync(
 /*** Resolve a Runtime repository identity before calling the authorized branch route. */
 async function discoverRepositoryBranchesAsync(
   url: string | undefined,
-  stateAdapter: StateAdapter
+  stateAdapter: StateAdapter,
+  signal: AbortSignal | undefined
 ): Promise<RuntimeCapabilityExecutionResult> {
   if (url === undefined) return invalidRepositoryInput('repository.branches');
   const source = stateAdapter.get('repositorySource.owner');
@@ -75,7 +94,7 @@ async function discoverRepositoryBranchesAsync(
   if (sourceValue === undefined || repository === undefined)
     return invalidRepositoryInput('repository.branches');
   const query = new URLSearchParams({ repositoryId: repository.id, source: sourceValue });
-  const response = await fetch(`/api/workspace/branches?${query}`);
+  const response = await fetch(`/api/workspace/branches?${query}`, { signal });
   if (!response.ok) return unavailableRepositoryTransport('repository.branches');
   const value: unknown = await response.json();
   if (!isBranchInventory(value)) return invalidRepositoryResponse('repository.branches');
@@ -174,6 +193,63 @@ function invalidRepositoryResponse(capability: string): RuntimeCapabilityExecuti
 /*** Preserve the server boundary's failure without exposing authentication details. */
 function unavailableRepositoryTransport(capability: string): RuntimeCapabilityExecutionResult {
   return repositoryCapabilityFailure(capability, 'transport-error');
+}
+
+/*** Retain GitHub's bounded retry window in Runtime state so repeated input cannot consume more quota. */
+function readRateLimitUntil(stateAdapter: StateAdapter): number | undefined {
+  const result = stateAdapter.get('repositorySource.discovery.rateLimitUntil');
+  return result.ok && typeof result.data === 'number' ? result.data : undefined;
+}
+
+/*** Preserve an HTTP rate-limit response for Runtime while sharing its retry deadline with the manifest. */
+async function repositoryTransportFailureAsync(
+  capability: string,
+  response: Response,
+  stateAdapter: StateAdapter
+): Promise<RuntimeCapabilityExecutionResult> {
+  const retryAfterSeconds = readRetryAfterSeconds(response);
+  const responseValue: unknown = await response.json().catch(() => undefined);
+  const message = readTransportErrorMessage(responseValue);
+  if (response.status === 429 && retryAfterSeconds !== undefined) {
+    const delayMilliseconds = retryAfterSeconds * 1_000;
+    void stateAdapter.set('repositorySource.discovery', {
+      message: `${message} Try again in ${retryAfterSeconds} seconds.`,
+      rateLimitUntil: Date.now() + delayMilliseconds,
+    });
+    return rateLimitedRepositoryTransport(capability, delayMilliseconds);
+  }
+  void stateAdapter.set('repositorySource.discovery', { message });
+  return unavailableRepositoryTransport(capability);
+}
+
+/*** Convert HTTP Retry-After into a bounded positive delay before persisting it in Runtime state. */
+function readRetryAfterSeconds(response: Response): number | undefined {
+  const value = Number(response.headers.get('retry-after'));
+  return Number.isFinite(value) && value > 0 ? Math.ceil(value) : undefined;
+}
+
+/*** Read the server's credential-safe diagnostic without admitting arbitrary response shapes. */
+function readTransportErrorMessage(value: unknown): string {
+  return isRecord(value) && typeof value.error === 'string'
+    ? value.error
+    : 'Repository discovery failed.';
+}
+
+/*** Represent a known GitHub retry window through Runtime's standard diagnostic contract. */
+function rateLimitedRepositoryTransport(
+  capability: string,
+  delayMilliseconds: number
+): RuntimeCapabilityExecutionResult {
+  return {
+    diagnostics: [
+      {
+        code: 'transport-error',
+        message: `Capability '${capability}' is rate limited. Retry in ${Math.ceil(delayMilliseconds / 1_000)} seconds.`,
+        severity: 'error',
+      },
+    ],
+    ok: false,
+  };
 }
 
 /*** Form one bounded diagnostic result for the Runtime capability boundary. */

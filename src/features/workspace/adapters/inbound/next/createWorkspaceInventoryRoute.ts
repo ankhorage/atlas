@@ -1,3 +1,4 @@
+import { createWorkspaceDiscoveryErrorResponse } from '@/features/workspace/adapters/inbound/next/createWorkspaceDiscoveryErrorResponse';
 import { isWorkspaceSelectionSource } from '@/features/workspace/application/use-cases/isWorkspaceSelectionSource';
 import type { WorkspaceRepositoryInventoryOption } from '@/types/workspace';
 
@@ -9,8 +10,11 @@ export function createWorkspaceInventoryRoute(inventoryAsync: WorkspaceInventory
       return Response.json({ error: 'Invalid workspace inventory source.' }, { status: 400 });
     try {
       return Response.json(await inventoryAsync(owner, request), { headers: noStoreHeaders });
-    } catch {
-      return Response.json({ error: 'Unable to discover workspace inventory.' }, { status: 502 });
+    } catch (error) {
+      return createWorkspaceDiscoveryErrorResponse(
+        error,
+        'Unable to discover workspace inventory.'
+      );
     }
   };
 }

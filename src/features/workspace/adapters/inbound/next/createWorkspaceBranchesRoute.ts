@@ -1,3 +1,4 @@
+import { createWorkspaceDiscoveryErrorResponse } from '@/features/workspace/adapters/inbound/next/createWorkspaceDiscoveryErrorResponse';
 import { isWorkspaceSelectionSource } from '@/features/workspace/application/use-cases/isWorkspaceSelectionSource';
 
 /** Expose credential-free branch names after server-side source and repository validation. */
@@ -12,8 +13,11 @@ export function createWorkspaceBranchesRoute(branchesAsync: WorkspaceBranchesAsy
       return Response.json(await branchesAsync(source, repositoryId, request), {
         headers: noStoreHeaders,
       });
-    } catch {
-      return Response.json({ error: 'Unable to discover repository branches.' }, { status: 502 });
+    } catch (error) {
+      return createWorkspaceDiscoveryErrorResponse(
+        error,
+        'Unable to discover repository branches.'
+      );
     }
   };
 }

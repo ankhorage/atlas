@@ -114,6 +114,7 @@ describe('[package manifest]', () => {
       source?.root.children?.map(node => [node.id, node.type]),
       [
         ['repository-source-owner', 'TextInput'],
+        ['repository-source-discovery-status', 'Text'],
         ['repository-source-select-all', 'Button'],
         ['repository-source-deselect-all', 'Button'],
         ['repository-source-picker', 'Popover'],
@@ -123,6 +124,11 @@ describe('[package manifest]', () => {
     assert.equal(
       ownerBindings?.some(binding => binding.target.capability === 'repository.discover'),
       true
+    );
+    assert.deepEqual(
+      ownerBindings?.find(binding => binding.target.capability === 'repository.discover')?.target
+        .schedule,
+      { delayMs: 400, kind: 'debounce' }
     );
     const picker = source?.root.children?.find(node => node.id === 'repository-source-picker');
     assert.equal(picker?.type, 'Popover');

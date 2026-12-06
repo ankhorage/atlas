@@ -1,4 +1,5 @@
 import { assert, describe, it } from '@artiphishle/testosterone';
+import { GitHubRepositoryDiscoveryError } from '@ankhorage/repository/github';
 
 import { createWorkspaceInventoryRoute } from '@/features/workspace/adapters/inbound/next/createWorkspaceInventoryRoute';
 
@@ -54,5 +55,22 @@ describe('[workspace inventory route]', () => {
     );
 
     assert.equal(response.status, 400);
+  });
+
+  it('preserves GitHub rate-limit status and retry delay', async () => {
+    const GET = createWorkspaceInventoryRoute(async () => {
+      throw new GitHubRepositoryDiscoveryError('rate-limited', 'GitHub rate limit reached.', 1_500);
+    });
+
+    const response = await GET(
+      new Request('http://atlas.test/api/workspace/inventory?owner=ankhorage')
+    );
+
+    assert.equal(response.status, 429);
+    assert.equal(response.headers.get('retry-after'), '2');
+    assert.deepEqual(await response.json(), {
+      error: 'GitHub rate limit reached.',
+      retryAfterSeconds: 2,
+    });
   });
 });

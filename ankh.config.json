@@ -149,6 +149,13 @@
             }
           },
           {
+            "id": "repository-source-discovery-status",
+            "type": "Text",
+            "props": {
+              "children": ""
+            }
+          },
+          {
             "id": "repository-source-select-all",
             "type": "Button",
             "props": {
@@ -970,6 +977,10 @@
           {
             "target": {
               "capability": "repository.discover",
+              "schedule": {
+                "kind": "debounce",
+                "delayMs": 400
+              },
               "input": {
                 "source": {
                   "capability": "repository.ownerInput",
@@ -1075,6 +1086,24 @@
             }
           }
         ]
+      }
+    },
+    "repository-source-discovery-status": {
+      "componentId": "repository-source-discovery-status",
+      "componentType": "Text",
+      "props": {
+        "children": {
+          "value": {
+            "kind": "fallback",
+            "value": {
+              "capability": "state.repositorySource.discovery.message"
+            },
+            "fallback": {
+              "kind": "literal",
+              "value": ""
+            }
+          }
+        }
       }
     }
   },
