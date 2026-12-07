@@ -1,6 +1,7 @@
 import type { StateAdapter } from '@ankhorage/contracts';
 
 import { executeRepositorySourceCapabilityAsync } from '@/features/workspace/adapters/inbound/react/executeRepositorySourceCapabilityAsync';
+import { isWorkspaceSelectionSource } from '@/features/workspace/application/use-cases/isWorkspaceSelectionSource';
 import type { WorkspaceRepositoryOption } from '@/features/workspace/composition/loadWorkspaceProjectSourceAsync';
 import { settleBoundedAsync } from '@/features/workspace/utils/settleBoundedAsync';
 
@@ -30,7 +31,9 @@ export async function initializeRepositoryDefaultBranchesAsync(
 /*** List selected repositories whose default branch is neither known nor known to be undiscoverable. */
 function readUnresolvedRepositories(stateAdapter: StateAdapter): UnresolvedRepositories {
   const root = readSource(stateAdapter);
-  if (root === undefined) return { owner: '', repositories: [] };
+  // Branch discovery is served for one owner only; multi-owner sources keep their requested branches.
+  if (root === undefined || !isWorkspaceSelectionSource(root.owner))
+    return { owner: '', repositories: [] };
   return {
     owner: root.owner,
     repositories: root.repositories.filter(repository => {
