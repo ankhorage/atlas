@@ -86,7 +86,7 @@
     "@ankhorage/auth-github": "^0.2.0",
     "@ankhorage/capability": "^0.2.1",
     "@ankhorage/color-theory": "^0.4.0",
-    "@ankhorage/contracts": "^27.0.1",
+    "@ankhorage/contracts": "^28.5.0",
     "@ankhorage/dependency-graph": "1.5.2",
     "@ankhorage/graph": "^0.5.0",
     "@ankhorage/graph-cytoscape": "^0.2.0",
