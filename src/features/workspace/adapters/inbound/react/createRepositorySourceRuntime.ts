@@ -178,20 +178,54 @@ function materializeRepositorySelection(
   const root = stateAdapter.get('repositorySource');
   const value = root.ok ? root.data : undefined;
   if (!isRepositorySourceState(value))
-    return { branchSelections: {}, repositories: [], selectedIds: [], source: '' };
+    return {
+      branchSelections: {},
+      defaultBranches: {},
+      pending: false,
+      repositories: [],
+      selectedIds: [],
+      source: '',
+    };
   const selectedRepositories = value.repositories.filter(
     repository => value.selectionOverrides[repository.id] ?? value.selectionDefault
   );
+  const branchStates = selectedRepositories.map(repository => ({
+    id: repository.id,
+    ...readBranchState(value.branches[repository.id]),
+  }));
   return {
     branchSelections: Object.fromEntries(
-      selectedRepositories.flatMap(repository => {
-        const branch = value.branches[repository.id]?.branch;
-        return typeof branch === 'string' && branch.length > 0 ? [[repository.id, branch]] : [];
-      })
+      branchStates.flatMap(({ branch, id }) => (branch === undefined ? [] : [[id, branch]]))
+    ),
+    defaultBranches: Object.fromEntries(
+      branchStates.flatMap(({ defaultBranch, id }) =>
+        defaultBranch === undefined ? [] : [[id, defaultBranch]]
+      )
+    ),
+    // A chosen branch is not comparable with the analyzed one until its repository default is known.
+    pending: branchStates.some(
+      ({ branch, defaultBranch, discoveryFailed }) =>
+        branch !== undefined && defaultBranch === undefined && !discoveryFailed
     ),
     repositories: value.repositories,
     selectedIds: selectedRepositories.map(repository => repository.id).toSorted(),
     source: value.owner,
+  };
+}
+
+/*** Read the serializable branch facts of one selected repository without trusting their shape. */
+function readBranchState(value: unknown): {
+  readonly branch?: string;
+  readonly defaultBranch?: string;
+  readonly discoveryFailed: boolean;
+} {
+  const entry = isRecord(value) ? value : {};
+  const { branch, defaultBranch } = entry;
+  return {
+    branch: typeof branch === 'string' && branch.length > 0 ? branch : undefined,
+    defaultBranch:
+      typeof defaultBranch === 'string' && defaultBranch.length > 0 ? defaultBranch : undefined,
+    discoveryFailed: entry.discoveryFailed === true,
   };
 }
 
@@ -242,7 +276,7 @@ function isRecord(value: unknown): value is Readonly<Record<string, unknown>> {
 
 /*** Keep state that Runtime owns serializable and shaped for dynamic manifest paths. */
 function isRepositorySourceState(value: unknown): value is {
-  readonly branches: Readonly<Partial<Record<string, { readonly branch?: string }>>>;
+  readonly branches: Readonly<Record<string, unknown>>;
   readonly owner: string;
   readonly repositories: readonly WorkspaceRepositoryOption[];
   readonly search?: string;
@@ -290,5 +324,8 @@ interface RepositorySourceRuntimeInput {
 
 interface RepositorySourceRuntimeState extends WorkspaceSelectionEventDetail {
   readonly branchSelections: Readonly<Record<string, string>>;
+  readonly defaultBranches: Readonly<Record<string, string>>;
+  /** A chosen branch awaits its repository's default, so the selection is not yet comparable. */
+  readonly pending: boolean;
   readonly repositories: readonly WorkspaceRepositoryOption[];
 }

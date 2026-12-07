@@ -118,11 +118,10 @@ describe('[restoreSavedWorkspaceAsync]', () => {
       if (!colors.ok || typeof colors.data !== 'object' || colors.data === null) return;
       assert.equal(JSON.stringify(colors.data).includes('#112233'), true);
       const branches = runtime.stateAdapter.get('repositorySource.branches');
-      assert.equal(branches.ok, true);
-      if (!branches.ok) return;
-      assert.equal(JSON.stringify(branches.data).includes('"label":"main"'), true);
+      assert.deepEqual(branches, { data: { R_a: { branch: 'dev' } }, ok: true });
+      // Branch choices and defaults are initialized from Runtime state, not by the restore itself.
       assert.equal(
-        requested.some(url => url.includes('repositoryId=R_b')),
+        requested.some(url => url.includes('/api/workspace/branches')),
         false
       );
     } finally {

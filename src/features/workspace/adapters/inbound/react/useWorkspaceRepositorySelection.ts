@@ -222,8 +222,13 @@ function createWorkspaceSelectionChange(
   if (!isWorkspaceSelectionSource(source)) return null;
   const selectedIds = new Set(detail.selectedIds);
   const branchSelections = detail.branchSelections ?? {};
-  const previousBranches = new Map(Object.entries(previous.branchSelections));
-  const branches = new Map(Object.entries(branchSelections));
+  // A repository without a chosen branch is analyzed on its default, so only a different branch is a change.
+  const defaultBranches = new Map(Object.entries(detail.defaultBranches ?? {}));
+  const previousBranches = new Map([
+    ...defaultBranches,
+    ...Object.entries(previous.branchSelections),
+  ]);
+  const branches = new Map([...defaultBranches, ...Object.entries(branchSelections)]);
   const sourceChanged = source !== previous.source;
   const addedRepositoryIds = sourceChanged
     ? [...selectedIds]

@@ -4,12 +4,12 @@ import { Button } from '@ankhorage/zora/web/button';
 import { Dialog } from '@ankhorage/zora/web/dialog';
 import { IconButton } from '@ankhorage/zora/web/icon-button';
 import { View } from '@ankhorage/zora/web/view';
-import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
+import { type ReactNode, useEffect, useState } from 'react';
 
 import { useSettings } from '@/features/settings/adapters/inbound/react/useSettings';
 import { createRepositorySourceRuntime } from '@/features/workspace/adapters/inbound/react/createRepositorySourceRuntime';
 import { ProjectSourceControls } from '@/features/workspace/adapters/inbound/react/ProjectSourceControls';
-import { restoreSavedWorkspaceAsync } from '@/features/workspace/adapters/inbound/react/restoreSavedWorkspaceAsync';
+import { useRepositorySourcePublication } from '@/features/workspace/adapters/inbound/react/useRepositorySourcePublication';
 import { WorkspaceSettingsRestore } from '@/features/workspace/adapters/inbound/react/WorkspaceControls';
 import type { WorkspaceOpenDetail } from '@/features/workspace/adapters/inbound/react/workspaceControlTypes';
 import { WorkspaceDialogTitle } from '@/features/workspace/adapters/inbound/react/WorkspaceDialogTitle';
@@ -79,20 +79,11 @@ function useRepositorySourceRuntime(
       source: readSource(props.currentSource),
     })
   );
-  const { publish, publishedSelectionKey } = useSelectionPublisher(
+  const activateWorkspace = useRepositorySourcePublication(
     sourceRuntime,
     onSelection,
     setSourceState
   );
-  useEffect(() => {
-    const subscription = sourceRuntime.stateAdapter.subscribe('repositorySource', () =>
-      publish(false)
-    );
-    return () => {
-      if (subscription.ok) void subscription.data.unsubscribe();
-    };
-  }, [publish, sourceRuntime]);
-  const activateWorkspace = useWorkspaceActivation(sourceRuntime, publish, publishedSelectionKey);
   useEffect(() => {
     sourceRuntime.persistColors();
     const subscription = sourceRuntime.stateAdapter.subscribe(
@@ -104,74 +95,6 @@ function useRepositorySourceRuntime(
     };
   }, [sourceRuntime]);
   return { ...sourceRuntime, activateWorkspace };
-}
-
-/*** Publishes request-relevant Runtime selection changes, optionally superseding the running analysis. */
-function useSelectionPublisher(
-  sourceRuntime: ReturnType<typeof createRepositorySourceRuntime>,
-  onSelection: ProjectSourceFormProps['onSelection'],
-  setSourceState: (
-    value: RepositorySourceState | ((current: RepositorySourceState) => RepositorySourceState)
-  ) => void
-) {
-  const publishedSelectionKey = useRef(createSelectionKey(sourceRuntime.materializeSelection()));
-  const publish = useCallback(
-    (supersede: boolean) => {
-      sourceRuntime.ensureRepositoryColors();
-      const state = sourceRuntime.materializeSelection();
-      const selectionKey = createSelectionKey(state);
-      if (selectionKey === publishedSelectionKey.current && !supersede) return;
-      publishedSelectionKey.current = selectionKey;
-      onSelection(supersede ? { ...state, supersede } : state);
-      setSourceState(current => ({
-        ...current,
-        branchSelections: state.branchSelections,
-        repositories: state.repositories,
-        selectedIds: new Set(state.selectedIds),
-        source: state.source,
-      }));
-    },
-    [onSelection, setSourceState, sourceRuntime]
-  );
-  return { publish, publishedSelectionKey };
-}
-
-/*** Restores a saved workspace into Runtime and supersedes the previous analysis; newer activations cancel older ones. */
-function useWorkspaceActivation(
-  sourceRuntime: ReturnType<typeof createRepositorySourceRuntime>,
-  publish: (supersede: boolean) => void,
-  publishedSelectionKey: { readonly current: string }
-) {
-  const activation = useRef<AbortController | undefined>(undefined);
-  useEffect(() => () => activation.current?.abort(), []);
-  return useCallback(
-    (detail: WorkspaceOpenDetail) => {
-      activation.current?.abort();
-      const controller = new AbortController();
-      activation.current = controller;
-      const previousKey = publishedSelectionKey.current;
-      void restoreSavedWorkspaceAsync({
-        detail,
-        onRestored: () => {
-          // A restored selection that differs from the displayed one supersedes any running analysis.
-          if (createSelectionKey(sourceRuntime.materializeSelection()) !== previousKey)
-            publish(true);
-        },
-        runtime: sourceRuntime,
-        signal: controller.signal,
-      });
-    },
-    [publish, publishedSelectionKey, sourceRuntime]
-  );
-}
-
-/*** Creates the request-relevant Runtime projection used to ignore presentation-only updates. */
-function createSelectionKey(detail: WorkspaceSelectionEventDetail): string {
-  return JSON.stringify({
-    branchSelections: detail.branchSelections,
-    selectedIds: detail.selectedIds,
-    source: detail.source,
-  });
 }
 
 /*** Open the Runtime-owned source controls from the compact workspace header. */
@@ -288,13 +211,15 @@ function readSource(currentSource: string | undefined): string {
 
 export interface WorkspaceSelectionEventDetail {
   readonly branchSelections?: Readonly<Record<string, string>>;
+  /** The discovered default branch of each selected repository whose default is known. */
+  readonly defaultBranches?: Readonly<Record<string, string>>;
   readonly selectedIds: readonly string[];
   readonly source: string;
   /** Marks a saved-workspace activation that replaces, rather than amends, the running analysis. */
   readonly supersede?: boolean;
 }
 
-interface RepositorySourceState {
+export interface RepositorySourceState {
   readonly activeWorkspaceId?: string;
   readonly branchSelections: Readonly<Record<string, string>>;
   readonly repositories: readonly WorkspaceRepositoryOption[];

@@ -24,11 +24,7 @@ export async function executeRepositorySourceCapabilityAsync(
     );
   if (args.capability === 'repository.ownerInput') return preserveRepositoryOwnerInput(args.input);
   if (args.capability === 'repository.branches')
-    return discoverRepositoryBranchesAsync(
-      readStringInput(args.input, 'url'),
-      stateAdapter,
-      args.signal
-    );
+    return discoverRepositoryBranchesAsync(readStringInput(args.input, 'url'), stateAdapter);
   return missingRepositoryCapability(args.capability);
 }
 
@@ -74,11 +70,10 @@ async function discoverRepositoriesAsync(
   };
 }
 
-/*** Resolve a Runtime repository identity before calling the authorized branch route. */
+/*** Resolve a Runtime repository identity and share one authorized branch request per repository. */
 async function discoverRepositoryBranchesAsync(
   url: string | undefined,
-  stateAdapter: StateAdapter,
-  signal: AbortSignal | undefined
+  stateAdapter: StateAdapter
 ): Promise<RuntimeCapabilityExecutionResult> {
   if (url === undefined) return invalidRepositoryInput('repository.branches');
   const source = stateAdapter.get('repositorySource.owner');
@@ -87,8 +82,31 @@ async function discoverRepositoryBranchesAsync(
   const repository = readRepositoryWithUrl(repositories, url);
   if (sourceValue === undefined || repository === undefined)
     return invalidRepositoryInput('repository.branches');
-  const query = new URLSearchParams({ repositoryId: repository.id, source: sourceValue });
-  const response = await fetch(`/api/workspace/branches?${query}`, { signal });
+  const requests = readBranchRequests(stateAdapter);
+  const key = `${sourceValue}\n${repository.id}`;
+  const shared = requests.get(key);
+  if (shared !== undefined) return shared;
+  const request = requestRepositoryBranchesAsync(
+    new URLSearchParams({ repositoryId: repository.id, source: sourceValue })
+  ).then(
+    result => {
+      if (!result.ok) requests.delete(key);
+      return result;
+    },
+    (error: unknown) => {
+      requests.delete(key);
+      throw error;
+    }
+  );
+  requests.set(key, request);
+  return request;
+}
+
+/*** Fetch the authorized branch inventory; the request is shared, so no caller's signal may cancel it. */
+async function requestRepositoryBranchesAsync(
+  query: URLSearchParams
+): Promise<RuntimeCapabilityExecutionResult> {
+  const response = await fetch(`/api/workspace/branches?${query}`);
   if (!response.ok) return unavailableRepositoryTransport('repository.branches');
   const value: unknown = await response.json();
   if (!isBranchInventory(value)) return invalidRepositoryResponse('repository.branches');
@@ -101,6 +119,22 @@ async function discoverRepositoryBranchesAsync(
     ok: true,
   };
 }
+
+/*** Keep branch discovery shared per Runtime state so repeated selection never repeats a completed or running request. */
+function readBranchRequests(
+  stateAdapter: StateAdapter
+): Map<string, Promise<RuntimeCapabilityExecutionResult>> {
+  const existing = branchRequests.get(stateAdapter);
+  if (existing !== undefined) return existing;
+  const created = new Map<string, Promise<RuntimeCapabilityExecutionResult>>();
+  branchRequests.set(stateAdapter, created);
+  return created;
+}
+
+const branchRequests = new WeakMap<
+  StateAdapter,
+  Map<string, Promise<RuntimeCapabilityExecutionResult>>
+>();
 
 /*** Read one string capability input without widening the trusted server boundary. */
 function readStringInput(

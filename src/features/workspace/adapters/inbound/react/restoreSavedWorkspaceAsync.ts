@@ -2,7 +2,6 @@ import type { createRepositorySourceRuntime } from '@/features/workspace/adapter
 import { executeRepositorySourceCapabilityAsync } from '@/features/workspace/adapters/inbound/react/executeRepositorySourceCapabilityAsync';
 import type { WorkspaceOpenDetail } from '@/features/workspace/adapters/inbound/react/workspaceControlTypes';
 import { isWorkspaceSelectionSource } from '@/features/workspace/application/use-cases/isWorkspaceSelectionSource';
-import type { WorkspaceRepositoryOption } from '@/features/workspace/composition/loadWorkspaceProjectSourceAsync';
 
 /*** Restores a saved single-owner workspace into the shared Runtime picker state from the authorized inventory; returns whether it was restored. */
 export async function restoreSavedWorkspaceAsync(
@@ -24,37 +23,7 @@ export async function restoreSavedWorkspaceAsync(
   });
   if (repositories === undefined) return false;
   onRestored();
-  await restoreBranchOptionsAsync(input, repositories);
   return true;
-}
-
-/*** Reload the branch choices only for repositories whose saved branch the restored picker must display. */
-async function restoreBranchOptionsAsync(
-  { detail, runtime, signal }: RestoreSavedWorkspaceInput,
-  repositories: readonly WorkspaceRepositoryOption[]
-): Promise<void> {
-  const excluded = new Set(detail.excludedRepositoryIds);
-  const saved = repositories.filter(
-    repository =>
-      Object.hasOwn(detail.branchSelections, repository.id) && !excluded.has(repository.id)
-  );
-  await Promise.all(
-    saved.map(async repository => {
-      const result = await executeRepositorySourceCapabilityAsync(
-        { capability: 'repository.branches', input: { url: repository.url }, signal },
-        runtime.stateAdapter
-      );
-      if (signal.aborted || !result.ok || !isRecord(result.data)) return;
-      const { branches } = result.data;
-      if (!Array.isArray(branches)) return;
-      void runtime.stateAdapter.set(
-        ['repositorySource', 'branches', repository.id, 'options'],
-        branches
-          .filter((branch): branch is string => typeof branch === 'string')
-          .map(branch => ({ label: branch, value: branch }))
-      );
-    })
-  );
 }
 
 /*** Read the inventory rows from the Runtime discovery result without trusting its shape. */
@@ -69,7 +38,7 @@ function isRecord(value: unknown): value is Readonly<Record<string, unknown>> {
 
 interface RestoreSavedWorkspaceInput {
   readonly detail: WorkspaceOpenDetail;
-  /** Runs once the picker state is replaced, before any optional branch choices are loaded. */
+  /** Runs once the picker state is replaced; default branches are then initialized by Runtime state. */
   readonly onRestored: () => void;
   readonly runtime: Pick<
     ReturnType<typeof createRepositorySourceRuntime>,
