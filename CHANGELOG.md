@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.24.7
+
+### Patch Changes
+
+- 30421fe: Update dependencies: `@types/node`, `@types/react`, `cytoscape`, `playwright-core`, `react-dom`, `react`.
+
 ## 0.24.6
 
 ### Patch Changes
