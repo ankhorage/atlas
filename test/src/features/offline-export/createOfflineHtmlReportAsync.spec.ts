@@ -22,6 +22,9 @@ describe('[createOfflineHtmlReportAsync]', () => {
     expect(html.includes('globalThis.compromised=true</script>')).toBe(false);
     expect(html.includes('\\u003c/script\\u003e')).toBe(true);
     expect(html.includes("connect-src 'none'")).toBe(true);
+    expect(html.includes('font-src data:')).toBe(true);
+    expect(html.includes('data:font/ttf;base64,')).toBe(true);
+    expect(/Ionicons-[a-z0-9]+\.ttf/u.test(html)).toBe(false);
     expect(deserializeWorkspaceSnapshot(readSnapshot(html)).audit.meta.projectName).toBe(
       '</script><script>globalThis.compromised=true</script>'
     );

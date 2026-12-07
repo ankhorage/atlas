@@ -7,7 +7,6 @@ const aliases = {
   '@': resolve(root, 'src'),
   'react-native$': 'react-native-web',
 };
-
 const nextConfig: NextConfig = {
   agentRules: false,
   distDir: process.env.ATLAS_FIXTURE_DIST_DIR ?? 'build',

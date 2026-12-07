@@ -1,6 +1,6 @@
 'use client';
-import { Popover } from '@ankhorage/surface/browser';
 import { Button } from '@ankhorage/zora/web/button';
+import { Popover } from '@ankhorage/zora/web/popover';
 import { Surface } from '@ankhorage/zora/web/surface';
 import { View } from '@ankhorage/zora/web/view';
 import { useEffect, useRef, useState } from 'react';

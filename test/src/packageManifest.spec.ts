@@ -29,6 +29,8 @@ describe('[package manifest]', () => {
     ]);
     assert.equal(manifest.files.includes('.next'), false);
     assert.equal(manifest.name, '@ankhorage/atlas');
+    assert.equal('@ankhorage/templates' in manifest.dependencies, false);
+    assert.equal(manifest.dependencies['@ankhorage/color-theory'], '^0.4.0');
     assert.equal(manifest.bin.atlas, 'dist/bin/atlas.js');
     assert.equal(manifest.ankh.provider, './dist/cli/index.js');
     assert.equal(manifest.scripts['build:package'] !== undefined, true);
@@ -78,7 +80,9 @@ describe('[package manifest]', () => {
       },
     ]);
     assert.equal(manifest.themes[manifest.activeThemeId]?.id, manifest.metadata.themeId);
-    assert.equal(manifest.infra.environments.local.deployment.compute.provider, 'local');
+    const compute = manifest.infra.environments.local.deployment.compute;
+    if (compute === undefined) throw new Error('Atlas local deployment must declare its compute.');
+    assert.equal(compute.provider, 'local');
     assert.equal(manifest.infra.environments.local.deployment.runtime.provider, 'minikube');
     assert.deepEqual(manifest.infra.environments.local.workloads?.['atlas-web'], {
       id: 'atlas-web',
@@ -99,9 +103,165 @@ describe('[package manifest]', () => {
       replicas: 1,
     });
   });
+  it('declares the repository-source control slice with canonical event bindings', async () => {
+    const manifest: unknown = JSON.parse(await readFile('ankh.config.json', 'utf8'));
+
+    assert.equal(isAppManifest(manifest), true);
+    if (!isAppManifest(manifest)) return;
+    assert.equal(manifest.state?.provider, 'legend');
+    const source = manifest.screens['repository-source'];
+    assert.deepEqual(
+      source?.root.children?.map(node => [node.id, node.type]),
+      [
+        ['repository-source-owner', 'TextInput'],
+        ['repository-source-discovery-status', 'Text'],
+        ['repository-source-select-all', 'Button'],
+        ['repository-source-deselect-all', 'Button'],
+        ['repository-source-picker', 'Popover'],
+      ]
+    );
+    const ownerBindings = manifest.dataBindings?.['repository-source-owner']?.events?.changeText;
+    assert.equal(
+      ownerBindings?.some(binding => binding.target.capability === 'repository.discover'),
+      true
+    );
+    assert.deepEqual(
+      ownerBindings?.find(binding => binding.target.capability === 'repository.discover')?.target
+        .schedule,
+      { delayMs: 400, kind: 'debounce' }
+    );
+    assert.equal(
+      ownerBindings?.find(binding => binding.target.capability === 'repository.discover')?.when,
+      undefined
+    );
+    assert.deepEqual(ownerBindings?.[1]?.target.input, {
+      path: { kind: 'literal', value: 'repositorySource.owner' },
+      value: {
+        capability: 'repository.ownerInput',
+        result: 'repository-source-owner-change',
+        path: 'owner',
+      },
+    });
+    const discoveryResultGuard = {
+      capability: 'repository.discover',
+      result: 'repository-source-discovery',
+      path: 'source',
+    };
+    const discoveryResultStateBindings = ownerBindings?.filter(
+      binding =>
+        binding.target.capability === 'state.set' &&
+        JSON.stringify(binding.when?.source) === JSON.stringify(discoveryResultGuard)
+    );
+    assert.equal(discoveryResultStateBindings?.length, 2);
+    for (const binding of discoveryResultStateBindings ?? []) {
+      assert.deepEqual(binding.when, {
+        source: discoveryResultGuard,
+        operator: 'eq',
+        value: { capability: 'state.repositorySource.owner' },
+      });
+    }
+    const picker = source?.root.children?.find(node => node.id === 'repository-source-picker');
+    assert.equal(picker?.type, 'Popover');
+    assert.deepEqual(
+      manifest.dataBindings?.['repository-source-picker']?.props?.triggerLabel?.value,
+      { capability: 'context.triggerLabel' }
+    );
+    const pickerContent = picker?.children?.find(
+      node => node.id === 'repository-source-picker-content'
+    );
+    assert.equal(pickerContent?.type, 'Card');
+    assert.deepEqual(pickerContent?.props, { compact: true, padding: 's', tone: 'default' });
+    assert.equal(picker?.props?.placement, 'bottom-start');
+    assert.equal(picker?.props?.offset, 8);
+    const pickerLayout = pickerContent?.children?.find(
+      node => node.id === 'repository-source-picker-layout'
+    );
+    const repositoryScroll = pickerLayout?.children?.find(
+      node => node.id === 'repository-source-repositories-scroll'
+    );
+    assert.equal(repositoryScroll?.type, 'ScrollView');
+    assert.equal(repositoryScroll?.props?.maxHeight, 360);
+    const repositoryRows = repositoryScroll?.children?.find(
+      node => node.id === 'repository-source-repositories'
+    );
+    assert.equal(repositoryRows?.repeat?.itemAlias, 'repository');
+    assert.equal(repositoryRows?.repeat?.keyPath, 'id');
+    assert.deepEqual(repositoryRows?.repeat?.source, { capability: 'context.visibleRepositories' });
+    assert.equal(
+      repositoryRows?.repeat?.empty?.[0]?.props?.children,
+      'No repositories match this search.'
+    );
+    const repositoryRow = repositoryRows?.children?.find(
+      node => node.id === 'repository-source-repository-row'
+    );
+    assert.deepEqual(repositoryRow?.props, { align: 'center', direction: 'row', gap: 's' });
+    assert.deepEqual(
+      repositoryRow?.children?.map(node => [node.id, node.type]),
+      [
+        ['repository-source-repository-selection', 'Checkbox'],
+        ['repository-source-repository-color', 'RepositorySourceColorPicker'],
+        ['repository-source-repository-branch-container', 'View'],
+      ]
+    );
+    assert.deepEqual(
+      manifest.dataBindings?.['repository-source-repository-color']?.props?.repositoryId?.value,
+      { capability: 'context.repository', path: 'id' }
+    );
+    assert.deepEqual(
+      manifest.dataBindings?.['repository-source-repository-color']?.props?.repositoryLabel?.value,
+      { capability: 'context.repository', path: 'label' }
+    );
+    assert.equal(
+      manifest.dataBindings?.['repository-source-search']?.events?.changeText?.[0]?.target
+        .capability,
+      'state.set'
+    );
+    const selectionBindings =
+      manifest.dataBindings?.['repository-source-repository-selection']?.events?.checkedChange;
+    assert.deepEqual(
+      manifest.dataBindings?.['repository-source-repository-selection']?.props?.children?.value,
+      { capability: 'context.repository', path: 'label' }
+    );
+    assert.equal(
+      manifest.dataBindings?.['repository-source-repository-selection']?.props?.label,
+      undefined
+    );
+    assert.equal(
+      selectionBindings?.some(binding => binding.target.capability === 'repository.branches'),
+      true
+    );
+    assert.equal(
+      selectionBindings?.some(binding => binding.target.capability === 'state.delete'),
+      true
+    );
+    assert.equal(
+      manifest.dataBindings?.['repository-source-repository-branch']?.events?.valueChange?.[0]
+        ?.target.capability,
+      'state.set'
+    );
+    const repeatedBranchValue =
+      manifest.dataBindings?.['repository-source-repository-branch']?.props?.value?.value;
+    assert.deepEqual(repeatedBranchValue, {
+      kind: 'fallback',
+      value: {
+        kind: 'state',
+        path: {
+          kind: 'array',
+          items: [
+            { kind: 'literal', value: 'repositorySource' },
+            { kind: 'literal', value: 'branches' },
+            { capability: 'context.repository', path: 'id' },
+            { kind: 'literal', value: 'branch' },
+          ],
+        },
+      },
+      fallback: { kind: 'literal', value: '' },
+    });
+  });
 });
 
 interface PackageManifest {
+  readonly dependencies: Readonly<Record<string, string>>;
   readonly ankh: {
     readonly capabilities: readonly Capability[];
     readonly provider: string;
