@@ -1043,9 +1043,9 @@
             },
             "when": {
               "source": {
-                "capability": "repository.ownerInput",
-                "result": "repository-source-owner-change",
-                "path": "owner"
+                "capability": "repository.discover",
+                "result": "repository-source-discovery",
+                "path": "source"
               },
               "operator": "eq",
               "value": {
@@ -1077,9 +1077,9 @@
             },
             "when": {
               "source": {
-                "capability": "repository.ownerInput",
-                "result": "repository-source-owner-change",
-                "path": "owner"
+                "capability": "repository.discover",
+                "result": "repository-source-discovery",
+                "path": "source"
               },
               "operator": "eq",
               "value": {

@@ -75,6 +75,7 @@ async function discoverRepositoriesAsync(
         label: `${repository.owner}/${repository.name}`,
         value: repository.url,
       })),
+      source,
     },
     ok: true,
   };

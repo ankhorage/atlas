@@ -131,9 +131,9 @@ describe('[package manifest]', () => {
       { delayMs: 400, kind: 'debounce' }
     );
     const discoveryResultGuard = {
-      capability: 'repository.ownerInput',
-      result: 'repository-source-owner-change',
-      path: 'owner',
+      capability: 'repository.discover',
+      result: 'repository-source-discovery',
+      path: 'source',
     };
     const discoveryResultStateBindings = ownerBindings?.filter(
       binding =>
