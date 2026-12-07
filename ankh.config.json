@@ -888,15 +888,6 @@
                   "value": ""
                 }
               }
-            },
-            "when": {
-              "source": {
-                "capability": "repository.ownerInput",
-                "result": "repository-source-owner-change",
-                "path": "accepted"
-              },
-              "operator": "eq",
-              "value": { "kind": "literal", "value": true }
             }
           },
           {
@@ -912,15 +903,6 @@
                   "value": ""
                 }
               }
-            },
-            "when": {
-              "source": {
-                "capability": "repository.ownerInput",
-                "result": "repository-source-owner-change",
-                "path": "accepted"
-              },
-              "operator": "eq",
-              "value": { "kind": "literal", "value": true }
             }
           },
           {
@@ -936,15 +918,6 @@
                   "value": []
                 }
               }
-            },
-            "when": {
-              "source": {
-                "capability": "repository.ownerInput",
-                "result": "repository-source-owner-change",
-                "path": "accepted"
-              },
-              "operator": "eq",
-              "value": { "kind": "literal", "value": true }
             }
           },
           {
@@ -960,15 +933,6 @@
                   "value": []
                 }
               }
-            },
-            "when": {
-              "source": {
-                "capability": "repository.ownerInput",
-                "result": "repository-source-owner-change",
-                "path": "accepted"
-              },
-              "operator": "eq",
-              "value": { "kind": "literal", "value": true }
             }
           },
           {
@@ -984,15 +948,6 @@
                   "value": false
                 }
               }
-            },
-            "when": {
-              "source": {
-                "capability": "repository.ownerInput",
-                "result": "repository-source-owner-change",
-                "path": "accepted"
-              },
-              "operator": "eq",
-              "value": { "kind": "literal", "value": true }
             }
           },
           {
@@ -1008,15 +963,6 @@
                   "value": {}
                 }
               }
-            },
-            "when": {
-              "source": {
-                "capability": "repository.ownerInput",
-                "result": "repository-source-owner-change",
-                "path": "accepted"
-              },
-              "operator": "eq",
-              "value": { "kind": "literal", "value": true }
             }
           },
           {
@@ -1032,15 +978,6 @@
                   "value": {}
                 }
               }
-            },
-            "when": {
-              "source": {
-                "capability": "repository.ownerInput",
-                "result": "repository-source-owner-change",
-                "path": "accepted"
-              },
-              "operator": "eq",
-              "value": { "kind": "literal", "value": true }
             }
           },
           {
@@ -1058,18 +995,6 @@
                 }
               },
               "result": "repository-source-discovery"
-            },
-            "when": {
-              "source": {
-                "capability": "repository.ownerInput",
-                "result": "repository-source-owner-change",
-                "path": "accepted"
-              },
-              "operator": "eq",
-              "value": {
-                "kind": "literal",
-                "value": true
-              }
             }
           },
           {

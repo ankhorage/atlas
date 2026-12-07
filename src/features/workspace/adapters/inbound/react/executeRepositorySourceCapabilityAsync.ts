@@ -22,8 +22,7 @@ export async function executeRepositorySourceCapabilityAsync(
       stateAdapter,
       args.signal
     );
-  if (args.capability === 'repository.ownerInput')
-    return normalizeRepositoryOwnerInput(args.input, stateAdapter);
+  if (args.capability === 'repository.ownerInput') return preserveRepositoryOwnerInput(args.input);
   if (args.capability === 'repository.branches')
     return discoverRepositoryBranchesAsync(
       readStringInput(args.input, 'url'),
@@ -33,17 +32,11 @@ export async function executeRepositorySourceCapabilityAsync(
   return missingRepositoryCapability(args.capability);
 }
 
-/*** Retain the last valid owner while allowing the @me shorthand to be entered incrementally. */
-function normalizeRepositoryOwnerInput(
-  input: BindingValue | undefined,
-  stateAdapter: StateAdapter
+/*** Preserve the exact owner text while discovery owns owner validation. */
+function preserveRepositoryOwnerInput(
+  input: BindingValue | undefined
 ): RuntimeCapabilityExecutionResult {
-  const next = readStringInput(input, 'source');
-  const current = stateAdapter.get('repositorySource.owner');
-  const previous = current.ok && typeof current.data === 'string' ? current.data : '';
-  const accepted = next === '@' || (next !== undefined && isWorkspaceSelectionSource(next));
-  const owner = accepted ? next : previous;
-  return { data: { accepted, owner }, ok: true };
+  return { data: { owner: readStringInput(input, 'source') ?? '' }, ok: true };
 }
 
 /*** Use the existing credential-free inventory response as the public Repository discovery result. */

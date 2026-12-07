@@ -130,6 +130,18 @@ describe('[package manifest]', () => {
         .schedule,
       { delayMs: 400, kind: 'debounce' }
     );
+    assert.equal(
+      ownerBindings?.find(binding => binding.target.capability === 'repository.discover')?.when,
+      undefined
+    );
+    assert.deepEqual(ownerBindings?.[1]?.target.input, {
+      path: { kind: 'literal', value: 'repositorySource.owner' },
+      value: {
+        capability: 'repository.ownerInput',
+        result: 'repository-source-owner-change',
+        path: 'owner',
+      },
+    });
     const discoveryResultGuard = {
       capability: 'repository.discover',
       result: 'repository-source-discovery',

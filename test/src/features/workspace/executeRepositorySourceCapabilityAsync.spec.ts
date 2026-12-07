@@ -4,6 +4,41 @@ import { assert, describe, it } from '@artiphishle/testosterone';
 import { executeRepositorySourceCapabilityAsync } from '@/features/workspace/adapters/inbound/react/executeRepositorySourceCapabilityAsync';
 
 describe('[repository source capability]', () => {
+  it('preserves arbitrary owner text without validating it', async () => {
+    const stateAdapter = createRuntimeMemoryStateAdapter({
+      initialState: { repositorySource: { owner: 'owner-a' } },
+    });
+
+    for (const source of ['', '@', '@m', '@me']) {
+      const result = await executeRepositorySourceCapabilityAsync(
+        { capability: 'repository.ownerInput', input: { source } },
+        stateAdapter
+      );
+
+      assert.deepEqual(result, { data: { owner: source }, ok: true });
+    }
+  });
+
+  it('does not request discovery for invalid owner text', async () => {
+    const originalFetch = globalThis.fetch;
+    let requested = false;
+    globalThis.fetch = Object.assign(async () => {
+      requested = true;
+      return Response.error();
+    }, originalFetch);
+    try {
+      const result = await executeRepositorySourceCapabilityAsync(
+        { capability: 'repository.discover', input: { source: '@m' } },
+        createRuntimeMemoryStateAdapter({ initialState: { repositorySource: {} } })
+      );
+
+      assert.equal(result.ok, false);
+      assert.equal(requested, false);
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+  });
+
   it('retains the requested source alongside a successful discovery result', async () => {
     const originalFetch = globalThis.fetch;
     globalThis.fetch = Object.assign(
