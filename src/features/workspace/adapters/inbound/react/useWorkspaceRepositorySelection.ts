@@ -419,7 +419,7 @@ export interface LiveWorkspace {
   readonly workspace: WorkspaceLoadResult;
 }
 
-export interface LiveSelection {
+interface LiveSelection {
   readonly repositoryIds: readonly string[];
   readonly source: string;
 }
