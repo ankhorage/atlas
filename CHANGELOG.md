@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.24.5
+
+### Patch Changes
+
+- 844a970: Preserve intermediate repository owner input while preventing invalid values from reaching discovery transport.
+- 0a42fc2: Activate saved workspaces reactively by restoring their source, repository selection, branches, and presentation into the shared Runtime state and analysis without a page reload.
+- 65dfe60: Initialize each selected repository's actual default branch automatically for individual selection, Select all, and saved workspace activation, sharing one branch discovery per repository and avoiding duplicate analysis.
+- 23d23a6: Fix workspace branch selection, restore repeated repository-picker control labels and empty-state feedback, preserve GitHub rate-limit responses, and consume the released Runtime scheduling and Repository organization-pagination support.
+- 1822167: Fix the repository color picker, restore the owner and exclusions after a GitHub sign-in or sign-out redirect, and render a single responsive source control layout.
+
 ## 0.24.4
 
 ### Patch Changes
