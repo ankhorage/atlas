@@ -19,7 +19,10 @@ export function createRepositorySourceRuntime(input: RepositorySourceRuntimeInpu
         ),
         colorTones: input.repositoryColorTones.map(toRuntimeColorTone),
         pickerOpen: false,
-        repositories: input.repositories.map(toRuntimeRepository),
+        repositories: input.repositories.map(repository => ({
+          ...toRuntimeRepository(repository),
+          selected: repository.selected,
+        })),
         search: '',
         selectionDefault: false,
         selectionOverrides: Object.fromEntries(

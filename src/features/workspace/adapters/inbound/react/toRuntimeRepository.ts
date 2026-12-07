@@ -1,12 +1,12 @@
-import type { WorkspaceRepositoryOption } from '@/features/workspace/composition/loadWorkspaceProjectSourceAsync';
+import type { WorkspaceRepositoryInventoryOption } from '@/types/workspace';
 
 /*** Copy domain inventory fields into Runtime's explicitly serializable state boundary. */
-export function toRuntimeRepository(repository: WorkspaceRepositoryOption) {
+export function toRuntimeRepository(repository: WorkspaceRepositoryInventoryOption) {
   return {
     id: repository.id,
     name: repository.name,
     owner: repository.owner,
-    selected: repository.selected,
+    selected: false,
     url: repository.url,
     visibility: repository.visibility,
   };
