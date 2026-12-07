@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.24.6
+
+### Patch Changes
+
+- d0aa267: Update dependencies: `@ankhorage/infra-local`.
+
 ## 0.24.5
 
 ### Patch Changes
