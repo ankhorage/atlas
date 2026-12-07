@@ -7,22 +7,29 @@ import { Dialog } from '@ankhorage/zora/web/dialog';
 import { Popover } from '@ankhorage/zora/web/popover';
 import { useSyncExternalStore } from 'react';
 
-import type { WorkspaceRepositoryOption } from '@/features/workspace/composition/loadWorkspaceProjectSourceAsync';
-
-/*** Render each preserved wheel-only ZORA picker from the Runtime state snapshot. */
-export function RepositorySourceColorPickers({
+/*** Render one Runtime-backed color trigger inside its manifest-owned repository row. */
+export function RepositorySourceColorPicker({
+  repositoryId,
+  repositoryLabel,
   stateAdapter,
 }: {
+  readonly repositoryId: string;
+  readonly repositoryLabel: string;
   readonly stateAdapter: StateAdapter;
 }) {
-  const state = useRuntimeRepositorySourceState(stateAdapter);
-  return readRuntimeRepositories(state).map(repository => (
-    <RepositorySourceColorPicker
-      key={repository.id}
-      repository={repository}
+  useRuntimeRepositorySourceState(stateAdapter);
+  const color = readRepositoryColorState(stateAdapter, repositoryId);
+  const tones = readRuntimeColorTones(stateAdapter);
+  if (color === undefined) return null;
+  return (
+    <RepositoryColorPickerHosts
+      color={color}
+      repositoryId={repositoryId}
+      repositoryLabel={repositoryLabel}
       stateAdapter={stateAdapter}
+      tones={tones}
     />
-  ));
+  );
 }
 
 /*** Subscribe rendering to Runtime without creating another business-state owner. */
@@ -45,44 +52,16 @@ function readRuntimeRepositorySourceState(stateAdapter: StateAdapter) {
   return result.ok ? result.data : undefined;
 }
 
-/*** Read only valid Runtime repository rows for the current owner inventory. */
-function readRuntimeRepositories(value: unknown): readonly WorkspaceRepositoryOption[] {
-  if (!isRecord(value) || !Array.isArray(value.repositories)) return [];
-  return value.repositories.flatMap(repository =>
-    isWorkspaceRepositoryOption(repository) ? [repository] : []
-  );
-}
-
-/*** Preserve the picker hosts while Runtime owns all picker and presentation state. */
-function RepositorySourceColorPicker({
-  repository,
-  stateAdapter,
-}: {
-  readonly repository: WorkspaceRepositoryOption;
-  readonly stateAdapter: StateAdapter;
-}) {
-  const color = readRepositoryColorState(stateAdapter, repository.id);
-  const tones = readRuntimeColorTones(stateAdapter);
-  if (color === undefined) return null;
-  return (
-    <RepositoryColorPickerHosts
-      color={color}
-      repository={repository}
-      stateAdapter={stateAdapter}
-      tones={tones}
-    />
-  );
-}
-
 /*** Render the existing popover and dialog presentations from Runtime flags. */
 function RepositoryColorPickerHosts(props: {
   readonly color: RepositoryColorPickerState;
-  readonly repository: WorkspaceRepositoryOption;
+  readonly repositoryId: string;
+  readonly repositoryLabel: string;
   readonly stateAdapter: StateAdapter;
   readonly tones: readonly ColorToneDefinition[];
 }) {
   const setPresentation = (key: 'dialogOpen' | 'popoverOpen', value: boolean) =>
-    props.stateAdapter.set(['repositorySource', 'colors', props.repository.id, key], value);
+    props.stateAdapter.set(['repositorySource', 'colors', props.repositoryId, key], value);
   const pickerProps = { ...props, setPresentation };
   return (
     <>
@@ -100,7 +79,7 @@ function RepositoryColorPopover(props: RepositoryColorPickerHostProps) {
       open={props.color.popoverOpen}
       anchor={({ toggle }) => (
         <button
-          aria-label={`Change color for ${props.repository.owner}/${props.repository.name}`}
+          aria-label={`Change color for ${props.repositoryLabel}`}
           style={{ backgroundColor: props.color.primaryColor, height: 20, width: 20 }}
           type="button"
           onClick={toggle}
@@ -132,7 +111,7 @@ function RepositoryColorPickerContent(props: RepositoryColorPickerHostProps) {
   return (
     <>
       <RepositoryColorPicker {...props} />
-      <RepositoryColorReset repositoryId={props.repository.id} stateAdapter={props.stateAdapter} />
+      <RepositoryColorReset repositoryId={props.repositoryId} stateAdapter={props.stateAdapter} />
     </>
   );
 }
@@ -145,7 +124,7 @@ function RepositoryColorPicker(props: RepositoryColorPickerHostProps) {
       height={620}
       primaryColor={props.color.primaryColor}
       tabs={['wheel']}
-      testID={`repository-color-picker-${props.repository.id}`}
+      testID={`repository-color-picker-${props.repositoryId}`}
       tone={props.color.tone}
       tones={props.tones}
       width={560}
@@ -153,7 +132,7 @@ function RepositoryColorPicker(props: RepositoryColorPickerHostProps) {
         if (insufficient) props.setPresentation('popoverOpen', false);
         props.setPresentation('dialogOpen', insufficient);
       }}
-      onValueChange={value => setPickerValue(props.stateAdapter, props.repository.id, value)}
+      onValueChange={value => setPickerValue(props.stateAdapter, props.repositoryId, value)}
     />
   );
 }
@@ -281,19 +260,6 @@ function isRecord(value: unknown): value is Readonly<Record<string, unknown>> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
-/*** Validate a Runtime repository row before it reaches interactive ZORA controls. */
-function isWorkspaceRepositoryOption(value: unknown): value is WorkspaceRepositoryOption {
-  return (
-    isRecord(value) &&
-    typeof value.id === 'string' &&
-    typeof value.name === 'string' &&
-    typeof value.owner === 'string' &&
-    typeof value.url === 'string' &&
-    typeof value.visibility === 'string' &&
-    typeof value.selected === 'boolean'
-  );
-}
-
 interface RepositoryColorPickerState {
   readonly defaultColor: NonNullable<ReturnType<typeof parseHexColor>>;
   readonly dialogOpen: boolean;
@@ -305,7 +271,8 @@ interface RepositoryColorPickerState {
 
 interface RepositoryColorPickerHostProps {
   readonly color: RepositoryColorPickerState;
-  readonly repository: WorkspaceRepositoryOption;
+  readonly repositoryId: string;
+  readonly repositoryLabel: string;
   readonly setPresentation: (key: 'dialogOpen' | 'popoverOpen', value: boolean) => unknown;
   readonly stateAdapter: StateAdapter;
   readonly tones: readonly ColorToneDefinition[];

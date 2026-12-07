@@ -154,15 +154,50 @@ describe('[package manifest]', () => {
       manifest.dataBindings?.['repository-source-picker']?.props?.triggerLabel?.value,
       { capability: 'context.triggerLabel' }
     );
-    const repositoryRows = picker?.children
-      ?.find(node => node.id === 'repository-source-picker-content')
-      ?.children?.find(node => node.id === 'repository-source-repositories');
+    const pickerContent = picker?.children?.find(
+      node => node.id === 'repository-source-picker-content'
+    );
+    assert.equal(pickerContent?.type, 'Card');
+    assert.deepEqual(pickerContent?.props, { compact: true, padding: 's', tone: 'default' });
+    assert.equal(picker?.props?.placement, 'bottom-start');
+    assert.equal(picker?.props?.offset, 8);
+    const pickerLayout = pickerContent?.children?.find(
+      node => node.id === 'repository-source-picker-layout'
+    );
+    const repositoryScroll = pickerLayout?.children?.find(
+      node => node.id === 'repository-source-repositories-scroll'
+    );
+    assert.equal(repositoryScroll?.type, 'ScrollView');
+    assert.equal(repositoryScroll?.props?.maxHeight, 360);
+    const repositoryRows = repositoryScroll?.children?.find(
+      node => node.id === 'repository-source-repositories'
+    );
     assert.equal(repositoryRows?.repeat?.itemAlias, 'repository');
     assert.equal(repositoryRows?.repeat?.keyPath, 'id');
     assert.deepEqual(repositoryRows?.repeat?.source, { capability: 'context.visibleRepositories' });
     assert.equal(
       repositoryRows?.repeat?.empty?.[0]?.props?.children,
       'No repositories match this search.'
+    );
+    const repositoryRow = repositoryRows?.children?.find(
+      node => node.id === 'repository-source-repository-row'
+    );
+    assert.deepEqual(repositoryRow?.props, { align: 'center', direction: 'row', gap: 's' });
+    assert.deepEqual(
+      repositoryRow?.children?.map(node => [node.id, node.type]),
+      [
+        ['repository-source-repository-selection', 'Checkbox'],
+        ['repository-source-repository-color', 'RepositorySourceColorPicker'],
+        ['repository-source-repository-branch-container', 'View'],
+      ]
+    );
+    assert.deepEqual(
+      manifest.dataBindings?.['repository-source-repository-color']?.props?.repositoryId?.value,
+      { capability: 'context.repository', path: 'id' }
+    );
+    assert.deepEqual(
+      manifest.dataBindings?.['repository-source-repository-color']?.props?.repositoryLabel?.value,
+      { capability: 'context.repository', path: 'label' }
     );
     assert.equal(
       manifest.dataBindings?.['repository-source-search']?.events?.changeText?.[0]?.target

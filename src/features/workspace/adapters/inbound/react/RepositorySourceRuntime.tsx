@@ -11,9 +11,11 @@ import {
 } from '@ankhorage/runtime';
 import { CAPABILITIES } from '@ankhorage/zora/capabilities';
 import { Button } from '@ankhorage/zora/web/button';
+import { Card } from '@ankhorage/zora/web/card';
 import { Checkbox } from '@ankhorage/zora/web/checkbox';
 import { ColorPicker } from '@ankhorage/zora/web/color-picker';
 import { Popover } from '@ankhorage/zora/web/popover';
+import { ScrollView } from '@ankhorage/zora/web/scroll-view';
 import { Select } from '@ankhorage/zora/web/select';
 import { Text } from '@ankhorage/zora/web/text';
 import { TextInput } from '@ankhorage/zora/web/text-input';
@@ -22,7 +24,7 @@ import { useCallback, useState, useSyncExternalStore } from 'react';
 
 import { createRepositorySourceBindingContext } from '@/features/workspace/adapters/inbound/react/createRepositorySourceRuntime';
 import { executeRepositorySourceCapabilityAsync } from '@/features/workspace/adapters/inbound/react/executeRepositorySourceCapabilityAsync';
-import { RepositorySourceColorPickers } from '@/features/workspace/adapters/inbound/react/RepositorySourceColorPickers';
+import { RepositorySourceColorPicker } from '@/features/workspace/adapters/inbound/react/RepositorySourceColorPickers';
 
 import appManifest from '../../../../../../ankh.config.json';
 
@@ -30,9 +32,11 @@ const manifest = readManifest();
 const screen = manifest.screens['repository-source'];
 const registry = createComponentRegistry({
   Button,
+  Card,
   Checkbox,
   ColorPicker,
   Popover,
+  ScrollView,
   Select,
   Text,
   TextInput,
@@ -64,11 +68,22 @@ export function RepositorySourceRuntime(props: RepositorySourceRuntimeProps) {
     >
       <RuntimeScreen
         manifest={manifest}
-        registry={registry}
+        registry={createComponentRegistry(registry, {
+          RepositorySourceColorPicker: pickerProps => {
+            const repositoryId = readRepositoryId(pickerProps);
+            const repositoryLabel = readRepositoryLabel(pickerProps);
+            return (
+              <RepositorySourceColorPicker
+                repositoryId={repositoryId}
+                repositoryLabel={repositoryLabel}
+                stateAdapter={props.stateAdapter}
+              />
+            );
+          },
+        })}
         screen={screen}
         stateAdapter={props.stateAdapter}
       />
-      <RepositorySourceColorPickers stateAdapter={props.stateAdapter} />
     </RuntimeRendererConfigProvider>
   );
 }
@@ -114,6 +129,21 @@ function readManifest() {
   const parsed = parseAppManifest(appManifest);
   if (!parsed.ok) throw new Error(parsed.message);
   return parsed.manifest;
+}
+
+/*** Read the manifest-bound repository identity before it reaches the existing color trigger. */
+function readRepositoryId(value: unknown): string {
+  return isRecord(value) && typeof value.repositoryId === 'string' ? value.repositoryId : '';
+}
+
+/*** Read the manifest-bound repository label before it reaches the existing color trigger. */
+function readRepositoryLabel(value: unknown): string {
+  return isRecord(value) && typeof value.repositoryLabel === 'string' ? value.repositoryLabel : '';
+}
+
+/*** Narrow Runtime component props without accepting arrays as manifest records. */
+function isRecord(value: unknown): value is Readonly<Record<string, unknown>> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 interface RepositorySourceRuntimeProps {
   readonly stateAdapter: StateAdapter;
