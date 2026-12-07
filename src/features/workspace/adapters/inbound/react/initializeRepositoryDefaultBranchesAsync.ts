@@ -111,7 +111,7 @@ function readSource(stateAdapter: StateAdapter): RepositorySourceSnapshot | unde
 
 /*** Apply the picker's default-plus-exceptions selection rule to one repository. */
 function isSelected(root: RepositorySourceSnapshot, repositoryId: string): boolean {
-  const override = root.selectionOverrides[repositoryId];
+  const override = readEntry(root.selectionOverrides, repositoryId);
   return typeof override === 'boolean' ? override : root.selectionDefault;
 }
 
@@ -120,8 +120,13 @@ function readBranchEntry(
   root: RepositorySourceSnapshot,
   repositoryId: string
 ): Readonly<Record<string, unknown>> {
-  const entry = root.branches[repositoryId];
+  const entry = readEntry(root.branches, repositoryId);
   return isRecord(entry) ? entry : {};
+}
+
+/*** Look up one serialized record entry by its repository id. */
+function readEntry(record: Readonly<Record<string, unknown>>, key: string): unknown {
+  return Object.entries(record).find(([candidate]) => candidate === key)?.[1];
 }
 
 /*** Track repositories being discovered per Runtime state so every state change can be observed without repeating requests. */

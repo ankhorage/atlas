@@ -107,4 +107,3 @@ function createSelectionKey(detail: WorkspaceSelectionEventDetail): string {
     source: detail.source,
   });
 }
-
