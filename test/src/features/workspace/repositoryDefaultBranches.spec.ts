@@ -138,7 +138,10 @@ describe('[repository default branches]', () => {
         ),
       ]);
 
-      assert.equal(results.every(result => result.ok), true);
+      assert.equal(
+        results.every(result => result.ok),
+        true
+      );
       assert.equal(requested.length, 1);
     } finally {
       restoreFetch();
