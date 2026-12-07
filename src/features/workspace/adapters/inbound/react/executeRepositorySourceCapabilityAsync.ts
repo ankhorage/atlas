@@ -78,11 +78,10 @@ async function discoverRepositoryBranchesAsync(
   if (url === undefined) return invalidRepositoryInput('repository.branches');
   const source = stateAdapter.get('repositorySource.owner');
   const repositories = stateAdapter.get('repositorySource.repositories');
+  const sourceValue = source.ok && typeof source.data === 'string' ? source.data : undefined;
   const repository = readRepositoryWithUrl(repositories, url);
-  if (!source.ok || typeof source.data !== 'string' || repository === undefined)
+  if (sourceValue === undefined || repository === undefined)
     return invalidRepositoryInput('repository.branches');
-  // The branches route authorizes one owner scope, so a multi-owner selection asks through each repository's own owner.
-  const sourceValue = isWorkspaceSelectionSource(source.data) ? source.data : repository.owner;
   const requests = readBranchRequests(stateAdapter);
   const key = `${sourceValue}\n${repository.id}`;
   const shared = requests.get(key);

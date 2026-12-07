@@ -148,45 +148,6 @@ describe('[repository default branches]', () => {
     }
   });
 
-  it("requests branches through each repository's own owner under a multi-owner source", async () => {
-    const requested: string[] = [];
-    const restoreFetch = installFetch(requested);
-    try {
-      const runtime = createRepositorySourceRuntime({
-        repositories: [
-          {
-            id: 'R_a',
-            name: 'a',
-            owner: 'owner-a',
-            selected: true,
-            url: 'https://github.com/owner-a/a',
-            visibility: 'public',
-          },
-          {
-            id: 'R_b',
-            name: 'b',
-            owner: 'owner-b',
-            selected: true,
-            url: 'https://github.com/owner-b/b',
-            visibility: 'public',
-          },
-        ],
-        repositoryColorTones: [],
-        settings: SETTINGS,
-        source: 'owner-a,owner-b',
-      });
-
-      await initializeRepositoryDefaultBranchesAsync(runtime.stateAdapter);
-
-      assert.deepEqual(
-        requested.map(url => new URL(url, 'http://atlas.test').searchParams.get('source')).sort(),
-        ['owner-a', 'owner-b']
-      );
-    } finally {
-      restoreFetch();
-    }
-  });
-
   it('records a failed discovery once and lets the selection proceed on the repository default', async () => {
     const requested: string[] = [];
     const restoreFetch = installFetch(requested, 500);
