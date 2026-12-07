@@ -1,6 +1,6 @@
 import type { createRepositorySourceRuntime } from '@/features/workspace/adapters/inbound/react/createRepositorySourceRuntime';
 import { executeRepositorySourceCapabilityAsync } from '@/features/workspace/adapters/inbound/react/executeRepositorySourceCapabilityAsync';
-import type { WorkspaceOpenDetail } from '@/features/workspace/adapters/inbound/react/workspaceControlTypes';
+import type { WorkspaceRestoreDetail } from '@/features/workspace/adapters/inbound/react/workspaceControlTypes';
 import { isWorkspaceSelectionSource } from '@/features/workspace/application/use-cases/isWorkspaceSelectionSource';
 
 /*** Restores a saved single-owner workspace into the shared Runtime picker state from the authorized inventory; returns whether it was restored. */
@@ -37,7 +37,7 @@ function isRecord(value: unknown): value is Readonly<Record<string, unknown>> {
 }
 
 interface RestoreSavedWorkspaceInput {
-  readonly detail: WorkspaceOpenDetail;
+  readonly detail: WorkspaceRestoreDetail;
   /** Runs once the picker state is replaced; default branches are then initialized by Runtime state. */
   readonly onRestored: () => void;
   readonly runtime: Pick<

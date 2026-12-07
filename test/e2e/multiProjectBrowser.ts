@@ -740,14 +740,20 @@ const scenarios: readonly Scenario[] = [
     'source-picker-owner-forms',
     'Discovers a single owner through delayed and empty inventories without navigating the workspace.',
     async page => {
+      const inventoryOwners: string[] = [];
+      page.on('request', request => {
+        const requested = new URL(request.url());
+        if (requested.pathname === '/api/workspace/inventory')
+          inventoryOwners.push(requested.searchParams.get('owner') ?? '');
+      });
       await page.goto(url, { waitUntil: 'networkidle' });
       await openRepositorySourceDialogAsync(page);
       const source = repositorySourceInput(page);
       await source.fill('@');
       await source.fill('@!');
       assert(
-        (await source.inputValue()) === '@',
-        'The owner input accepted an invalid special character.'
+        (await source.inputValue()) === '@!',
+        'The owner input did not preserve the exact text that was typed.'
       );
       await repositorySourceInput(page).fill('owner-delayed');
       await repositorySourceInput(page).fill('owner-empty');
@@ -756,6 +762,10 @@ const scenarios: readonly Scenario[] = [
       await repositoryPickerButton(page).click();
       await repositorySourceInput(page).fill('owner-a');
       await repositoryPickerButton(page).waitFor();
+      assert(
+        !inventoryOwners.some(owner => owner.includes('!')),
+        'Invalid owner text reached repository discovery.'
+      );
       await repositoryPickerButton(page).click();
       await page.getByRole('checkbox', { name: 'owner-a/catalog' }).click();
       await page.waitForURL(
@@ -1698,6 +1708,7 @@ const scenarios: readonly Scenario[] = [
         await page.getByRole('application', { name: 'Graph' }).waitFor();
         const beforeSelection = await captureWorkspaceGeometryAsync(page);
         await openRepositoryPickerAsync(page, 'bulk-pending/repository-0');
+        await closeRepositoryPickerAsync(page);
         await page.getByRole('button', { exact: true, name: 'Select all' }).click();
         await closeMobileRepositorySourceDialogAsync(page);
         const hint = page.getByText(
@@ -1970,6 +1981,7 @@ async function exerciseMobileInteractionContractAsync(page: Page): Promise<void>
   );
   await page.keyboard.press('Escape');
   await page.keyboard.press('Escape');
+  await page.getByText('Repository source', { exact: true }).waitFor({ state: 'detached' });
   await sourceEntry.waitFor({ state: 'visible' });
   assert(
     await sourceEntry.evaluate(element => document.activeElement === element),

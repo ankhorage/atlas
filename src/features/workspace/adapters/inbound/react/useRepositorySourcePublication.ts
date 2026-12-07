@@ -8,7 +8,7 @@ import type {
 } from '@/features/workspace/adapters/inbound/react/ProjectSourceForm';
 import { restoreSavedWorkspaceAsync } from '@/features/workspace/adapters/inbound/react/restoreSavedWorkspaceAsync';
 import { useDefaultBranchInitialization } from '@/features/workspace/adapters/inbound/react/useDefaultBranchInitialization';
-import type { WorkspaceOpenDetail } from '@/features/workspace/adapters/inbound/react/workspaceControlTypes';
+import type { WorkspaceRestoreDetail } from '@/features/workspace/adapters/inbound/react/workspaceControlTypes';
 
 /*** Connects the shared Runtime state to the Atlas selection stream and returns the saved-workspace activation. */
 export function useRepositorySourcePublication(
@@ -79,7 +79,7 @@ function useWorkspaceActivation(
   const activation = useRef<AbortController | undefined>(undefined);
   useEffect(() => () => activation.current?.abort(), []);
   return useCallback(
-    (detail: WorkspaceOpenDetail) => {
+    (detail: WorkspaceRestoreDetail) => {
       activation.current?.abort();
       const controller = new AbortController();
       activation.current = controller;

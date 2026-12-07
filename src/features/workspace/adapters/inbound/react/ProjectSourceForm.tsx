@@ -9,6 +9,8 @@ import { type ReactNode, useEffect, useState } from 'react';
 import { useSettings } from '@/features/settings/adapters/inbound/react/useSettings';
 import { createRepositorySourceRuntime } from '@/features/workspace/adapters/inbound/react/createRepositorySourceRuntime';
 import { ProjectSourceControls } from '@/features/workspace/adapters/inbound/react/ProjectSourceControls';
+import { useAuthRedirectWorkspaceRestore } from '@/features/workspace/adapters/inbound/react/useAuthRedirectWorkspaceRestore';
+import { useMobileWorkspace } from '@/features/workspace/adapters/inbound/react/useMobileWorkspace';
 import { useRepositorySourcePublication } from '@/features/workspace/adapters/inbound/react/useRepositorySourcePublication';
 import { WorkspaceSettingsRestore } from '@/features/workspace/adapters/inbound/react/WorkspaceControls';
 import type { WorkspaceOpenDetail } from '@/features/workspace/adapters/inbound/react/workspaceControlTypes';
@@ -20,6 +22,8 @@ import styles from './WorkspaceHeader.module.css';
 /*** Hosts the Runtime-owned repository picker alongside the existing workspace management controls. */
 export function ProjectSourceForm(props: ProjectSourceFormProps) {
   const settings = useSettings();
+  // Both layouts share one Runtime state, so the hidden desktop controls must not mount picker overlays on mobile.
+  const mobile = useMobileWorkspace();
   const [sourceOpen, setSourceOpen] = useState(false);
   const [workspaceOpen, setWorkspaceOpen] = useState(false);
   const [sourceState, setSourceState] = useState(() => createSourceState(props));
@@ -46,10 +50,12 @@ export function ProjectSourceForm(props: ProjectSourceFormProps) {
         activeWorkspaceId={sourceState.activeWorkspaceId}
         settings={settings}
       />
-      <div className={styles.desktopSourceControls}>
-        {authControls}
-        <ProjectSourceControls {...controls} showSelectionNotice={false} />
-      </div>
+      {mobile ? null : (
+        <div className={styles.desktopSourceControls}>
+          {authControls}
+          <ProjectSourceControls {...controls} showSelectionNotice={false} />
+        </div>
+      )}
       <div className={styles.mobileSourceControls}>
         <RepositorySourceEntry onOpen={() => setSourceOpen(true)} />
         <ProjectSourceDialog
@@ -84,6 +90,11 @@ function useRepositorySourceRuntime(
     onSelection,
     setSourceState
   );
+  useAuthRedirectWorkspaceRestore({
+    activateWorkspace,
+    repositoryColors: settings.repositoryColors,
+    sourceRuntime,
+  });
   useEffect(() => {
     sourceRuntime.persistColors();
     const subscription = sourceRuntime.stateAdapter.subscribe(

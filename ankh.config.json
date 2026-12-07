@@ -412,6 +412,12 @@
       "componentId": "repository-source-repository-selection",
       "componentType": "Checkbox",
       "props": {
+        "accessibilityLabel": {
+          "value": {
+            "capability": "context.repository",
+            "path": "label"
+          }
+        },
         "checked": {
           "value": {
             "kind": "fallback",

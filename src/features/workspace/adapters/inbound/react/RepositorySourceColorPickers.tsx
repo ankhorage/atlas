@@ -61,7 +61,7 @@ function RepositoryColorPickerHosts(props: {
   readonly tones: readonly ColorToneDefinition[];
 }) {
   const setPresentation = (key: 'dialogOpen' | 'popoverOpen', value: boolean) =>
-    props.stateAdapter.set(['repositorySource', 'colors', props.repositoryId, key], value);
+    setPresentationFlag(props.stateAdapter, props.repositoryId, key, value);
   const pickerProps = { ...props, setPresentation };
   return (
     <>
@@ -69,6 +69,19 @@ function RepositoryColorPickerHosts(props: {
       <RepositoryColorDialog {...pickerProps} />
     </>
   );
+}
+
+/*** Writes a presentation flag only when it changes, because every Runtime write notifies subscribers and the picker re-reports its space on each render. */
+function setPresentationFlag(
+  stateAdapter: StateAdapter,
+  repositoryId: string,
+  key: 'dialogOpen' | 'popoverOpen',
+  value: boolean
+): void {
+  const path = ['repositorySource', 'colors', repositoryId, key];
+  const current = stateAdapter.get(path);
+  if (current.ok && current.data === value) return;
+  void stateAdapter.set(path, value);
 }
 
 /*** Host the picker in its normal anchored presentation. */
@@ -87,7 +100,10 @@ function RepositoryColorPopover(props: RepositoryColorPickerHostProps) {
       )}
       onOpenChange={open => props.setPresentation('popoverOpen', open)}
     >
-      <RepositoryColorPickerContent {...props} />
+      <RepositoryColorPickerContent
+        {...props}
+        onDismiss={() => props.setPresentation('popoverOpen', false)}
+      />
     </Popover>
   );
 }
@@ -101,13 +117,18 @@ function RepositoryColorDialog(props: RepositoryColorPickerHostProps) {
       width="wide"
       onDismiss={() => props.setPresentation('dialogOpen', false)}
     >
-      <RepositoryColorPickerContent {...props} />
+      <RepositoryColorPickerContent
+        {...props}
+        onDismiss={() => props.setPresentation('dialogOpen', false)}
+      />
     </Dialog>
   );
 }
 
 /*** Render the shared wheel and reset control for each supported presentation. */
-function RepositoryColorPickerContent(props: RepositoryColorPickerHostProps) {
+function RepositoryColorPickerContent(
+  props: RepositoryColorPickerHostProps & { readonly onDismiss: () => void }
+) {
   return (
     <>
       <RepositoryColorPicker {...props} />
@@ -117,7 +138,9 @@ function RepositoryColorPickerContent(props: RepositoryColorPickerHostProps) {
 }
 
 /*** Render the wheel-only ZORA control using only Runtime-backed values. */
-function RepositoryColorPicker(props: RepositoryColorPickerHostProps) {
+function RepositoryColorPicker(
+  props: RepositoryColorPickerHostProps & { readonly onDismiss: () => void }
+) {
   return (
     <ColorPicker
       harmony={props.color.harmony}
@@ -128,6 +151,7 @@ function RepositoryColorPicker(props: RepositoryColorPickerHostProps) {
       tone={props.color.tone}
       tones={props.tones}
       width={560}
+      onDismiss={props.onDismiss}
       onInsufficientSpaceChange={insufficient => {
         if (insufficient) props.setPresentation('popoverOpen', false);
         props.setPresentation('dialogOpen', insufficient);

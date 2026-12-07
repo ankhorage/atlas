@@ -8,6 +8,7 @@ import type { AuditExportActions } from '@/features/audit/adapters/inbound/react
 import type { useCycleSelection } from '@/features/audit/adapters/inbound/react/useCycleSelection';
 import { MobileWorkspaceTools } from '@/features/workspace/adapters/inbound/react/MobileWorkspaceTools';
 import { RepositoryLoadFailures } from '@/features/workspace/adapters/inbound/react/RepositoryLoadFailures';
+import { useMobileWorkspace } from '@/features/workspace/adapters/inbound/react/useMobileWorkspace';
 import type { useWorkspaceCycleInspection } from '@/features/workspace/adapters/inbound/react/useWorkspaceCycleInspection';
 import type { useWorkspaceNavigation } from '@/features/workspace/adapters/inbound/react/useWorkspaceNavigation';
 import { WorkspaceGraph } from '@/features/workspace/adapters/inbound/react/WorkspaceGraph';
@@ -65,34 +66,6 @@ export function WorkspacePanels(props: WorkspacePanelsProps) {
       />
     </>
   );
-}
-
-/*** Mounts the permanent sidebar only when the workspace has room for its desktop split pane. */
-function useMobileWorkspace(): boolean {
-  return React.useSyncExternalStore(
-    subscribeToWorkspaceViewport,
-    readMobileWorkspaceViewport,
-    readDesktopWorkspaceViewport
-  );
-}
-
-/*** Reports mobile viewport changes without sharing browser state outside the workspace boundary. */
-function subscribeToWorkspaceViewport(onChange: () => void): () => void {
-  if (typeof window.matchMedia !== 'function') return () => undefined;
-  const media = window.matchMedia(MOBILE_WORKSPACE_MEDIA_QUERY);
-  media.addEventListener('change', onChange);
-  return () => media.removeEventListener('change', onChange);
-}
-
-/*** Reads whether the current browser viewport uses the graph-first workspace layout. */
-function readMobileWorkspaceViewport(): boolean {
-  if (typeof window.matchMedia !== 'function') return false;
-  return window.matchMedia(MOBILE_WORKSPACE_MEDIA_QUERY).matches;
-}
-
-/*** Keeps the server render deterministic until the browser applies its measured viewport. */
-function readDesktopWorkspaceViewport(): boolean {
-  return false;
 }
 
 /*** Renders the graph or the current project-source load error. */
@@ -300,5 +273,3 @@ const initialRepositoryLoadCounts: RepositoryLoadCounts = {
   loading: 0,
   successful: 0,
 };
-
-const MOBILE_WORKSPACE_MEDIA_QUERY = '(max-width: 768px)';
