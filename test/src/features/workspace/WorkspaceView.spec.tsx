@@ -148,7 +148,11 @@ describe('[WorkspaceView]', () => {
       );
       await React.act(async () => deselectAll?.click());
 
-      assert.equal(fetchCalls.length, 0);
+      // Default branch discovery may query the branch route; the expired runtime must never be called.
+      assert.deepEqual(
+        fetchCalls.filter(call => String(call).includes('/api/workspace/selection')),
+        []
+      );
       assert.equal(
         container.textContent?.includes('Select one or more repositories to inspect.'),
         true
