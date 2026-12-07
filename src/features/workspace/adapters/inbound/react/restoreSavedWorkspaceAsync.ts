@@ -36,7 +36,7 @@ async function restoreBranchOptionsAsync(
   const excluded = new Set(detail.excludedRepositoryIds);
   const saved = repositories.filter(
     repository =>
-      detail.branchSelections[repository.id] !== undefined && !excluded.has(repository.id)
+      Object.hasOwn(detail.branchSelections, repository.id) && !excluded.has(repository.id)
   );
   await Promise.all(
     saved.map(async repository => {
@@ -45,7 +45,7 @@ async function restoreBranchOptionsAsync(
         runtime.stateAdapter
       );
       if (signal.aborted || !result.ok || !isRecord(result.data)) return;
-      const branches = result.data.branches;
+      const { branches } = result.data;
       if (!Array.isArray(branches)) return;
       void runtime.stateAdapter.set(
         ['repositorySource', 'branches', repository.id, 'options'],

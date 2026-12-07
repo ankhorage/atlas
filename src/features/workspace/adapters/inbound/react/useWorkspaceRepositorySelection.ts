@@ -151,7 +151,7 @@ async function runWorkspaceSelectionAsync(
   const generation = previous.generation + 1;
   const state = { ...previous, branchSelections, controller, generation, selectedIds, source };
   Object.assign(previous, state);
-  const supersedes = state.supersedes;
+  const { supersedes } = state;
   previous.supersedes = false;
   if (selectedIds.size === 0) return clearEmptyWorkspaceSelection(previous, setLiveWorkspace);
   const runtimeId = sourceChanged ? undefined : previous.workspace.runtimeId;
@@ -170,18 +170,11 @@ async function runWorkspaceSelectionAsync(
         change.requiresInitialLoad
       ),
       controller.signal,
-      frame => {
-        if (controller.signal.aborted || previous.generation !== generation) return;
-        setLiveWorkspace(current => {
-          const next = preserveWorkspaceDuringRecovery(current, frame, {
-            previousRuntimeId: runtimeId,
-            selection: createLiveSelection(source, selectedIds),
-            supersedes,
-          });
-          previous.workspace = next;
-          return next;
-        });
-      }
+      createWorkspaceFrameHandler(previous, generation, controller.signal, setLiveWorkspace, {
+        previousRuntimeId: runtimeId,
+        selection: createLiveSelection(source, selectedIds),
+        supersedes,
+      })
     );
     if (previous.generation === generation && previous.pendingSelection === undefined)
       replaceWorkspaceHistory(source, selectedIds);
@@ -193,6 +186,24 @@ async function runWorkspaceSelectionAsync(
     }
     setLiveWorkspace(current => ({ ...current, error: readSelectionError(error) }));
   }
+}
+
+/*** Apply progress frames only while their operation is still the newest one. */
+function createWorkspaceFrameHandler(
+  previous: WorkspaceSelectionState,
+  generation: number,
+  signal: AbortSignal,
+  setLiveWorkspace: (value: LiveWorkspace | ((current: LiveWorkspace) => LiveWorkspace)) => void,
+  context: WorkspaceRecoveryContext
+) {
+  return (frame: WorkspaceProgressFrame) => {
+    if (signal.aborted || previous.generation !== generation) return;
+    setLiveWorkspace(current => {
+      const next = preserveWorkspaceDuringRecovery(current, frame, context);
+      previous.workspace = next;
+      return next;
+    });
+  };
 }
 
 function clearEmptyWorkspaceSelection(

@@ -269,8 +269,10 @@ interface RestoredRepositorySourceInput {
   readonly repositoryColors: Readonly<Record<string, string>>;
 }
 
-interface RepositorySourceWorkspaceRestore
-  extends Omit<RestoredRepositorySourceInput, 'repositories'> {
+interface RepositorySourceWorkspaceRestore extends Omit<
+  RestoredRepositorySourceInput,
+  'repositories'
+> {
   /** The unvalidated discovery result; it is restored only when every row is a repository. */
   readonly repositories: unknown;
 }

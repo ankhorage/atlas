@@ -79,8 +79,42 @@ function useRepositorySourceRuntime(
       source: readSource(props.currentSource),
     })
   );
+  const { publish, publishedSelectionKey } = useSelectionPublisher(
+    sourceRuntime,
+    onSelection,
+    setSourceState
+  );
+  useEffect(() => {
+    const subscription = sourceRuntime.stateAdapter.subscribe('repositorySource', () =>
+      publish(false)
+    );
+    return () => {
+      if (subscription.ok) void subscription.data.unsubscribe();
+    };
+  }, [publish, sourceRuntime]);
+  const activateWorkspace = useWorkspaceActivation(sourceRuntime, publish, publishedSelectionKey);
+  useEffect(() => {
+    sourceRuntime.persistColors();
+    const subscription = sourceRuntime.stateAdapter.subscribe(
+      'repositorySource.colors',
+      sourceRuntime.persistColors
+    );
+    return () => {
+      if (subscription.ok) void subscription.data.unsubscribe();
+    };
+  }, [sourceRuntime]);
+  return { ...sourceRuntime, activateWorkspace };
+}
+
+/*** Publishes request-relevant Runtime selection changes, optionally superseding the running analysis. */
+function useSelectionPublisher(
+  sourceRuntime: ReturnType<typeof createRepositorySourceRuntime>,
+  onSelection: ProjectSourceFormProps['onSelection'],
+  setSourceState: (
+    value: RepositorySourceState | ((current: RepositorySourceState) => RepositorySourceState)
+  ) => void
+) {
   const publishedSelectionKey = useRef(createSelectionKey(sourceRuntime.materializeSelection()));
-  const activation = useRef<AbortController | undefined>(undefined);
   const publish = useCallback(
     (supersede: boolean) => {
       sourceRuntime.ensureRepositoryColors();
@@ -99,16 +133,18 @@ function useRepositorySourceRuntime(
     },
     [onSelection, setSourceState, sourceRuntime]
   );
-  useEffect(() => {
-    const subscription = sourceRuntime.stateAdapter.subscribe('repositorySource', () =>
-      publish(false)
-    );
-    return () => {
-      if (subscription.ok) void subscription.data.unsubscribe();
-    };
-  }, [publish, sourceRuntime]);
+  return { publish, publishedSelectionKey };
+}
+
+/*** Restores a saved workspace into Runtime and supersedes the previous analysis; newer activations cancel older ones. */
+function useWorkspaceActivation(
+  sourceRuntime: ReturnType<typeof createRepositorySourceRuntime>,
+  publish: (supersede: boolean) => void,
+  publishedSelectionKey: { readonly current: string }
+) {
+  const activation = useRef<AbortController | undefined>(undefined);
   useEffect(() => () => activation.current?.abort(), []);
-  const activateWorkspace = useCallback(
+  return useCallback(
     (detail: WorkspaceOpenDetail) => {
       activation.current?.abort();
       const controller = new AbortController();
@@ -125,19 +161,8 @@ function useRepositorySourceRuntime(
         signal: controller.signal,
       });
     },
-    [publish, sourceRuntime]
+    [publish, publishedSelectionKey, sourceRuntime]
   );
-  useEffect(() => {
-    sourceRuntime.persistColors();
-    const subscription = sourceRuntime.stateAdapter.subscribe(
-      'repositorySource.colors',
-      sourceRuntime.persistColors
-    );
-    return () => {
-      if (subscription.ok) void subscription.data.unsubscribe();
-    };
-  }, [sourceRuntime]);
-  return { ...sourceRuntime, activateWorkspace };
 }
 
 /*** Creates the request-relevant Runtime projection used to ignore presentation-only updates. */
