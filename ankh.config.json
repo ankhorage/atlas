@@ -1043,12 +1043,13 @@
             },
             "when": {
               "source": {
-                "capability": "state.repositorySource.owner"
+                "capability": "repository.ownerInput",
+                "result": "repository-source-owner-change",
+                "path": "owner"
               },
               "operator": "eq",
               "value": {
-                "capability": "textInput.changeText",
-                "path": "payload.value"
+                "capability": "state.repositorySource.owner"
               }
             }
           },
@@ -1076,12 +1077,13 @@
             },
             "when": {
               "source": {
-                "capability": "state.repositorySource.owner"
+                "capability": "repository.ownerInput",
+                "result": "repository-source-owner-change",
+                "path": "owner"
               },
               "operator": "eq",
               "value": {
-                "capability": "textInput.changeText",
-                "path": "payload.value"
+                "capability": "state.repositorySource.owner"
               }
             }
           }

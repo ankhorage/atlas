@@ -130,6 +130,24 @@ describe('[package manifest]', () => {
         .schedule,
       { delayMs: 400, kind: 'debounce' }
     );
+    const discoveryResultGuard = {
+      capability: 'repository.ownerInput',
+      result: 'repository-source-owner-change',
+      path: 'owner',
+    };
+    const discoveryResultStateBindings = ownerBindings?.filter(
+      binding =>
+        binding.target.capability === 'state.set' &&
+        JSON.stringify(binding.when?.source) === JSON.stringify(discoveryResultGuard)
+    );
+    assert.equal(discoveryResultStateBindings?.length, 2);
+    for (const binding of discoveryResultStateBindings ?? []) {
+      assert.deepEqual(binding.when, {
+        source: discoveryResultGuard,
+        operator: 'eq',
+        value: { capability: 'state.repositorySource.owner' },
+      });
+    }
     const picker = source?.root.children?.find(node => node.id === 'repository-source-picker');
     assert.equal(picker?.type, 'Popover');
     assert.deepEqual(
