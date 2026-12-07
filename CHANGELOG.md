@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.24.8
+
+### Patch Changes
+
+- 2ee4c69: Update dependencies: `@ankhorage/infra-minikube`.
+
 ## 0.24.7
 
 ### Patch Changes
