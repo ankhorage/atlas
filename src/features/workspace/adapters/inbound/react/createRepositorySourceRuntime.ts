@@ -37,7 +37,61 @@ export function createRepositorySourceRuntime(input: RepositorySourceRuntimeInpu
     ensureRepositoryColors: () => ensureRepositoryColors(stateAdapter, input.settings),
     materializeSelection: () => materializeRepositorySelection(stateAdapter),
     persistColors: () => persistRepositoryColors(stateAdapter, input.settings),
+    restoreWorkspace: (restore: RepositorySourceWorkspaceRestore) =>
+      restoreRepositorySourceWorkspace(stateAdapter, restore),
     stateAdapter,
+  };
+}
+
+/*** Replaces the Runtime picker state with one saved workspace in a single write so observers never see a partial source. */
+function restoreRepositorySourceWorkspace(
+  stateAdapter: ReturnType<typeof createRuntimeMemoryStateAdapter>,
+  restore: RepositorySourceWorkspaceRestore
+): readonly WorkspaceRepositoryOption[] | undefined {
+  const current = stateAdapter.get('repositorySource');
+  if (
+    !current.ok ||
+    !isRecord(current.data) ||
+    !Array.isArray(restore.repositories) ||
+    !restore.repositories.every(isRepositoryOption)
+  )
+    return undefined;
+  const repositories: readonly WorkspaceRepositoryOption[] = restore.repositories;
+  void stateAdapter.set(
+    'repositorySource',
+    createRestoredRepositorySourceState(current.data, { ...restore, repositories })
+  );
+  return repositories;
+}
+
+/*** Derives the picker snapshot for a saved workspace: owner-wide inclusion minus its exclusions, with its saved branches and colors. */
+function createRestoredRepositorySourceState(
+  current: Readonly<Record<string, unknown>>,
+  restore: RestoredRepositorySourceInput
+) {
+  const known = new Set(restore.repositories.map(repository => repository.id));
+  const excluded = new Set(restore.excludedRepositoryIds.filter(id => known.has(id)));
+  return {
+    ...current,
+    branches: Object.fromEntries(
+      Object.entries(restore.branchSelections)
+        .filter(([id]) => known.has(id) && !excluded.has(id))
+        .map(([id, branch]) => [id, { branch }])
+    ),
+    colors: Object.fromEntries(
+      restore.repositories.map(repository => [
+        repository.id,
+        createRuntimeRepositoryColor(repository, { repositoryColors: restore.repositoryColors }),
+      ])
+    ),
+    owner: restore.owner,
+    repositories: restore.repositories.map(repository => ({
+      ...toRuntimeRepository(repository),
+      selected: !excluded.has(repository.id),
+    })),
+    search: '',
+    selectionDefault: true,
+    selectionOverrides: Object.fromEntries([...excluded].map(id => [id, false])),
   };
 }
 
@@ -96,7 +150,7 @@ function ensureRepositoryColors(
 /*** Create one serializable Runtime picker value from the persisted repository override. */
 function createRuntimeRepositoryColor(
   repository: WorkspaceRepositoryOption,
-  settings: SettingsContextValue
+  settings: Pick<SettingsContextValue, 'repositoryColors'>
 ) {
   const defaultColor = repositoryColor.default;
   return {
@@ -205,6 +259,20 @@ function isRepositorySourceState(value: unknown): value is {
     Object.values(value.selectionOverrides).every(selected => typeof selected === 'boolean') &&
     isRecord(value.branches)
   );
+}
+
+interface RestoredRepositorySourceInput {
+  readonly branchSelections: Readonly<Record<string, string>>;
+  readonly excludedRepositoryIds: readonly string[];
+  readonly owner: string;
+  readonly repositories: readonly WorkspaceRepositoryOption[];
+  readonly repositoryColors: Readonly<Record<string, string>>;
+}
+
+interface RepositorySourceWorkspaceRestore
+  extends Omit<RestoredRepositorySourceInput, 'repositories'> {
+  /** The unvalidated discovery result; it is restored only when every row is a repository. */
+  readonly repositories: unknown;
 }
 
 interface RepositorySourceRuntimeInput {

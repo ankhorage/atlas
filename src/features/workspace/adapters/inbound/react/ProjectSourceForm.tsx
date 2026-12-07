@@ -4,11 +4,12 @@ import { Button } from '@ankhorage/zora/web/button';
 import { Dialog } from '@ankhorage/zora/web/dialog';
 import { IconButton } from '@ankhorage/zora/web/icon-button';
 import { View } from '@ankhorage/zora/web/view';
-import { type ReactNode, useEffect, useRef, useState } from 'react';
+import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 
 import { useSettings } from '@/features/settings/adapters/inbound/react/useSettings';
 import { createRepositorySourceRuntime } from '@/features/workspace/adapters/inbound/react/createRepositorySourceRuntime';
 import { ProjectSourceControls } from '@/features/workspace/adapters/inbound/react/ProjectSourceControls';
+import { restoreSavedWorkspaceAsync } from '@/features/workspace/adapters/inbound/react/restoreSavedWorkspaceAsync';
 import { WorkspaceSettingsRestore } from '@/features/workspace/adapters/inbound/react/WorkspaceControls';
 import type { WorkspaceOpenDetail } from '@/features/workspace/adapters/inbound/react/workspaceControlTypes';
 import { WorkspaceDialogTitle } from '@/features/workspace/adapters/inbound/react/WorkspaceDialogTitle';
@@ -29,7 +30,8 @@ export function ProjectSourceForm(props: ProjectSourceFormProps) {
     settings,
     props.repositoryColorTones ?? [],
     sourceRuntime.stateAdapter,
-    setSourceState
+    setSourceState,
+    sourceRuntime.activateWorkspace
   );
   const controls = {
     authControls,
@@ -78,14 +80,15 @@ function useRepositorySourceRuntime(
     })
   );
   const publishedSelectionKey = useRef(createSelectionKey(sourceRuntime.materializeSelection()));
-  useEffect(() => {
-    const publish = () => {
+  const activation = useRef<AbortController | undefined>(undefined);
+  const publish = useCallback(
+    (supersede: boolean) => {
       sourceRuntime.ensureRepositoryColors();
       const state = sourceRuntime.materializeSelection();
       const selectionKey = createSelectionKey(state);
-      if (selectionKey === publishedSelectionKey.current) return;
+      if (selectionKey === publishedSelectionKey.current && !supersede) return;
       publishedSelectionKey.current = selectionKey;
-      onSelection(state);
+      onSelection(supersede ? { ...state, supersede } : state);
       setSourceState(current => ({
         ...current,
         branchSelections: state.branchSelections,
@@ -93,12 +96,37 @@ function useRepositorySourceRuntime(
         selectedIds: new Set(state.selectedIds),
         source: state.source,
       }));
-    };
-    const subscription = sourceRuntime.stateAdapter.subscribe('repositorySource', publish);
+    },
+    [onSelection, setSourceState, sourceRuntime]
+  );
+  useEffect(() => {
+    const subscription = sourceRuntime.stateAdapter.subscribe('repositorySource', () =>
+      publish(false)
+    );
     return () => {
       if (subscription.ok) void subscription.data.unsubscribe();
     };
-  }, [onSelection, setSourceState, sourceRuntime]);
+  }, [publish, sourceRuntime]);
+  useEffect(() => () => activation.current?.abort(), []);
+  const activateWorkspace = useCallback(
+    (detail: WorkspaceOpenDetail) => {
+      activation.current?.abort();
+      const controller = new AbortController();
+      activation.current = controller;
+      const previousKey = publishedSelectionKey.current;
+      void restoreSavedWorkspaceAsync({
+        detail,
+        onRestored: () => {
+          // A restored selection that differs from the displayed one supersedes any running analysis.
+          if (createSelectionKey(sourceRuntime.materializeSelection()) !== previousKey)
+            publish(true);
+        },
+        runtime: sourceRuntime,
+        signal: controller.signal,
+      });
+    },
+    [publish, sourceRuntime]
+  );
   useEffect(() => {
     sourceRuntime.persistColors();
     const subscription = sourceRuntime.stateAdapter.subscribe(
@@ -109,7 +137,7 @@ function useRepositorySourceRuntime(
       if (subscription.ok) void subscription.data.unsubscribe();
     };
   }, [sourceRuntime]);
-  return sourceRuntime;
+  return { ...sourceRuntime, activateWorkspace };
 }
 
 /*** Creates the request-relevant Runtime projection used to ignore presentation-only updates. */
@@ -179,7 +207,8 @@ function createSourceFormModel(
   stateAdapter: ReturnType<typeof createRepositorySourceRuntime>['stateAdapter'],
   setState: (
     value: RepositorySourceState | ((current: RepositorySourceState) => RepositorySourceState)
-  ) => void
+  ) => void,
+  activateWorkspace: (detail: WorkspaceOpenDetail) => void
 ) {
   const selectedRepositories = state.repositories.filter(repository =>
     state.selectedIds.has(repository.id)
@@ -195,6 +224,7 @@ function createSourceFormModel(
     openWorkspace: (detail: WorkspaceOpenDetail) => {
       setState(current => ({ ...current, activeWorkspaceId: detail.id }));
       window.history.pushState(null, '', detail.href);
+      activateWorkspace(detail);
     },
     repositories: state.repositories,
     repositoryColorTones,
@@ -235,6 +265,8 @@ export interface WorkspaceSelectionEventDetail {
   readonly branchSelections?: Readonly<Record<string, string>>;
   readonly selectedIds: readonly string[];
   readonly source: string;
+  /** Marks a saved-workspace activation that replaces, rather than amends, the running analysis. */
+  readonly supersede?: boolean;
 }
 
 interface RepositorySourceState {

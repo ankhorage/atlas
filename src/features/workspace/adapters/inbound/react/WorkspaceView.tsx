@@ -86,9 +86,9 @@ function useWorkspaceClientRuntime(input: {
   );
   useBrowserWorkspaceGraphCache({
     projectName: input.liveWorkspace.projectName,
-    repositoryIds: selectedIds,
+    repositoryIds: input.liveWorkspace.selection?.repositoryIds ?? selectedIds,
     setLiveWorkspace: input.setLiveWorkspace,
-    source: input.currentSource ?? '',
+    source: input.liveWorkspace.selection?.source ?? input.currentSource ?? '',
     workspace: input.liveWorkspace.workspace,
   });
   useRestoreWorkspaceSelection(
@@ -191,7 +191,7 @@ function useRestoreWorkspaceSelection(
 /*** Keep only the most recent retry response eligible to replace the live workspace state. */
 function useWorkspaceRepositoryRetry(
   liveWorkspace: LiveWorkspace,
-  setLiveWorkspace: (value: LiveWorkspace) => void
+  setLiveWorkspace: (value: LiveWorkspace | ((current: LiveWorkspace) => LiveWorkspace)) => void
 ): ((repositoryId: string) => Promise<void>) | undefined {
   const latestRetry = useRef(0);
   if (liveWorkspace.runtimeId === undefined) return undefined;
@@ -211,7 +211,7 @@ async function retryRepositoryAsync(
   repositoryId: string,
   projectName: string,
   latestRetry: { current: number },
-  setLiveWorkspace: (value: LiveWorkspace) => void
+  setLiveWorkspace: (value: LiveWorkspace | ((current: LiveWorkspace) => LiveWorkspace)) => void
 ): Promise<void> {
   if (runtimeId === undefined) throw new Error('The workspace runtime is unavailable.');
   const requestId = ++latestRetry.current;
@@ -225,12 +225,18 @@ async function retryRepositoryAsync(
   if (!isWorkspaceRetryResult(result))
     throw new Error('The repository retry returned an invalid workspace.');
   if (requestId !== latestRetry.current) return;
-  setLiveWorkspace({
-    projectName,
-    repositoryStatuses: result.repositoryStatuses,
-    runtimeId: result.runtimeId,
-    workspace: result.workspace,
-  });
+  // A retry that finishes after another workspace became active must not replace it.
+  setLiveWorkspace(current =>
+    current.runtimeId === runtimeId
+      ? {
+          projectName,
+          repositoryStatuses: result.repositoryStatuses,
+          runtimeId: result.runtimeId,
+          selection: current.selection,
+          workspace: result.workspace,
+        }
+      : current
+  );
 }
 
 /*** Narrow the transport response before it replaces the active browser workspace state. */

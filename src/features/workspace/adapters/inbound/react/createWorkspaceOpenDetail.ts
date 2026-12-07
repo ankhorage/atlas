@@ -17,6 +17,7 @@ export function createWorkspaceOpenDetail(workspace: WorkspaceDefinition): Works
     excludedRepositoryIds,
     href: `/?${params.toString()}`,
     id: workspace.id,
+    repositoryColors: workspace.settings.repositoryColors,
     source,
   };
 }

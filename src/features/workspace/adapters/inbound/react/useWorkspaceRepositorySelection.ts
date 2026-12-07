@@ -43,6 +43,7 @@ function useWorkspaceSelectionOperation(
     pendingSelection: undefined,
     selectedIds: new Set(initialSelectedIds),
     source: normalizeSource(initialSource),
+    supersedes: false,
     timer: undefined,
     workspace: liveWorkspace,
   });
@@ -67,6 +68,7 @@ function scheduleWorkspaceSelection(
   detail: WorkspaceSelectionEventDetail,
   setLiveWorkspace: (value: LiveWorkspace | ((current: LiveWorkspace) => LiveWorkspace)) => void
 ): void {
+  if (detail.supersede === true) supersedeWorkspaceSelection(state);
   if (detail.selectedIds.length === 0) {
     clearScheduledWorkspaceSelection(state, detail, setLiveWorkspace);
     return;
@@ -77,6 +79,18 @@ function scheduleWorkspaceSelection(
     state.timer = undefined;
     void flushWorkspaceSelectionAsync(state, setLiveWorkspace);
   }, SELECTION_DEBOUNCE_MS);
+}
+
+/*** Cancel the running analysis and forget its selection so a newly activated workspace loads into a fresh runtime. */
+function supersedeWorkspaceSelection(state: WorkspaceSelectionState): void {
+  if (state.timer !== undefined) window.clearTimeout(state.timer);
+  state.timer = undefined;
+  state.controller?.abort();
+  state.generation += 1;
+  state.branchSelections = {};
+  state.selectedIds = new Set();
+  state.source = '';
+  state.supersedes = true;
 }
 
 function clearScheduledWorkspaceSelection(
@@ -137,6 +151,8 @@ async function runWorkspaceSelectionAsync(
   const generation = previous.generation + 1;
   const state = { ...previous, branchSelections, controller, generation, selectedIds, source };
   Object.assign(previous, state);
+  const supersedes = state.supersedes;
+  previous.supersedes = false;
   if (selectedIds.size === 0) return clearEmptyWorkspaceSelection(previous, setLiveWorkspace);
   const runtimeId = sourceChanged ? undefined : previous.workspace.runtimeId;
   try {
@@ -157,7 +173,11 @@ async function runWorkspaceSelectionAsync(
       frame => {
         if (controller.signal.aborted || previous.generation !== generation) return;
         setLiveWorkspace(current => {
-          const next = preserveWorkspaceDuringRecovery(current, frame, runtimeId);
+          const next = preserveWorkspaceDuringRecovery(current, frame, {
+            previousRuntimeId: runtimeId,
+            selection: createLiveSelection(source, selectedIds),
+            supersedes,
+          });
           previous.workspace = next;
           return next;
         });
@@ -268,7 +288,11 @@ async function recoverWorkspaceRuntimeAsync(
       frame => {
         if (signal.aborted || state.generation !== generation) return;
         setLiveWorkspace(current => {
-          const next = preserveWorkspaceDuringRecovery(current, frame, undefined);
+          const next = preserveWorkspaceDuringRecovery(current, frame, {
+            previousRuntimeId: undefined,
+            selection: createLiveSelection(state.source, state.selectedIds),
+            supersedes: false,
+          });
           state.workspace = next;
           return next;
         });
@@ -286,24 +310,30 @@ async function recoverWorkspaceRuntimeAsync(
 function preserveWorkspaceDuringRecovery(
   current: LiveWorkspace,
   frame: WorkspaceProgressFrame,
-  previousRuntimeId: string | undefined
+  context: WorkspaceRecoveryContext
 ): LiveWorkspace {
   const cacheRefreshPending =
     current.preserveCachedGraph === true &&
     frame.repositoryStatuses.some(status => status.status === 'loading');
-  const workspace =
-    (cacheRefreshPending || previousRuntimeId === undefined) && current.workspace.ok
-      ? current.workspace
-      : frame.workspace;
+  const retained =
+    (cacheRefreshPending || (context.previousRuntimeId === undefined && !context.supersedes)) &&
+    current.workspace.ok;
   return {
     error: undefined,
     preserveCachedGraph: cacheRefreshPending,
     projectName: frame.projectName,
     repositoryStatuses: frame.repositoryStatuses,
     runtimeId: frame.runtimeId,
+    // The graph and the selection it was analyzed for always change together.
+    selection: retained ? current.selection : context.selection,
     selectionRequired: false,
-    workspace,
+    workspace: retained ? current.workspace : frame.workspace,
   };
+}
+
+/*** Describe the repositories one analyzed graph belongs to so browser caches never mix workspaces. */
+function createLiveSelection(source: string, selectedIds: ReadonlySet<string>): LiveSelection {
+  return { repositoryIds: [...selectedIds].toSorted(), source };
 }
 
 /*** Keep history in sync with an applied selection without causing a document navigation. */
@@ -341,8 +371,16 @@ interface WorkspaceSelectionState {
   pendingSelection: WorkspaceSelectionEventDetail | undefined;
   selectedIds: Set<string>;
   source: string;
+  /** A saved workspace was activated and its first frames must replace the visible graph. */
+  supersedes: boolean;
   timer: ReturnType<typeof window.setTimeout> | undefined;
   workspace: LiveWorkspace;
+}
+
+interface WorkspaceRecoveryContext {
+  readonly previousRuntimeId: string | undefined;
+  readonly selection: LiveSelection;
+  readonly supersedes: boolean;
 }
 
 interface WorkspaceSelectionChange {
@@ -364,6 +402,13 @@ export interface LiveWorkspace {
   readonly projectName: string;
   readonly repositoryStatuses: readonly WorkspaceRepositoryLoadStatus[] | undefined;
   readonly runtimeId: string | undefined;
+  /** The source and repositories whose analysis produced `workspace`. */
+  readonly selection?: LiveSelection;
   readonly selectionRequired?: boolean;
   readonly workspace: WorkspaceLoadResult;
+}
+
+export interface LiveSelection {
+  readonly repositoryIds: readonly string[];
+  readonly source: string;
 }

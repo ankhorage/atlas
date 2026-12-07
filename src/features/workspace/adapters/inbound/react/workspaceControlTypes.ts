@@ -32,5 +32,6 @@ export interface WorkspaceOpenDetail {
   readonly excludedRepositoryIds: readonly string[];
   readonly href: string;
   readonly id: string;
+  readonly repositoryColors: Readonly<Record<string, string>>;
   readonly source: string;
 }
