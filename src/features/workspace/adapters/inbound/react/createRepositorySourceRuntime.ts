@@ -4,6 +4,7 @@ import { createRuntimeMemoryStateAdapter } from '@ankhorage/runtime';
 import { repositoryColor } from '@/constants/repositoryColor';
 import type { WorkspaceSelectionEventDetail } from '@/features/workspace/adapters/inbound/react/ProjectSourceForm';
 import { toRuntimeRepository } from '@/features/workspace/adapters/inbound/react/toRuntimeRepository';
+import { isWorkspaceSelectionSource } from '@/features/workspace/application/use-cases/isWorkspaceSelectionSource';
 import type { WorkspaceRepositoryOption } from '@/features/workspace/composition/loadWorkspaceProjectSourceAsync';
 import type { SettingsContextValue } from '@/types/settings';
 
@@ -203,10 +204,12 @@ function materializeRepositorySelection(
       )
     ),
     // A chosen branch is not comparable with the analyzed one until its repository default is known.
-    pending: branchStates.some(
-      ({ branch, defaultBranch, discoveryFailed }) =>
-        branch !== undefined && defaultBranch === undefined && !discoveryFailed
-    ),
+    pending:
+      isWorkspaceSelectionSource(value.owner) &&
+      branchStates.some(
+        ({ branch, defaultBranch, discoveryFailed }) =>
+          branch !== undefined && defaultBranch === undefined && !discoveryFailed
+      ),
     repositories: value.repositories,
     selectedIds: selectedRepositories.map(repository => repository.id).toSorted(),
     source: value.owner,
