@@ -1,0 +1,32 @@
+{
+  "contributors": [
+    {
+      "login": "artiphishle",
+      "id": 137318798
+    },
+    {
+      "login": "ankhorage-renovate-sync[bot]",
+      "id": 323340348
+    },
+    {
+      "login": "claude",
+      "id": 81847
+    },
+    {
+      "login": "faeb187",
+      "id": 389333
+    },
+    {
+      "login": "dependabot[bot]",
+      "id": 49699333
+    },
+    {
+      "login": "github-actions[bot]",
+      "id": 41898282
+    },
+    {
+      "login": "google-labs-jules[bot]",
+      "id": 161369871
+    }
+  ]
+}

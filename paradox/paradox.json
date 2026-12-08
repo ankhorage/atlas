@@ -1,9 +1,13 @@
 {
   "packageName": "Atlas",
   "packageId": "@ankhorage/atlas",
-  "description": "Analyze and visualize codebases, dependencies, architecture rules, and audit evidence.",
-  "collaborators": null,
-  "donation": null,
+  "description": "Analyzes codebases, dependencies, architecture rules, and audit evidence through an interactive graph workspace and CLI.",
+  "purpose": "Provide inspectable evidence about source projects and their architecture while keeping reusable graph, dependency, and project-detection behavior in their dedicated packages.",
+  "productDocumentation": null,
+  "collaborators": true,
+  "donation": {
+    "account": "ankhorage"
+  },
   "badges": [
     {
       "id": "license",
@@ -14,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.24.9",
+      "value": "v0.24.10",
       "color": "cb3837"
     },
     {
