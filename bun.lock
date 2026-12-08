@@ -20,7 +20,7 @@
         "@ankhorage/infra-local": "^0.3.40",
         "@ankhorage/infra-minikube": "^0.4.139",
         "@ankhorage/project-detector": "^0.3.3",
-        "@ankhorage/repository": "^0.14.7",
+        "@ankhorage/repository": "^0.14.8",
         "@ankhorage/rules": "^0.5.1",
         "@ankhorage/rules-architecture": "^0.8.0",
         "@ankhorage/runtime": "^5.10.1",
