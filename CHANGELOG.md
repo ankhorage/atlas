@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.24.13
+
+### Patch Changes
+
+- b4152e2: Update dependencies: `cytoscape`.
+
 ## 0.24.12
 
 ### Patch Changes
