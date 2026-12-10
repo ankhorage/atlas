@@ -24,7 +24,7 @@
     "bun": ">=1.2.18",
     "npm": ">=12.2.3"
   },
-  "version": "0.24.11",
+  "version": "0.24.12",
   "description": "Analyze and visualize codebases, dependencies, architecture rules, and audit evidence.",
   "repository": {
     "type": "git",
