@@ -2,9 +2,9 @@
 
 import { readFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
-import { pathToFileURL } from 'node:url';
 
 import { assertAssetPath, assertImageContent, readAssetFile } from './asset-files.ts';
+import { runSkillCli } from './utils/runSkillCli.ts';
 
 interface AssetEntry {
   mediaId: string;
@@ -77,7 +77,7 @@ function parseAssetEntry(value: unknown): AssetEntry {
   };
   if (
     ![sourcePath, targetPath].every((path) =>
-      extensions[contentType]?.includes(path.split('.').at(-1) ?? ''),
+      new Map(Object.entries(extensions)).get(contentType)?.includes(path.split('.').at(-1) ?? ''),
     )
   ) {
     throw new Error('Asset extension must match contentType.');
@@ -158,9 +158,12 @@ function resolvePointer(root: unknown, pointer: string): unknown {
     .split('/')
     .reduce<unknown>((value, segment) => {
       const key = segment.replaceAll('~1', '/').replaceAll('~0', '~');
-      if (Array.isArray(value)) return value[Number(key)];
+      if (Array.isArray(value)) {
+        const index = Number(key);
+        return Number.isSafeInteger(index) && index >= 0 ? value.at(index) : undefined;
+      }
       assertRecord(value);
-      return value[key];
+      return new Map(Object.entries(value)).get(key);
     }, root);
 }
 
@@ -199,9 +202,4 @@ async function main(): Promise<void> {
   );
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
-  main().catch((error: unknown) => {
-    console.error(error instanceof Error ? error.message : String(error));
-    process.exitCode = 1;
-  });
-}
+runSkillCli(import.meta.url, main);
