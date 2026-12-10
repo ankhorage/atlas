@@ -103,7 +103,7 @@
     "@ankhorage/zora": "28.12.3",
     "@artiphishle/testosterone": "^0.3.11",
     "ankh-hooks": "^1.5.2",
-    "cytoscape": "^3.35.0",
+    "cytoscape": "^3.35.1",
     "next": "latest",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
