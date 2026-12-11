@@ -1,7 +1,10 @@
 #!/usr/bin/env bun
 
 import { readFile, writeFile } from 'node:fs/promises';
-import { pathToFileURL } from 'node:url';
+
+import { assertRecord } from './utils/assertRecord.ts';
+import { isRecord } from './utils/isRecord.ts';
+import { runSkillCli } from './utils/runSkillCli.ts';
 
 const RUBRIC_URL = new URL('../assets/audit-rubric.json', import.meta.url);
 const HUMAN_SECTIONS = [
@@ -243,7 +246,8 @@ export function serializeArtifact(input: unknown, audit: unknown) {
   };
   const summaries = isRecord(input.summarySections) ? input.summarySections : {};
   const report = HUMAN_SECTIONS.map((section) => {
-    const value = section === 'User notes' ? input.userNotes : summaries[section];
+    const value =
+      section === 'User notes' ? input.userNotes : new Map(Object.entries(summaries)).get(section);
     return `## ${section}\n\n${typeof value === 'string' ? value : ''}`;
   }).join('\n\n');
   return `---\n${JSON.stringify(frontmatter, null, 2)}\n---\n\n# ZORA Designer\n\n${report}\n`;
@@ -258,7 +262,12 @@ function calculateRule(
 ): RuleResult {
   const assessmentRecord = isRecord(rawAssessments) ? rawAssessments : {};
   const criteria = rule.criteria.map((criterionId) =>
-    normalizeCriterion(criterionId, assessmentRecord[criterionId], evidenceById, statusFactors),
+    normalizeCriterion(
+      criterionId,
+      new Map(Object.entries(assessmentRecord)).get(criterionId),
+      evidenceById,
+      statusFactors,
+    ),
   );
   const applicable = criteria.filter((criterion) => criterion.applicable);
   const assessed = applicable.filter(isAssessedCriterion);
@@ -309,13 +318,13 @@ function normalizeCriterion(
   const requestedStatus =
     typeof assessment.status === 'string' ? assessment.status : 'not-assessable';
   const status = applicable ? requestedStatus : 'not-applicable';
-  if (!(status in statusFactors)) {
+  const statusFactor = new Map(Object.entries(statusFactors)).get(status);
+  if (statusFactor === undefined) {
     throw new Error(`Unknown audit criterion status for ${criterionId}: ${status}`);
   }
   if (applicable && status === 'not-applicable') {
     throw new Error(`Applicable criterion ${criterionId} cannot be not-applicable.`);
   }
-  const statusFactor = statusFactors[status];
   const evidenceIds = readStringArray(assessment.evidenceIds);
   const essentialEvidenceIds = readStringArray(assessment.essentialEvidenceIds);
   if (statusFactor !== null && essentialEvidenceIds.length === 0) {
@@ -443,7 +452,8 @@ function validateEvidence(
       throw new Error(`Duplicate evidence id: ${item.id}`);
     }
     for (const field of ['kind', 'location', 'observation', 'evidenceLevel', 'reproduction']) {
-      if (typeof item[field] !== 'string' || item[field] === '') {
+      const fieldValue = new Map(Object.entries(item)).get(field);
+      if (typeof fieldValue !== 'string' || fieldValue === '') {
         throw new Error(`Evidence ${item.id} requires a non-empty ${field}.`);
       }
     }
@@ -480,7 +490,8 @@ function calculateReleaseGate(
   const gateInput = isRecord(rawGate) ? rawGate : {};
   const rawCriteria = isRecord(gateInput.criteria) ? gateInput.criteria : {};
   const criteria = gate.criteria.map((criterionId) => {
-    const raw = isRecord(rawCriteria[criterionId]) ? rawCriteria[criterionId] : {};
+    const candidate = new Map(Object.entries(rawCriteria)).get(criterionId);
+    const raw = isRecord(candidate) ? candidate : {};
     const applicable = raw.applicable !== false;
     const status = applicable ? readReleaseCriterionStatus(raw.status) : 'not-applicable';
     const evidenceIds = readStringArray(raw.evidenceIds);
@@ -611,7 +622,7 @@ function validateFinding(
     'verification',
     'confidence',
   ]) {
-    const fieldValue = finding[field];
+    const fieldValue = new Map(Object.entries(finding)).get(field);
     if (typeof fieldValue !== 'string' || fieldValue === '') {
       throw new Error(`Finding requires a non-empty ${field}.`);
     }
@@ -735,7 +746,7 @@ function assertEvidenceItem(value: Record<string, unknown>): asserts value is Ev
     'reproduction',
   ];
   if (
-    stringFields.some((field) => typeof value[field] !== 'string') ||
+    stringFields.some((field) => typeof new Map(Object.entries(value)).get(field) !== 'string') ||
     typeof value.confidenceFactor !== 'number' ||
     !Array.isArray(value.limitations)
   ) {
@@ -768,16 +779,6 @@ function readStringArray(value: unknown): string[] {
     : [];
 }
 
-/*** Narrow an unknown value to a non-array record. */
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
-}
-
-/*** Require an object-shaped input value. */
-function assertRecord(value: unknown, label: string): asserts value is Record<string, unknown> {
-  if (!isRecord(value)) throw new Error(`${label} must be an object.`);
-}
-
 /*** Run catalog inspection or deterministic artifact generation from the command line. */
 async function main() {
   const [command, inputPath, outputPath] = process.argv.slice(2);
@@ -797,9 +798,4 @@ async function main() {
   throw new Error('Usage: audit.ts catalog | audit.ts audit <input.json> [output.md]');
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
-  main().catch((error) => {
-    console.error(error instanceof Error ? error.message : String(error));
-    process.exitCode = 1;
-  });
-}
+runSkillCli(import.meta.url, main);
