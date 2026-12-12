@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.24.22
+
+### Patch Changes
+
+- 488acac: Update dependencies: `@ankhorage/repository`.
+- bdc50ad: Update dependencies: `@ankhorage/infra`.
+- 41e4c0f: Update dependencies: `@ankhorage/zora`.
+
 ## 0.24.21
 
 ### Patch Changes
