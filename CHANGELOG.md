@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.24.18
+
+### Patch Changes
+
+- bddef2b: Update dependencies: `@ankhorage/zora`.
+
 ## 0.24.17
 
 ### Patch Changes
