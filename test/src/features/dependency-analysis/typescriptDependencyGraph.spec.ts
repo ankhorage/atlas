@@ -129,4 +129,51 @@ describe('[TypeScript dependency graph migration]', () => {
       await rm(projectRoot, { recursive: true, force: true });
     }
   });
+
+  it('projects optional App Router catch-all module import endpoints', async () => {
+    const projectRoot = await mkdtemp(join(tmpdir(), 'atlas-app-router-catch-all-'));
+
+    try {
+      await mkdir(join(projectRoot, 'src', 'app', '[locale]', '[[...slug]]'), { recursive: true });
+      await mkdir(join(projectRoot, 'src', 'features'), { recursive: true });
+      await writeFile(
+        join(projectRoot, 'package.json'),
+        JSON.stringify({ name: 'app-router-catch-all-fixture' })
+      );
+      await writeFile(
+        join(projectRoot, 'src', 'app', '[locale]', '[[...slug]]', 'page.ts'),
+        "import '../../../features/practice';\n"
+      );
+      await writeFile(
+        join(projectRoot, 'src', 'features', 'practice.ts'),
+        "import '../app/[locale]/[[...slug]]/page';\n"
+      );
+
+      const snapshot = await readProjectSnapshotAsync(projectRoot);
+      const dynamicNode = snapshot.packageGraph.nodes.find(
+        node => node.data.label === '[[...slug]]'
+      );
+      const practiceNode = snapshot.packageGraph.nodes.find(node => node.data.label === 'features');
+      expect(dynamicNode).toBeDefined();
+      expect(practiceNode).toBeDefined();
+      expect(
+        snapshot.packageGraph.edges.some(
+          edge =>
+            edge.source === dynamicNode?.id &&
+            edge.target === practiceNode?.id &&
+            edge.data.evidence[0]?.sourceFile === 'src/app/[locale]/[[...slug]]/page.ts'
+        )
+      ).toBe(true);
+      expect(
+        snapshot.packageGraph.edges.some(
+          edge =>
+            edge.source === practiceNode?.id &&
+            edge.target === dynamicNode?.id &&
+            edge.data.evidence[0]?.sourceFile === 'src/features/practice.ts'
+        )
+      ).toBe(true);
+    } finally {
+      await rm(projectRoot, { recursive: true, force: true });
+    }
+  });
 });
