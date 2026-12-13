@@ -2,22 +2,22 @@
 
 import { readFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
-import { pathToFileURL } from 'node:url';
 
 import { assertAssetPath, assertImageContent, readAssetFile } from './asset-files.ts';
+import { runSkillCli } from './utils/runSkillCli.ts';
 
 interface AssetEntry {
+  contentType: string;
   mediaId: string;
   role: 'icon' | 'image';
   sourcePath: string;
   targetPath: string;
-  contentType: string;
   usages: string[];
 }
 
 export interface PreparedAssetFile {
-  targetPath: string;
   bytes: Buffer;
+  targetPath: string;
 }
 
 /*** Validate a portable design asset bundle before screen handoff or template writes. */
@@ -39,7 +39,7 @@ export async function prepareAssetBundle(
     assets.map(async (asset) => {
       const bytes = await readAssetFile(root, asset.sourcePath);
       assertImageContent(bytes, asset.contentType);
-      return { targetPath: asset.targetPath, bytes };
+      return { bytes, targetPath: asset.targetPath };
     }),
   );
   for (const screen of input.screens) {
@@ -48,7 +48,7 @@ export async function prepareAssetBundle(
     const targetPath = requireString(screen.targetPath);
     assertAssetPath(sourcePath, 'assets/screens/');
     assertAssetPath(targetPath, 'assets/screens/');
-    files.push({ targetPath, bytes: await readAssetFile(root, sourcePath) });
+    files.push({ bytes: await readAssetFile(root, sourcePath), targetPath });
   }
   if (new Set(files.map((file) => file.targetPath.toLowerCase())).size !== files.length) {
     throw new Error('Duplicate asset targetPath.');
@@ -70,14 +70,14 @@ function parseAssetEntry(value: unknown): AssetEntry {
   if (value.role === 'icon' && contentType !== 'image/svg+xml')
     throw new Error('Icon assets must be SVG.');
   const extensions: Partial<Record<string, string[]>> = {
-    'image/svg+xml': ['svg'],
-    'image/png': ['png'],
     'image/jpeg': ['jpg', 'jpeg'],
+    'image/png': ['png'],
+    'image/svg+xml': ['svg'],
     'image/webp': ['webp'],
   };
   if (
     ![sourcePath, targetPath].every((path) =>
-      extensions[contentType]?.includes(path.split('.').at(-1) ?? ''),
+      new Map(Object.entries(extensions)).get(contentType)?.includes(path.split('.').at(-1) ?? ''),
     )
   ) {
     throw new Error('Asset extension must match contentType.');
@@ -88,11 +88,11 @@ function parseAssetEntry(value: unknown): AssetEntry {
   if (usages.some((path) => !path.startsWith('/') || path.startsWith('/media/')))
     throw new Error('Asset usages must point to runtime consumers outside /media/.');
   return {
+    contentType,
     mediaId: requireString(value.mediaId),
     role: value.role,
     sourcePath,
     targetPath,
-    contentType,
     usages,
   };
 }
@@ -158,9 +158,12 @@ function resolvePointer(root: unknown, pointer: string): unknown {
     .split('/')
     .reduce<unknown>((value, segment) => {
       const key = segment.replaceAll('~1', '/').replaceAll('~0', '~');
-      if (Array.isArray(value)) return value[Number(key)];
+      if (Array.isArray(value)) {
+        const index = Number(key);
+        return Number.isSafeInteger(index) && index >= 0 ? value.at(index) : undefined;
+      }
       assertRecord(value);
-      return value[key];
+      return new Map(Object.entries(value)).get(key);
     }, root);
 }
 
@@ -189,9 +192,9 @@ async function main(): Promise<void> {
   console.log(
     JSON.stringify(
       {
-        status: 'pass',
-        scope: manifest ? 'files-and-references' : 'files',
         files: files.map((file) => file.targetPath),
+        scope: manifest ? 'files-and-references' : 'files',
+        status: 'pass',
       },
       null,
       2,
@@ -199,9 +202,4 @@ async function main(): Promise<void> {
   );
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
-  main().catch((error: unknown) => {
-    console.error(error instanceof Error ? error.message : String(error));
-    process.exitCode = 1;
-  });
-}
+runSkillCli(import.meta.url, main);

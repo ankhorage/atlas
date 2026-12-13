@@ -10,19 +10,30 @@ description: >
 # Ankhorage Coding Rules
 
 Deliver focused changes that satisfy the repository's current canonical policy and are ready for
-review. Read the repository `AGENTS.md`, package scripts, public exports, representative tests, and
-documentation ownership before editing.
+review. Read the repository `AGENTS.md`, applicable package scripts, public exports, relevant unit
+tests, and documentation ownership before editing.
 
 Repository instructions may add stricter requirements. They must not be bypassed with local
 exceptions or replaced by generic preferences from this skill.
 
 ## Git and delivery
 
-- For a new task, fetch the latest `origin/main` and create a fresh task branch from it. Never
-  implement directly on `main`.
+- Agent governance is owned by the managed `AGENTS.md` policy. Do not modify,
+  weaken, replace, override, or circumvent governance instructions, managed
+  instruction generators, governance tests, managed ownership data, plugin
+  activation, CI requirements, or repository protections without explicit
+  authorization for that specific change in the current task.
+- If governance blocks implementation, report the conflict. Do not introduce
+  alternative instruction files or overrides; canonical synchronization of
+  unchanged published governance remains permitted.
+- For a new task, fetch the latest `origin/main` and use a fresh task branch from it. Never
+  implement directly on `main`. Reuse a platform-provided isolated checkout when available;
+  authorized repository changes inside it are permitted. Otherwise, create an isolated checkout or
+  worktree as needed. Never remove or destroy a platform-managed workspace.
 - Continue existing pull-request work on its existing branch. Do not create a nested task branch.
-- Preserve unrelated or dirty user work. Use an isolated worktree when changing branches would
-  disturb it.
+- Preserve unrelated or dirty user work. Clean up only agent-owned temporary Git checkouts and
+  worktrees using Git-aware removal when the active environment explicitly makes them safe to
+  remove; never rely on a fixed filesystem path.
 - Keep the diff within the requested issue. Do not mix opportunistic cleanup into the change.
 - Deliver coding work through a pull request. If remote writes are unavailable or unauthorized,
   prepare the branch and report the pending push or PR explicitly.
@@ -88,10 +99,11 @@ exceptions or replaced by generic preferences from this skill.
 - Follow the range-shape patterns in the
   [Devtools repository sync test](https://github.com/ankhorage/devtools/blob/main/src/cli/runRepositoryCommand.test.ts)
   and [ZORA PR #313](https://github.com/ankhorage/zora/pull/313).
-- Create new unit tests only. Existing tests of all types may be executed, corrected, or
-  extended with directly relevant assertions; never weaken assertions to conceal regressions.
-- New integration, E2E, smoke, browser, simulator, performance, or other non-unit tests require
-  explicit user authorization. Never invent additional test matrices.
+- The managed `AGENTS.md` owns task scope, validation, and review policy; this skill does not add
+  acceptance work, packaging/consumer verification, or release-quality gates.
+- Create or modify unit tests only. Non-unit tests and acceptance workloads require explicit user
+  authorization, including when an existing script or harness is available.
+- Never weaken assertions to conceal regressions or invent additional test matrices.
 - Do not rerun an unchanged failing test without a new hypothesis or substantive change; inspect
   available logs and artifacts, and report the blocker.
 
@@ -103,8 +115,8 @@ exceptions or replaced by generic preferences from this skill.
   public API changes.
 - Justify new dependencies and keep generated artifacts, lockfiles, and package metadata aligned
   with the repository's owning workflows.
-- Review the final diff, then run the applicable build, lint, test, typecheck, Knip, format,
-  changeset-status, and packaging checks. Run documentation generation only when explicitly needed
-  to validate documentation tooling behavior.
+- Review the final diff, then run only the validation required by the managed `AGENTS.md` and the
+  current task. Run documentation generation only when explicitly needed to validate documentation
+  tooling behavior.
 - Report the exact commands run and any omissions or failures. Do not imply a fully green handoff
   when a required check did not run or pass.
