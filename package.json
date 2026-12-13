@@ -98,7 +98,7 @@
     "@ankhorage/repository": "^0.14.9",
     "@ankhorage/rules": "^0.5.1",
     "@ankhorage/rules-architecture": "^0.8.0",
-    "@ankhorage/runtime": "^5.10.5",
+    "@ankhorage/runtime": "^5.10.7",
     "@ankhorage/utility": "^1.11.0",
     "@ankhorage/zora": "31.1.2",
     "@artiphishle/testosterone": "^0.3.11",
