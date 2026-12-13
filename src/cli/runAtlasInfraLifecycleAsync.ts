@@ -79,11 +79,11 @@ interface AtlasInfraLifecycleOptions {
 }
 
 type AtlasInfraLifecycleResult =
-  | Awaited<ReturnType<ProjectInfraLifecycle['validateAsync']>>
-  | Awaited<ReturnType<ProjectInfraLifecycle['planAsync']>>
   | Awaited<ReturnType<ProjectInfraLifecycle['generateAsync']>>
-  | Awaited<ReturnType<ProjectInfraLifecycle['statusAsync']>>;
+  | Awaited<ReturnType<ProjectInfraLifecycle['planAsync']>>
+  | Awaited<ReturnType<ProjectInfraLifecycle['statusAsync']>>
+  | Awaited<ReturnType<ProjectInfraLifecycle['validateAsync']>>;
 
-type AtlasInfraOperation = 'validate' | 'plan' | 'generate' | 'up' | 'status';
+type AtlasInfraOperation = 'generate' | 'plan' | 'status' | 'up' | 'validate';
 
 if (import.meta.main) void runAtlasInfraLifecycleCommandAsync();

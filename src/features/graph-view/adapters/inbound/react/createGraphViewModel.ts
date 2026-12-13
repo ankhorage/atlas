@@ -1,5 +1,6 @@
-import type { GraphViewEdge, GraphViewNode } from '@ankhorage/zora/web/graph-view';
 import type { ElementsDefinition } from 'cytoscape';
+
+import type { GraphViewEdge, GraphViewNode } from '@ankhorage/zora/web/graph-view';
 
 import { repositoryColor } from '@/constants/repositoryColor';
 import { createCompoundOpacityIndex } from '@/features/graph-view/utils/createCompoundOpacityIndex';
@@ -56,8 +57,8 @@ export function createGraphViewModel(
 interface GraphViewModel {
   readonly edges: readonly GraphViewEdge[];
   readonly nodes: readonly GraphViewNode[];
-  readonly parentNodeIds: ReadonlySet<string>;
   readonly parentById: ReadonlyMap<string, string>;
+  readonly parentNodeIds: ReadonlySet<string>;
 }
 
 /***

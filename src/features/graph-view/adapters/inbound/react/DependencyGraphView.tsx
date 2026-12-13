@@ -1,5 +1,8 @@
 'use client';
 
+import type { ElementsDefinition, LayoutOptions } from 'cytoscape';
+import { type ReactNode, useEffect, useMemo } from 'react';
+
 import type { SelectionIntent } from '@ankhorage/utility/selection';
 import {
   GraphView,
@@ -7,8 +10,6 @@ import {
   type GraphViewLayoutName,
 } from '@ankhorage/zora/web/graph-view';
 import { useZoraTheme, type ZoraRuntimeTheme } from '@ankhorage/zora/web/runtime';
-import type { ElementsDefinition, LayoutOptions } from 'cytoscape';
-import { type ReactNode, useEffect, useMemo } from 'react';
 
 import { LAYOUTS } from '@/features/graph-view/adapters/inbound/cytoscape/constants';
 import { createPackageGraphElements } from '@/features/graph-view/adapters/inbound/cytoscape/createPackageGraphElements';
@@ -211,26 +212,26 @@ function DependencyGraphCanvas(props: DependencyGraphCanvasProps) {
     <div className={styles.canvas} style={GRAPH_CANVAS_STYLE}>
       <div className={styles.viewport} style={GRAPH_VIEWPORT_STYLE}>
         <GraphView
+          sizeNodesToLabels
           edges={interactions.edges}
           layout={props.layout}
           layoutOptions={props.layoutOptions}
-          maxZoom={2}
-          minZoom={0.5}
-          minReadableLabelSize={24}
           maxFitLabelSize={24}
+          maxZoom={2}
+          minReadableLabelSize={24}
+          minZoom={0.5}
           nodes={interactions.nodes}
           selectedNodeIds={interactions.selectedNodeIds}
-          topologyUpdatePolicy="preserve-positions"
-          zoomMode="fit-relative"
-          sizeNodesToLabels
-          onLayoutComplete={controller => viewport.handleLayoutComplete(controller, visibleNodeIds)}
-          onNodeEvent={interactions.handleNodeEvent}
-          onReady={viewport.handleReady}
-          onViewportChange={viewport.handleViewportChange}
-          onSpacingFactorChange={viewport.handleSpacingFactorChange}
           spacingFactor={props.spacingFactor}
           style={{ background: props.theme.semantics.surface.default }}
           styleRules={props.styles}
+          topologyUpdatePolicy="preserve-positions"
+          zoomMode="fit-relative"
+          onLayoutComplete={controller => viewport.handleLayoutComplete(controller, visibleNodeIds)}
+          onNodeEvent={interactions.handleNodeEvent}
+          onReady={viewport.handleReady}
+          onSpacingFactorChange={viewport.handleSpacingFactorChange}
+          onViewportChange={viewport.handleViewportChange}
         />
         {props.overlay}
       </div>
@@ -239,8 +240,8 @@ function DependencyGraphCanvas(props: DependencyGraphCanvasProps) {
           controller={viewport.controller}
           maxZoom={viewport.max}
           minZoom={viewport.min}
-          onFit={viewport.fitGraph}
           zoom={viewport.zoom}
+          onFit={viewport.fitGraph}
         />
       </div>
     </div>
@@ -289,23 +290,23 @@ function readGraphViewLayout(layout: LayoutOptions['name']): GraphViewLayoutName
 }
 
 interface GraphNodeEventHandlerInput {
+  readonly parentNodeIds: ReadonlySet<string>;
   readonly handleInteraction: (event: GraphViewElementEvent) => void;
   readonly onNodeSelect: (id: string, intent: SelectionIntent) => void;
-  readonly parentNodeIds: ReadonlySet<string>;
   readonly setCurrentPackage: (path: string) => void;
 }
 
 interface DependencyGraphViewProps {
   readonly currentPackage: string;
+  readonly cycleHighlights: readonly CycleHighlight[];
   readonly packageGraph: PackageDependencyGraph;
   readonly selectedNodeIds: readonly string[];
-  readonly setCurrentPackage: (path: string) => void;
-  readonly onNodeSelect: (id: string, intent: SelectionIntent) => void;
-  readonly cycleHighlights: readonly CycleHighlight[];
   readonly cycleInspection?: CycleInspection | null;
-  readonly onCycleEvidenceVisibilityChange?: (hidden: boolean) => void;
-  readonly revealedCycle?: CycleHighlight | null;
   readonly overlay?: ReactNode;
+  readonly revealedCycle?: CycleHighlight | null;
+  readonly onNodeSelect: (id: string, intent: SelectionIntent) => void;
+  readonly setCurrentPackage: (path: string) => void;
+  readonly onCycleEvidenceVisibilityChange?: (hidden: boolean) => void;
 }
 
 interface GraphViewPresentationInput {

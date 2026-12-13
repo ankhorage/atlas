@@ -1,5 +1,6 @@
-import type { GitHubRepositoryAuthentication } from '@ankhorage/repository/github';
 import { cookies } from 'next/headers';
+
+import type { GitHubRepositoryAuthentication } from '@ankhorage/repository/github';
 
 import {
   readGitHubAuthSession,
@@ -46,11 +47,11 @@ export interface GitHubRepositoryAuthorization {
 }
 
 export type GitHubAuthView =
-  | { readonly status: 'anonymous' }
   | {
-      readonly avatarUrl?: string;
       readonly displayName: string;
       readonly privateRepositoryAccess: boolean;
       readonly status: 'authenticated';
+      readonly avatarUrl?: string;
     }
-  | { readonly message: string; readonly status: 'unavailable' };
+  | { readonly message: string; readonly status: 'unavailable' }
+  | { readonly status: 'anonymous' };

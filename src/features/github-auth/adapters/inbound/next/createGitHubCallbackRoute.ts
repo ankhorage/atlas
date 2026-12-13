@@ -1,6 +1,7 @@
+import { NextResponse } from 'next/server';
+
 import type { GitHubAuthorizationAttempt } from '@ankhorage/auth-github';
 import type { AuthSession } from '@ankhorage/contracts/auth';
-import { NextResponse } from 'next/server';
 
 import {
   clearGitHubAuthAttemptCookie,

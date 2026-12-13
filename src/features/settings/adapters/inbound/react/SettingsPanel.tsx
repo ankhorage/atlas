@@ -1,11 +1,12 @@
 'use client';
+import type { LayoutOptions } from 'cytoscape';
+import React, { type ChangeEvent } from 'react';
+
 import { useZoraTheme } from '@ankhorage/zora/web/runtime';
 import { Select } from '@ankhorage/zora/web/select';
 import { Switch } from '@ankhorage/zora/web/switch';
 import { Text } from '@ankhorage/zora/web/text';
 import { View } from '@ankhorage/zora/web/view';
-import type { LayoutOptions } from 'cytoscape';
-import React, { type ChangeEvent } from 'react';
 
 import { useSettings } from '@/features/settings/adapters/inbound/react/useSettings';
 import { t } from '@/i18n/i18n';
@@ -62,20 +63,20 @@ function FilterSettings() {
       <Switch
         accessibilityLabel={t('settings.showVendorPackages')}
         checked={showVendorPackages}
+        testID="switch-show-vendor-packages"
         onCheckedChange={(checked: boolean) => {
           if (checked !== showVendorPackages) toggleShowVendorPackages();
         }}
-        testID="switch-show-vendor-packages"
       >
         {t('settings.showVendorPackages')}
       </Switch>
       <Switch
         accessibilityLabel={t('settings.showCompoundNodes')}
         checked={showCompoundNodes}
+        testID="switch-show-compound-nodes"
         onCheckedChange={(checked: boolean) => {
           if (checked !== showCompoundNodes) toggleShowCompoundNodes();
         }}
-        testID="switch-show-compound-nodes"
       >
         {t('settings.showCompoundNodes')}
       </Switch>
@@ -113,14 +114,14 @@ function LayoutSettings() {
   return (
     <SettingsSection title={t('settings.layout')}>
       <Select
-        value={cytoscapeLayout}
         options={LAYOUT_OPTIONS.map(value => ({
           label: t(value),
           leadingMedia: layoutMedia(value),
           value,
         }))}
-        onValueChange={selectLayout}
         testID="cytoscape-layout"
+        value={cytoscapeLayout}
+        onValueChange={selectLayout}
       />
     </SettingsSection>
   );
@@ -187,14 +188,14 @@ function SettingsSlider({ ariaLabel, max, min, onValueChange, step, value }: Set
       max={max}
       min={min}
       step={step}
-      type="range"
-      value={value}
-      onChange={handleChange}
       style={{
         accentColor: theme.semantics.brand.base,
         cursor: 'pointer',
         width: '100%',
       }}
+      type="range"
+      value={value}
+      onChange={handleChange}
     />
   );
 }
@@ -208,7 +209,7 @@ interface SettingsSliderProps {
   readonly ariaLabel: string;
   readonly max: number;
   readonly min: number;
-  readonly onValueChange: (value: number) => void;
   readonly step: number;
   readonly value: number;
+  readonly onValueChange: (value: number) => void;
 }

@@ -13,7 +13,7 @@ function findProjectTreeAncestorIds(
   nodes: readonly ProjectTreeNode[],
   targetId: string,
   ancestors: readonly string[]
-): readonly string[] | null {
+): null | readonly string[] {
   for (const node of nodes) {
     if (node.id === targetId) return ancestors;
     if (!node.children) continue;

@@ -20,6 +20,6 @@ export function WorkspaceDialogTitle({ label, onDismiss, title }: WorkspaceDialo
 
 interface WorkspaceDialogTitleProps {
   readonly label: string;
-  readonly onDismiss: () => void;
   readonly title: string;
+  readonly onDismiss: () => void;
 }

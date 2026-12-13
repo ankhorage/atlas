@@ -1,5 +1,7 @@
 'use client';
 
+import React from 'react';
+
 import type { RuleEvaluationPlanFacet, RuleEvaluationResult } from '@ankhorage/rules';
 import { GraphView, type GraphViewNode } from '@ankhorage/zora/web/graph-view';
 import { Select } from '@ankhorage/zora/web/select';
@@ -10,7 +12,6 @@ import { Tabs } from '@ankhorage/zora/web/tabs';
 import { Text } from '@ankhorage/zora/web/text';
 import { type TreeItemNode, TreeView } from '@ankhorage/zora/web/tree-view';
 import { View } from '@ankhorage/zora/web/view';
-import React from 'react';
 
 import {
   formatRuleDagStatus,
@@ -42,18 +43,18 @@ export function RuleDagExplorer({ evaluation }: RuleDagExplorerProps) {
 
   return (
     <RuleDagContents
-      view={view}
-      setView={setView}
+      edges={edges}
+      expandedIds={expandedIds}
       facets={projection.availableFacets}
       filters={facetFilters}
-      setFilters={setFacetFilters}
       nodes={nodes}
-      edges={edges}
-      treeNodes={treeNodes}
       selectedIds={selectedIds}
-      setSelectedIds={setSelectedIds}
-      expandedIds={expandedIds}
       setExpandedIds={setExpandedIds}
+      setFilters={setFacetFilters}
+      setSelectedIds={setSelectedIds}
+      setView={setView}
+      treeNodes={treeNodes}
+      view={view}
     />
   );
 }
@@ -116,12 +117,12 @@ function RuleDagVisualization(props: RuleDagContentsProps) {
 function RuleDagGraph({ view, edges, nodes, selectedIds, setSelectedIds }: RuleDagContentsProps) {
   return (
     <GraphView
+      sizeNodesToLabels
       ariaLabel={`Rule ${view} graph`}
       edges={edges}
       layout="breadthfirst"
       nodes={nodes}
       selectedNodeIds={selectedIds}
-      sizeNodesToLabels
       style={{ height: 220, width: '100%' }}
       styleRules={RULE_GRAPH_STYLES}
       onNodeEvent={event => {
@@ -186,7 +187,7 @@ function NoRuleDependencies() {
 
 /*** Maps stable evaluator node identities into the existing graph renderer's neutral contract. */
 function toGraphViewNodes(
-  nodes: readonly { readonly id: string; readonly data: RuleDagNodeData }[],
+  nodes: readonly { readonly data: RuleDagNodeData; readonly id: string }[],
   view: RuleDagView
 ): readonly GraphViewNode[] {
   return nodes.map(({ id, data }) => ({
@@ -201,7 +202,7 @@ function toGraphViewNodes(
 
 /*** Presents scoped instances once in the tree while the graph retains shared dependency edges. */
 function toTreeNodes(
-  nodes: readonly { readonly id: string; readonly data: RuleDagNodeData }[]
+  nodes: readonly { readonly data: RuleDagNodeData; readonly id: string }[]
 ): readonly TreeItemNode[] {
   return nodes.map(({ id, data }) => ({
     id,
@@ -255,10 +256,10 @@ interface RuleDagContentsProps {
   readonly filters: readonly RuleFacetFilter[];
   readonly nodes: readonly GraphViewNode[];
   readonly selectedIds: readonly string[];
+  readonly treeNodes: readonly TreeItemNode[];
+  readonly view: RuleDagView;
   readonly setExpandedIds: (ids: readonly string[]) => void;
   readonly setFilters: (filters: readonly RuleFacetFilter[]) => void;
   readonly setSelectedIds: (ids: readonly string[]) => void;
   readonly setView: (view: RuleDagView) => void;
-  readonly treeNodes: readonly TreeItemNode[];
-  readonly view: RuleDagView;
 }

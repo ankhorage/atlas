@@ -1,8 +1,9 @@
+import type { EdgeDefinition, ElementsDefinition } from 'cytoscape';
+
 import type {
   DependencyDeclarationKind,
   DependencyImportEvidence,
 } from '@ankhorage/dependency-graph';
-import type { EdgeDefinition, ElementsDefinition } from 'cytoscape';
 
 import type { DependencyFilterKind } from '@/types/settings';
 
@@ -64,7 +65,7 @@ function filterEvidence(
 }
 
 /*** Reads owner-provided import evidence without treating malformed presentation data as evidence. */
-function readEvidence(edge: EdgeDefinition): readonly DependencyImportEvidence[] | null {
+function readEvidence(edge: EdgeDefinition): null | readonly DependencyImportEvidence[] {
   const value = (edge.data as Readonly<Record<string, unknown>>).evidence;
   if (!Array.isArray(value)) return null;
   return value.filter(isDependencyImportEvidence);

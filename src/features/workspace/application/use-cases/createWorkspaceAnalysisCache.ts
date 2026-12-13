@@ -31,7 +31,7 @@ function serializeAnalysisKey(key: WorkspaceAnalysisCacheKey): string {
 }
 
 /*** Read an entry and promote it so bounded eviction preserves recently reopened workspaces. */
-function readMostRecent<Value>(entries: Map<string, Value>, key: string): Value | undefined {
+function readMostRecent<Value>(entries: Map<string, Value>, key: string): undefined | Value {
   const value = entries.get(key);
   if (value === undefined) return undefined;
   entries.delete(key);
@@ -57,7 +57,7 @@ function writeBounded<Value>(
 
 export interface WorkspaceAnalysisCache<Value> {
   readonly clearRepository: (repositoryId: string) => void;
-  readonly getAnalysis: (key: WorkspaceAnalysisCacheKey) => Value | undefined;
+  readonly getAnalysis: (key: WorkspaceAnalysisCacheKey) => undefined | Value;
   readonly getDiscovery: (key: string) => unknown;
   readonly setAnalysis: (key: WorkspaceAnalysisCacheKey, value: Value) => void;
   readonly setDiscovery: (key: string, value: unknown) => void;

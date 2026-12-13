@@ -62,7 +62,7 @@ function groupScopedVendorNode(
 }
 
 /*** Reads one canonical npm scoped package root without inferring identity from vendor subpaths. */
-function readScopedVendorPackage(node: NodeDefinition): ScopedVendorPackage | null {
+function readScopedVendorPackage(node: NodeDefinition): null | ScopedVendorPackage {
   if (node.data.classification !== 'vendor') return null;
   const id = typeof node.data.id === 'string' ? node.data.id : '';
   const match = /^(@[^/]+)\/([^/]+)$/.exec(id);

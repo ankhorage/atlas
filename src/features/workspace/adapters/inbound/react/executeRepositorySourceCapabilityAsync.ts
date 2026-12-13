@@ -150,9 +150,9 @@ function readStringInput(
 function readRepositoryWithUrl(
   result: ReturnType<StateAdapter['get']>,
   url: string
-): WorkspaceRepositoryOption | undefined {
+): undefined | WorkspaceRepositoryOption {
   if (!result.ok || !Array.isArray(result.data)) return undefined;
-  return result.data.reduce<WorkspaceRepositoryOption | undefined>(
+  return result.data.reduce<undefined | WorkspaceRepositoryOption>(
     (found, candidate) =>
       found ?? (isRepositoryOption(candidate) && candidate.url === url ? candidate : undefined),
     undefined

@@ -98,7 +98,7 @@ function readVisibleEndpoints(
   edge: EdgeDefinition,
   packageToVisible: ReadonlyMap<string, string>,
   visibleNodeIds: ReadonlySet<string>
-): VisibleEndpoints | null {
+): null | VisibleEndpoints {
   const source = readGraphNodeId(edge.data.source);
   const target = readGraphNodeId(edge.data.target);
   if (source === null || target === null) return null;
@@ -159,7 +159,7 @@ function mergeEvidence(left: unknown, right: unknown): readonly unknown[] | unde
 }
 
 /*** Narrows unknown serialized presentation data without allowing Cytoscape's any to escape. */
-function toUnknownArray(value: unknown): readonly unknown[] | null {
+function toUnknownArray(value: unknown): null | readonly unknown[] {
   return Array.isArray(value) ? Array.from(value, item => item as unknown) : null;
 }
 
@@ -174,8 +174,8 @@ interface DepthProjection {
 }
 
 interface VisibleEndpoints {
-  readonly source: string;
-  readonly target: string;
   readonly rawSource: string;
   readonly rawTarget: string;
+  readonly source: string;
+  readonly target: string;
 }

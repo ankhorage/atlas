@@ -1,4 +1,3 @@
-import type { GraphViewController, GraphViewMeasurement } from '@ankhorage/zora/web/graph-view';
 import {
   type Dispatch,
   type SetStateAction,
@@ -9,6 +8,8 @@ import {
   useState,
 } from 'react';
 
+import type { GraphViewController, GraphViewMeasurement } from '@ankhorage/zora/web/graph-view';
+
 import type { CycleHighlight } from '@/types/auditVisualization';
 
 /***
@@ -18,7 +19,7 @@ import type { CycleHighlight } from '@/types/auditVisualization';
 export function useGraphViewport(input: UseGraphViewportInput) {
   const [controller, setController] = useState<GraphViewController | null>(null);
   const controllerRef = useRef<GraphViewController | null>(null);
-  const fittedTopologyRef = useRef<TopologyFit | null>(null);
+  const fittedTopologyRef = useRef<null | TopologyFit>(null);
   const settledLayoutRef = useRef(input.layout);
   const [viewport, setViewport] = useState({ zoom: 1, min: 0.5, max: 2 });
   const cycleFocus = useCycleViewportFocus(input, setViewport);
@@ -74,7 +75,7 @@ export function useGraphViewport(input: UseGraphViewportInput) {
 function createTopologyFit(
   controller: GraphViewController,
   visibleNodeIds: readonly string[]
-): TopologyFit | null {
+): null | TopologyFit {
   const uniqueVisibleNodeIds = [...new Set(visibleNodeIds)].sort();
   if (uniqueVisibleNodeIds.length === 0) return null;
 
@@ -95,7 +96,7 @@ function createTopologyFit(
 function shouldFitTopology(
   controller: GraphViewController,
   topology: TopologyFit,
-  fittedTopology: TopologyFit | null
+  fittedTopology: null | TopologyFit
 ): boolean {
   if (fittedTopology?.signature !== topology.signature) return true;
   // A zoomed-in viewport is explicitly user-owned; duplicate layout callbacks must not reset it.
@@ -129,7 +130,7 @@ function useCycleViewportFocus(
   setViewport: Dispatch<SetStateAction<GraphViewportState>>
 ) {
   const { cycleHighlights, onSpacingFactorChange } = input;
-  const handledCycleFocusRef = useRef<string | null>(null);
+  const handledCycleFocusRef = useRef<null | string>(null);
   const cycleFocus = useMemo(() => createCycleFocusTarget(cycleHighlights), [cycleHighlights]);
 
   useEffect(() => {
@@ -226,27 +227,27 @@ function synchronizeGraphViewport(
 interface UseGraphViewportInput {
   readonly cycleHighlights: readonly CycleHighlight[];
   readonly layout: string;
-  readonly onSpacingFactorChange: (spacingFactor: number) => void;
   readonly spacingFactor: number;
+  readonly onSpacingFactorChange: (spacingFactor: number) => void;
 }
 
 interface CycleFocusTarget {
-  readonly signature: string;
   readonly nodeIds: readonly string[];
+  readonly signature: string;
 }
 
 interface SettledCycleFocusInput {
   readonly controller: GraphViewController;
   readonly cycleFocus: CycleFocusTarget | null;
-  readonly handledCycleFocusRef: { current: string | null };
+  readonly handledCycleFocusRef: { current: null | string };
   readonly setViewport: Dispatch<SetStateAction<GraphViewportState>>;
   readonly visibleNodeIds: readonly string[];
 }
 
 interface GraphViewportState {
-  readonly zoom: number;
-  readonly min: number;
   readonly max: number;
+  readonly min: number;
+  readonly zoom: number;
 }
 
 interface TopologyFit {

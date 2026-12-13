@@ -1,9 +1,10 @@
 'use client';
+import { useEffect, useRef, useState } from 'react';
+
 import { Button } from '@ankhorage/zora/web/button';
 import { Popover } from '@ankhorage/zora/web/popover';
 import { Surface } from '@ankhorage/zora/web/surface';
 import { View } from '@ankhorage/zora/web/view';
-import { useEffect, useRef, useState } from 'react';
 
 import {
   applyWorkspacePresentationSettings,
@@ -33,6 +34,7 @@ export function WorkspaceControls(props: WorkspaceControlsProps) {
         props,
         props.settings
       )}
+      open={props.open}
       onDelete={() =>
         deleteWorkspace(
           props.activeWorkspaceId,
@@ -42,14 +44,13 @@ export function WorkspaceControls(props: WorkspaceControlsProps) {
         )
       }
       onOpen={workspace => openWorkspace(workspace, props.settings, props.onOpenWorkspace)}
+      onOpenChange={props.onOpenChange}
       onRename={() => renameWorkspace(props.activeWorkspaceId, definitions, setDefinitions)}
-      open={props.open}
       onSave={saveAs =>
         saveWorkspace(saveAs, props, props.settings, definitions, setDefinitions, workspace =>
           openWorkspace(workspace, props.settings, props.onOpenWorkspace)
         )
       }
-      onOpenChange={props.onOpenChange}
     />
   );
 }
@@ -59,8 +60,8 @@ export function WorkspaceSettingsRestore({
   activeWorkspaceId,
   settings,
 }: {
-  readonly activeWorkspaceId?: string;
   readonly settings: SettingsContextValue;
+  readonly activeWorkspaceId?: string;
 }) {
   const [definitions] = useSavedWorkspaceDefinitions();
   useWorkspaceSettingsRestore(activeWorkspaceId, definitions, settings);
@@ -69,7 +70,7 @@ export function WorkspaceSettingsRestore({
 
 /*** Compare the staged source and presentation values with the active saved configuration only. */
 function hasUnsavedChanges(
-  workspace: WorkspaceDefinition | undefined,
+  workspace: undefined | WorkspaceDefinition,
   props: WorkspaceControlsProps,
   settings: SettingsContextValue
 ): boolean {
@@ -116,13 +117,13 @@ function useWorkspaceSettingsRestore(
 function WorkspaceMenu(props: WorkspaceMenuProps) {
   return (
     <Popover
-      open={props.open}
-      placement="bottom-end"
       anchor={({ toggle }) => (
         <Button size="s" variant="outline" onPress={toggle}>
           Workspace
         </Button>
       )}
+      open={props.open}
+      placement="bottom-end"
       onOpenChange={props.onOpenChange}
     >
       <Surface style={{ padding: 8 }} variant="raised">

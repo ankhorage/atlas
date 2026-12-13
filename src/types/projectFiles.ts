@@ -12,5 +12,5 @@ export interface ProjectFileMetadata {
 }
 
 export interface ProjectFileTree {
-  [name: string]: ProjectFileTree | ProjectFileMetadata;
+  [name: string]: ProjectFileMetadata | ProjectFileTree;
 }

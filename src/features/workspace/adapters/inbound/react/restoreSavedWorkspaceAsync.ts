@@ -38,11 +38,11 @@ function isRecord(value: unknown): value is Readonly<Record<string, unknown>> {
 
 interface RestoreSavedWorkspaceInput {
   readonly detail: WorkspaceRestoreDetail;
-  /** Runs once the picker state is replaced; default branches are then initialized by Runtime state. */
-  readonly onRestored: () => void;
   readonly runtime: Pick<
     ReturnType<typeof createRepositorySourceRuntime>,
     'restoreWorkspace' | 'stateAdapter'
   >;
   readonly signal: AbortSignal;
+  /** Runs once the picker state is replaced; default branches are then initialized by Runtime state. */
+  readonly onRestored: () => void;
 }

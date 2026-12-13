@@ -1,7 +1,8 @@
 import '@/app/globals.css';
 
-import { parseAppManifest } from '@ankhorage/contracts';
 import { createRoot } from 'react-dom/client';
+
+import { parseAppManifest } from '@ankhorage/contracts';
 
 import { ZoraRuntimeProvider } from '@/features/theme/adapters/inbound/react/ZoraRuntimeProvider';
 import { WorkspaceView } from '@/features/workspace/adapters/inbound/react/WorkspaceView';

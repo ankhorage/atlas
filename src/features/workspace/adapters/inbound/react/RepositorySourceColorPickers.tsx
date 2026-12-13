@@ -1,11 +1,12 @@
 'use client';
+import { useSyncExternalStore } from 'react';
+
 import { COLOR_HARMONIES, parseHexColor } from '@ankhorage/color-theory';
 import type { StateAdapter } from '@ankhorage/contracts';
 import { Button } from '@ankhorage/zora/web/button';
 import { ColorPicker, type ColorToneDefinition } from '@ankhorage/zora/web/color-picker';
 import { Dialog } from '@ankhorage/zora/web/dialog';
 import { Popover } from '@ankhorage/zora/web/popover';
-import { useSyncExternalStore } from 'react';
 
 /*** Render one Runtime-backed color trigger inside its manifest-owned repository row. */
 export function RepositorySourceColorPicker({
@@ -88,8 +89,6 @@ function setPresentationFlag(
 function RepositoryColorPopover(props: RepositoryColorPickerHostProps) {
   return (
     <Popover
-      placement="bottom-start"
-      open={props.color.popoverOpen}
       anchor={({ toggle }) => (
         <button
           aria-label={`Change color for ${props.repositoryLabel}`}
@@ -98,6 +97,8 @@ function RepositoryColorPopover(props: RepositoryColorPickerHostProps) {
           onClick={toggle}
         />
       )}
+      open={props.color.popoverOpen}
+      placement="bottom-start"
       onOpenChange={open => props.setPresentation('popoverOpen', open)}
     >
       <RepositoryColorPickerContent
@@ -184,7 +185,7 @@ function RepositoryColorReset({
 function setPickerValue(
   stateAdapter: StateAdapter,
   repositoryId: string,
-  value: { readonly harmony?: string; readonly primaryColor: string; readonly tone?: string }
+  value: { readonly primaryColor: string; readonly harmony?: string; readonly tone?: string }
 ) {
   void stateAdapter.set(
     ['repositorySource', 'colors', repositoryId, 'primaryColor'],
@@ -266,10 +267,10 @@ function isColorHarmony(value: unknown): value is (typeof COLOR_HARMONIES)[numbe
 /*** Validate one serialized picker state. */
 function isRepositoryColorState(value: unknown): value is {
   readonly defaultColor: string;
+  readonly primaryColor: string;
   readonly dialogOpen?: boolean;
   readonly harmony?: string;
   readonly popoverOpen?: boolean;
-  readonly primaryColor: string;
   readonly tone?: string;
 } {
   return (
@@ -287,9 +288,9 @@ function isRecord(value: unknown): value is Readonly<Record<string, unknown>> {
 interface RepositoryColorPickerState {
   readonly defaultColor: NonNullable<ReturnType<typeof parseHexColor>>;
   readonly dialogOpen: boolean;
-  readonly harmony?: (typeof COLOR_HARMONIES)[number];
   readonly popoverOpen: boolean;
   readonly primaryColor: NonNullable<ReturnType<typeof parseHexColor>>;
+  readonly harmony?: (typeof COLOR_HARMONIES)[number];
   readonly tone?: string;
 }
 
@@ -297,7 +298,7 @@ interface RepositoryColorPickerHostProps {
   readonly color: RepositoryColorPickerState;
   readonly repositoryId: string;
   readonly repositoryLabel: string;
-  readonly setPresentation: (key: 'dialogOpen' | 'popoverOpen', value: boolean) => unknown;
   readonly stateAdapter: StateAdapter;
   readonly tones: readonly ColorToneDefinition[];
+  readonly setPresentation: (key: 'dialogOpen' | 'popoverOpen', value: boolean) => unknown;
 }

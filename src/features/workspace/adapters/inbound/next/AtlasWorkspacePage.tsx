@@ -1,6 +1,7 @@
+import { connection } from 'next/server';
+
 import { TONE_PAIR_CATALOG } from '@ankhorage/color-theory';
 import type { ColorToneDefinition } from '@ankhorage/zora';
-import { connection } from 'next/server';
 
 import { downloadAuditJsonAction, downloadAuditXmlAction } from '@/app/actions/audit.actions';
 import {
@@ -40,12 +41,12 @@ export async function AtlasWorkspacePage({ loadWorkspace, searchParams }: AtlasW
       initialSelectedRepositoryIds={repositoryIds}
       projectName={result.projectName}
       repositories={result.repositories}
-      repositoryStatuses={result.repositoryStatuses}
       repositoryColorTones={createColorToneDefinitions(TONE_PAIR_CATALOG)}
+      repositoryStatuses={result.repositoryStatuses}
       runtimeId={result.runtimeId}
       selectionRequired={result.selectionRequired}
-      workspaceScope={readSearchParam(params.workspace)}
       workspace={result.workspace}
+      workspaceScope={readSearchParam(params.workspace)}
     />
   );
 }
@@ -72,7 +73,7 @@ function createColorToneDefinitions(
 }
 
 /*** Read one scalar search parameter while ignoring repeated values. */
-function readSearchParam(value: string | readonly string[] | undefined): string | undefined {
+function readSearchParam(value: readonly string[] | string | undefined): string | undefined {
   return typeof value === 'string' ? value : undefined;
 }
 
@@ -86,15 +87,15 @@ function withRepositorySelection(
 }
 
 interface AtlasWorkspacePageProps {
+  readonly searchParams: Promise<{
+    readonly cache?: readonly string[] | string;
+    readonly example?: readonly string[] | string;
+    readonly repositories?: readonly string[] | string;
+    readonly source?: readonly string[] | string;
+    readonly workspace?: readonly string[] | string;
+  }>;
   readonly loadWorkspace: (
     source: string | undefined,
     authorization: GitHubRepositoryAuthorization
   ) => Promise<WorkspaceProjectSourceResult>;
-  readonly searchParams: Promise<{
-    readonly source?: string | readonly string[];
-    readonly example?: string | readonly string[];
-    readonly cache?: string | readonly string[];
-    readonly repositories?: string | readonly string[];
-    readonly workspace?: string | readonly string[];
-  }>;
 }

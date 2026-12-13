@@ -140,9 +140,9 @@ function createCycleRow(
 }
 
 interface CyclicDependenciesRuleDetailsProps {
-  readonly inspectedCycleId?: string | null;
   readonly cycles: readonly PackageCycleDetail[];
   readonly cycleSelection: CycleSelection;
+  readonly inspectedCycleId?: null | string;
   readonly onCycleInspectionChange: (inspection: CycleInspection | null) => void;
 }
 
@@ -151,15 +151,15 @@ interface CycleRowsProps extends CyclicDependenciesRuleDetailsProps {
 }
 
 interface CycleGroup {
-  readonly id: string;
-  readonly label: string | null;
   readonly entries: readonly { readonly cycle: PackageCycleDetail; readonly index: number }[];
+  readonly id: string;
+  readonly label: null | string;
 }
 
 interface CycleGroupProps {
   readonly cycleColors: readonly string[];
   readonly cycleSelection: CycleSelection;
   readonly group: CycleGroup;
-  readonly inspectedCycleId: string | null | undefined;
+  readonly inspectedCycleId: null | string | undefined;
   readonly onCycleInspectionChange: (inspection: CycleInspection | null) => void;
 }

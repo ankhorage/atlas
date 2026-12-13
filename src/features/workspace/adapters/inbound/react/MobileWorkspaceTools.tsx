@@ -37,9 +37,9 @@ export function MobileWorkspaceTools({
       <SettingsContext.Provider value={settings}>
         <WorkspaceSidebar
           {...workspacePanels}
+          mobile
           activeTool={activeTool}
           inspectedCycleId={workspacePanels.cycleInspection.inspection?.id ?? null}
-          mobile
           projectTree={workspacePanels.navigation.projectTree}
           selectedTreeIds={workspacePanels.navigation.selectedTreeIds}
           onCycleInspectionChange={workspacePanels.cycleInspection.change}

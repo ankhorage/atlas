@@ -1,8 +1,9 @@
 'use client';
 
+import { useMemo, useState } from 'react';
+
 import { dedupeBy } from '@ankhorage/utility/array';
 import { applySelectionIntent, type SelectionIntent } from '@ankhorage/utility/selection';
-import { useMemo, useState } from 'react';
 
 import { resolveGraphProjectTreeSelection } from '@/features/project-tree/application/use-cases/resolveGraphProjectTreeSelection';
 import { resolveProjectTreeGraphNodeId } from '@/features/project-tree/utils/resolveProjectTreeGraphNodeId';
@@ -135,7 +136,7 @@ function resolveGraphWorkspaceSelection(
   id: string,
   input: WorkspaceSelectionInput,
   graphNodeIdSet: ReadonlySet<string>
-): WorkspaceSelection | null {
+): null | WorkspaceSelection {
   const graphNodeId = normalizeGraphPackage(id);
   if (!graphNodeIdSet.has(graphNodeId)) return null;
   const treeNode = resolveGraphProjectTreeSelection(
@@ -157,6 +158,6 @@ interface WorkspaceSelectionInput {
 }
 
 interface WorkspaceSelection {
-  readonly graphNodeId: string | null;
-  readonly treeNodeId: string | null;
+  readonly graphNodeId: null | string;
+  readonly treeNodeId: null | string;
 }
