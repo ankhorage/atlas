@@ -107,7 +107,7 @@ function assertPortableProjectFilePaths(tree: ProjectFileTree, location: string)
 
 /*** Identifies the typed tree leaf without applying a generic key-name path policy. */
 function isProjectFileMetadata(
-  value: ProjectFileTree | ProjectFileMetadata
+  value: ProjectFileMetadata | ProjectFileTree
 ): value is ProjectFileMetadata {
   return 'path' in value && typeof value.path === 'string' && 'imports' in value;
 }

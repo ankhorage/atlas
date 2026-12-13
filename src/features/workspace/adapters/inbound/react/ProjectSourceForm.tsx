@@ -1,10 +1,11 @@
 'use client';
+import { type ReactNode, useEffect, useState } from 'react';
+
 import type { ColorToneDefinition } from '@ankhorage/zora';
 import { Button } from '@ankhorage/zora/web/button';
 import { Dialog } from '@ankhorage/zora/web/dialog';
 import { IconButton } from '@ankhorage/zora/web/icon-button';
 import { View } from '@ankhorage/zora/web/view';
-import { type ReactNode, useEffect, useState } from 'react';
 
 import { useSettings } from '@/features/settings/adapters/inbound/react/useSettings';
 import { createRepositorySourceRuntime } from '@/features/workspace/adapters/inbound/react/createRepositorySourceRuntime';
@@ -73,7 +74,7 @@ function useRepositorySourceRuntime(
   props: ProjectSourceFormProps,
   settings: ReturnType<typeof useSettings>,
   setSourceState: (
-    value: RepositorySourceState | ((current: RepositorySourceState) => RepositorySourceState)
+    value: ((current: RepositorySourceState) => RepositorySourceState) | RepositorySourceState
   ) => void
 ) {
   const { onSelection } = props;
@@ -165,7 +166,7 @@ function createSourceFormModel(
   repositoryColorTones: readonly ColorToneDefinition[],
   stateAdapter: ReturnType<typeof createRepositorySourceRuntime>['stateAdapter'],
   setState: (
-    value: RepositorySourceState | ((current: RepositorySourceState) => RepositorySourceState)
+    value: ((current: RepositorySourceState) => RepositorySourceState) | RepositorySourceState
   ) => void,
   activateWorkspace: (detail: WorkspaceOpenDetail) => void
 ) {
@@ -221,38 +222,38 @@ function readSource(currentSource: string | undefined): string {
 }
 
 export interface WorkspaceSelectionEventDetail {
+  readonly selectedIds: readonly string[];
+  readonly source: string;
   readonly branchSelections?: Readonly<Record<string, string>>;
   /** The discovered default branch of each selected repository whose default is known. */
   readonly defaultBranches?: Readonly<Record<string, string>>;
-  readonly selectedIds: readonly string[];
-  readonly source: string;
   /** Marks a saved-workspace activation that replaces, rather than amends, the running analysis. */
   readonly supersede?: boolean;
 }
 
 export interface RepositorySourceState {
-  readonly activeWorkspaceId?: string;
   readonly branchSelections: Readonly<Record<string, string>>;
   readonly repositories: readonly WorkspaceRepositoryOption[];
   readonly selectedIds: ReadonlySet<string>;
   readonly source: string;
+  readonly activeWorkspaceId?: string;
 }
 
 interface ProjectSourceFormProps {
   readonly activeWorkspaceId?: string;
-  readonly renderAuthControls?: (onWorkspaceOpen: () => void) => ReactNode;
   readonly currentSource?: string;
   readonly repositories?: readonly WorkspaceRepositoryOption[];
   readonly repositoryColorTones?: readonly ColorToneDefinition[];
   readonly selectionRequired?: boolean;
   readonly onSelection: (detail: WorkspaceSelectionEventDetail) => void;
+  readonly renderAuthControls?: (onWorkspaceOpen: () => void) => ReactNode;
 }
 
 interface ProjectSourceDialogProps {
-  readonly authControls?: ReactNode;
   readonly open: boolean;
   readonly sourceForm: ReturnType<typeof createSourceFormModel>;
   readonly workspaceOpen: boolean;
+  readonly authControls?: ReactNode;
   readonly onDismiss: () => void;
   readonly onWorkspaceOpenChange: (open: boolean) => void;
 }

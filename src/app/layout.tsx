@@ -1,8 +1,9 @@
 import '@/app/globals.css';
 
+import type { Metadata } from 'next';
+
 import { parseAppManifest } from '@ankhorage/contracts';
 import { ZoraWebStyleSheet } from '@ankhorage/zora/web/zora-web-style-sheet';
-import type { Metadata } from 'next';
 
 import { ZoraRuntimeProvider } from '@/features/theme/adapters/inbound/react/ZoraRuntimeProvider';
 

@@ -15,7 +15,7 @@ export function useRepositorySourcePublication(
   sourceRuntime: ReturnType<typeof createRepositorySourceRuntime>,
   onSelection: (detail: WorkspaceSelectionEventDetail) => void,
   setSourceState: (
-    value: RepositorySourceState | ((current: RepositorySourceState) => RepositorySourceState)
+    value: ((current: RepositorySourceState) => RepositorySourceState) | RepositorySourceState
   ) => void
 ) {
   const { publish, publishedSelectionKey } = useSelectionPublisher(
@@ -40,7 +40,7 @@ function useSelectionPublisher(
   sourceRuntime: ReturnType<typeof createRepositorySourceRuntime>,
   onSelection: (detail: WorkspaceSelectionEventDetail) => void,
   setSourceState: (
-    value: RepositorySourceState | ((current: RepositorySourceState) => RepositorySourceState)
+    value: ((current: RepositorySourceState) => RepositorySourceState) | RepositorySourceState
   ) => void
 ) {
   const publishedSelectionKey = useRef(createSelectionKey(sourceRuntime.materializeSelection()));

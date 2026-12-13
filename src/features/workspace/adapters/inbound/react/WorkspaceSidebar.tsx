@@ -1,4 +1,6 @@
 'use client';
+import React from 'react';
+
 import type { SelectionIntent } from '@ankhorage/utility/selection';
 import { Badge } from '@ankhorage/zora/web/badge';
 import { useZoraTheme } from '@ankhorage/zora/web/runtime';
@@ -9,7 +11,6 @@ import { TabList } from '@ankhorage/zora/web/tab-list';
 import { TabPanel } from '@ankhorage/zora/web/tab-panel';
 import { Tabs } from '@ankhorage/zora/web/tabs';
 import { View } from '@ankhorage/zora/web/view';
-import React from 'react';
 
 import type { AuditExportActions } from '@/features/audit/adapters/inbound/react/AuditExportPanel';
 import { AuditExportPanel } from '@/features/audit/adapters/inbound/react/AuditExportPanel';
@@ -130,8 +131,8 @@ function WorkspaceRulesPanel(props: WorkspaceSidebarProps) {
       <ScrollView flex={1} minHeight={0} testID="sidebar-rules-scroll">
         {props.evaluation === null ? null : (
           <AuditRulePanel
-            evaluation={props.evaluation}
             cycleSelection={props.cycleSelection}
+            evaluation={props.evaluation}
             inspectedCycleId={props.inspectedCycleId}
             onCycleInspectionChange={props.onCycleInspectionChange}
           />
@@ -169,19 +170,19 @@ function countRuleFindings(evaluation: Audit['evaluation'] | null): number {
 }
 
 interface WorkspaceSidebarProps {
-  readonly auditExportActions?: AuditExportActions;
-  readonly activeTool?: string;
-  readonly currentSource?: string;
-  readonly inspectedCycleId: string | null;
+  readonly cycleSelection: CycleSelection;
   readonly evaluation: Audit['evaluation'] | null;
+  readonly inspectedCycleId: null | string;
   readonly projectTree: readonly ProjectTreeNode[];
   readonly selectedTreeIds: readonly string[];
-  readonly onProjectTreeSelect: (node: ProjectTreeNode, intent: SelectionIntent) => void;
-  readonly offline?: boolean;
-  readonly cycleSelection: CycleSelection;
-  readonly onCycleInspectionChange: (inspection: CycleInspection | null) => void;
-  readonly onToolChange?: (value: string) => void;
+  readonly activeTool?: string;
+  readonly auditExportActions?: AuditExportActions;
+  readonly currentSource?: string;
   readonly mobile?: boolean;
+  readonly offline?: boolean;
+  readonly onCycleInspectionChange: (inspection: CycleInspection | null) => void;
+  readonly onProjectTreeSelect: (node: ProjectTreeNode, intent: SelectionIntent) => void;
+  readonly onToolChange?: (value: string) => void;
 }
 
 interface WorkspaceToolTabsProps extends WorkspaceSidebarProps {

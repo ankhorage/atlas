@@ -31,7 +31,7 @@ export function ArchitectureAnalysisPanel({
         </Text>
       )}
       {evaluation.architecture.candidates.map(candidate => (
-        <View key={candidate.modelId} gap="xs">
+        <View gap="xs" key={candidate.modelId}>
           <Text variant="label" weight="bold">
             {candidate.modelId} · confidence {formatPercent(candidate.confidence)} · score{' '}
             {candidate.score.toFixed(2)}

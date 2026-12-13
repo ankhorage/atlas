@@ -1,11 +1,12 @@
 'use client';
+import React from 'react';
+
 import type { SelectionIntent } from '@ankhorage/utility/selection';
 import { Icon } from '@ankhorage/zora/web/icon';
 import { useZoraTheme } from '@ankhorage/zora/web/runtime';
 import { Text } from '@ankhorage/zora/web/text';
 import { type TreeItemNode, TreeView } from '@ankhorage/zora/web/tree-view';
 import { View } from '@ankhorage/zora/web/view';
-import React from 'react';
 
 import { useProjectTreeExpansion } from '@/features/project-tree/adapters/inbound/react/useProjectTreeExpansion';
 import { findProjectTreeNode } from '@/features/project-tree/utils/findProjectTreeNode';
@@ -21,8 +22,8 @@ export function ProjectTreePanel({ nodes, onSelect, selectedIds }: ProjectTreePa
     <View p="xs">
       <TreeView
         ariaLabel="Project tree"
-        expansionIndicator="chevron"
         expandedIds={expansion.expandedIds}
+        expansionIndicator="chevron"
         nodes={treeNodes}
         selectedIds={selectedIds}
         style={{ color: theme.semantics.content.default }}
@@ -66,6 +67,6 @@ function formatSourceEvidence(evidence: NonNullable<ProjectTreeNode['sourceEvide
 
 interface ProjectTreePanelProps {
   readonly nodes: readonly ProjectTreeNode[];
-  readonly onSelect: (node: ProjectTreeNode, intent: SelectionIntent) => void;
   readonly selectedIds: readonly string[];
+  readonly onSelect: (node: ProjectTreeNode, intent: SelectionIntent) => void;
 }

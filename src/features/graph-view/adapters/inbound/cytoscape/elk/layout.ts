@@ -2,17 +2,17 @@ import type cytoscape from 'cytoscape';
 
 type ElkLayoutOptions = cytoscape.BaseLayoutOptions &
   cytoscape.AnimatedLayoutOptions & {
-    readonly name: 'elk';
     readonly animate: boolean;
-    readonly animateFilter: (node: cytoscape.NodeSingular, i: number) => boolean;
     readonly animationDuration: number;
     readonly animationEasing: string | undefined;
-    readonly fit: boolean;
-    readonly nodeDimensionsIncludeLabels: boolean;
-    readonly nodeLayoutOptions?: (node: cytoscape.NodeSingular) => Record<string, unknown> | void;
     readonly elk: Record<string, unknown>;
-    readonly priority: (edge: cytoscape.EdgeSingular) => number | null;
+    readonly fit: boolean;
+    readonly name: 'elk';
+    readonly nodeDimensionsIncludeLabels: boolean;
     readonly padding?: number;
+    readonly animateFilter: (node: cytoscape.NodeSingular, i: number) => boolean;
+    readonly priority: (edge: cytoscape.EdgeSingular) => null | number;
+    readonly nodeLayoutOptions?: (node: cytoscape.NodeSingular) => Record<string, unknown> | void;
   };
 
 /***

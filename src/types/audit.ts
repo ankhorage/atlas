@@ -17,17 +17,17 @@ type AuditRulePolicy = 'advisory' | 'blocking';
 type AuditRuleStatus = 'failed' | 'passed';
 
 export type AuditArchitectureTarget =
-  | { readonly kind: 'model'; readonly id: ArchitectureModel['id'] }
-  | { readonly kind: 'profile'; readonly id: ArchitectureProfile['id'] };
+  | { readonly id: ArchitectureModel['id']; readonly kind: 'model' }
+  | { readonly id: ArchitectureProfile['id']; readonly kind: 'profile' };
 
 export type AuditArchitectureEvaluation =
   | {
-      readonly target: Extract<AuditArchitectureTarget, { readonly kind: 'model' }>;
       readonly result: ArchitectureEvaluationResult;
+      readonly target: Extract<AuditArchitectureTarget, { readonly kind: 'model' }>;
     }
   | {
-      readonly target: Extract<AuditArchitectureTarget, { readonly kind: 'profile' }>;
       readonly result: ArchitectureProfileEvaluationResult;
+      readonly target: Extract<AuditArchitectureTarget, { readonly kind: 'profile' }>;
     };
 
 export interface AuditRuleConfiguration {
@@ -36,9 +36,9 @@ export interface AuditRuleConfiguration {
 }
 
 export interface AuditConfiguration {
-  readonly architectureTarget?: AuditArchitectureTarget;
   readonly failOnRuleViolation: boolean;
   readonly rules: readonly AuditRuleConfiguration[];
+  readonly architectureTarget?: AuditArchitectureTarget;
 }
 
 export interface ResolveAuditConfigurationInput {
@@ -48,8 +48,8 @@ export interface ResolveAuditConfigurationInput {
 }
 
 export interface ImportEvidence {
-  readonly filePath: string;
   readonly fileClass: string;
+  readonly filePath: string;
   readonly importName: string;
   readonly isIntrinsic?: boolean;
 }
@@ -61,11 +61,11 @@ export interface CycleEdgeEvidence {
 }
 
 export interface PackageCycleDetail {
+  readonly edges: readonly CycleEdgeEvidence[];
   /** Canonical graph identities retained for highlighting and persistence. */
   readonly packages: readonly string[];
   /** Human-readable labels derived from canonical graph metadata. */
   readonly displayPackages?: readonly string[];
-  readonly edges: readonly CycleEdgeEvidence[];
   /** Repository owners represented by the cycle; empty for legacy single-project audits. */
   readonly projects?: readonly CycleProject[];
 }
@@ -76,12 +76,12 @@ export interface CycleProject {
 }
 
 export interface AuditRuleResult<TEvidence = unknown> {
-  readonly id: string;
-  readonly status: AuditRuleStatus;
-  readonly policy: AuditRulePolicy;
-  readonly message: string;
   readonly details: readonly string[];
   readonly evidence: TEvidence;
+  readonly id: string;
+  readonly message: string;
+  readonly policy: AuditRulePolicy;
+  readonly status: AuditRuleStatus;
 }
 
 export interface CyclicDependenciesEvidence {
@@ -90,10 +90,10 @@ export interface CyclicDependenciesEvidence {
 
 interface AuditEvaluation {
   readonly architecture: ArchitectureDetectionResult;
-  readonly architectureEvaluation?: AuditArchitectureEvaluation;
   readonly cyclicPackages: readonly PackageCycleDetail[];
   readonly genericRules: RuleEvaluationResult;
   readonly rules: readonly AuditRuleResult[];
+  readonly architectureEvaluation?: AuditArchitectureEvaluation;
 }
 
 interface AuditSourceMetadata {
@@ -109,10 +109,10 @@ export interface AuditMetaInput {
 }
 
 interface AuditMeta {
-  readonly timeEnd: number;
-  readonly timeStart: number;
   readonly language: ParserSelection;
   readonly projectName: string;
+  readonly timeEnd: number;
+  readonly timeStart: number;
   readonly source?: AuditSourceMetadata;
   readonly workspaceIdentity?: string;
 }
@@ -120,8 +120,8 @@ interface AuditMeta {
 export interface Audit {
   readonly configuration: AuditConfiguration;
   readonly evaluation: AuditEvaluation;
-  readonly meta: AuditMeta;
   readonly files: ProjectFileTree;
+  readonly meta: AuditMeta;
   readonly packageGraph: PackageDependencyGraph;
   readonly sourceGraph: string;
 }

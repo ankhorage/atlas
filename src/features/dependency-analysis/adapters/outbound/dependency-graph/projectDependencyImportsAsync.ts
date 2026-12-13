@@ -13,8 +13,8 @@ import type { ProjectImportMetadata } from '@/types/projectFiles';
 
 interface OrderedImport {
   readonly definition: ProjectImportMetadata;
-  readonly position: number;
   readonly ordinal: number;
+  readonly position: number;
 }
 
 interface AppendEvidenceInput {

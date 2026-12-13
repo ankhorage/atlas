@@ -2,34 +2,34 @@
   "compilerOptions": {
     "allowJs": false,
     "baseUrl": "../../..",
-    "jsx": "react-jsx",
+    "esModuleInterop": true,
     "ignoreDeprecations": "6.0",
+    "incremental": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx",
+    "lib": ["dom", "dom.iterable", "esnext"],
     "module": "esnext",
     "moduleResolution": "bundler",
+    "noEmit": true,
     "paths": {
       "@/*": ["src/*"]
     },
-    "target": "es2022",
-    "lib": ["dom", "dom.iterable", "esnext"],
-    "skipLibCheck": true,
-    "strict": true,
-    "noEmit": true,
-    "incremental": true,
-    "esModuleInterop": true,
-    "resolveJsonModule": true,
-    "isolatedModules": true,
     "plugins": [
       {
         "name": "next"
       }
-    ]
+    ],
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "target": "es2022"
   },
+  "exclude": ["build", "node_modules"],
   "include": [
     "app/**/*.ts",
     "app/**/*.tsx",
     "../fixtureWorkspace.ts",
     "build/types/**/*.ts",
     "build/dev/types/**/*.ts"
-  ],
-  "exclude": ["build", "node_modules"]
+  ]
 }

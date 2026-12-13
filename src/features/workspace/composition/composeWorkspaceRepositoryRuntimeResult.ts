@@ -66,7 +66,7 @@ function unavailableWorkspace(
     projectName: 'GitHub workspace',
     repositoryStatuses: orderedStatuses(input.repositories, input.statuses),
     runtimeId: input.runtimeId,
-    workspace: { ok: false, error: 'No selected GitHub repositories could be analyzed.' },
+    workspace: { error: 'No selected GitHub repositories could be analyzed.', ok: false },
   };
 }
 

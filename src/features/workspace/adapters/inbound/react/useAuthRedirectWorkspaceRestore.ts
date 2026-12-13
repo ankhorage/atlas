@@ -53,10 +53,10 @@ function isAuthRedirectForm(target: EventTarget | null): boolean {
 }
 
 interface AuthRedirectWorkspaceRestoreInput {
-  readonly activateWorkspace: (detail: WorkspaceRestoreDetail) => void;
   readonly repositoryColors: Readonly<Record<string, string>>;
   readonly sourceRuntime: Pick<
     ReturnType<typeof createRepositorySourceRuntime>,
     'materializeSelection'
   >;
+  readonly activateWorkspace: (detail: WorkspaceRestoreDetail) => void;
 }

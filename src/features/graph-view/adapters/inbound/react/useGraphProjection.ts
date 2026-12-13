@@ -60,7 +60,7 @@ export function useGraphProjection(input: UseGraphProjectionInput): ElementsDefi
 
 /*** Synchronize projection-derived bounds and redirects after its pure calculation completes. */
 function useProjectionLifecycle(
-  projection: ReturnType<typeof projectVisibleGraph> | null,
+  projection: null | ReturnType<typeof projectVisibleGraph>,
   input: ProjectionLifecycleInput
 ) {
   const { setCurrentPackage, setMaxSubPackageDepth, setSubPackageDepth, subPackageDepth } = input;
@@ -101,22 +101,22 @@ function createProjection(
 
 interface UseGraphProjectionInput {
   readonly currentPackage: string;
-  readonly dependencyPackagePrefix?: string;
   readonly elements: ElementsDefinition | null;
+  readonly showCompoundNodes: boolean;
+  readonly showVendorPackages: boolean;
+  readonly subPackageDepth: number;
+  readonly dependencyPackagePrefix?: string;
   readonly enabledDependencyKinds?: ReadonlySet<DependencyFilterKind>;
   readonly preservePackageScope?: boolean;
   readonly revealedCycle?: PackageCycleDetail;
   readonly setCurrentPackage: (path: string) => void;
   readonly setMaxSubPackageDepth: (depth: number) => void;
   readonly setSubPackageDepth: (depth: number) => void;
-  readonly showCompoundNodes: boolean;
-  readonly showVendorPackages: boolean;
-  readonly subPackageDepth: number;
 }
 
 interface ProjectionLifecycleInput {
+  readonly subPackageDepth: number;
   readonly setCurrentPackage: (path: string) => void;
   readonly setMaxSubPackageDepth: (depth: number) => void;
   readonly setSubPackageDepth: (depth: number) => void;
-  readonly subPackageDepth: number;
 }

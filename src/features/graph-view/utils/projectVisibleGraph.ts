@@ -53,14 +53,14 @@ export function projectVisibleGraph(input: ProjectVisibleGraphInput): ProjectVis
 
 interface ProjectVisibleGraphInput {
   readonly currentPackage: string;
-  readonly dependencyPackagePrefix?: string;
   readonly elements: ElementsDefinition;
-  readonly enabledDependencyKinds?: ReadonlySet<DependencyFilterKind>;
-  readonly preservePackageScope?: boolean;
-  readonly revealedCycle?: PackageCycleDetail;
   readonly showCompoundNodes: boolean;
   readonly showVendorPackages: boolean;
   readonly subPackageDepth: number;
+  readonly dependencyPackagePrefix?: string;
+  readonly enabledDependencyKinds?: ReadonlySet<DependencyFilterKind>;
+  readonly preservePackageScope?: boolean;
+  readonly revealedCycle?: PackageCycleDetail;
 }
 
 const ALL_DEPENDENCY_KINDS = new Set<DependencyFilterKind>([
@@ -73,7 +73,7 @@ const ALL_DEPENDENCY_KINDS = new Set<DependencyFilterKind>([
 interface ProjectVisibleGraphResult {
   readonly elements: ElementsDefinition;
   readonly maxSubPackageDepth: number;
-  readonly redirectPackage: string | null;
+  readonly redirectPackage: null | string;
 }
 
 /***
@@ -83,7 +83,7 @@ interface ProjectVisibleGraphResult {
  * An active cycle can require the root scope as part of its projection. Redirecting while that
  * scope is preserved can cause an endless focus/redirect loop and repeatedly remount the renderer.
  */
-function resolveRedirectPackage(input: ProjectVisibleGraphInput): string | null {
+function resolveRedirectPackage(input: ProjectVisibleGraphInput): null | string {
   const currentPackage = input.currentPackage.replaceAll('/', '.');
   if (input.preservePackageScope || currentPackage !== '') return null;
 

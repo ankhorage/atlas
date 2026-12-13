@@ -1,9 +1,9 @@
 import type { PackageCycleDetail } from '@/types/audit';
 
 export interface CycleHighlight {
-  readonly id: string;
   readonly color: string;
   readonly cycle: PackageCycleDetail;
+  readonly id: string;
 }
 
 export interface CycleInspection extends CycleHighlight {

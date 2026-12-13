@@ -17,7 +17,7 @@ export function useWorkspaceRepositorySelection(
   initialSource: string | undefined,
   initialSelectedIds: readonly string[],
   liveWorkspace: LiveWorkspace,
-  setLiveWorkspace: (value: LiveWorkspace | ((current: LiveWorkspace) => LiveWorkspace)) => void
+  setLiveWorkspace: (value: ((current: LiveWorkspace) => LiveWorkspace) | LiveWorkspace) => void
 ): (detail: WorkspaceSelectionEventDetail) => void {
   const operation = useWorkspaceSelectionOperation(
     initialSource,
@@ -33,7 +33,7 @@ function useWorkspaceSelectionOperation(
   initialSource: string | undefined,
   initialSelectedIds: readonly string[],
   liveWorkspace: LiveWorkspace,
-  setLiveWorkspace: (value: LiveWorkspace | ((current: LiveWorkspace) => LiveWorkspace)) => void
+  setLiveWorkspace: (value: ((current: LiveWorkspace) => LiveWorkspace) | LiveWorkspace) => void
 ) {
   const state = useRef<WorkspaceSelectionState>({
     controller: undefined,
@@ -66,7 +66,7 @@ function useWorkspaceSelectionOperation(
 function scheduleWorkspaceSelection(
   state: WorkspaceSelectionState,
   detail: WorkspaceSelectionEventDetail,
-  setLiveWorkspace: (value: LiveWorkspace | ((current: LiveWorkspace) => LiveWorkspace)) => void
+  setLiveWorkspace: (value: ((current: LiveWorkspace) => LiveWorkspace) | LiveWorkspace) => void
 ): void {
   if (detail.supersede === true) supersedeWorkspaceSelection(state);
   if (detail.selectedIds.length === 0) {
@@ -96,7 +96,7 @@ function supersedeWorkspaceSelection(state: WorkspaceSelectionState): void {
 function clearScheduledWorkspaceSelection(
   state: WorkspaceSelectionState,
   detail: WorkspaceSelectionEventDetail,
-  setLiveWorkspace: (value: LiveWorkspace | ((current: LiveWorkspace) => LiveWorkspace)) => void
+  setLiveWorkspace: (value: ((current: LiveWorkspace) => LiveWorkspace) | LiveWorkspace) => void
 ): void {
   const source = normalizeSource(detail.source);
   if (!isWorkspaceSelectionSource(source)) return;
@@ -115,7 +115,7 @@ function clearScheduledWorkspaceSelection(
 /*** Serialize selection streams so a diff always targets the runtime that produced it. */
 async function flushWorkspaceSelectionAsync(
   state: WorkspaceSelectionState,
-  setLiveWorkspace: (value: LiveWorkspace | ((current: LiveWorkspace) => LiveWorkspace)) => void
+  setLiveWorkspace: (value: ((current: LiveWorkspace) => LiveWorkspace) | LiveWorkspace) => void
 ): Promise<void> {
   if (state.inFlight || state.pendingSelection === undefined) return;
   const detail = state.pendingSelection;
@@ -132,7 +132,7 @@ async function flushWorkspaceSelectionAsync(
 
 function flushPendingWorkspaceSelection(
   state: WorkspaceSelectionState,
-  setLiveWorkspace: (value: LiveWorkspace | ((current: LiveWorkspace) => LiveWorkspace)) => void
+  setLiveWorkspace: (value: ((current: LiveWorkspace) => LiveWorkspace) | LiveWorkspace) => void
 ): void {
   if (state.pendingSelection !== undefined)
     void flushWorkspaceSelectionAsync(state, setLiveWorkspace);
@@ -142,7 +142,7 @@ function flushPendingWorkspaceSelection(
 async function runWorkspaceSelectionAsync(
   previous: WorkspaceSelectionState,
   detail: WorkspaceSelectionEventDetail,
-  setLiveWorkspace: (value: LiveWorkspace | ((current: LiveWorkspace) => LiveWorkspace)) => void
+  setLiveWorkspace: (value: ((current: LiveWorkspace) => LiveWorkspace) | LiveWorkspace) => void
 ): Promise<void> {
   const change = createWorkspaceSelectionChange(previous, detail);
   if (change === null) return;
@@ -193,7 +193,7 @@ function createWorkspaceFrameHandler(
   previous: WorkspaceSelectionState,
   generation: number,
   signal: AbortSignal,
-  setLiveWorkspace: (value: LiveWorkspace | ((current: LiveWorkspace) => LiveWorkspace)) => void,
+  setLiveWorkspace: (value: ((current: LiveWorkspace) => LiveWorkspace) | LiveWorkspace) => void,
   context: WorkspaceRecoveryContext
 ) {
   return (frame: WorkspaceProgressFrame) => {
@@ -208,7 +208,7 @@ function createWorkspaceFrameHandler(
 
 function clearEmptyWorkspaceSelection(
   state: WorkspaceSelectionState,
-  setLiveWorkspace: (value: LiveWorkspace | ((current: LiveWorkspace) => LiveWorkspace)) => void
+  setLiveWorkspace: (value: ((current: LiveWorkspace) => LiveWorkspace) | LiveWorkspace) => void
 ): void {
   clearWorkspaceSelection(state, setLiveWorkspace);
   replaceWorkspaceHistory(state.source, state.selectedIds);
@@ -217,7 +217,7 @@ function clearEmptyWorkspaceSelection(
 function createWorkspaceSelectionChange(
   previous: WorkspaceSelectionState,
   detail: WorkspaceSelectionEventDetail
-): WorkspaceSelectionChange | null {
+): null | WorkspaceSelectionChange {
   const source = normalizeSource(detail.source);
   if (!isWorkspaceSelectionSource(source)) return null;
   const selectedIds = new Set(detail.selectedIds);
@@ -267,7 +267,7 @@ function createSelectionRequest(
 /*** Clear the browser-owned selection locally so expired runtimes cannot block an empty selection. */
 function clearWorkspaceSelection(
   state: WorkspaceSelectionState,
-  setLiveWorkspace: (value: LiveWorkspace | ((current: LiveWorkspace) => LiveWorkspace)) => void
+  setLiveWorkspace: (value: ((current: LiveWorkspace) => LiveWorkspace) | LiveWorkspace) => void
 ): void {
   setLiveWorkspace(current => {
     const next = {
@@ -286,7 +286,7 @@ function clearWorkspaceSelection(
 async function recoverWorkspaceRuntimeAsync(
   state: WorkspaceSelectionState,
   signal: AbortSignal,
-  setLiveWorkspace: (value: LiveWorkspace | ((current: LiveWorkspace) => LiveWorkspace)) => void
+  setLiveWorkspace: (value: ((current: LiveWorkspace) => LiveWorkspace) | LiveWorkspace) => void
 ): Promise<void> {
   if (state.selectedIds.size === 0) return;
   const generation = state.generation + 1;
@@ -384,7 +384,7 @@ interface WorkspaceSelectionState {
   controller: AbortController | undefined;
   generation: number;
   inFlight: boolean;
-  pendingSelection: WorkspaceSelectionEventDetail | undefined;
+  pendingSelection: undefined | WorkspaceSelectionEventDetail;
   selectedIds: Set<string>;
   source: string;
   /** A saved workspace was activated and its first frames must replace the visible graph. */
@@ -412,16 +412,16 @@ interface WorkspaceSelectionChange {
 const SELECTION_DEBOUNCE_MS = 180;
 
 export interface LiveWorkspace {
-  readonly error?: string;
-  /** Retain the local snapshot while its first server refresh is still incomplete. */
-  readonly preserveCachedGraph?: boolean;
   readonly projectName: string;
   readonly repositoryStatuses: readonly WorkspaceRepositoryLoadStatus[] | undefined;
   readonly runtimeId: string | undefined;
+  readonly workspace: WorkspaceLoadResult;
+  readonly error?: string;
+  /** Retain the local snapshot while its first server refresh is still incomplete. */
+  readonly preserveCachedGraph?: boolean;
   /** The source and repositories whose analysis produced `workspace`. */
   readonly selection?: LiveSelection;
   readonly selectionRequired?: boolean;
-  readonly workspace: WorkspaceLoadResult;
 }
 
 interface LiveSelection {

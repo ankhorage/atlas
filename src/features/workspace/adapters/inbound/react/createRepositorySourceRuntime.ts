@@ -218,9 +218,9 @@ function materializeRepositorySelection(
 
 /*** Read the serializable branch facts of one selected repository without trusting their shape. */
 function readBranchState(value: unknown): {
+  readonly discoveryFailed: boolean;
   readonly branch?: string;
   readonly defaultBranch?: string;
-  readonly discoveryFailed: boolean;
 } {
   const entry = isRecord(value) ? value : {};
   const { branch, defaultBranch } = entry;
@@ -282,9 +282,9 @@ function isRepositorySourceState(value: unknown): value is {
   readonly branches: Readonly<Record<string, unknown>>;
   readonly owner: string;
   readonly repositories: readonly WorkspaceRepositoryOption[];
-  readonly search?: string;
   readonly selectionDefault: boolean;
   readonly selectionOverrides: Readonly<Record<string, boolean>>;
+  readonly search?: string;
 } {
   return (
     isRecord(value) &&

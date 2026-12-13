@@ -26,8 +26,8 @@ export function createBrowserWorkspaceStore(storage: Storage): BrowserWorkspaceS
 }
 
 export interface BrowserWorkspaceStore {
-  readonly load: () => readonly WorkspaceDefinition[];
   readonly apply: (operation: WorkspaceDefinitionOperation) => readonly WorkspaceDefinition[];
+  readonly load: () => readonly WorkspaceDefinition[];
 }
 
 const WORKSPACE_STORAGE_KEY = 'atlas.workspace-definitions.v1';

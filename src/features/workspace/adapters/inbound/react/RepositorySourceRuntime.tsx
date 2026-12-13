@@ -1,4 +1,6 @@
 'use client';
+import { useCallback, useState, useSyncExternalStore } from 'react';
+
 import { isCapabilityId } from '@ankhorage/capability';
 import type { StateAdapter } from '@ankhorage/contracts';
 import { parseAppManifest } from '@ankhorage/contracts';
@@ -20,7 +22,6 @@ import { Select } from '@ankhorage/zora/web/select';
 import { Text } from '@ankhorage/zora/web/text';
 import { TextInput } from '@ankhorage/zora/web/text-input';
 import { View } from '@ankhorage/zora/web/view';
-import { useCallback, useState, useSyncExternalStore } from 'react';
 
 import { createRepositorySourceBindingContext } from '@/features/workspace/adapters/inbound/react/createRepositorySourceRuntime';
 import { executeRepositorySourceCapabilityAsync } from '@/features/workspace/adapters/inbound/react/executeRepositorySourceCapabilityAsync';

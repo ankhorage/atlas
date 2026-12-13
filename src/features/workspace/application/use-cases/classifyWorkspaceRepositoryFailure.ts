@@ -24,7 +24,7 @@ export function classifyWorkspaceRepositoryFailure(error: unknown): WorkspaceRep
 }
 
 /*** Classify stable Repository package codes without retaining a provider error object. */
-function repositoryErrorCategory(error: unknown): WorkspaceRepositoryFailureCategory | undefined {
+function repositoryErrorCategory(error: unknown): undefined | WorkspaceRepositoryFailureCategory {
   switch (repositoryErrorCode(error)) {
     case 'owner-not-found':
       return 'not-found';
@@ -38,7 +38,7 @@ function repositoryErrorCategory(error: unknown): WorkspaceRepositoryFailureCate
 }
 
 /*** Classify safe HTTP and adapter rate-limit facts without treating an ambiguous 403 as throttling. */
-function transportErrorCategory(error: unknown): WorkspaceRepositoryFailureCategory | undefined {
+function transportErrorCategory(error: unknown): undefined | WorkspaceRepositoryFailureCategory {
   const status = statusCode(error);
   switch (status) {
     case 401:
@@ -53,7 +53,7 @@ function transportErrorCategory(error: unknown): WorkspaceRepositoryFailureCateg
 }
 
 /*** Classify bounded Atlas operation failures after external transport facts have been exhausted. */
-function localErrorCategory(error: unknown): WorkspaceRepositoryFailureCategory | undefined {
+function localErrorCategory(error: unknown): undefined | WorkspaceRepositoryFailureCategory {
   if (isTimeout(error)) return 'timeout';
   if (isParsing(error)) return 'parsing';
   return isRuntimeLimit(error) ? 'runtime-limit' : undefined;
@@ -75,11 +75,11 @@ export function workspaceRepositoryFailureDescription(failure: WorkspaceReposito
     authorization: 'GitHub did not authorize access to this repository.',
     cancelled: 'Loading was cancelled.',
     'not-found': 'The repository or requested revision was not found.',
+    parsing: 'The repository could not be analyzed because its source could not be parsed.',
     'primary-rate-limit': 'GitHub rate limiting delayed this repository.',
     'rate-limited': 'This repository is temporarily rate limited. Retry shortly.',
-    'secondary-rate-limit': 'GitHub secondary rate limiting delayed this repository.',
-    parsing: 'The repository could not be analyzed because its source could not be parsed.',
     'runtime-limit': 'The repository exceeded an Atlas runtime resource limit.',
+    'secondary-rate-limit': 'GitHub secondary rate limiting delayed this repository.',
     timeout: 'The repository operation timed out.',
     unknown: 'The repository could not be analyzed. Retry to obtain a fresh diagnostic.',
     upstream: 'GitHub or an upstream service was temporarily unavailable.',

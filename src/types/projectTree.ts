@@ -8,11 +8,11 @@ interface ProjectTreeSourceEvidence {
 }
 
 export interface ProjectTreeNode {
-  readonly children?: readonly ProjectTreeNode[];
   readonly graphPackage: string;
   readonly id: string;
   readonly kind: 'directory' | 'file' | 'virtual';
   readonly label: string;
+  readonly children?: readonly ProjectTreeNode[];
   /** Present only for feature members that the analyzer proved at this source location. */
   readonly sourceEvidence?: ProjectTreeSourceEvidence;
   /** Marks an analyzer capability or ownership gap without manufacturing feature evidence. */

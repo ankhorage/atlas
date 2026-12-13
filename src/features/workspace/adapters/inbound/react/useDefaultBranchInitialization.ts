@@ -1,6 +1,7 @@
 'use client';
-import type { StateAdapter } from '@ankhorage/contracts';
 import { useEffect } from 'react';
+
+import type { StateAdapter } from '@ankhorage/contracts';
 
 import { initializeRepositoryDefaultBranchesAsync } from '@/features/workspace/adapters/inbound/react/initializeRepositoryDefaultBranchesAsync';
 

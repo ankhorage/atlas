@@ -7,7 +7,7 @@ export function resolveGraphProjectTreeSelection(
   nodes: readonly ProjectTreeNode[],
   graphNodeId: string,
   graphNodeIds: readonly string[]
-): ProjectTreeNode | null {
+): null | ProjectTreeNode {
   const normalizedId = normalizeGraphPackage(graphNodeId);
   if (!graphNodeIds.includes(normalizedId)) return null;
   return (
@@ -21,7 +21,7 @@ function findProjectTreeNodeByResolvedGraphId(
   nodes: readonly ProjectTreeNode[],
   graphNodeId: string,
   graphNodeIds: readonly string[]
-): ProjectTreeNode | null {
+): null | ProjectTreeNode {
   for (const node of nodes) {
     if (resolveProjectTreeGraphNodeId(node, graphNodeIds) === graphNodeId) return node;
     const nested = node.children

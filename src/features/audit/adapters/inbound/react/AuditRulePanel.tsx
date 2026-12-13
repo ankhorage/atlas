@@ -16,8 +16,8 @@ export function AuditRulePanel({
     <>
       <RuleDagExplorer evaluation={evaluation.genericRules} />
       <AuditRuleList
-        evaluation={evaluation}
         cycleSelection={cycleSelection}
+        evaluation={evaluation}
         inspectedCycleId={inspectedCycleId}
         onCycleInspectionChange={onCycleInspectionChange}
       />
@@ -26,8 +26,8 @@ export function AuditRulePanel({
 }
 
 interface AuditRulePanelProps {
-  readonly inspectedCycleId?: string | null;
-  readonly evaluation: Audit['evaluation'];
   readonly cycleSelection: CycleSelection;
+  readonly evaluation: Audit['evaluation'];
+  readonly inspectedCycleId?: null | string;
   readonly onCycleInspectionChange: (inspection: CycleInspection | null) => void;
 }

@@ -32,10 +32,10 @@ export function getAdaptiveCycleLayoutSpacing(
 }
 
 interface CycleLayoutMetrics {
-  readonly viewportWidth: number;
-  readonly viewportHeight: number;
-  readonly cycleWidth: number;
-  readonly cycleHeight: number;
-  readonly averageNodeSize: number;
   readonly averageNodeDistance: number;
+  readonly averageNodeSize: number;
+  readonly cycleHeight: number;
+  readonly cycleWidth: number;
+  readonly viewportHeight: number;
+  readonly viewportWidth: number;
 }

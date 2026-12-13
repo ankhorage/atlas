@@ -1,5 +1,5 @@
 export interface GraphInteractionState {
-  readonly hoveredNodeId: string | null;
+  readonly hoveredNodeId: null | string;
   readonly selectedNodeIds: readonly string[];
 }
 

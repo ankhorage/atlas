@@ -1,5 +1,4 @@
 {
-  "extends": "./tsconfig.json",
   "compilerOptions": {
     "declaration": true,
     "declarationMap": false,
@@ -9,5 +8,6 @@
     "outDir": "dist",
     "rootDir": "src"
   },
+  "extends": "./tsconfig.json",
   "include": ["src/capabilities/index.ts", "src/cli/index.ts"]
 }

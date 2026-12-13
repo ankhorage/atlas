@@ -86,18 +86,18 @@ function escapeCsvField(value: string): string {
 }
 
 interface RunAuditInput {
-  readonly projectPath: string;
   readonly outputPath: string;
-  readonly outputRootPath?: string;
   readonly pretty: boolean;
-  readonly artifactFormat?: 'json' | 'csv' | 'offline';
+  readonly projectPath: string;
+  readonly artifactFormat?: 'csv' | 'json' | 'offline';
   readonly configuration?: ResolveAuditConfigurationInput;
   readonly meta?: AuditMetaInput;
+  readonly outputRootPath?: string;
 }
 
 interface RunAuditResult {
-  readonly audit: Audit;
   readonly artifactPath: string;
+  readonly audit: Audit;
   readonly exitCode: 0 | 2;
 }
 
