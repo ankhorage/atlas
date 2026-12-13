@@ -114,7 +114,7 @@
   },
   "devDependencies": {
     "@ankhorage/devtools": "^2.12.8",
-    "@ankhorage/paradox": "^0.7.5",
+    "@ankhorage/paradox": "^0.7.6",
     "@types/bun": "^1.4.5",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.3",
