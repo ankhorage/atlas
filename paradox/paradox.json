@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.24.36",
+      "value": "v0.24.37",
       "color": "cb3837"
     },
     {
@@ -4221,7 +4221,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/app/layout.tsx",
-        "line": 17,
+        "line": 18,
         "column": 1
       }
     },
@@ -4892,7 +4892,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/audit/adapters/inbound/react/useCycleSelection.ts",
-        "line": 15,
+        "line": 16,
         "column": 1
       }
     },
@@ -4903,7 +4903,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/audit/adapters/inbound/react/useCycleSelection.ts",
-        "line": 49,
+        "line": 50,
         "column": 1
       }
     },
@@ -5475,7 +5475,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/github-auth/adapters/inbound/next/createGitHubCallbackRoute.ts",
-        "line": 18,
+        "line": 19,
         "column": 1
       }
     },
@@ -5486,7 +5486,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/github-auth/adapters/inbound/next/createGitHubCallbackRoute.ts",
-        "line": 47,
+        "line": 48,
         "column": 1
       }
     },
@@ -5519,7 +5519,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/github-auth/adapters/inbound/next/githubAuthCookies.ts",
-        "line": 17,
+        "line": 18,
         "column": 1
       }
     },
@@ -5530,7 +5530,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/github-auth/adapters/inbound/next/githubAuthCookies.ts",
-        "line": 28,
+        "line": 29,
         "column": 1
       }
     },
@@ -5541,7 +5541,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/github-auth/adapters/inbound/next/githubAuthCookies.ts",
-        "line": 38,
+        "line": 39,
         "column": 1
       }
     },
@@ -5552,7 +5552,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/github-auth/adapters/inbound/next/githubAuthCookies.ts",
-        "line": 46,
+        "line": 47,
         "column": 1
       }
     },
@@ -5563,7 +5563,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/github-auth/adapters/inbound/next/githubAuthCookies.ts",
-        "line": 55,
+        "line": 56,
         "column": 1
       }
     },
@@ -5574,7 +5574,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/github-auth/adapters/inbound/next/githubAuthCookies.ts",
-        "line": 67,
+        "line": 68,
         "column": 1
       }
     },
@@ -5585,7 +5585,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/github-auth/adapters/inbound/next/githubAuthCookies.ts",
-        "line": 72,
+        "line": 73,
         "column": 1
       }
     },
@@ -5596,7 +5596,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/github-auth/adapters/inbound/next/githubAuthCookies.ts",
-        "line": 77,
+        "line": 78,
         "column": 1
       }
     },
@@ -5607,7 +5607,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/github-auth/adapters/inbound/next/githubAuthCookies.ts",
-        "line": 82,
+        "line": 83,
         "column": 1
       }
     },
@@ -5618,7 +5618,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/github-auth/adapters/inbound/next/githubAuthCookies.ts",
-        "line": 87,
+        "line": 88,
         "column": 1
       }
     },
@@ -5629,7 +5629,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/github-auth/adapters/inbound/next/githubAuthCookies.ts",
-        "line": 92,
+        "line": 93,
         "column": 1
       }
     },
@@ -5640,7 +5640,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/github-auth/adapters/inbound/next/githubAuthCookies.ts",
-        "line": 100,
+        "line": 101,
         "column": 1
       }
     },
@@ -5651,7 +5651,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/github-auth/adapters/inbound/next/githubAuthCookies.ts",
-        "line": 105,
+        "line": 106,
         "column": 1
       }
     },
@@ -5662,7 +5662,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/github-auth/adapters/inbound/next/githubAuthCookies.ts",
-        "line": 113,
+        "line": 114,
         "column": 1
       }
     },
@@ -5673,7 +5673,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/github-auth/adapters/inbound/next/githubAuthCookies.ts",
-        "line": 125,
+        "line": 126,
         "column": 1
       }
     },
@@ -5684,7 +5684,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/github-auth/adapters/inbound/next/githubAuthCookies.ts",
-        "line": 135,
+        "line": 136,
         "column": 1
       }
     },
@@ -5695,7 +5695,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/github-auth/adapters/inbound/next/githubAuthCookies.ts",
-        "line": 145,
+        "line": 146,
         "column": 1
       }
     },
@@ -5706,7 +5706,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/github-auth/adapters/inbound/next/githubAuthCookies.ts",
-        "line": 155,
+        "line": 156,
         "column": 1
       }
     },
@@ -5717,7 +5717,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/github-auth/adapters/inbound/next/githubAuthCookies.ts",
-        "line": 165,
+        "line": 166,
         "column": 1
       }
     },
@@ -5728,7 +5728,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/github-auth/adapters/inbound/next/githubAuthCookies.ts",
-        "line": 174,
+        "line": 175,
         "column": 1
       }
     },
@@ -5739,7 +5739,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/github-auth/adapters/inbound/next/githubAuthCookies.ts",
-        "line": 197,
+        "line": 198,
         "column": 1
       }
     },
@@ -5750,7 +5750,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/github-auth/adapters/inbound/next/githubAuthCookies.ts",
-        "line": 206,
+        "line": 207,
         "column": 1
       }
     },
@@ -5761,7 +5761,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/github-auth/adapters/inbound/next/githubAuthCookies.ts",
-        "line": 211,
+        "line": 212,
         "column": 1
       }
     },
@@ -5772,7 +5772,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/github-auth/adapters/inbound/next/githubAuthCookies.ts",
-        "line": 216,
+        "line": 217,
         "column": 1
       }
     },
@@ -5783,7 +5783,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/github-auth/adapters/inbound/next/githubAuthCookies.ts",
-        "line": 221,
+        "line": 222,
         "column": 1
       }
     },
@@ -5794,7 +5794,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/github-auth/adapters/inbound/next/readGitHubAuthViewAsync.ts",
-        "line": 11,
+        "line": 12,
         "column": 1
       }
     },
@@ -5805,7 +5805,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/github-auth/adapters/inbound/next/readGitHubAuthViewAsync.ts",
-        "line": 29,
+        "line": 30,
         "column": 1
       }
     },
@@ -6058,7 +6058,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/graph-view/adapters/inbound/cytoscape/style.ts",
-        "line": 13,
+        "line": 14,
         "column": 1
       }
     },
@@ -6069,7 +6069,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/graph-view/adapters/inbound/cytoscape/style.ts",
-        "line": 40,
+        "line": 41,
         "column": 1
       }
     },
@@ -6080,7 +6080,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/graph-view/adapters/inbound/cytoscape/style.ts",
-        "line": 62,
+        "line": 63,
         "column": 1
       }
     },
@@ -6091,7 +6091,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/graph-view/adapters/inbound/cytoscape/style.ts",
-        "line": 99,
+        "line": 100,
         "column": 1
       }
     },
@@ -6102,7 +6102,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/graph-view/adapters/inbound/cytoscape/style.ts",
-        "line": 134,
+        "line": 135,
         "column": 1
       }
     },
@@ -6113,7 +6113,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/graph-view/adapters/inbound/cytoscape/style.ts",
-        "line": 185,
+        "line": 186,
         "column": 1
       }
     },
@@ -6124,7 +6124,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/graph-view/adapters/inbound/cytoscape/style.ts",
-        "line": 200,
+        "line": 201,
         "column": 1
       }
     },
@@ -6135,7 +6135,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/graph-view/adapters/inbound/cytoscape/style.ts",
-        "line": 224,
+        "line": 225,
         "column": 1
       }
     },
@@ -6146,7 +6146,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/graph-view/adapters/inbound/cytoscape/style.ts",
-        "line": 263,
+        "line": 264,
         "column": 1
       }
     },
@@ -6157,7 +6157,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/graph-view/adapters/inbound/cytoscape/style.ts",
-        "line": 295,
+        "line": 296,
         "column": 1
       }
     },
@@ -6179,7 +6179,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/graph-view/adapters/inbound/react/createGraphViewModel.ts",
-        "line": 17,
+        "line": 18,
         "column": 1
       }
     },
@@ -6190,7 +6190,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/graph-view/adapters/inbound/react/createGraphViewModel.ts",
-        "line": 71,
+        "line": 72,
         "column": 1
       }
     },
@@ -6201,7 +6201,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/graph-view/adapters/inbound/react/createGraphViewModel.ts",
-        "line": 95,
+        "line": 96,
         "column": 1
       }
     },
@@ -6212,7 +6212,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/graph-view/adapters/inbound/react/createGraphViewModel.ts",
-        "line": 112,
+        "line": 113,
         "column": 1
       }
     },
@@ -6223,7 +6223,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/graph-view/adapters/inbound/react/createGraphViewModel.ts",
-        "line": 126,
+        "line": 127,
         "column": 1
       }
     },
@@ -6234,7 +6234,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/graph-view/adapters/inbound/react/createGraphViewModel.ts",
-        "line": 145,
+        "line": 146,
         "column": 1
       }
     },
@@ -6245,7 +6245,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/graph-view/adapters/inbound/react/createGraphViewModel.ts",
-        "line": 168,
+        "line": 169,
         "column": 1
       }
     },
@@ -6256,7 +6256,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/graph-view/adapters/inbound/react/createGraphViewModel.ts",
-        "line": 213,
+        "line": 214,
         "column": 1
       }
     },
@@ -6267,7 +6267,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/graph-view/adapters/inbound/react/createGraphViewModel.ts",
-        "line": 242,
+        "line": 243,
         "column": 1
       }
     },
@@ -6278,7 +6278,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/graph-view/adapters/inbound/react/createGraphViewModel.ts",
-        "line": 249,
+        "line": 250,
         "column": 1
       }
     },
@@ -6289,7 +6289,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/graph-view/adapters/inbound/react/createGraphViewModel.ts",
-        "line": 257,
+        "line": 258,
         "column": 1
       }
     },
@@ -6300,7 +6300,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/graph-view/adapters/inbound/react/createGraphViewStyles.ts",
-        "line": 13,
+        "line": 14,
         "column": 1
       }
     },
@@ -6311,7 +6311,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/graph-view/adapters/inbound/react/createGraphViewStyles.ts",
-        "line": 22,
+        "line": 23,
         "column": 1
       }
     },
@@ -6322,7 +6322,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/graph-view/adapters/inbound/react/createGraphViewStyles.ts",
-        "line": 30,
+        "line": 31,
         "column": 1
       }
     },
@@ -6333,7 +6333,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/graph-view/adapters/inbound/react/DependencyGraphView.tsx",
-        "line": 46,
+        "line": 47,
         "column": 1
       }
     },
@@ -6344,7 +6344,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/graph-view/adapters/inbound/react/DependencyGraphView.tsx",
-        "line": 97,
+        "line": 98,
         "column": 1
       }
     },
@@ -6355,7 +6355,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/graph-view/adapters/inbound/react/DependencyGraphView.tsx",
-        "line": 119,
+        "line": 120,
         "column": 1
       }
     },
@@ -6366,7 +6366,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/graph-view/adapters/inbound/react/DependencyGraphView.tsx",
-        "line": 138,
+        "line": 139,
         "column": 1
       }
     },
@@ -6377,7 +6377,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/graph-view/adapters/inbound/react/DependencyGraphView.tsx",
-        "line": 149,
+        "line": 150,
         "column": 1
       }
     },
@@ -6388,7 +6388,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/graph-view/adapters/inbound/react/DependencyGraphView.tsx",
-        "line": 187,
+        "line": 188,
         "column": 1
       }
     },
@@ -6399,7 +6399,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/graph-view/adapters/inbound/react/DependencyGraphView.tsx",
-        "line": 198,
+        "line": 199,
         "column": 1
       }
     },
@@ -6410,7 +6410,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/graph-view/adapters/inbound/react/DependencyGraphView.tsx",
-        "line": 205,
+        "line": 206,
         "column": 1
       }
     },
@@ -6421,7 +6421,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/graph-view/adapters/inbound/react/DependencyGraphView.tsx",
-        "line": 251,
+        "line": 252,
         "column": 1
       }
     },
@@ -6432,7 +6432,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/graph-view/adapters/inbound/react/DependencyGraphView.tsx",
-        "line": 270,
+        "line": 271,
         "column": 1
       }
     },
@@ -6443,7 +6443,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/graph-view/adapters/inbound/react/DependencyGraphView.tsx",
-        "line": 283,
+        "line": 284,
         "column": 1
       }
     },
@@ -6454,7 +6454,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/graph-view/adapters/inbound/react/GraphZoomControls.tsx",
-        "line": 26,
+        "line": 27,
         "column": 1
       }
     },
@@ -6465,7 +6465,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/graph-view/adapters/inbound/react/GraphZoomControls.tsx",
-        "line": 36,
+        "line": 37,
         "column": 9
       }
     },
@@ -6498,7 +6498,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/graph-view/adapters/inbound/react/useGraphInteractions.ts",
-        "line": 18,
+        "line": 19,
         "column": 1
       }
     },
@@ -6509,7 +6509,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/graph-view/adapters/inbound/react/useGraphInteractions.ts",
-        "line": 43,
+        "line": 44,
         "column": 9
       }
     },
@@ -6553,7 +6553,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/graph-view/adapters/inbound/react/useGraphViewport.ts",
-        "line": 18,
+        "line": 19,
         "column": 1
       }
     },
@@ -6564,7 +6564,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/graph-view/adapters/inbound/react/useGraphViewport.ts",
-        "line": 27,
+        "line": 28,
         "column": 9
       }
     },
@@ -6575,7 +6575,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/graph-view/adapters/inbound/react/useGraphViewport.ts",
-        "line": 35,
+        "line": 36,
         "column": 9
       }
     },
@@ -6586,7 +6586,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/graph-view/adapters/inbound/react/useGraphViewport.ts",
-        "line": 74,
+        "line": 75,
         "column": 1
       }
     },
@@ -6597,7 +6597,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/graph-view/adapters/inbound/react/useGraphViewport.ts",
-        "line": 95,
+        "line": 96,
         "column": 1
       }
     },
@@ -6608,7 +6608,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/graph-view/adapters/inbound/react/useGraphViewport.ts",
-        "line": 107,
+        "line": 108,
         "column": 1
       }
     },
@@ -6619,7 +6619,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/graph-view/adapters/inbound/react/useGraphViewport.ts",
-        "line": 127,
+        "line": 128,
         "column": 1
       }
     },
@@ -6630,7 +6630,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/graph-view/adapters/inbound/react/useGraphViewport.ts",
-        "line": 146,
+        "line": 147,
         "column": 9
       }
     },
@@ -6641,7 +6641,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/graph-view/adapters/inbound/react/useGraphViewport.ts",
-        "line": 162,
+        "line": 163,
         "column": 1
       }
     },
@@ -6652,7 +6652,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/graph-view/adapters/inbound/react/useGraphViewport.ts",
-        "line": 175,
+        "line": 176,
         "column": 1
       }
     },
@@ -6663,7 +6663,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/graph-view/adapters/inbound/react/useGraphViewport.ts",
-        "line": 183,
+        "line": 184,
         "column": 1
       }
     },
@@ -6674,7 +6674,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/graph-view/adapters/inbound/react/useGraphViewport.ts",
-        "line": 195,
+        "line": 196,
         "column": 1
       }
     },
@@ -6685,7 +6685,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/graph-view/adapters/inbound/react/useGraphViewport.ts",
-        "line": 204,
+        "line": 205,
         "column": 1
       }
     },
@@ -6696,7 +6696,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/graph-view/adapters/inbound/react/useGraphViewport.ts",
-        "line": 213,
+        "line": 214,
         "column": 1
       }
     },
@@ -6839,7 +6839,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/graph-view/utils/filterDependencyProjection.ts",
-        "line": 14,
+        "line": 15,
         "column": 1
       }
     },
@@ -6850,7 +6850,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/graph-view/utils/filterDependencyProjection.ts",
-        "line": 55,
+        "line": 56,
         "column": 1
       }
     },
@@ -6861,7 +6861,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/graph-view/utils/filterDependencyProjection.ts",
-        "line": 67,
+        "line": 68,
         "column": 1
       }
     },
@@ -6872,7 +6872,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/graph-view/utils/filterDependencyProjection.ts",
-        "line": 74,
+        "line": 75,
         "column": 1
       }
     },
@@ -6883,7 +6883,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/graph-view/utils/filterDependencyProjection.ts",
-        "line": 86,
+        "line": 87,
         "column": 1
       }
     },
@@ -7334,7 +7334,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/offline-export/adapters/inbound/browser/bootstrapOfflineWorkspace.tsx",
-        "line": 14,
+        "line": 15,
         "column": 1
       }
     },
@@ -8324,7 +8324,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/project-tree/adapters/inbound/react/ProjectTreePanel.tsx",
-        "line": 15,
+        "line": 16,
         "column": 1
       }
     },
@@ -8335,7 +8335,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/project-tree/adapters/inbound/react/ProjectTreePanel.tsx",
-        "line": 40,
+        "line": 41,
         "column": 1
       }
     },
@@ -8346,7 +8346,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/project-tree/adapters/inbound/react/ProjectTreePanel.tsx",
-        "line": 63,
+        "line": 64,
         "column": 1
       }
     },
@@ -8357,7 +8357,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/project-tree/adapters/inbound/react/useProjectTreeExpansion.ts",
-        "line": 8,
+        "line": 9,
         "column": 1
       }
     },
@@ -8368,7 +8368,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/project-tree/adapters/inbound/react/useProjectTreeExpansion.ts",
-        "line": 32,
+        "line": 33,
         "column": 1
       }
     },
@@ -8379,7 +8379,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/project-tree/adapters/inbound/react/useProjectTreeExpansion.ts",
-        "line": 40,
+        "line": 41,
         "column": 1
       }
     },
@@ -8390,7 +8390,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/project-tree/adapters/inbound/react/useProjectTreeExpansion.ts",
-        "line": 50,
+        "line": 51,
         "column": 1
       }
     },
@@ -8709,7 +8709,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/rule-explorer/adapters/inbound/react/RuleDagExplorer.tsx",
-        "line": 24,
+        "line": 25,
         "column": 1
       }
     },
@@ -8720,7 +8720,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/rule-explorer/adapters/inbound/react/RuleDagExplorer.tsx",
-        "line": 62,
+        "line": 63,
         "column": 1
       }
     },
@@ -8731,7 +8731,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/rule-explorer/adapters/inbound/react/RuleDagExplorer.tsx",
-        "line": 84,
+        "line": 85,
         "column": 1
       }
     },
@@ -8742,7 +8742,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/rule-explorer/adapters/inbound/react/RuleDagExplorer.tsx",
-        "line": 116,
+        "line": 117,
         "column": 1
       }
     },
@@ -8753,7 +8753,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/rule-explorer/adapters/inbound/react/RuleDagExplorer.tsx",
-        "line": 135,
+        "line": 136,
         "column": 1
       }
     },
@@ -8764,7 +8764,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/rule-explorer/adapters/inbound/react/RuleDagExplorer.tsx",
-        "line": 164,
+        "line": 165,
         "column": 1
       }
     },
@@ -8775,7 +8775,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/rule-explorer/adapters/inbound/react/RuleDagExplorer.tsx",
-        "line": 173,
+        "line": 174,
         "column": 1
       }
     },
@@ -8786,7 +8786,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/rule-explorer/adapters/inbound/react/RuleDagExplorer.tsx",
-        "line": 178,
+        "line": 179,
         "column": 1
       }
     },
@@ -8797,7 +8797,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/rule-explorer/adapters/inbound/react/RuleDagExplorer.tsx",
-        "line": 183,
+        "line": 184,
         "column": 1
       }
     },
@@ -8808,7 +8808,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/rule-explorer/adapters/inbound/react/RuleDagExplorer.tsx",
-        "line": 188,
+        "line": 189,
         "column": 1
       }
     },
@@ -8819,7 +8819,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/rule-explorer/adapters/inbound/react/RuleDagExplorer.tsx",
-        "line": 203,
+        "line": 204,
         "column": 1
       }
     },
@@ -8830,7 +8830,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/rule-explorer/adapters/inbound/react/RuleDagExplorer.tsx",
-        "line": 214,
+        "line": 215,
         "column": 1
       }
     },
@@ -8918,7 +8918,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/settings/adapters/inbound/react/SettingsPanel.tsx",
-        "line": 40,
+        "line": 41,
         "column": 1
       }
     },
@@ -8929,7 +8929,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/settings/adapters/inbound/react/SettingsPanel.tsx",
-        "line": 52,
+        "line": 53,
         "column": 1
       }
     },
@@ -8940,7 +8940,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/settings/adapters/inbound/react/SettingsPanel.tsx",
-        "line": 87,
+        "line": 88,
         "column": 1
       }
     },
@@ -8951,7 +8951,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/settings/adapters/inbound/react/SettingsPanel.tsx",
-        "line": 105,
+        "line": 106,
         "column": 1
       }
     },
@@ -8962,7 +8962,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/settings/adapters/inbound/react/SettingsPanel.tsx",
-        "line": 109,
+        "line": 110,
         "column": 9
       }
     },
@@ -8973,7 +8973,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/settings/adapters/inbound/react/SettingsPanel.tsx",
-        "line": 130,
+        "line": 131,
         "column": 1
       }
     },
@@ -8984,7 +8984,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/settings/adapters/inbound/react/SettingsPanel.tsx",
-        "line": 146,
+        "line": 147,
         "column": 1
       }
     },
@@ -8995,7 +8995,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/settings/adapters/inbound/react/SettingsPanel.tsx",
-        "line": 164,
+        "line": 165,
         "column": 1
       }
     },
@@ -9006,7 +9006,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/settings/adapters/inbound/react/SettingsPanel.tsx",
-        "line": 176,
+        "line": 177,
         "column": 1
       }
     },
@@ -9017,7 +9017,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/settings/adapters/inbound/react/SettingsPanel.tsx",
-        "line": 180,
+        "line": 181,
         "column": 9
       }
     },
@@ -9094,7 +9094,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/settings/utils/readSettingsEnvironment.ts",
-        "line": 5,
+        "line": 6,
         "column": 1
       }
     },
@@ -9105,7 +9105,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/settings/utils/readSettingsEnvironment.ts",
-        "line": 36,
+        "line": 37,
         "column": 1
       }
     },
@@ -9116,7 +9116,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/theme/adapters/inbound/react/ZoraGradientRenderer.tsx",
-        "line": 10,
+        "line": 11,
         "column": 1
       }
     },
@@ -9127,7 +9127,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/theme/adapters/inbound/react/ZoraGradientRenderer.tsx",
-        "line": 37,
+        "line": 38,
         "column": 1
       }
     },
@@ -9138,7 +9138,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/theme/adapters/inbound/react/ZoraGradientRenderer.tsx",
-        "line": 49,
+        "line": 50,
         "column": 1
       }
     },
@@ -9149,7 +9149,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/theme/adapters/inbound/react/ZoraGradientRenderer.tsx",
-        "line": 54,
+        "line": 55,
         "column": 1
       }
     },
@@ -9160,7 +9160,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/theme/adapters/inbound/react/ZoraGradientRenderer.tsx",
-        "line": 69,
+        "line": 70,
         "column": 1
       }
     },
@@ -9171,7 +9171,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/theme/adapters/inbound/react/ZoraGradientRenderer.tsx",
-        "line": 84,
+        "line": 85,
         "column": 1
       }
     },
@@ -9193,7 +9193,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/next/AtlasWorkspacePage.tsx",
-        "line": 15,
+        "line": 16,
         "column": 1
       }
     },
@@ -9204,7 +9204,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/next/AtlasWorkspacePage.tsx",
-        "line": 53,
+        "line": 54,
         "column": 1
       }
     },
@@ -9215,7 +9215,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/next/AtlasWorkspacePage.tsx",
-        "line": 59,
+        "line": 60,
         "column": 1
       }
     },
@@ -9226,7 +9226,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/next/AtlasWorkspacePage.tsx",
-        "line": 68,
+        "line": 69,
         "column": 1
       }
     },
@@ -9237,7 +9237,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/next/AtlasWorkspacePage.tsx",
-        "line": 75,
+        "line": 76,
         "column": 1
       }
     },
@@ -9248,7 +9248,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/next/AtlasWorkspacePage.tsx",
-        "line": 80,
+        "line": 81,
         "column": 1
       }
     },
@@ -10194,7 +10194,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/ProjectSourceForm.tsx",
-        "line": 23,
+        "line": 24,
         "column": 1
       }
     },
@@ -10205,7 +10205,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/ProjectSourceForm.tsx",
-        "line": 72,
+        "line": 73,
         "column": 1
       }
     },
@@ -10216,7 +10216,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/ProjectSourceForm.tsx",
-        "line": 112,
+        "line": 113,
         "column": 1
       }
     },
@@ -10227,7 +10227,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/ProjectSourceForm.tsx",
-        "line": 125,
+        "line": 126,
         "column": 1
       }
     },
@@ -10238,7 +10238,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/ProjectSourceForm.tsx",
-        "line": 162,
+        "line": 163,
         "column": 1
       }
     },
@@ -10249,7 +10249,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/ProjectSourceForm.tsx",
-        "line": 200,
+        "line": 201,
         "column": 1
       }
     },
@@ -10260,7 +10260,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/ProjectSourceForm.tsx",
-        "line": 213,
+        "line": 214,
         "column": 1
       }
     },
@@ -10282,7 +10282,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
-        "line": 11,
+        "line": 12,
         "column": 1
       }
     },
@@ -10293,7 +10293,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
-        "line": 36,
+        "line": 37,
         "column": 1
       }
     },
@@ -10304,7 +10304,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
-        "line": 50,
+        "line": 51,
         "column": 1
       }
     },
@@ -10315,7 +10315,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
-        "line": 56,
+        "line": 57,
         "column": 1
       }
     },
@@ -10326,7 +10326,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
-        "line": 63,
+        "line": 64,
         "column": 9
       }
     },
@@ -10337,7 +10337,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
-        "line": 75,
+        "line": 76,
         "column": 1
       }
     },
@@ -10348,7 +10348,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
-        "line": 88,
+        "line": 89,
         "column": 1
       }
     },
@@ -10359,7 +10359,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
-        "line": 112,
+        "line": 113,
         "column": 1
       }
     },
@@ -10370,7 +10370,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
-        "line": 129,
+        "line": 130,
         "column": 1
       }
     },
@@ -10381,7 +10381,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
-        "line": 141,
+        "line": 142,
         "column": 1
       }
     },
@@ -10392,7 +10392,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
-        "line": 165,
+        "line": 166,
         "column": 1
       }
     },
@@ -10403,7 +10403,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
-        "line": 184,
+        "line": 185,
         "column": 1
       }
     },
@@ -10414,7 +10414,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
-        "line": 203,
+        "line": 204,
         "column": 1
       }
     },
@@ -10425,7 +10425,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
-        "line": 221,
+        "line": 222,
         "column": 1
       }
     },
@@ -10436,7 +10436,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
-        "line": 227,
+        "line": 228,
         "column": 1
       }
     },
@@ -10447,7 +10447,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
-        "line": 242,
+        "line": 243,
         "column": 1
       }
     },
@@ -10458,7 +10458,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
-        "line": 262,
+        "line": 263,
         "column": 1
       }
     },
@@ -10469,7 +10469,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
-        "line": 267,
+        "line": 268,
         "column": 1
       }
     },
@@ -10480,7 +10480,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
-        "line": 283,
+        "line": 284,
         "column": 1
       }
     },
@@ -10491,7 +10491,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceRuntime.tsx",
-        "line": 47,
+        "line": 48,
         "column": 1
       }
     },
@@ -10502,7 +10502,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceRuntime.tsx",
-        "line": 92,
+        "line": 93,
         "column": 1
       }
     },
@@ -10513,7 +10513,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceRuntime.tsx",
-        "line": 106,
+        "line": 107,
         "column": 1
       }
     },
@@ -10524,7 +10524,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceRuntime.tsx",
-        "line": 112,
+        "line": 113,
         "column": 1
       }
     },
@@ -10535,7 +10535,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceRuntime.tsx",
-        "line": 128,
+        "line": 129,
         "column": 1
       }
     },
@@ -10546,7 +10546,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceRuntime.tsx",
-        "line": 135,
+        "line": 136,
         "column": 1
       }
     },
@@ -10557,7 +10557,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceRuntime.tsx",
-        "line": 140,
+        "line": 141,
         "column": 1
       }
     },
@@ -10568,7 +10568,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceRuntime.tsx",
-        "line": 145,
+        "line": 146,
         "column": 1
       }
     },
@@ -10667,7 +10667,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/useDefaultBranchInitialization.ts",
-        "line": 8,
+        "line": 9,
         "column": 1
       }
     },
@@ -10788,7 +10788,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/useWorkspaceNavigation.ts",
-        "line": 13,
+        "line": 14,
         "column": 1
       }
     },
@@ -10799,7 +10799,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/useWorkspaceNavigation.ts",
-        "line": 24,
+        "line": 25,
         "column": 9
       }
     },
@@ -10810,7 +10810,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/useWorkspaceNavigation.ts",
-        "line": 38,
+        "line": 39,
         "column": 1
       }
     },
@@ -10821,7 +10821,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/useWorkspaceNavigation.ts",
-        "line": 62,
+        "line": 63,
         "column": 9
       }
     },
@@ -10832,7 +10832,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/useWorkspaceNavigation.ts",
-        "line": 67,
+        "line": 68,
         "column": 9
       }
     },
@@ -10843,7 +10843,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/useWorkspaceNavigation.ts",
-        "line": 83,
+        "line": 84,
         "column": 1
       }
     },
@@ -10854,7 +10854,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/useWorkspaceNavigation.ts",
-        "line": 99,
+        "line": 100,
         "column": 1
       }
     },
@@ -10865,7 +10865,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/useWorkspaceNavigation.ts",
-        "line": 106,
+        "line": 107,
         "column": 1
       }
     },
@@ -10876,7 +10876,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/useWorkspaceNavigation.ts",
-        "line": 123,
+        "line": 124,
         "column": 1
       }
     },
@@ -10887,7 +10887,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/useWorkspaceNavigation.ts",
-        "line": 134,
+        "line": 135,
         "column": 1
       }
     },
@@ -10898,7 +10898,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/useWorkspaceNavigation.ts",
-        "line": 150,
+        "line": 151,
         "column": 1
       }
     },
@@ -11140,7 +11140,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/WorkspaceControls.tsx",
-        "line": 24,
+        "line": 25,
         "column": 1
       }
     },
@@ -11151,7 +11151,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/WorkspaceControls.tsx",
-        "line": 58,
+        "line": 59,
         "column": 1
       }
     },
@@ -11162,7 +11162,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/WorkspaceControls.tsx",
-        "line": 71,
+        "line": 72,
         "column": 1
       }
     },
@@ -11173,7 +11173,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/WorkspaceControls.tsx",
-        "line": 89,
+        "line": 90,
         "column": 1
       }
     },
@@ -11184,7 +11184,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/WorkspaceControls.tsx",
-        "line": 100,
+        "line": 101,
         "column": 1
       }
     },
@@ -11195,7 +11195,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/WorkspaceControls.tsx",
-        "line": 116,
+        "line": 117,
         "column": 1
       }
     },
@@ -11206,7 +11206,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/WorkspaceControls.tsx",
-        "line": 153,
+        "line": 154,
         "column": 1
       }
     },
@@ -11217,7 +11217,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/WorkspaceControls.tsx",
-        "line": 183,
+        "line": 184,
         "column": 1
       }
     },
@@ -11228,7 +11228,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/WorkspaceControls.tsx",
-        "line": 212,
+        "line": 213,
         "column": 1
       }
     },
@@ -11239,7 +11239,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/WorkspaceControls.tsx",
-        "line": 226,
+        "line": 227,
         "column": 1
       }
     },
@@ -11250,7 +11250,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/WorkspaceControls.tsx",
-        "line": 245,
+        "line": 246,
         "column": 1
       }
     },
@@ -11261,7 +11261,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/WorkspaceControls.tsx",
-        "line": 261,
+        "line": 262,
         "column": 1
       }
     },
@@ -11272,7 +11272,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/WorkspaceControls.tsx",
-        "line": 271,
+        "line": 272,
         "column": 1
       }
     },
@@ -11492,7 +11492,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/WorkspacePanels.tsx",
-        "line": 22,
+        "line": 23,
         "column": 1
       }
     },
@@ -11503,7 +11503,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/WorkspacePanels.tsx",
-        "line": 72,
+        "line": 73,
         "column": 1
       }
     },
@@ -11514,7 +11514,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/WorkspacePanels.tsx",
-        "line": 118,
+        "line": 119,
         "column": 1
       }
     },
@@ -11525,7 +11525,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/WorkspacePanels.tsx",
-        "line": 157,
+        "line": 158,
         "column": 1
       }
     },
@@ -11536,7 +11536,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/WorkspacePanels.tsx",
-        "line": 184,
+        "line": 185,
         "column": 1
       }
     },
@@ -11547,7 +11547,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/WorkspacePanels.tsx",
-        "line": 197,
+        "line": 198,
         "column": 1
       }
     },
@@ -11558,7 +11558,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/WorkspacePanels.tsx",
-        "line": 214,
+        "line": 215,
         "column": 1
       }
     },
@@ -11624,7 +11624,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/WorkspaceSidebar.tsx",
-        "line": 27,
+        "line": 28,
         "column": 1
       }
     },
@@ -11635,7 +11635,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/WorkspaceSidebar.tsx",
-        "line": 33,
+        "line": 34,
         "column": 9
       }
     },
@@ -11646,7 +11646,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/WorkspaceSidebar.tsx",
-        "line": 67,
+        "line": 68,
         "column": 1
       }
     },
@@ -11657,7 +11657,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/WorkspaceSidebar.tsx",
-        "line": 102,
+        "line": 103,
         "column": 1
       }
     },
@@ -11668,7 +11668,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/WorkspaceSidebar.tsx",
-        "line": 127,
+        "line": 128,
         "column": 1
       }
     },
@@ -11679,7 +11679,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/WorkspaceSidebar.tsx",
-        "line": 145,
+        "line": 146,
         "column": 1
       }
     },
@@ -11690,7 +11690,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/WorkspaceSidebar.tsx",
-        "line": 153,
+        "line": 154,
         "column": 1
       }
     },
@@ -11701,7 +11701,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/WorkspaceView.tsx",
-        "line": 19,
+        "line": 20,
         "column": 1
       }
     },
@@ -11712,7 +11712,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/WorkspaceView.tsx",
-        "line": 71,
+        "line": 72,
         "column": 1
       }
     },
@@ -11723,7 +11723,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/WorkspaceView.tsx",
-        "line": 105,
+        "line": 106,
         "column": 1
       }
     },
@@ -11734,7 +11734,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/WorkspaceView.tsx",
-        "line": 141,
+        "line": 142,
         "column": 1
       }
     },
@@ -11745,7 +11745,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/WorkspaceView.tsx",
-        "line": 158,
+        "line": 159,
         "column": 1
       }
     },
@@ -11756,7 +11756,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/WorkspaceView.tsx",
-        "line": 169,
+        "line": 170,
         "column": 1
       }
     },
@@ -11767,7 +11767,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/WorkspaceView.tsx",
-        "line": 192,
+        "line": 193,
         "column": 1
       }
     },
@@ -11778,7 +11778,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/WorkspaceView.tsx",
-        "line": 209,
+        "line": 210,
         "column": 1
       }
     },
@@ -11789,7 +11789,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/WorkspaceView.tsx",
-        "line": 243,
+        "line": 244,
         "column": 1
       }
     },
@@ -11800,7 +11800,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/WorkspaceView.tsx",
-        "line": 260,
+        "line": 261,
         "column": 1
       }
     },
