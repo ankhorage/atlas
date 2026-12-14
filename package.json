@@ -177,7 +177,7 @@
     "@ankhorage/rules-architecture": "^0.8.0",
     "@ankhorage/runtime": "^5.10.7",
     "@ankhorage/utility": "^1.14.0",
-    "@ankhorage/zora": "31.1.4",
+    "@ankhorage/zora": "31.2.1",
     "@artiphishle/testosterone": "^0.3.11",
     "ankh-hooks": "^1.5.2",
     "cytoscape": "^3.35.1",
