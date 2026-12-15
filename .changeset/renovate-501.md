@@ -2,4 +2,4 @@
 '@ankhorage/atlas': patch
 ---
 
-Update dependencies: `@ankhorage/zora`.
+Update `@ankhorage/zora` and migrate Atlas dialog consumers to its published React Native-semantic `Modal`.
