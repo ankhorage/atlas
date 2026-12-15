@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.24.41
+
+### Patch Changes
+
+- 126e708: Update dependencies: `@ankhorage/infra`.
+
 ## 0.24.40
 
 ### Patch Changes
