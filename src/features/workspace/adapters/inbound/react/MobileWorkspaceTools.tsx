@@ -26,7 +26,7 @@ export function MobileWorkspaceTools({
     <Modal transparent visible={open} onRequestClose={onDismiss}>
       <View style={modalOverlayStyle}>
         <Pressable
-          accessibilityLabel="Close workspace tools"
+          accessibilityLabel="Dismiss workspace tools backdrop"
           style={modalBackdropStyle}
           onPress={onDismiss}
         />

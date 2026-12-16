@@ -1,5 +1,5 @@
 'use client';
-import { type ReactNode, useEffect, useState } from 'react';
+import { type ReactNode, useEffect, useRef, useState } from 'react';
 
 import type { ColorToneDefinition } from '@ankhorage/zora';
 import { Button } from '@ankhorage/zora/web/button';
@@ -134,11 +134,12 @@ function ProjectSourceDialog({
   onWorkspaceOpenChange,
   workspaceOpen,
 }: ProjectSourceDialogProps) {
+  const requestClose = useEscapeDismissal(sourceForm.stateAdapter, open, onDismiss);
   return (
-    <Modal transparent visible={open} onRequestClose={onDismiss}>
+    <Modal transparent visible={open} onRequestClose={requestClose}>
       <View style={modalOverlayStyle}>
         <Pressable
-          accessibilityLabel="Close repository source"
+          accessibilityLabel="Dismiss repository source backdrop"
           style={modalBackdropStyle}
           onPress={onDismiss}
         />
@@ -162,6 +163,30 @@ function ProjectSourceDialog({
       </View>
     </Modal>
   );
+}
+
+/*** Lets one Escape press close only the open repository picker, because the picker dismisses on keydown while the Modal requests close on keyup. */
+function useEscapeDismissal(
+  stateAdapter: ReturnType<typeof createRepositorySourceRuntime>['stateAdapter'],
+  open: boolean,
+  onDismiss: () => void
+): () => void {
+  const pickerClosedByEscape = useRef(false);
+  useEffect(() => {
+    if (!open) return undefined;
+    const recordPickerState = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      const pickerOpen = stateAdapter.get('repositorySource.pickerOpen');
+      pickerClosedByEscape.current = pickerOpen.ok && pickerOpen.data === true;
+    };
+    document.addEventListener('keydown', recordPickerState, true);
+    return () => document.removeEventListener('keydown', recordPickerState, true);
+  }, [open, stateAdapter]);
+  return () => {
+    const keepOpen = pickerClosedByEscape.current;
+    pickerClosedByEscape.current = false;
+    if (!keepOpen) onDismiss();
+  };
 }
 
 const modalOverlayStyle = {
