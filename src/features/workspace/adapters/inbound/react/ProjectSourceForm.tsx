@@ -1,10 +1,13 @@
 'use client';
-import { type ReactNode, useEffect, useState } from 'react';
+import { type ReactNode, useEffect, useRef, useState } from 'react';
 
 import type { ColorToneDefinition } from '@ankhorage/zora';
 import { Button } from '@ankhorage/zora/web/button';
-import { Dialog } from '@ankhorage/zora/web/dialog';
 import { IconButton } from '@ankhorage/zora/web/icon-button';
+import { Modal } from '@ankhorage/zora/web/modal';
+import { Pressable } from '@ankhorage/zora/web/pressable';
+import { Surface } from '@ankhorage/zora/web/surface';
+import { Text } from '@ankhorage/zora/web/text';
 import { View } from '@ankhorage/zora/web/view';
 
 import { useSettings } from '@/features/settings/adapters/inbound/react/useSettings';
@@ -15,7 +18,7 @@ import { useMobileWorkspace } from '@/features/workspace/adapters/inbound/react/
 import { useRepositorySourcePublication } from '@/features/workspace/adapters/inbound/react/useRepositorySourcePublication';
 import { WorkspaceSettingsRestore } from '@/features/workspace/adapters/inbound/react/WorkspaceControls';
 import type { WorkspaceOpenDetail } from '@/features/workspace/adapters/inbound/react/workspaceControlTypes';
-import { WorkspaceDialogTitle } from '@/features/workspace/adapters/inbound/react/WorkspaceDialogTitle';
+import { WorkspaceModalTitle } from '@/features/workspace/adapters/inbound/react/WorkspaceModalTitle';
 import type { WorkspaceRepositoryOption } from '@/features/workspace/composition/loadWorkspaceProjectSourceAsync';
 
 import styles from './WorkspaceHeader.module.css';
@@ -122,7 +125,7 @@ function RepositorySourceEntry({ onOpen }: { readonly onOpen: () => void }) {
   );
 }
 
-/*** Keep the same mobile source dialog while Runtime owns its repository controls. */
+/*** Keeps the mobile source presentation controlled while composing ZORA's native-semantic modal. */
 function ProjectSourceDialog({
   authControls,
   open,
@@ -131,33 +134,83 @@ function ProjectSourceDialog({
   onWorkspaceOpenChange,
   workspaceOpen,
 }: ProjectSourceDialogProps) {
+  const requestClose = useEscapeDismissal(sourceForm.stateAdapter, open, onDismiss);
   return (
-    <Dialog
-      closeOnBackdrop
-      description="Choose repositories, manage the saved workspace, and start analysis."
-      footer={<Button onPress={onDismiss}>Done</Button>}
-      title={
-        <WorkspaceDialogTitle
-          label="Close repository source"
-          title="Repository source"
-          onDismiss={onDismiss}
+    <Modal transparent visible={open} onRequestClose={requestClose}>
+      <View style={modalOverlayStyle}>
+        <Pressable
+          accessibilityLabel="Dismiss repository source backdrop"
+          style={modalBackdropStyle}
+          onPress={onDismiss}
         />
-      }
-      visible={open}
-      width="wide"
-      onDismiss={onDismiss}
-    >
-      <View direction="column" gap="s">
-        {authControls}
-        <ProjectSourceControls
-          sourceForm={sourceForm}
-          workspaceOpen={workspaceOpen}
-          onWorkspaceOpenChange={onWorkspaceOpenChange}
-        />
+        <Surface radius="l" style={modalSurfaceStyle} variant="raised">
+          <View direction="column" gap="s">
+            <WorkspaceModalTitle
+              label="Close repository source"
+              title="Repository source"
+              onDismiss={onDismiss}
+            />
+            <Text>Choose repositories, manage the saved workspace, and start analysis.</Text>
+            {authControls}
+            <ProjectSourceControls
+              sourceForm={sourceForm}
+              workspaceOpen={workspaceOpen}
+              onWorkspaceOpenChange={onWorkspaceOpenChange}
+            />
+            <Button onPress={onDismiss}>Done</Button>
+          </View>
+        </Surface>
       </View>
-    </Dialog>
+    </Modal>
   );
 }
+
+/*** Lets one Escape press close only the open repository picker, because the picker dismisses on keydown while the Modal requests close on keyup. */
+function useEscapeDismissal(
+  stateAdapter: ReturnType<typeof createRepositorySourceRuntime>['stateAdapter'],
+  open: boolean,
+  onDismiss: () => void
+): () => void {
+  const pickerClosedByEscape = useRef(false);
+  useEffect(() => {
+    if (!open) return undefined;
+    const recordPickerState = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      const pickerOpen = stateAdapter.get('repositorySource.pickerOpen');
+      pickerClosedByEscape.current = pickerOpen.ok && pickerOpen.data === true;
+    };
+    document.addEventListener('keydown', recordPickerState, true);
+    return () => document.removeEventListener('keydown', recordPickerState, true);
+  }, [open, stateAdapter]);
+  return () => {
+    const keepOpen = pickerClosedByEscape.current;
+    pickerClosedByEscape.current = false;
+    if (!keepOpen) onDismiss();
+  };
+}
+
+const modalOverlayStyle = {
+  alignItems: 'center',
+  flex: 1,
+  justifyContent: 'center',
+  padding: 16,
+} as const;
+
+const modalBackdropStyle = {
+  backgroundColor: 'rgba(0, 0, 0, 0.5)',
+  bottom: 0,
+  left: 0,
+  position: 'absolute' as const,
+  right: 0,
+  top: 0,
+} as const;
+
+const modalSurfaceStyle = {
+  maxHeight: '100%',
+  maxWidth: 960,
+  padding: 24,
+  width: '100%',
+} as const;
 
 /*** Materialize the ancillary workspace-control view from the Runtime state snapshot. */
 function createSourceFormModel(

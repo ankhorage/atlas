@@ -2,10 +2,10 @@ import { IconButton } from '@ankhorage/zora/web/icon-button';
 
 import styles from './WorkspaceHeader.module.css';
 
-/*** Renders a dialog title with an explicit, accessible ZORA close action. */
-export function WorkspaceDialogTitle({ label, onDismiss, title }: WorkspaceDialogTitleProps) {
+/*** Renders a modal title with an explicit, accessible ZORA close action. */
+export function WorkspaceModalTitle({ label, onDismiss, title }: WorkspaceModalTitleProps) {
   return (
-    <span className={styles.dialogTitle}>
+    <span className={styles.modalTitle}>
       <span>{title}</span>
       <IconButton
         icon={{ name: 'close-outline' }}
@@ -18,7 +18,7 @@ export function WorkspaceDialogTitle({ label, onDismiss, title }: WorkspaceDialo
   );
 }
 
-interface WorkspaceDialogTitleProps {
+interface WorkspaceModalTitleProps {
   readonly label: string;
   readonly title: string;
   readonly onDismiss: () => void;

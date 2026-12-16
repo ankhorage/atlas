@@ -5,8 +5,11 @@ import { COLOR_HARMONIES, parseHexColor } from '@ankhorage/color-theory';
 import type { StateAdapter } from '@ankhorage/contracts';
 import { Button } from '@ankhorage/zora/web/button';
 import { ColorPicker, type ColorToneDefinition } from '@ankhorage/zora/web/color-picker';
-import { Dialog } from '@ankhorage/zora/web/dialog';
+import { Modal } from '@ankhorage/zora/web/modal';
 import { Popover } from '@ankhorage/zora/web/popover';
+import { Pressable } from '@ankhorage/zora/web/pressable';
+import { Surface } from '@ankhorage/zora/web/surface';
+import { View } from '@ankhorage/zora/web/view';
 
 /*** Render one Runtime-backed color trigger inside its manifest-owned repository row. */
 export function RepositorySourceColorPicker({
@@ -53,7 +56,7 @@ function readRuntimeRepositorySourceState(stateAdapter: StateAdapter) {
   return result.ok ? result.data : undefined;
 }
 
-/*** Render the existing popover and dialog presentations from Runtime flags. */
+/*** Render the existing popover and modal presentations from Runtime flags. */
 function RepositoryColorPickerHosts(props: {
   readonly color: RepositoryColorPickerState;
   readonly repositoryId: string;
@@ -109,22 +112,46 @@ function RepositoryColorPopover(props: RepositoryColorPickerHostProps) {
   );
 }
 
-/*** Host the picker in its fallback dialog when the popover lacks space. */
+/*** Hosts the picker in its fallback modal when the popover lacks space. */
 function RepositoryColorDialog(props: RepositoryColorPickerHostProps) {
+  const dismiss = () => props.setPresentation('dialogOpen', false);
   return (
-    <Dialog
-      closeOnBackdrop
-      visible={props.color.dialogOpen}
-      width="wide"
-      onDismiss={() => props.setPresentation('dialogOpen', false)}
-    >
-      <RepositoryColorPickerContent
-        {...props}
-        onDismiss={() => props.setPresentation('dialogOpen', false)}
-      />
-    </Dialog>
+    <Modal transparent visible={props.color.dialogOpen} onRequestClose={dismiss}>
+      <View style={modalOverlayStyle}>
+        <Pressable
+          accessibilityLabel={`Close color picker for ${props.repositoryLabel}`}
+          style={modalBackdropStyle}
+          onPress={dismiss}
+        />
+        <Surface radius="l" style={modalSurfaceStyle} variant="raised">
+          <RepositoryColorPickerContent {...props} onDismiss={dismiss} />
+        </Surface>
+      </View>
+    </Modal>
   );
 }
+
+const modalOverlayStyle = {
+  alignItems: 'center',
+  flex: 1,
+  justifyContent: 'center',
+  padding: 16,
+} as const;
+
+const modalBackdropStyle = {
+  backgroundColor: 'rgba(0, 0, 0, 0.5)',
+  bottom: 0,
+  left: 0,
+  position: 'absolute' as const,
+  right: 0,
+  top: 0,
+} as const;
+
+const modalSurfaceStyle = {
+  maxHeight: '100%',
+  padding: 24,
+  width: 560,
+} as const;
 
 /*** Render the shared wheel and reset control for each supported presentation. */
 function RepositoryColorPickerContent(

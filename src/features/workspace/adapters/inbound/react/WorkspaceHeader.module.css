@@ -51,7 +51,7 @@
   min-width: max-content;
 }
 
-.dialogTitle {
+.modalTitle {
   align-items: center;
   display: inline-flex;
   justify-content: space-between;
