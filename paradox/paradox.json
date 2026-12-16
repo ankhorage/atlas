@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.24.47",
+      "value": "v0.24.48",
       "color": "cb3837"
     },
     {
@@ -1842,7 +1842,7 @@
       "dependencies": [
         "src/features/settings/adapters/inbound/react/SettingsContext.ts",
         "src/features/settings/adapters/inbound/react/useSettings.ts",
-        "src/features/workspace/adapters/inbound/react/WorkspaceDialogTitle.tsx",
+        "src/features/workspace/adapters/inbound/react/WorkspaceModalTitle.tsx",
         "src/features/workspace/adapters/inbound/react/WorkspacePanels.tsx",
         "src/features/workspace/adapters/inbound/react/WorkspaceSidebar.tsx"
       ],
@@ -1876,7 +1876,7 @@
         "src/features/workspace/adapters/inbound/react/useRepositorySourcePublication.ts",
         "src/features/workspace/adapters/inbound/react/WorkspaceControls.tsx",
         "src/features/workspace/adapters/inbound/react/workspaceControlTypes.ts",
-        "src/features/workspace/adapters/inbound/react/WorkspaceDialogTitle.tsx",
+        "src/features/workspace/adapters/inbound/react/WorkspaceModalTitle.tsx",
         "src/features/workspace/composition/loadWorkspaceProjectSourceAsync.ts"
       ],
       "exports": [
@@ -2065,14 +2065,6 @@
       ]
     },
     {
-      "path": "src/features/workspace/adapters/inbound/react/WorkspaceDialogTitle.tsx",
-      "isEntrypoint": false,
-      "dependencies": [],
-      "exports": [
-        "WorkspaceDialogTitle"
-      ]
-    },
-    {
       "path": "src/features/workspace/adapters/inbound/react/WorkspaceGraph.tsx",
       "isEntrypoint": false,
       "dependencies": [
@@ -2118,6 +2110,14 @@
       ],
       "exports": [
         "WorkspaceLayout"
+      ]
+    },
+    {
+      "path": "src/features/workspace/adapters/inbound/react/WorkspaceModalTitle.tsx",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "WorkspaceModalTitle"
       ]
     },
     {
@@ -10139,7 +10139,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/MobileWorkspaceTools.tsx",
-        "line": 12,
+        "line": 16,
         "column": 1
       }
     },
@@ -10194,7 +10194,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/ProjectSourceForm.tsx",
-        "line": 24,
+        "line": 27,
         "column": 1
       }
     },
@@ -10205,7 +10205,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/ProjectSourceForm.tsx",
-        "line": 73,
+        "line": 76,
         "column": 1
       }
     },
@@ -10216,19 +10216,41 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/ProjectSourceForm.tsx",
-        "line": 113,
+        "line": 116,
         "column": 1
       }
     },
     {
       "name": "ProjectSourceDialog",
-      "description": "Keep the same mobile source dialog while Runtime owns its repository controls.",
+      "description": "Keeps the mobile source presentation controlled while composing ZORA's native-semantic modal.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/ProjectSourceForm.tsx",
-        "line": 126,
+        "line": 129,
         "column": 1
+      }
+    },
+    {
+      "name": "useEscapeDismissal",
+      "description": "Lets one Escape press close only the open repository picker, because the picker dismisses on keydown while the Modal requests close on keyup.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/react/ProjectSourceForm.tsx",
+        "line": 169,
+        "column": 1
+      }
+    },
+    {
+      "name": "recordPickerState",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/react/ProjectSourceForm.tsx",
+        "line": 177,
+        "column": 11
       }
     },
     {
@@ -10238,7 +10260,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/ProjectSourceForm.tsx",
-        "line": 163,
+        "line": 216,
         "column": 1
       }
     },
@@ -10249,7 +10271,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/ProjectSourceForm.tsx",
-        "line": 201,
+        "line": 254,
         "column": 1
       }
     },
@@ -10260,7 +10282,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/ProjectSourceForm.tsx",
-        "line": 214,
+        "line": 267,
         "column": 1
       }
     },
@@ -10282,7 +10304,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
-        "line": 12,
+        "line": 15,
         "column": 1
       }
     },
@@ -10293,7 +10315,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
-        "line": 37,
+        "line": 40,
         "column": 1
       }
     },
@@ -10304,18 +10326,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
-        "line": 51,
+        "line": 54,
         "column": 1
       }
     },
     {
       "name": "RepositoryColorPickerHosts",
-      "description": "Render the existing popover and dialog presentations from Runtime flags.",
+      "description": "Render the existing popover and modal presentations from Runtime flags.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
-        "line": 57,
+        "line": 60,
         "column": 1
       }
     },
@@ -10326,7 +10348,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
-        "line": 64,
+        "line": 67,
         "column": 9
       }
     },
@@ -10337,7 +10359,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
-        "line": 76,
+        "line": 79,
         "column": 1
       }
     },
@@ -10348,19 +10370,30 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
-        "line": 89,
+        "line": 92,
         "column": 1
       }
     },
     {
       "name": "RepositoryColorDialog",
-      "description": "Host the picker in its fallback dialog when the popover lacks space.",
+      "description": "Hosts the picker in its fallback modal when the popover lacks space.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
-        "line": 113,
+        "line": 116,
         "column": 1
+      }
+    },
+    {
+      "name": "dismiss",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
+        "line": 117,
+        "column": 9
       }
     },
     {
@@ -10370,7 +10403,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
-        "line": 130,
+        "line": 157,
         "column": 1
       }
     },
@@ -10381,7 +10414,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
-        "line": 142,
+        "line": 169,
         "column": 1
       }
     },
@@ -10392,7 +10425,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
-        "line": 166,
+        "line": 193,
         "column": 1
       }
     },
@@ -10403,7 +10436,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
-        "line": 185,
+        "line": 212,
         "column": 1
       }
     },
@@ -10414,7 +10447,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
-        "line": 204,
+        "line": 231,
         "column": 1
       }
     },
@@ -10425,7 +10458,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
-        "line": 222,
+        "line": 249,
         "column": 1
       }
     },
@@ -10436,7 +10469,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
-        "line": 228,
+        "line": 255,
         "column": 1
       }
     },
@@ -10447,7 +10480,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
-        "line": 243,
+        "line": 270,
         "column": 1
       }
     },
@@ -10458,7 +10491,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
-        "line": 263,
+        "line": 290,
         "column": 1
       }
     },
@@ -10469,7 +10502,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
-        "line": 268,
+        "line": 295,
         "column": 1
       }
     },
@@ -10480,7 +10513,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
-        "line": 284,
+        "line": 311,
         "column": 1
       }
     },
@@ -11277,17 +11310,6 @@
       }
     },
     {
-      "name": "WorkspaceDialogTitle",
-      "description": "Renders a dialog title with an explicit, accessible ZORA close action.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/workspace/adapters/inbound/react/WorkspaceDialogTitle.tsx",
-        "line": 6,
-        "column": 1
-      }
-    },
-    {
       "name": "WorkspaceGraph",
       "description": "Render the workspace graph together with its optional cycle inspector overlay.",
       "see": [],
@@ -11482,6 +11504,17 @@
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/WorkspaceLayout.tsx",
         "line": 215,
+        "column": 1
+      }
+    },
+    {
+      "name": "WorkspaceModalTitle",
+      "description": "Renders a modal title with an explicit, accessible ZORA close action.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/react/WorkspaceModalTitle.tsx",
+        "line": 6,
         "column": 1
       }
     },
@@ -16924,7 +16957,7 @@
       },
       {
         "fromPath": "src/features/workspace/adapters/inbound/react/MobileWorkspaceTools.tsx",
-        "toPath": "src/features/workspace/adapters/inbound/react/WorkspaceDialogTitle.tsx",
+        "toPath": "src/features/workspace/adapters/inbound/react/WorkspaceModalTitle.tsx",
         "sourcePath": "src/features/workspace/adapters/inbound/react/MobileWorkspaceTools.tsx"
       },
       {
@@ -17004,7 +17037,7 @@
       },
       {
         "fromPath": "src/features/workspace/adapters/inbound/react/ProjectSourceForm.tsx",
-        "toPath": "src/features/workspace/adapters/inbound/react/WorkspaceDialogTitle.tsx",
+        "toPath": "src/features/workspace/adapters/inbound/react/WorkspaceModalTitle.tsx",
         "sourcePath": "src/features/workspace/adapters/inbound/react/ProjectSourceForm.tsx"
       },
       {
@@ -31687,6 +31720,30 @@
         "sourcePath": "src/features/workspace/adapters/inbound/react/ProjectSourceForm.tsx"
       },
       {
+        "fromSymbol": "ProjectSourceDialog",
+        "toSymbol": "useEscapeDismissal",
+        "callExpression": "useEscapeDismissal",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/ProjectSourceForm.tsx"
+      },
+      {
+        "fromSymbol": "useEscapeDismissal",
+        "toSymbol": "useRef",
+        "callExpression": "useRef",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/ProjectSourceForm.tsx"
+      },
+      {
+        "fromSymbol": "useEscapeDismissal",
+        "toSymbol": "useEffect",
+        "callExpression": "useEffect",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/ProjectSourceForm.tsx"
+      },
+      {
+        "fromSymbol": "src/features/workspace/adapters/inbound/react/ProjectSourceForm.tsx",
+        "toSymbol": "onDismiss",
+        "callExpression": "onDismiss",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/ProjectSourceForm.tsx"
+      },
+      {
         "fromSymbol": "deleteWorkspace",
         "toSymbol": "setState",
         "callExpression": "setState",
@@ -31754,6 +31811,12 @@
       },
       {
         "fromSymbol": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
+        "toSymbol": "setPresentation",
+        "callExpression": "props.setPresentation",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx"
+      },
+      {
+        "fromSymbol": "dismiss",
         "toSymbol": "setPresentation",
         "callExpression": "props.setPresentation",
         "sourcePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx"

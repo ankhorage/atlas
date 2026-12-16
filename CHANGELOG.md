@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.24.48
+
+### Patch Changes
+
+- b3f8060: Update dependencies: `@ankhorage/zora`.
+
 ## 0.24.47
 
 ### Patch Changes
