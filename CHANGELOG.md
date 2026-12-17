@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.24.52
+
+### Patch Changes
+
+- b922fab: Update dependencies: `@ankhorage/contracts`.
+
 ## 0.24.51
 
 ### Patch Changes
