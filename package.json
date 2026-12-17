@@ -1,6 +1,6 @@
 {
   "name": "@ankhorage/atlas",
-  "version": "0.24.54",
+  "version": "0.24.55",
   "description": "Analyze and visualize codebases, dependencies, architecture rules, and audit evidence.",
   "keywords": [
     "architecture",
