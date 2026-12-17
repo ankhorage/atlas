@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.24.62
+
+### Patch Changes
+
+- d50fdba: Update dependencies: `@ankhorage/contracts`.
+
 ## 0.24.61
 
 ### Patch Changes
