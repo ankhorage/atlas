@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.24.70
+
+### Patch Changes
+
+- db621ed: Update dependencies: `@ankhorage/contracts`.
+
 ## 0.24.69
 
 ### Patch Changes
