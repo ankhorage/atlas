@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.24.64
+
+### Patch Changes
+
+- 987ed75: Update dependencies: `@ankhorage/runtime`.
+- 38d6221: Update dependencies: `@ankhorage/contracts`.
+
 ## 0.24.63
 
 ### Patch Changes
