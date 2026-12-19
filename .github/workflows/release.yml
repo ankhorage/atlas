@@ -26,7 +26,7 @@ jobs:
       - name: Create the scoped release token
         id: release-token
         continue-on-error: true
-        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           client-id: ${{ vars.ANKHORAGE_RENOVATE_SYNC_CLIENT_ID }}
           private-key: ${{ secrets.ANKHORAGE_RENOVATE_SYNC_PRIVATE_KEY }}
@@ -45,7 +45,7 @@ jobs:
         id: renovate-snapshot-token
         if: vars.ANKHORAGE_PRE_PUBLISH_SNAPSHOT_GATE_ENABLED == 'true'
         continue-on-error: true
-        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           client-id: ${{ vars.ANKHORAGE_RENOVATE_SYNC_CLIENT_ID }}
           private-key: ${{ secrets.ANKHORAGE_RENOVATE_SYNC_PRIVATE_KEY }}
@@ -60,7 +60,7 @@ jobs:
           exit 1
 
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
           token: ${{ steps.release-token.outputs.token }}
@@ -217,8 +217,10 @@ jobs:
           if node -e "const p=require('./package.json'); process.exit(p.ankh === undefined ? 1 : 0)"; then
             if node -e "const p=require('./package.json'); process.exit(p.name === '@ankhorage/devtools' ? 0 : 1)"; then
               bun ./dist/cli/bin/repository.js package sync .
+              bun ./dist/cli/bin/repository.js package sync .
               bun ./dist/cli/bin/repository.js package status .
             else
+              bun ./node_modules/.bin/ankhorage-repository package sync .
               bun ./node_modules/.bin/ankhorage-repository package sync .
               bun ./node_modules/.bin/ankhorage-repository package status .
             fi
@@ -231,7 +233,7 @@ jobs:
           if node -e "const p=require('./package.json'); process.exit(p.name === '@ankhorage/doctor' ? 0 : 1)"; then
             bun ./dist/cli/standalone.js validate . --enforce-repository-metadata
           else
-            BUN_INSTALL_CACHE_DIR="${RUNNER_TEMP}/doctor-cache" bunx @ankhorage/doctor@0.15.24 validate . --enforce-repository-metadata
+            BUN_INSTALL_CACHE_DIR="${RUNNER_TEMP}/doctor-cache" bunx @ankhorage/doctor@0.16.3 validate . --enforce-repository-metadata
           fi
 
       - name: Determine immutable pre-publish release intent
@@ -348,7 +350,7 @@ jobs:
             exit 0
           fi
           before_version="$(node -p "require('./package.json').version")"
-          bun run version-packages
+          bun run devtools:changeset:version
           if node -e "const p=require('./package.json'); process.exit(p.ankh?.apm === undefined ? 1 : 0)"; then
             ./node_modules/.bin/ankhorage-apm-release sync .
           fi
@@ -875,7 +877,13 @@ jobs:
               exit 1
             fi
 
-            if ! bun run changeset -- publish; then
+            if node -e "const p=require('./package.json'); process.exit(p.name === '@ankhorage/devtools' ? 0 : 1)"; then
+              publish_command=(bun ./dist/cli/bin/changeset.js publish)
+            else
+              publish_command=(bun ./node_modules/.bin/ankh devtools changeset publish)
+            fi
+
+            if ! "${publish_command[@]}"; then
               if [ "$package_absent" = true ]; then
                 echo "::error title=npm scope publish access required::Initial publish of ${package_name}@${package_version} failed while the package is absent from npm. Verify that the configured npm publishing credential has Read and write (publish and stage) access to the @ankhorage scope or All Packages, then rerun Release. The already-versioned release commit on main is reusable; do not create another version bump. Bootstrap guidance: https://github.com/ankhorage/devtools/issues/225"
               fi
@@ -1015,7 +1023,7 @@ jobs:
     steps:
       - name: Create the scoped release token
         id: release-token
-        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           client-id: ${{ vars.ANKHORAGE_RENOVATE_SYNC_CLIENT_ID }}
           private-key: ${{ secrets.ANKHORAGE_RENOVATE_SYNC_PRIVATE_KEY }}
@@ -1025,7 +1033,7 @@ jobs:
           permission-workflows: write
 
       - name: Checkout exact release commit
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
           ref: ${{ needs.release.outputs.release_sha }}
@@ -1039,25 +1047,60 @@ jobs:
         run: |
           set -euo pipefail
           tag="v${PUBLISHED_PACKAGE_VERSION}"
-          remote_sha="$(git ls-remote --tags origin "refs/tags/$tag" | cut -f1)"
-
-          if [ -n "$remote_sha" ]; then
+          if git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null; then
+            remote_tag_ref="refs/ankhorage/release-tags/$tag"
+            git fetch --no-tags origin "refs/tags/$tag:$remote_tag_ref"
+            if ! remote_sha="$(git rev-parse -q --verify "${remote_tag_ref}^{commit}")"; then
+              echo "Existing tag $tag does not resolve to a commit."
+              exit 1
+            fi
             if [ "$remote_sha" != "$RELEASE_SHA" ]; then
               echo "Existing tag $tag points to $remote_sha, expected $RELEASE_SHA."
               exit 1
             fi
           else
+            lookup_status="$?"
+            if [ "$lookup_status" -ne 2 ]; then
+              echo "Could not inspect existing tag $tag on origin."
+              exit "$lookup_status"
+            fi
             git tag "$tag" "$RELEASE_SHA"
             git push origin "refs/tags/$tag"
           fi
 
-          if ! gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release create "$tag" --repo "$GITHUB_REPOSITORY" --generate-notes --target "$RELEASE_SHA"
+          release_lookup_error="$(mktemp)"
+          if ! gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${tag}" >/dev/null 2>"$release_lookup_error"; then
+            if ! grep -Eq 'HTTP 404([^0-9]|$)' "$release_lookup_error"; then
+              cat "$release_lookup_error" >&2
+              exit 1
+            fi
+            release_create_error="$(mktemp)"
+            if ! gh release create "$tag" --repo "$GITHUB_REPOSITORY" --generate-notes --target "$RELEASE_SHA" 2>"$release_create_error"; then
+              if ! grep -Eq '^HTTP 422:' "$release_create_error"; then
+                cat "$release_create_error" >&2
+                exit 1
+              fi
+            fi
+            rm -f "$release_create_error"
+          fi
+          rm -f "$release_lookup_error"
+
+          if ! release_target="$(gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${tag}" --jq .target_commitish)"; then
+            echo "Could not retrieve GitHub release $tag after finalization."
+            exit 1
+          fi
+          if ! release_target_sha="$(git rev-parse -q --verify "${release_target}^{commit}")"; then
+            echo "GitHub release $tag does not target a resolvable commit: $release_target."
+            exit 1
+          fi
+          if [ "$release_target_sha" != "$RELEASE_SHA" ]; then
+            echo "GitHub release $tag targets $release_target_sha, expected $RELEASE_SHA."
+            exit 1
           fi
 
       - name: Create the scoped rollout token
         id: rollout-token
-        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           client-id: ${{ vars.ANKHORAGE_RENOVATE_SYNC_CLIENT_ID }}
           private-key: ${{ secrets.ANKHORAGE_RENOVATE_SYNC_PRIVATE_KEY }}

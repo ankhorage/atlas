@@ -7,18 +7,38 @@ on:
       - main
   workflow_dispatch:
 
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 permissions:
   contents: read
+  actions: read
 
 jobs:
   validate:
+    if: >-
+      github.event_name != 'pull_request' ||
+      github.event.pull_request.head.repo.full_name != github.repository ||
+      !contains(fromJSON('["renovate[bot]","ankhorage-renovate-sync[bot]"]'), github.event.pull_request.user.login) ||
+      !startsWith(github.head_ref, 'renovate/patch-') ||
+      !contains(github.event.pull_request.labels.*.name, 'renovate:patch')
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
+
+      - name: Record checkout tree
+        id: validation_context
+        if: github.event_name == 'pull_request'
+        run: echo "tree=$(git rev-parse 'HEAD^{tree}')" >> "$GITHUB_OUTPUT"
+
+      - name: Validation context base=${{ github.event.pull_request.base.sha }} head=${{ github.event.pull_request.head.sha }} tree=${{ steps.validation_context.outputs.tree }}
+        if: github.event_name == 'pull_request'
+        run: echo "Recorded validation context"
 
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
@@ -26,12 +46,41 @@ jobs:
           bun-version: '1.4.5'
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '24'
 
       - name: Install dependencies
         run: bun install --frozen-lockfile
+
+      - name: Enforce managed file ownership
+        run: |
+          if node -e "const p=require('./package.json'); process.exit(p.name === '@ankhorage/devtools' ? 0 : 1)"; then
+            bun src/cli/bin/repository.ts status .
+          else
+            bun ./node_modules/.bin/ankh devtools status .
+          fi
+
+      - name: Reject release-generated documentation edits
+        if: github.event_name == 'pull_request'
+        run: |
+          base_sha='${{ github.event.pull_request.base.sha }}'
+          head_sha='${{ github.event.pull_request.head.sha }}'
+          merge_base="$(git merge-base "$base_sha" "$head_sha")"
+          generated_files="$(git diff --name-only "$merge_base" "$head_sha" -- paradox)"
+          if git cat-file -e "${base_sha}:README.md"; then
+            generated_files="$(printf '%s\n%s' "$generated_files" "$(git diff --name-only "$merge_base" "$head_sha" -- README.md)")"
+          else
+            readme_change="$(git diff --name-status --no-renames "$merge_base" "$head_sha" -- README.md)"
+            if [ -n "$readme_change" ] && [ "$readme_change" != "$(printf 'A\tREADME.md')" ]; then
+              generated_files="$(printf '%s\n%s' "$generated_files" "$readme_change")"
+            fi
+          fi
+          if [ -n "$generated_files" ]; then
+            echo 'Release-generated documentation must be changed by the release workflow, not a pull request:'
+            echo "$generated_files"
+            exit 1
+          fi
 
       - name: Reject package version rollback
         if: github.event_name == 'pull_request'
@@ -57,7 +106,21 @@ jobs:
             }
           '
 
+      - name: Analyze test impact
+        id: impact
+        env:
+          ANKH_CI_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          ANKH_CI_VALIDATION_REUSE: '1'
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if node -e "const p=require('./package.json'); process.exit(p.name === '@ankhorage/devtools' ? 0 : 1)"; then
+            bun src/cli/bin/ci-impact.ts plan
+          else
+            bun .github/scripts/ci-impact.ts plan
+          fi
+
       - name: Run build
+        if: steps.impact.outputs.reuse_build != 'true'
         run: |
           if node -e "const p=require('./package.json'); process.exit(p.scripts?.build ? 0 : 1)"; then
             bun run build
@@ -77,52 +140,50 @@ jobs:
           if node -e "const p=require('./package.json'); process.exit(p.name === '@ankhorage/doctor' ? 0 : 1)"; then
             bun ./dist/cli/standalone.js validate . --enforce-repository-metadata
           else
-            BUN_INSTALL_CACHE_DIR="${RUNNER_TEMP}/doctor-cache" bunx @ankhorage/doctor@0.15.24 validate . --enforce-repository-metadata
+            BUN_INSTALL_CACHE_DIR="${RUNNER_TEMP}/doctor-cache" bunx @ankhorage/doctor@0.16.3 validate . --enforce-repository-metadata
           fi
 
       - name: Run lint
         run: |
-          if node -e "const p=require('./package.json'); process.exit(p.scripts?.lint ? 0 : 1)"; then
-            bun run lint
+          if node -e "const p=require('./package.json'); process.exit(p.scripts?.['devtools:lint:check'] ? 0 : 1)"; then
+            bun run devtools:lint:check
           else
-            echo "No lint script found; skipping."
+            echo "No devtools:lint:check script found; skipping."
           fi
 
       - name: Run format check
         run: |
-          if node -e "const p=require('./package.json'); process.exit(p.scripts?.['format:check'] ? 0 : 1)"; then
-            bun run format:check
+          if node -e "const p=require('./package.json'); process.exit(p.scripts?.['devtools:format:check'] ? 0 : 1)"; then
+            bun run devtools:format:check
           else
-            echo "No format:check script found; skipping."
+            echo "No devtools:format:check script found; skipping."
           fi
 
       - name: Run Knip
         run: |
-          if node -e "const p=require('./package.json'); process.exit(p.scripts?.['knip:check'] ? 0 : 1)"; then
-            bun run knip:check
+          if node -e "const p=require('./package.json'); process.exit(p.scripts?.['devtools:knip:check'] ? 0 : 1)"; then
+            bun run devtools:knip:check
           else
-            echo "No knip:check script found; skipping."
+            echo "No devtools:knip:check script found; skipping."
           fi
 
-      - name: Analyze test impact
-        id: impact
-        env:
-          ANKH_CI_BASE_SHA: ${{ github.event.pull_request.base.sha }}
-        run: bun .github/scripts/ci-impact.ts plan
+      - name: Check duplicate code
+        run: bun run devtools:fallow:check
 
       - name: Run unit tests
-        if: steps.impact.outputs.unit != 'skip'
+        if: steps.impact.outputs.unit != 'skip' && steps.impact.outputs.reuse_unit != 'true'
         run: bun .github/scripts/ci-impact.ts unit
 
       - name: Run E2E tests
-        if: steps.impact.outputs.e2e != 'skip'
+        if: steps.impact.outputs.e2e != 'skip' && steps.impact.outputs.reuse_e2e != 'true'
         run: bun .github/scripts/ci-impact.ts e2e
 
       - name: Run Smoke tests
-        if: steps.impact.outputs.smoke != 'skip'
+        if: steps.impact.outputs.smoke != 'skip' && steps.impact.outputs.reuse_smoke != 'true'
         run: bun .github/scripts/ci-impact.ts smoke
 
       - name: Run typecheck
+        if: steps.impact.outputs.reuse_typecheck != 'true'
         run: |
           if node -e "const p=require('./package.json'); process.exit(p.scripts?.typecheck ? 0 : 1)"; then
             bun run typecheck
@@ -154,10 +215,10 @@ jobs:
               throw new Error("Empty Changesets are not supported. Remove " + empty.join(", ") + " for a no-release PR, or add release intent.");
             }
           '
-          if node -e "const p=require('./package.json'); process.exit(p.scripts?.['changeset:status'] ? 0 : 1)"; then
-            bun run changeset:status
+          if node -e "const p=require('./package.json'); process.exit(p.scripts?.['devtools:changeset:status'] ? 0 : 1)"; then
+            bun run devtools:changeset:status
           else
-            echo "No changeset:status script found; skipping validation."
+            echo "No devtools:changeset:status script found; skipping validation."
           fi
 
       - name: Enforce Atlas cyclic-dependencies rule
@@ -165,7 +226,7 @@ jobs:
 
       - name: Upload Atlas audit
         if: always() && hashFiles('src/atlas-audit.json') != ''
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: atlas-audit
           path: src/atlas-audit.json

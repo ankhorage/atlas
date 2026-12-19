@@ -34,7 +34,6 @@
     "bun": ">=1.2.18",
     "npm": ">=12.2.3"
   },
-  "packageManager": "bun@1.4.5",
   "publishConfig": {
     "access": "public"
   },
@@ -122,12 +121,17 @@
   "scripts": {
     "build": "bun run build:package && bun src/features/offline-export/adapters/outbound/bun/buildOfflineWorkspaceBundle.ts && next build",
     "build:package": "rm -rf dist && bun build --target=node --format=esm --outdir dist --root src --bundle src/capabilities/index.ts src/cli/index.ts && bun build --target=node --format=esm --outdir dist --root . --bundle bin/atlas.ts && bun x tsc -p tsconfig.package.json",
-    "changeset": "ankhorage-changeset",
-    "changeset:status": "ankhorage-changeset status --since=origin/main",
     "dev": "next dev",
+    "devtools:changeset:create": "ankh devtools changeset create",
+    "devtools:changeset:status": "ankh devtools changeset status",
+    "devtools:changeset:version": "ankh devtools changeset version",
+    "devtools:fallow:check": "ankh devtools fallow check",
+    "devtools:format:apply": "ankh devtools format apply",
+    "devtools:format:check": "ankh devtools format check",
+    "devtools:knip:check": "ankh devtools knip check",
+    "devtools:lint:apply": "ankh devtools lint apply",
+    "devtools:lint:check": "ankh devtools lint check",
     "docs": "paradox",
-    "format": "ankhorage-prettier --write .",
-    "format:check": "ankhorage-prettier --check .",
     "format:write": "ankhorage-prettier --write \"**/*.{js,jsx,ts,tsx,json,md,yml,yaml,mjs,cjs,html,css,scss,mdx}\"",
     "image:build": "docker build --tag atlas-web:local .",
     "infra:generate": "bun src/cli/runAtlasInfraLifecycleAsync.ts generate",
@@ -135,9 +139,6 @@
     "infra:status": "bun src/cli/runAtlasInfraLifecycleAsync.ts status",
     "infra:up": "bun src/cli/runAtlasInfraLifecycleAsync.ts up",
     "infra:validate": "bun src/cli/runAtlasInfraLifecycleAsync.ts validate",
-    "knip:check": "ankhorage-knip",
-    "lint": "ankhorage-eslint . --max-warnings=0",
-    "lint:fix": "ankhorage-eslint . --fix --max-warnings=0",
     "offline:bundle": "bun src/features/offline-export/adapters/outbound/bun/buildOfflineWorkspaceBundle.ts",
     "start": "next start",
     "test": "bun run test:unit",
@@ -153,8 +154,7 @@
     "test:rule-explorer": "bun test test/src/features/audit/*.spec.ts",
     "test:unit": "testosterone",
     "test:workspace-loading-browser": "ATLAS_FIXTURE_DIST_DIR=build-workspace-loading bunx next build test/e2e/next-fixture-app --webpack && bun ./test/e2e/workspaceLoadingBrowser.ts",
-    "typecheck": "bun x tsc --noEmit -p tsconfig.json",
-    "version-packages": "ankhorage-changeset version"
+    "typecheck": "bun x tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
     "@ankhorage/ankh": "0.13.7",
@@ -192,7 +192,6 @@
   "devDependencies": {
     "@ankhorage/devtools": "^3.4.6",
     "@ankhorage/paradox": "^0.7.7",
-    "@types/bun": "^1.4.5",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
@@ -200,6 +199,8 @@
     "@types/yauzl": "^3.4.0",
     "@types/yazl": "^3.3.1",
     "playwright-core": "^1.66.0",
-    "yazl": "^3.3.1"
-  }
+    "yazl": "^3.3.1",
+    "@types/bun": "^1.4.5"
+  },
+  "packageManager": "bun@1.4.5"
 }
