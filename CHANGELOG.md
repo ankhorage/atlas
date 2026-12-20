@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.24.93
+
+### Patch Changes
+
+- cf45b86: Update dependencies: `@ankhorage/contracts`.
+
 ## 0.24.92
 
 ### Patch Changes
