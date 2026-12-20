@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.24.89
+
+### Patch Changes
+
+- 6f3e259: Update dependencies: `@ankhorage/contracts`.
+
 ## 0.24.88
 
 ### Patch Changes
