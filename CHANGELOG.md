@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.24.128
+
+### Patch Changes
+
+- ca3622c: Update dependencies: `@ankhorage/runtime`.
+
 ## 0.24.127
 
 ### Patch Changes
