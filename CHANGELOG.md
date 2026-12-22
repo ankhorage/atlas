@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.24.120
+
+### Patch Changes
+
+- dce3d01: Update dependencies: `@ankhorage/runtime`.
+
 ## 0.24.119
 
 ### Patch Changes
