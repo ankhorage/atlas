@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.24.132
+
+### Patch Changes
+
+- db8d1c2: Update dependencies: `@ankhorage/repository`.
+
 ## 0.24.131
 
 ### Patch Changes
