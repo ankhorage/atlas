@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.24.133
+
+### Patch Changes
+
+- e4ac603: Update dependencies: `@ankhorage/zora`.
+
 ## 0.24.132
 
 ### Patch Changes
