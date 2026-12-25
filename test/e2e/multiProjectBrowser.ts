@@ -16,6 +16,7 @@ import { createGraphViewModel } from '@/features/graph-view/adapters/inbound/rea
 import { projectVisibleGraph } from '@/features/graph-view/utils/projectVisibleGraph';
 import { readSettingsEnvironment } from '@/features/settings/utils/readSettingsEnvironment';
 
+import { assertFixtureBuildAsync } from './assertFixtureBuildAsync';
 import { loadFixtureWorkspaceAsync } from './fixtureWorkspace';
 
 const browserPath = process.env.ATLAS_CHROME;
@@ -28,6 +29,37 @@ const fixtureBuildDirectory = resolve(fixtureApplication, 'build');
 const fixtureServerMetadataPath = resolve(evidenceDirectory, 'fixture-server.json');
 const command = process.platform === 'win32' ? 'bunx.cmd' : 'bunx';
 const fixtureEnvironment = { ...process.env, NEXT_PUBLIC_SETTINGS_LAYOUT: 'elk' };
+
+const viewportFitMatrix = [
+  [5, { width: 1440, height: 900 }],
+  [20, { width: 1440, height: 900 }],
+  [87, { width: 1440, height: 900 }],
+  [5, { width: 390, height: 844 }],
+  [20, { width: 390, height: 844 }],
+  [87, { width: 390, height: 844 }],
+] as const;
+
+type TopologyAcceptanceWindow = typeof window & {
+  __atlasTopologyAcceptance?: {
+    readonly controller: GraphViewportProbe['controller'];
+    readonly graph: Element | null;
+    readonly layoutCount: number;
+    readonly viewport: ReturnType<NonNullable<GraphViewportProbe['controller']>['getViewport']>;
+    readonly positions: readonly {
+      readonly id: string;
+      readonly x: number;
+      readonly y: number;
+    }[];
+    readonly parentMeasurements: readonly GraphCoordinate[];
+    readonly sourceLeafMeasurementCount: number;
+    readonly allPositions: readonly {
+      readonly id: string;
+      readonly x: number;
+      readonly y: number;
+    }[];
+  };
+  __atlasViewportProbe?: GraphViewportProbe;
+};
 
 type Status = 'passed' | 'failed' | 'blocked' | 'unexecuted';
 type Result = {
@@ -124,7 +156,7 @@ async function runAcceptanceAsync(): Promise<void> {
     assertScenarioRegistry();
     await prepareFixtureBuildAsync();
     await buildFixtureAsync();
-    await assertFixtureBuildAsync();
+    await assertFixtureBuildAsync(fixtureBuildDirectory);
     await startFixtureServerAsync();
     await waitForServerAsync();
     await assertFixtureAssetsAsync();
@@ -174,14 +206,6 @@ async function buildFixtureAsync(): Promise<void> {
     await writeFile(resolve(evidenceDirectory, 'fixture-build-failure.txt'), String(error));
     throw error;
   }
-}
-
-/*** Verifies the production build has the files required for Next to serve application assets. */
-async function assertFixtureBuildAsync(): Promise<void> {
-  await Promise.all([
-    access(resolve(fixtureBuildDirectory, 'BUILD_ID')),
-    access(resolve(fixtureBuildDirectory, 'static')),
-  ]);
 }
 
 /*** Starts exactly one detached process group so the runner can also terminate its Next children. */
@@ -462,6 +486,34 @@ async function writeReportAsync(status: 'passed' | 'failed'): Promise<void> {
   await rename(temporaryReportPath, reportPath);
 }
 
+/*** Toggles the catalog repository and waits for the resulting selection URL. */
+async function toggleCatalogAsync(page: Page, repositories: string): Promise<void> {
+  await repositoryPickerButton(page).click();
+  await page.getByRole('checkbox', { name: 'owner-a/catalog' }).click();
+  await page.waitForURL(
+    openedUrl =>
+      openedUrl.searchParams.get('source') === 'owner-a' &&
+      openedUrl.searchParams.get('repositories') === repositories
+  );
+}
+
+/*** Opens both owner-a repositories and toggles the catalog in the source dialog. */
+async function openAndToggleCatalogAsync(page: Page): Promise<void> {
+  await openWorkspaceAsync(page, 'owner-a', ['owner-a-catalog', 'owner-a-shared']);
+  await openRepositorySourceDialogAsync(page);
+  await repositoryPickerButton(page).click();
+  await page.getByRole('checkbox', { name: 'owner-a/catalog' }).click();
+}
+
+/*** Opens the bulk-pending workspace and waits until it has finished loading. */
+async function openBulkPendingWorkspaceAsync(page: Page): Promise<void> {
+  await page.goto(`${url}/?source=bulk-pending&repositories=${bulkSelectionIds.join(',')}`, {
+    waitUntil: 'networkidle',
+  });
+  await page.getByRole('application', { name: 'Graph' }).waitFor();
+  await waitForWorkspaceLoadingCompleteAsync(page);
+}
+
 /*** Opens the real fixture application only after its GraphView has announced a settled canvas. */
 async function openWorkspaceAsync(
   page: Page,
@@ -628,6 +680,8 @@ async function assertMeasuredViewportOccupancyAsync(
       measurement.nodes.every(node => node.size.width > 0 && node.size.height > 0)
     );
   }, nodeIds);
+  // Serialized browser callbacks cannot call a shared Node helper.
+  // fallow-ignore-next-line code-duplication
   const occupancy = await page.evaluate(ids => {
     const probe = (window as typeof window & { __atlasViewportProbe?: GraphViewportProbe })
       .__atlasViewportProbe;
@@ -766,13 +820,7 @@ const scenarios: readonly Scenario[] = [
         !inventoryOwners.some(owner => owner.includes('!')),
         'Invalid owner text reached repository discovery.'
       );
-      await repositoryPickerButton(page).click();
-      await page.getByRole('checkbox', { name: 'owner-a/catalog' }).click();
-      await page.waitForURL(
-        openedUrl =>
-          openedUrl.searchParams.get('source') === 'owner-a' &&
-          openedUrl.searchParams.get('repositories') === 'owner-a-catalog'
-      );
+      await toggleCatalogAsync(page, 'owner-a-catalog');
       await page.getByRole('application', { name: 'Graph' }).waitFor();
       assert(
         (await repositorySourceInput(page).inputValue()) === 'owner-a',
@@ -831,29 +879,7 @@ const scenarios: readonly Scenario[] = [
       await panAndZoomGraphAsync(page);
       await page.evaluate(
         ({ parentNodeIds, leafNodeIds }) => {
-          const target = window as typeof window & {
-            __atlasTopologyAcceptance?: {
-              readonly controller: GraphViewportProbe['controller'];
-              readonly graph: Element | null;
-              readonly layoutCount: number;
-              readonly viewport: ReturnType<
-                NonNullable<GraphViewportProbe['controller']>['getViewport']
-              >;
-              readonly positions: readonly {
-                readonly id: string;
-                readonly x: number;
-                readonly y: number;
-              }[];
-              readonly parentMeasurements: readonly GraphCoordinate[];
-              readonly sourceLeafMeasurementCount: number;
-              readonly allPositions: readonly {
-                readonly id: string;
-                readonly x: number;
-                readonly y: number;
-              }[];
-            };
-            __atlasViewportProbe?: GraphViewportProbe;
-          };
+          const target = window as TopologyAcceptanceWindow;
           const controller = target.__atlasViewportProbe?.controller;
           const measurement = controller?.measureNodes?.(parentNodeIds);
           const allMeasurement = controller?.measureNodes?.(
@@ -1016,29 +1042,7 @@ const scenarios: readonly Scenario[] = [
         `Expected one removal request, observed ${getRequestCount(selectionRequests)}.`
       );
       const stability = await page.evaluate(() => {
-        const target = window as typeof window & {
-          __atlasTopologyAcceptance?: {
-            readonly controller: GraphViewportProbe['controller'];
-            readonly graph: Element | null;
-            readonly layoutCount: number;
-            readonly viewport: ReturnType<
-              NonNullable<GraphViewportProbe['controller']>['getViewport']
-            >;
-            readonly positions: readonly {
-              readonly id: string;
-              readonly x: number;
-              readonly y: number;
-            }[];
-            readonly parentMeasurements: readonly GraphCoordinate[];
-            readonly sourceLeafMeasurementCount: number;
-            readonly allPositions: readonly {
-              readonly id: string;
-              readonly x: number;
-              readonly y: number;
-            }[];
-          };
-          __atlasViewportProbe?: GraphViewportProbe;
-        };
+        const target = window as TopologyAcceptanceWindow;
         const baseline = target.__atlasTopologyAcceptance;
         const controller = target.__atlasViewportProbe?.controller;
         const measurement = controller?.measureNodes?.(
@@ -1102,13 +1106,7 @@ const scenarios: readonly Scenario[] = [
       await openWorkspaceAsync(page, 'owner-a', ['owner-a-catalog', 'owner-a-shared']);
       await openRepositorySourceDialogAsync(page);
       const before = page.url();
-      await repositoryPickerButton(page).click();
-      await page.getByRole('checkbox', { name: 'owner-a/catalog' }).click();
-      await page.waitForURL(
-        openedUrl =>
-          openedUrl.searchParams.get('source') === 'owner-a' &&
-          openedUrl.searchParams.get('repositories') === 'owner-a-shared'
-      );
+      await toggleCatalogAsync(page, 'owner-a-shared');
       await closeMobileRepositorySourceDialogAsync(page);
       assert(page.url() !== before, 'Selection did not update browser history.');
       await assertGraphCanvasAsync(page);
@@ -1487,10 +1485,7 @@ const scenarios: readonly Scenario[] = [
     'workspace-reload-restoration',
     'Restores source exclusions and visible settings after reload.',
     async page => {
-      await openWorkspaceAsync(page, 'owner-a', ['owner-a-catalog', 'owner-a-shared']);
-      await openRepositorySourceDialogAsync(page);
-      await repositoryPickerButton(page).click();
-      await page.getByRole('checkbox', { name: 'owner-a/catalog' }).click();
+      await openAndToggleCatalogAsync(page);
       await closeMobileRepositorySourceDialogAsync(page);
       const depth = page.getByLabel('Subpackage depth', { exact: true });
       await depth.fill('2');
@@ -1529,10 +1524,7 @@ const scenarios: readonly Scenario[] = [
     'workspace-auth-redirect-restoration',
     'Restores the current owner and exclusions after an auth-form redirect return.',
     async page => {
-      await openWorkspaceAsync(page, 'owner-a', ['owner-a-catalog', 'owner-a-shared']);
-      await openRepositorySourceDialogAsync(page);
-      await repositoryPickerButton(page).click();
-      await page.getByRole('checkbox', { name: 'owner-a/catalog' }).click();
+      await openAndToggleCatalogAsync(page);
       await page.waitForURL(
         openedUrl => openedUrl.searchParams.get('repositories') === 'owner-a-shared'
       );
@@ -1631,14 +1623,7 @@ const scenarios: readonly Scenario[] = [
     'Uses the measured initial fit for 5, 20, and 87 repository graphs on desktop and mobile.',
     async page => {
       const artifacts: string[] = [];
-      for (const [repositoryCount, viewport] of [
-        [5, { width: 1440, height: 900 }],
-        [20, { width: 1440, height: 900 }],
-        [87, { width: 1440, height: 900 }],
-        [5, { width: 390, height: 844 }],
-        [20, { width: 390, height: 844 }],
-        [87, { width: 390, height: 844 }],
-      ] as const) {
+      for (const [repositoryCount, viewport] of viewportFitMatrix) {
         await page.setViewportSize(viewport);
         await page.goto(`${url}/viewport?repositories=${repositoryCount}`, {
           waitUntil: 'networkidle',
@@ -1658,14 +1643,7 @@ const scenarios: readonly Scenario[] = [
     'Measures ELK fit in the real workspace shell beside the visible sidebar.',
     async page => {
       const artifacts: string[] = [];
-      for (const [repositoryCount, viewport] of [
-        [5, { width: 1440, height: 900 }],
-        [20, { width: 1440, height: 900 }],
-        [87, { width: 1440, height: 900 }],
-        [5, { width: 390, height: 844 }],
-        [20, { width: 390, height: 844 }],
-        [87, { width: 390, height: 844 }],
-      ] as const) {
+      for (const [repositoryCount, viewport] of viewportFitMatrix) {
         await page.setViewportSize(viewport);
         const repositories = Array.from(
           { length: repositoryCount },
@@ -1749,12 +1727,7 @@ const scenarios: readonly Scenario[] = [
       for (const viewport of responsiveViewports)
         for (const theme of ['light', 'dark'] as const) {
           await page.setViewportSize(viewport);
-          await page.goto(
-            `${url}/?source=bulk-pending&repositories=${bulkSelectionIds.join(',')}`,
-            { waitUntil: 'networkidle' }
-          );
-          await page.getByRole('application', { name: 'Graph' }).waitFor();
-          await waitForWorkspaceLoadingCompleteAsync(page);
+          await openBulkPendingWorkspaceAsync(page);
           await setThemeAsync(page, theme);
           const evidence = await captureResponsiveEvidenceAsync(page, viewport, theme);
           assertResponsiveEvidence(evidence, viewport, theme);
@@ -1771,11 +1744,7 @@ const scenarios: readonly Scenario[] = [
         }
 
       await page.setViewportSize(responsiveViewports[0]);
-      await page.goto(`${url}/?source=bulk-pending&repositories=${bulkSelectionIds.join(',')}`, {
-        waitUntil: 'networkidle',
-      });
-      await page.getByRole('application', { name: 'Graph' }).waitFor();
-      await waitForWorkspaceLoadingCompleteAsync(page);
+      await openBulkPendingWorkspaceAsync(page);
       await exerciseMobileInteractionContractAsync(page);
       return artifacts;
     },

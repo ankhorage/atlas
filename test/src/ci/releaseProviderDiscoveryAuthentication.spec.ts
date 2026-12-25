@@ -48,10 +48,13 @@ describe('[release provider discovery authentication]', () => {
     const finalize = getReleaseStep(workflow, 'Finalize Changesets v3 tag and GitHub release');
 
     assert.equal(checkout.includes('token: ${{ steps.release-token.outputs.token }}'), true);
-    assert.equal(prepareReleaseCandidate.includes('bun run version-packages'), true);
+    assert.equal(prepareReleaseCandidate.includes('bun run devtools:changeset:version'), true);
     assert.equal(prepareReleaseCandidate.includes('git push origin HEAD:main'), false);
-    assert.equal(publish.includes('bun run changeset -- publish'), true);
-    assert.equal(verifyPublication.includes('npm view "$package_spec"'), true);
+    assert.equal(publish.includes('ankh devtools changeset publish'), true);
+    assert.equal(
+      verifyPublication.includes('https://registry.npmjs.org/${registry_package_name}'),
+      true
+    );
     assert.equal(verifyPublication.includes('EXPECTED_INTEGRITY="$integrity"'), true);
     assert.equal(verifyPublication.includes('sha512-${createHash("sha512")'), true);
     assert.equal(

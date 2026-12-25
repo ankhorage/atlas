@@ -1,9 +1,8 @@
 import path from 'node:path';
 
-import { readTextFileWithinRoot } from '@ankhorage/utility/node/fs';
-import { toPortablePath } from '@ankhorage/utility/node/path';
-
 import type { ProjectFileMetadata, ProjectImportMetadata } from '@/types/projectFiles';
+
+import { readSourceProjectFileMetadata } from './readSourceProjectFileMetadata';
 
 /*** Read Kotlin file metadata retained by Atlas Tree and audit exports. */
 export function readKotlinProjectFileMetadata(
@@ -11,18 +10,10 @@ export function readKotlinProjectFileMetadata(
   projectRoot: string,
   imports: readonly ProjectImportMetadata[]
 ): ProjectFileMetadata {
-  const { content, path: resolvedPath } = readTextFileWithinRoot({
-    rootPath: projectRoot,
-    filePath: fullPath,
-  });
-  const fileName = path.basename(resolvedPath);
-
-  return {
+  return readSourceProjectFileMetadata(fullPath, projectRoot, imports, ({ content, fileName }) => ({
     className: extractClassName(content, fileName),
     package: extractPackage(content),
-    imports: [...imports],
-    path: toPortablePath(path.relative(projectRoot, resolvedPath)),
-  };
+  }));
 }
 
 /*** Extract the Kotlin package declaration retained for Tree mapping. */

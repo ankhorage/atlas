@@ -8,6 +8,10 @@ import { isWorkspaceSelectionSource } from '@/features/workspace/application/use
 import type { WorkspaceRepositoryOption } from '@/features/workspace/composition/loadWorkspaceProjectSourceAsync';
 import type { SettingsContextValue } from '@/types/settings';
 
+import { isRecord } from './isRecord';
+import { isRepositoryColorState } from './isRepositoryColorState';
+import { isRepositoryOption } from './isRepositoryOption';
+
 /*** Creates the one Runtime state authority shared by desktop and mobile repository controls. */
 export function createRepositorySourceRuntime(input: RepositorySourceRuntimeInput) {
   const stateAdapter = createRuntimeMemoryStateAdapter({
@@ -246,35 +250,6 @@ function persistRepositoryColors(
       value.primaryColor === value.defaultColor ? undefined : value.primaryColor.toUpperCase()
     );
   }
-}
-
-/*** Confirm an inventory row before it becomes a workspace selection snapshot. */
-function isRepositoryOption(value: unknown): value is WorkspaceRepositoryOption {
-  return (
-    isRecord(value) &&
-    typeof value.id === 'string' &&
-    typeof value.name === 'string' &&
-    typeof value.owner === 'string' &&
-    typeof value.url === 'string' &&
-    typeof value.visibility === 'string'
-  );
-}
-
-/*** Confirm one serialized picker value before it reaches repository color persistence. */
-function isRepositoryColorState(value: unknown): value is {
-  readonly defaultColor: string;
-  readonly primaryColor: string;
-} {
-  return (
-    isRecord(value) &&
-    typeof value.defaultColor === 'string' &&
-    typeof value.primaryColor === 'string'
-  );
-}
-
-/*** Narrow serializable values to records before field reads. */
-function isRecord(value: unknown): value is Readonly<Record<string, unknown>> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
 /*** Keep state that Runtime owns serializable and shaped for dynamic manifest paths. */

@@ -12,6 +12,8 @@ import { WorkspaceModalTitle } from '@/features/workspace/adapters/inbound/react
 import type { WorkspacePanelsProps } from '@/features/workspace/adapters/inbound/react/WorkspacePanels';
 import { WorkspaceSidebar } from '@/features/workspace/adapters/inbound/react/WorkspaceSidebar';
 
+import { modalBackdropStyle, modalOverlayStyle, modalSurfaceStyle } from './workspaceModalStyles';
+
 /*** Presents the existing workspace tools without mounting a second graph or navigation state. */
 export function MobileWorkspaceTools({
   activeTool,
@@ -61,29 +63,6 @@ export function MobileWorkspaceTools({
     </Modal>
   );
 }
-
-const modalOverlayStyle = {
-  alignItems: 'center',
-  flex: 1,
-  justifyContent: 'center',
-  padding: 16,
-} as const;
-
-const modalBackdropStyle = {
-  backgroundColor: 'rgba(0, 0, 0, 0.5)',
-  bottom: 0,
-  left: 0,
-  position: 'absolute' as const,
-  right: 0,
-  top: 0,
-} as const;
-
-const modalSurfaceStyle = {
-  maxHeight: '100%',
-  maxWidth: 960,
-  padding: 24,
-  width: '100%',
-} as const;
 
 interface MobileWorkspaceToolsProps {
   readonly activeTool: string;
