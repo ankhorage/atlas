@@ -22,6 +22,7 @@ import { WorkspaceModalTitle } from '@/features/workspace/adapters/inbound/react
 import type { WorkspaceRepositoryOption } from '@/features/workspace/composition/loadWorkspaceProjectSourceAsync';
 
 import styles from './WorkspaceHeader.module.css';
+import { modalBackdropStyle, modalOverlayStyle, modalSurfaceStyle } from './workspaceModalStyles';
 
 /*** Hosts the Runtime-owned repository picker alongside the existing workspace management controls. */
 export function ProjectSourceForm(props: ProjectSourceFormProps) {
@@ -188,29 +189,6 @@ function useEscapeDismissal(
     if (!keepOpen) onDismiss();
   };
 }
-
-const modalOverlayStyle = {
-  alignItems: 'center',
-  flex: 1,
-  justifyContent: 'center',
-  padding: 16,
-} as const;
-
-const modalBackdropStyle = {
-  backgroundColor: 'rgba(0, 0, 0, 0.5)',
-  bottom: 0,
-  left: 0,
-  position: 'absolute' as const,
-  right: 0,
-  top: 0,
-} as const;
-
-const modalSurfaceStyle = {
-  maxHeight: '100%',
-  maxWidth: 960,
-  padding: 24,
-  width: '100%',
-} as const;
 
 /*** Materialize the ancillary workspace-control view from the Runtime state snapshot. */
 function createSourceFormModel(

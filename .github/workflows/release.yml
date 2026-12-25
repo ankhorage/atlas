@@ -26,7 +26,7 @@ jobs:
       - name: Create the scoped release token
         id: release-token
         continue-on-error: true
-        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           client-id: ${{ vars.ANKHORAGE_RENOVATE_SYNC_CLIENT_ID }}
           private-key: ${{ secrets.ANKHORAGE_RENOVATE_SYNC_PRIVATE_KEY }}
@@ -45,7 +45,7 @@ jobs:
         id: renovate-snapshot-token
         if: vars.ANKHORAGE_PRE_PUBLISH_SNAPSHOT_GATE_ENABLED == 'true'
         continue-on-error: true
-        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           client-id: ${{ vars.ANKHORAGE_RENOVATE_SYNC_CLIENT_ID }}
           private-key: ${{ secrets.ANKHORAGE_RENOVATE_SYNC_PRIVATE_KEY }}
@@ -60,7 +60,7 @@ jobs:
           exit 1
 
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
           token: ${{ steps.release-token.outputs.token }}
@@ -217,8 +217,10 @@ jobs:
           if node -e "const p=require('./package.json'); process.exit(p.ankh === undefined ? 1 : 0)"; then
             if node -e "const p=require('./package.json'); process.exit(p.name === '@ankhorage/devtools' ? 0 : 1)"; then
               bun ./dist/cli/bin/repository.js package sync .
+              bun ./dist/cli/bin/repository.js package sync .
               bun ./dist/cli/bin/repository.js package status .
             else
+              bun ./node_modules/.bin/ankhorage-repository package sync .
               bun ./node_modules/.bin/ankhorage-repository package sync .
               bun ./node_modules/.bin/ankhorage-repository package status .
             fi
@@ -231,7 +233,7 @@ jobs:
           if node -e "const p=require('./package.json'); process.exit(p.name === '@ankhorage/doctor' ? 0 : 1)"; then
             bun ./dist/cli/standalone.js validate . --enforce-repository-metadata
           else
-            BUN_INSTALL_CACHE_DIR="${RUNNER_TEMP}/doctor-cache" bunx @ankhorage/doctor@0.15.24 validate . --enforce-repository-metadata
+            BUN_INSTALL_CACHE_DIR="${RUNNER_TEMP}/doctor-cache" bunx @ankhorage/doctor@0.16.56 validate . --enforce-repository-metadata
           fi
 
       - name: Determine immutable pre-publish release intent
@@ -348,7 +350,7 @@ jobs:
             exit 0
           fi
           before_version="$(node -p "require('./package.json').version")"
-          bun run version-packages
+          bun run devtools:changeset:version
           if node -e "const p=require('./package.json'); process.exit(p.ankh?.apm === undefined ? 1 : 0)"; then
             ./node_modules/.bin/ankhorage-apm-release sync .
           fi
@@ -567,23 +569,28 @@ jobs:
           process.stdout.write(output.length === 0 ? '' : `${output.join('\n')}\n`);
           NODE
 
+            # One host and one Metro run per isolation scope compile every collected entrypoint.
             verify_react_native_export() {
               consumer_dir="$1"
-              specifier="$2"
-              platform_dir="$(mktemp -d "${consumer_dir}/packed-platform.XXXXXX")"
-              platform_output_dir="$(mktemp -d "${RUNNER_TEMP}/standalone-platform-output.XXXXXX")"
-              platform_temporary_directory="$(mktemp -d "${platform_dir}/tmp.XXXXXX")"
-              printf '{"expo":{"name":"packed-platform-verification","slug":"packed-platform-verification"}}\n' > "$platform_dir/app.json"
-              APP_DIR="$platform_dir" PACKAGE_SPECIFIER="$specifier" PLATFORM_TOOLCHAIN_DEPENDENCIES="$platform_toolchain_dependencies" node - <<'NODE'
-          const { writeFileSync } = require('node:fs');
+              specifiers_file="$2"
+              platform_dir="$(mktemp -d "${consumer_dir}/packed-platform.XXXXXX")" || return 1
+              platform_output_dir="$(mktemp -d "${RUNNER_TEMP}/standalone-platform-output.XXXXXX")" || return 1
+              platform_temporary_directory="$(mktemp -d "${platform_dir}/tmp.XXXXXX")" || return 1
+              printf '{"expo":{"name":"packed-platform-verification","slug":"packed-platform-verification"}}\n' > "$platform_dir/app.json" || return 1
+              APP_DIR="$platform_dir" SPECIFIERS_FILE="$specifiers_file" PLATFORM_TOOLCHAIN_DEPENDENCIES="$platform_toolchain_dependencies" node - <<'NODE'
+          const { readFileSync, writeFileSync } = require('node:fs');
           const { join } = require('node:path');
           const appDir = process.env.APP_DIR;
-          const specifier = process.env.PACKAGE_SPECIFIER;
+          const specifiersFile = process.env.SPECIFIERS_FILE;
           const dependencies = process.env.PLATFORM_TOOLCHAIN_DEPENDENCIES;
-          if (typeof appDir !== 'string' || typeof specifier !== 'string' || typeof dependencies !== 'string') {
-            throw new Error('The platform verification app, package specifier, and toolchain are required.');
+          if (typeof appDir !== 'string' || typeof specifiersFile !== 'string' || typeof dependencies !== 'string') {
+            throw new Error('The platform verification app, package specifiers, and toolchain are required.');
           }
           const toolchain = JSON.parse(dependencies);
+          const specifiers = readFileSync(specifiersFile, 'utf8').split('\n').filter(Boolean);
+          if (specifiers.length === 0) {
+            throw new Error('Platform verification requires at least one package specifier.');
+          }
           writeFileSync(
             join(appDir, 'package.json'),
             `${JSON.stringify({
@@ -594,7 +601,15 @@ jobs:
               version: '0.0.0',
             })}\n`,
           );
-          writeFileSync(join(appDir, 'App.tsx'), `export * from ${JSON.stringify(specifier)};\n`);
+          // Exported namespace bindings keep every import in the graph and avoid export name clashes.
+          const imports = specifiers.map(
+            (specifier, index) => `import * as entrypoint${index} from ${JSON.stringify(specifier)};`,
+          );
+          const bindings = specifiers.map((_, index) => `entrypoint${index}`).join(', ');
+          writeFileSync(
+            join(appDir, 'App.tsx'),
+            `${imports.join('\n')}\nexport const entrypoints = [${bindings}];\n`,
+          );
           if (typeof toolchain.expo !== 'string') {
             writeFileSync(
               join(appDir, 'metro.config.js'),
@@ -602,9 +617,10 @@ jobs:
             );
           }
           NODE
+              if [ "$?" -ne 0 ]; then return 1; fi
               (
-                cd "$platform_dir"
-                bun install --ignore-scripts
+                cd "$platform_dir" || exit 1
+                bun install --ignore-scripts || exit 1
                 if node -e "const dependencies=JSON.parse(process.argv[1]); process.exit(typeof dependencies.expo === 'string' ? 0 : 1)" "$platform_toolchain_dependencies"; then
                   metro_runtime_dependency="$(node - <<'NODE'
           const { readFileSync } = require('node:fs');
@@ -617,8 +633,8 @@ jobs:
           }
           process.stdout.write(`@expo/metro-runtime@${compatibleRange}`);
           NODE
-                  )"
-                  bun add "$metro_runtime_dependency" --ignore-scripts
+                  )" || exit 1
+                  bun add "$metro_runtime_dependency" --ignore-scripts || exit 1
                 else
                   react_native_verification_dependencies="$(node - <<'NODE'
           const { readFileSync } = require('node:fs');
@@ -629,12 +645,10 @@ jobs:
           }
           process.stdout.write(`@react-native-community/cli@^20.0.0\n@react-native/metro-config@${reactNative.version}`);
           NODE
-                  )"
-                  printf '%s\n' "$react_native_verification_dependencies" | while IFS= read -r dependency; do
-                    bun add "$dependency" --ignore-scripts
-                  done
+                  )" || exit 1
+                  printf '%s\n' "$react_native_verification_dependencies" | tr '\n' '\0' | xargs -0 bun add --ignore-scripts || exit 1
                 fi
-                bun add "$artifact" --ignore-scripts
+                bun add "$artifact" --ignore-scripts || exit 1
                 optional_platform_peer_dependencies="$(PACKAGE_NAME="$package_name" node - <<'NODE'
           const { readFileSync } = require('node:fs');
           const { join } = require('node:path');
@@ -659,20 +673,30 @@ jobs:
             .sort();
           process.stdout.write(optionalPeers.join('\n'));
           NODE
-                )"
+                )" || exit 1
                 if [ -n "$optional_platform_peer_dependencies" ]; then
-                  printf '%s\n' "$optional_platform_peer_dependencies" | while IFS= read -r dependency; do
-                    bun add "$dependency" --ignore-scripts
-                  done
+                  printf '%s\n' "$optional_platform_peer_dependencies" | tr '\n' '\0' | xargs -0 bun add --ignore-scripts || exit 1
                 fi
                 if node -e "const dependencies=JSON.parse(process.argv[1]); process.exit(typeof dependencies.expo === 'string' ? 0 : 1)" "$platform_toolchain_dependencies"; then
-                  node -e 'const p=require("./package.json"); for (const name of ["expo", "react", "react-native", "@expo/metro-runtime"]) { const resolved=require(`./node_modules/${name}/package.json`).version; console.log(`Expo platform toolchain ${name}: declared ${p.dependencies[name]}, resolved ${resolved}`); }'
-                  TMPDIR="$platform_temporary_directory" "$platform_dir/node_modules/.bin/expo" export --platform ios --output-dir "$platform_output_dir"
+                  node -e 'const p=require("./package.json"); for (const name of ["expo", "react", "react-native", "@expo/metro-runtime"]) { const resolved=require(`./node_modules/${name}/package.json`).version; console.log(`Expo platform toolchain ${name}: declared ${p.dependencies[name]}, resolved ${resolved}`); }' || exit 1
+                  TMPDIR="$platform_temporary_directory" "$platform_dir/node_modules/.bin/expo" export --platform ios --output-dir "$platform_output_dir" || exit 1
                 else
-                  node -e 'const p=require("./package.json"); for (const name of ["react", "react-native", "@react-native-community/cli", "@react-native/metro-config"]) { const resolved=require(`./node_modules/${name}/package.json`).version; console.log(`React Native platform toolchain ${name}: declared ${p.dependencies[name] ?? "temporary verification dependency"}, resolved ${resolved}`); }'
-                  TMPDIR="$platform_temporary_directory" "$platform_dir/node_modules/.bin/react-native" bundle --entry-file App.tsx --platform ios --bundle-output "$platform_output_dir/index.js" --dev false
+                  node -e 'const p=require("./package.json"); for (const name of ["react", "react-native", "@react-native-community/cli", "@react-native/metro-config"]) { const resolved=require(`./node_modules/${name}/package.json`).version; console.log(`React Native platform toolchain ${name}: declared ${p.dependencies[name] ?? "temporary verification dependency"}, resolved ${resolved}`); }' || exit 1
+                  TMPDIR="$platform_temporary_directory" "$platform_dir/node_modules/.bin/react-native" bundle --entry-file App.tsx --platform ios --bundle-output "$platform_output_dir/index.js" --dev false || exit 1
                 fi
-              )
+              ) || return 1
+            }
+
+            verify_react_native_exports_or_fail() {
+              if [ ! -s "$2" ]; then
+                return 0
+              fi
+              if verify_react_native_export "$1" "$2"; then
+                echo "Verified $3React Native exports with Metro: $(tr '\n' ' ' < "$2")"
+                return 0
+              fi
+              echo "::error title=Packed $3React Native export failed::Could not compile with Metro: $(tr '\n' ' ' < "$2")"
+              exit 1
             }
 
             root_runtime_entrypoints="$(awk -F '|' -v package_name="$package_name" '$2 == package_name { print }' runtime-entrypoints.txt)"
@@ -681,15 +705,11 @@ jobs:
                 cd "$optional_install_dir"
                 printf '{"name":"standalone-optional-consumer","private":true,"version":"0.0.0"}\n' > package.json
                 bun add "$artifact" --ignore-scripts --omit optional
+                root_react_native_specifiers="$(mktemp "${RUNNER_TEMP}/standalone-optional-react-native.XXXXXX")"
                 printf '%s\n' "$root_runtime_entrypoints" | while IFS='|' read -r root_runtime_loader root_runtime_specifier; do
                   case "$root_runtime_loader" in
                     react-native)
-                      if verify_react_native_export "$optional_install_dir" "$root_runtime_specifier"; then
-                        echo "Verified React Native optional-isolation export $root_runtime_specifier with Expo."
-                        continue
-                      fi
-                      echo "::error title=Packed optional-isolation React Native export failed::$root_runtime_specifier could not compile with Expo."
-                      exit 1
+                      printf '%s\n' "$root_runtime_specifier" >> "$root_react_native_specifiers"
                       ;;
                     import)
                       root_runtime_log="$(mktemp "${RUNNER_TEMP}/standalone-optional-runtime.XXXXXX")"
@@ -698,14 +718,12 @@ jobs:
                       fi
 
                       if grep -Fq 'react-native/index.js' "$root_runtime_log" && grep -Fq 'Unexpected typeof' "$root_runtime_log"; then
-                        if verify_react_native_export "$optional_install_dir" "$root_runtime_specifier"; then
-                          echo "Verified React Native optional-isolation export $root_runtime_specifier with Expo."
-                          continue
-                        fi
+                        printf '%s\n' "$root_runtime_specifier" >> "$root_react_native_specifiers"
+                        continue
                       fi
 
                       cat "$root_runtime_log"
-                      echo "::error title=Packed optional-isolation root export failed::$root_runtime_specifier could not load with Bun or compile with Expo."
+                      echo "::error title=Packed optional-isolation root export failed::$root_runtime_specifier could not load with Bun."
                       exit 1
                       ;;
                     require)
@@ -717,6 +735,7 @@ jobs:
                       ;;
                   esac
                 done
+                verify_react_native_exports_or_fail "$optional_install_dir" "$root_react_native_specifiers" 'optional-isolation '
               )
             fi
 
@@ -747,18 +766,14 @@ jobs:
           }
           NODE
 
+            react_native_specifiers="$(mktemp "${RUNNER_TEMP}/standalone-react-native.XXXXXX")"
             while IFS='|' read -r loader specifier; do
               if [ -z "$specifier" ]; then
                 continue
               fi
               case "$loader" in
                 react-native)
-                  if verify_react_native_export "$install_dir" "$specifier"; then
-                    echo "Verified React Native export $specifier with Expo."
-                    continue
-                  fi
-                  echo "::error title=Packed React Native export failed::$specifier could not compile with Expo."
-                  exit 1
+                  printf '%s\n' "$specifier" >> "$react_native_specifiers"
                   ;;
                 import)
                   runtime_log="$(mktemp "${RUNNER_TEMP}/standalone-runtime.XXXXXX")"
@@ -767,14 +782,12 @@ jobs:
                   fi
 
                   if grep -Fq 'react-native/index.js' "$runtime_log" && grep -Fq 'Unexpected typeof' "$runtime_log"; then
-                    if verify_react_native_export "$install_dir" "$specifier"; then
-                      echo "Verified React Native export $specifier with Expo."
-                      continue
-                    fi
+                    printf '%s\n' "$specifier" >> "$react_native_specifiers"
+                    continue
                   fi
 
                   cat "$runtime_log"
-                  echo "::error title=Packed runtime export failed::$specifier could not load with Bun or compile with Expo."
+                  echo "::error title=Packed runtime export failed::$specifier could not load with Bun."
                   exit 1
                   ;;
                 require)
@@ -786,6 +799,7 @@ jobs:
                   ;;
               esac
             done < runtime-entrypoints.txt
+            verify_react_native_exports_or_fail "$install_dir" "$react_native_specifiers" ''
 
             PACKAGE_NAME="$package_name" node - <<'NODE' > binary-paths.txt
           const { readFileSync } = require('node:fs');
@@ -875,7 +889,13 @@ jobs:
               exit 1
             fi
 
-            if ! bun run changeset -- publish; then
+            if node -e "const p=require('./package.json'); process.exit(p.name === '@ankhorage/devtools' ? 0 : 1)"; then
+              publish_command=(bun ./dist/cli/bin/changeset.js publish)
+            else
+              publish_command=(bun ./node_modules/.bin/ankh devtools changeset publish)
+            fi
+
+            if ! "${publish_command[@]}"; then
               if [ "$package_absent" = true ]; then
                 echo "::error title=npm scope publish access required::Initial publish of ${package_name}@${package_version} failed while the package is absent from npm. Verify that the configured npm publishing credential has Read and write (publish and stage) access to the @ankhorage scope or All Packages, then rerun Release. The already-versioned release commit on main is reusable; do not create another version bump. Bootstrap guidance: https://github.com/ankhorage/devtools/issues/225"
               fi
@@ -916,9 +936,6 @@ jobs:
           node-version: '24'
           registry-url: https://registry.npmjs.org
 
-      - name: Update npm
-        run: npm install -g npm@11.5.1
-
       - name: Verify published npm artifact from a fresh runner
         env:
           PUBLISHED_PACKAGE_NAME: ${{ needs.release.outputs.package_name }}
@@ -931,15 +948,17 @@ jobs:
           metadata_values="${RUNNER_TEMP}/npm-publish-verification.values"
           artifact="${RUNNER_TEMP}/npm-publish-verification.tgz"
           download_error="${RUNNER_TEMP}/npm-publish-verification.download.error"
-          max_attempts=60
-          retry_seconds=30
+          registry_package_name="$(node -p 'encodeURIComponent(process.argv[1])' "$PUBLISHED_PACKAGE_NAME")"
+          metadata_url="https://registry.npmjs.org/${registry_package_name}/${PUBLISHED_PACKAGE_VERSION}"
+          max_attempts=120
+          retry_seconds=15
 
           for attempt in $(seq 1 "$max_attempts"); do
             echo "Verifying ${package_spec} on npm (attempt ${attempt}/${max_attempts})..."
-            if npm view "$package_spec" name version dist.tarball dist.integrity --json >"$registry_evidence" 2>"$registry_error"; then
+            if curl --fail --location --silent --show-error --retry 0 --connect-timeout 10 --max-time 30 --header 'Cache-Control: no-cache' --output "$registry_evidence" "$metadata_url" 2>"$registry_error"; then
               if ! node -e '
                 const metadata = require(process.argv[1]);
-                const fields = [metadata.name, metadata.version, metadata["dist.tarball"], metadata["dist.integrity"]];
+                const fields = [metadata.name, metadata.version, metadata.dist?.tarball, metadata.dist?.integrity];
                 if (fields.some((field) => typeof field !== "string" || field.length === 0)) process.exit(1);
                 for (const field of fields) console.log(field);
               ' "$registry_evidence" >"$metadata_values"; then
@@ -957,7 +976,7 @@ jobs:
                 exit 1
               fi
 
-              if curl --fail --location --silent --show-error --output "$artifact" "$tarball" 2>"$download_error"; then
+              if curl --fail --location --silent --show-error --retry 0 --connect-timeout 10 --max-time 60 --header 'Cache-Control: no-cache' --output "$artifact" "$tarball" 2>"$download_error"; then
                 if EXPECTED_INTEGRITY="$integrity" ARTIFACT="$artifact" node -e '
                   const { createHash } = require("node:crypto");
                   const { readFileSync } = require("node:fs");
@@ -986,11 +1005,11 @@ jobs:
                 echo "Tarball download failed due to a network or registry error."
                 cat "$download_error"
               fi
-            elif grep -Eq 'npm error code E(401|403)' "$registry_error"; then
+            elif grep -Eq '(^|[^0-9])40[13]([^0-9]|$)' "$registry_error"; then
               echo "::error title=npm registry authorization failed::Could not read ${package_spec}; verify registry credentials and access."
               cat "$registry_error"
               exit 1
-            elif grep -Eq 'npm error code E404' "$registry_error"; then
+            elif grep -Eq '(^|[^0-9])404([^0-9]|$)' "$registry_error"; then
               echo "Registry propagation is still pending for ${package_spec}."
             else
               echo "Registry metadata lookup failed due to a network or registry error."
@@ -1015,7 +1034,7 @@ jobs:
     steps:
       - name: Create the scoped release token
         id: release-token
-        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           client-id: ${{ vars.ANKHORAGE_RENOVATE_SYNC_CLIENT_ID }}
           private-key: ${{ secrets.ANKHORAGE_RENOVATE_SYNC_PRIVATE_KEY }}
@@ -1025,7 +1044,7 @@ jobs:
           permission-workflows: write
 
       - name: Checkout exact release commit
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
           ref: ${{ needs.release.outputs.release_sha }}
@@ -1039,25 +1058,60 @@ jobs:
         run: |
           set -euo pipefail
           tag="v${PUBLISHED_PACKAGE_VERSION}"
-          remote_sha="$(git ls-remote --tags origin "refs/tags/$tag" | cut -f1)"
-
-          if [ -n "$remote_sha" ]; then
+          if git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null; then
+            remote_tag_ref="refs/ankhorage/release-tags/$tag"
+            git fetch --no-tags origin "refs/tags/$tag:$remote_tag_ref"
+            if ! remote_sha="$(git rev-parse -q --verify "${remote_tag_ref}^{commit}")"; then
+              echo "Existing tag $tag does not resolve to a commit."
+              exit 1
+            fi
             if [ "$remote_sha" != "$RELEASE_SHA" ]; then
               echo "Existing tag $tag points to $remote_sha, expected $RELEASE_SHA."
               exit 1
             fi
           else
+            lookup_status="$?"
+            if [ "$lookup_status" -ne 2 ]; then
+              echo "Could not inspect existing tag $tag on origin."
+              exit "$lookup_status"
+            fi
             git tag "$tag" "$RELEASE_SHA"
             git push origin "refs/tags/$tag"
           fi
 
-          if ! gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release create "$tag" --repo "$GITHUB_REPOSITORY" --generate-notes --target "$RELEASE_SHA"
+          release_lookup_error="$(mktemp)"
+          if ! gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${tag}" >/dev/null 2>"$release_lookup_error"; then
+            if ! grep -Eq 'HTTP 404([^0-9]|$)' "$release_lookup_error"; then
+              cat "$release_lookup_error" >&2
+              exit 1
+            fi
+            release_create_error="$(mktemp)"
+            if ! gh release create "$tag" --repo "$GITHUB_REPOSITORY" --generate-notes --target "$RELEASE_SHA" 2>"$release_create_error"; then
+              if ! grep -Eq '^HTTP 422:' "$release_create_error"; then
+                cat "$release_create_error" >&2
+                exit 1
+              fi
+            fi
+            rm -f "$release_create_error"
+          fi
+          rm -f "$release_lookup_error"
+
+          if ! release_target="$(gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${tag}" --jq .target_commitish)"; then
+            echo "Could not retrieve GitHub release $tag after finalization."
+            exit 1
+          fi
+          if ! release_target_sha="$(git rev-parse -q --verify "${release_target}^{commit}")"; then
+            echo "GitHub release $tag does not target a resolvable commit: $release_target."
+            exit 1
+          fi
+          if [ "$release_target_sha" != "$RELEASE_SHA" ]; then
+            echo "GitHub release $tag targets $release_target_sha, expected $RELEASE_SHA."
+            exit 1
           fi
 
       - name: Create the scoped rollout token
         id: rollout-token
-        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           client-id: ${{ vars.ANKHORAGE_RENOVATE_SYNC_CLIENT_ID }}
           private-key: ${{ secrets.ANKHORAGE_RENOVATE_SYNC_PRIVATE_KEY }}

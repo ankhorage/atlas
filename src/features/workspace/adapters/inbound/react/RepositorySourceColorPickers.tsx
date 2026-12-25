@@ -11,6 +11,10 @@ import { Pressable } from '@ankhorage/zora/web/pressable';
 import { Surface } from '@ankhorage/zora/web/surface';
 import { View } from '@ankhorage/zora/web/view';
 
+import { isRecord } from './isRecord';
+import { isRepositoryColorState } from './isRepositoryColorState';
+import { modalBackdropStyle, modalOverlayStyle } from './workspaceModalStyles';
+
 /*** Render one Runtime-backed color trigger inside its manifest-owned repository row. */
 export function RepositorySourceColorPicker({
   repositoryId,
@@ -130,22 +134,6 @@ function RepositoryColorDialog(props: RepositoryColorPickerHostProps) {
     </Modal>
   );
 }
-
-const modalOverlayStyle = {
-  alignItems: 'center',
-  flex: 1,
-  justifyContent: 'center',
-  padding: 16,
-} as const;
-
-const modalBackdropStyle = {
-  backgroundColor: 'rgba(0, 0, 0, 0.5)',
-  bottom: 0,
-  left: 0,
-  position: 'absolute' as const,
-  right: 0,
-  top: 0,
-} as const;
 
 const modalSurfaceStyle = {
   maxHeight: '100%',
@@ -289,27 +277,6 @@ function toColorToneDefinition(value: unknown): readonly ColorToneDefinition[] {
 /*** Narrow a stored harmony to the released color-theory vocabulary. */
 function isColorHarmony(value: unknown): value is (typeof COLOR_HARMONIES)[number] {
   return typeof value === 'string' && COLOR_HARMONIES.some(harmony => harmony === value);
-}
-
-/*** Validate one serialized picker state. */
-function isRepositoryColorState(value: unknown): value is {
-  readonly defaultColor: string;
-  readonly primaryColor: string;
-  readonly dialogOpen?: boolean;
-  readonly harmony?: string;
-  readonly popoverOpen?: boolean;
-  readonly tone?: string;
-} {
-  return (
-    isRecord(value) &&
-    typeof value.defaultColor === 'string' &&
-    typeof value.primaryColor === 'string'
-  );
-}
-
-/*** Narrow serializable values to records. */
-function isRecord(value: unknown): value is Readonly<Record<string, unknown>> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
 interface RepositoryColorPickerState {

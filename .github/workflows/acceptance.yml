@@ -10,6 +10,9 @@ on:
 permissions:
   contents: read
 
+# Conservative full-run fallback: these suites overlap the whole package, so ankh.ciImpact
+# declares no suite ownership (declared suites would also run in the CI validate job).
+# Only documentation-only pull requests skip them; pushes to main always run everything.
 jobs:
   acceptance:
     runs-on: ubuntu-latest
@@ -52,16 +55,25 @@ jobs:
       - name: Validate generated documentation
         run: bun run docs
 
+      - name: Analyze test impact
+        id: impact
+        env:
+          ANKH_CI_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: bun ./node_modules/.bin/ankhorage-ci-impact plan
+
       - name: Run JVM adapter tests
+        if: steps.impact.outputs.unit != 'skip'
         run: bun run test:maven && bun run test:gradle
 
       - name: Resolve Chromium
+        if: steps.impact.outputs.unit != 'skip'
         run: |
           export ATLAS_CHROME="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
           test -n "$ATLAS_CHROME"
           echo "ATLAS_CHROME=$ATLAS_CHROME" >> "$GITHUB_ENV"
 
       - name: Verify offline workspace in an isolated browser
+        if: steps.impact.outputs.unit != 'skip'
         env:
           ATLAS_PROJECT_PATH: ${{ github.workspace }}/examples/java/my-app
         run: |
@@ -77,9 +89,11 @@ jobs:
           ATLAS_ONLINE_URL=http://127.0.0.1:3000/ bun run test:offline-browser
 
       - name: Verify packaged offline workspace export
+        if: steps.impact.outputs.unit != 'skip'
         run: bun run test:packed-offline
 
       - name: Verify compound selection browser acceptance
+        if: steps.impact.outputs.unit != 'skip'
         env:
           ATLAS_PROJECT_PATH: ${{ github.workspace }}/test/fixtures/typescript/compound-selection
           ATLAS_PROJECT_NAME: compound-selection
@@ -90,12 +104,15 @@ jobs:
           rm -f compound-selection.html
 
       - name: Verify GitHub logout browser acceptance
+        if: steps.impact.outputs.unit != 'skip'
         run: bun run test:github-logout-browser
 
       - name: Verify workspace loading first frame
+        if: steps.impact.outputs.unit != 'skip'
         run: bun run test:workspace-loading-browser
 
       - name: Verify multi-project browser acceptance
+        if: steps.impact.outputs.unit != 'skip'
         run: bun run test:multi-project-browser
 
       - name: Retain browser acceptance diagnostics

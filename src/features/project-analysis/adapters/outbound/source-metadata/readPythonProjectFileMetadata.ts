@@ -1,9 +1,10 @@
 import path from 'node:path';
 
-import { readTextFileWithinRoot } from '@ankhorage/utility/node/fs';
 import { toPortablePath } from '@ankhorage/utility/node/path';
 
 import type { ProjectFileMetadata, ProjectImportMetadata } from '@/types/projectFiles';
+
+import { readSourceProjectFileMetadata } from './readSourceProjectFileMetadata';
 
 /*** Read Python file metadata retained by Atlas Tree and audit exports. */
 export function readPythonProjectFileMetadata(
@@ -11,18 +12,15 @@ export function readPythonProjectFileMetadata(
   projectRoot: string,
   imports: readonly ProjectImportMetadata[]
 ): ProjectFileMetadata {
-  const { content, path: resolvedPath } = readTextFileWithinRoot({
-    rootPath: projectRoot,
-    filePath: fullPath,
-  });
-  const fileName = path.basename(resolvedPath);
-
-  return {
-    className: extractClassName(content, fileName),
-    package: extractModulePath(resolvedPath, projectRoot),
-    imports: [...imports],
-    path: toPortablePath(path.relative(projectRoot, resolvedPath)),
-  };
+  return readSourceProjectFileMetadata(
+    fullPath,
+    projectRoot,
+    imports,
+    ({ content, fileName, resolvedPath }) => ({
+      className: extractClassName(content, fileName),
+      package: extractModulePath(resolvedPath, projectRoot),
+    })
+  );
 }
 
 /*** Extract the module path retained for Tree mapping. */

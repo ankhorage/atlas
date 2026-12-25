@@ -69,3 +69,5 @@ next-env.d.ts
 /artifacts/workspace-loading-browser/
 /test/e2e/next-fixture-app/build*/
 /gradle-plugin/build/
+.eslintcache
+node_modules/.cache/prettier/.prettier-cache

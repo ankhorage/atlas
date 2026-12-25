@@ -11,6 +11,9 @@ import {
 } from '@/features/workspace/application/use-cases/isWorkspaceSelectionSource';
 import type { WorkspaceRepositoryOption } from '@/features/workspace/composition/loadWorkspaceProjectSourceAsync';
 
+import { isRecord } from './isRecord';
+import { isRepositoryOption } from './isRepositoryOption';
+
 /*** Delegate Repository capabilities through Atlas's authenticated same-origin routes. */
 export async function executeRepositorySourceCapabilityAsync(
   args: RuntimeCapabilityExecutionArgs,
@@ -159,18 +162,6 @@ function readRepositoryWithUrl(
   );
 }
 
-/*** Confirm an inventory row before it becomes Runtime-visible state. */
-function isRepositoryOption(value: unknown): value is WorkspaceRepositoryOption {
-  return (
-    isRecord(value) &&
-    typeof value.id === 'string' &&
-    typeof value.name === 'string' &&
-    typeof value.owner === 'string' &&
-    typeof value.url === 'string' &&
-    typeof value.visibility === 'string'
-  );
-}
-
 /*** Confirm the existing authorized inventory response shape. */
 function isRepositoryInventory(value: unknown): value is {
   readonly owner: string;
@@ -196,11 +187,6 @@ function isBranchInventory(value: unknown): value is {
     isRecord(value.repository) &&
     typeof value.repository.defaultBranch === 'string'
   );
-}
-
-/*** Narrow serializable values to records before field reads. */
-function isRecord(value: unknown): value is Readonly<Record<string, unknown>> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
 /*** Preserve explicit Runtime diagnostics for an unsupported manifest capability. */
