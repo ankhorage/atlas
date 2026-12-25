@@ -117,7 +117,66 @@
         "label": "Export Atlas report",
         "description": "Export a portable Atlas report artifact."
       }
-    ]
+    ],
+    "ciImpact": {
+      "complete": {
+        "e2e": true
+      },
+      "suites": [
+        {
+          "kind": "e2e",
+          "script": "test:offline-browser",
+          "execution": "external",
+          "paths": [
+            "src/**",
+            "bin/**",
+            "examples/java/my-app/**"
+          ]
+        },
+        {
+          "kind": "e2e",
+          "script": "test:packed-offline",
+          "execution": "external",
+          "paths": [
+            "src/**",
+            "bin/**"
+          ]
+        },
+        {
+          "kind": "e2e",
+          "script": "test:compound-selection-browser",
+          "execution": "external",
+          "paths": [
+            "src/**",
+            "bin/**"
+          ]
+        },
+        {
+          "kind": "e2e",
+          "script": "test:github-logout-browser",
+          "execution": "external",
+          "paths": [
+            "src/features/github-auth/**"
+          ]
+        },
+        {
+          "kind": "e2e",
+          "script": "test:workspace-loading-browser",
+          "execution": "external",
+          "paths": [
+            "src/**"
+          ]
+        },
+        {
+          "kind": "e2e",
+          "script": "test:multi-project-browser",
+          "execution": "external",
+          "paths": [
+            "src/**"
+          ]
+        }
+      ]
+    }
   },
   "scripts": {
     "build": "bun run build:package && bun src/features/offline-export/adapters/outbound/bun/buildOfflineWorkspaceBundle.ts && next build",
@@ -191,7 +250,7 @@
   },
   "devDependencies": {
     "@ankhorage/ankh": "^0.13.50",
-    "@ankhorage/devtools": "^3.4.43",
+    "@ankhorage/devtools": "^3.4.46",
     "@ankhorage/paradox": "^0.7.7",
     "@types/bun": "^1.4.5",
     "@types/node": "^26.6.12",

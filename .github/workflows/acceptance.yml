@@ -10,9 +10,8 @@ on:
 permissions:
   contents: read
 
-# Conservative full-run fallback: these suites overlap the whole package, so ankh.ciImpact
-# declares no suite ownership (declared suites would also run in the CI validate job).
-# Only documentation-only pull requests skip them; pushes to main always run everything.
+# Browser suites follow their individual ankh.ciImpact decisions in package.json (execution: external).
+# A missing or unsafe decision runs the suite. Pushes to main and manual runs are always full runs.
 jobs:
   acceptance:
     runs-on: ubuntu-latest
@@ -73,7 +72,7 @@ jobs:
           echo "ATLAS_CHROME=$ATLAS_CHROME" >> "$GITHUB_ENV"
 
       - name: Verify offline workspace in an isolated browser
-        if: steps.impact.outputs.unit != 'skip'
+        if: fromJSON(steps.impact.outputs.impact).jobs['test:offline-browser'].state != 'skipped'
         env:
           ATLAS_PROJECT_PATH: ${{ github.workspace }}/examples/java/my-app
         run: |
@@ -89,11 +88,11 @@ jobs:
           ATLAS_ONLINE_URL=http://127.0.0.1:3000/ bun run test:offline-browser
 
       - name: Verify packaged offline workspace export
-        if: steps.impact.outputs.unit != 'skip'
+        if: fromJSON(steps.impact.outputs.impact).jobs['test:packed-offline'].state != 'skipped'
         run: bun run test:packed-offline
 
       - name: Verify compound selection browser acceptance
-        if: steps.impact.outputs.unit != 'skip'
+        if: fromJSON(steps.impact.outputs.impact).jobs['test:compound-selection-browser'].state != 'skipped'
         env:
           ATLAS_PROJECT_PATH: ${{ github.workspace }}/test/fixtures/typescript/compound-selection
           ATLAS_PROJECT_NAME: compound-selection
@@ -104,15 +103,15 @@ jobs:
           rm -f compound-selection.html
 
       - name: Verify GitHub logout browser acceptance
-        if: steps.impact.outputs.unit != 'skip'
+        if: fromJSON(steps.impact.outputs.impact).jobs['test:github-logout-browser'].state != 'skipped'
         run: bun run test:github-logout-browser
 
       - name: Verify workspace loading first frame
-        if: steps.impact.outputs.unit != 'skip'
+        if: fromJSON(steps.impact.outputs.impact).jobs['test:workspace-loading-browser'].state != 'skipped'
         run: bun run test:workspace-loading-browser
 
       - name: Verify multi-project browser acceptance
-        if: steps.impact.outputs.unit != 'skip'
+        if: fromJSON(steps.impact.outputs.impact).jobs['test:multi-project-browser'].state != 'skipped'
         run: bun run test:multi-project-browser
 
       - name: Retain browser acceptance diagnostics
