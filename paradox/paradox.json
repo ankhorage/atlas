@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.24.149",
+      "value": "v0.24.150",
       "color": "cb3837"
     },
     {
@@ -36,14 +36,14 @@
     {
       "id": "eslint",
       "label": "eslint",
-      "value": "checked",
-      "color": "0a7f3f"
+      "value": "configured",
+      "color": "2563eb"
     },
     {
       "id": "prettier",
       "label": "prettier",
-      "value": "checked",
-      "color": "0a7f3f"
+      "value": "configured",
+      "color": "2563eb"
     },
     {
       "id": "build",
@@ -1292,6 +1292,7 @@
       "path": "src/features/project-analysis/adapters/outbound/source-metadata/readDelphiProjectFileMetadata.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/project-analysis/adapters/outbound/source-metadata/readSourceProjectFileMetadata.ts",
         "src/types/projectFiles.ts"
       ],
       "exports": [
@@ -1312,6 +1313,7 @@
       "path": "src/features/project-analysis/adapters/outbound/source-metadata/readKotlinProjectFileMetadata.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/project-analysis/adapters/outbound/source-metadata/readSourceProjectFileMetadata.ts",
         "src/types/projectFiles.ts"
       ],
       "exports": [
@@ -1322,10 +1324,21 @@
       "path": "src/features/project-analysis/adapters/outbound/source-metadata/readPythonProjectFileMetadata.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/project-analysis/adapters/outbound/source-metadata/readSourceProjectFileMetadata.ts",
         "src/types/projectFiles.ts"
       ],
       "exports": [
         "readPythonProjectFileMetadata"
+      ]
+    },
+    {
+      "path": "src/features/project-analysis/adapters/outbound/source-metadata/readSourceProjectFileMetadata.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/projectFiles.ts"
+      ],
+      "exports": [
+        "readSourceProjectFileMetadata"
       ]
     },
     {
@@ -1778,6 +1791,9 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/constants/repositoryColor.ts",
+        "src/features/workspace/adapters/inbound/react/isRecord.ts",
+        "src/features/workspace/adapters/inbound/react/isRepositoryColorState.ts",
+        "src/features/workspace/adapters/inbound/react/isRepositoryOption.ts",
         "src/features/workspace/adapters/inbound/react/ProjectSourceForm.tsx",
         "src/features/workspace/adapters/inbound/react/toRuntimeRepository.ts",
         "src/features/workspace/application/use-cases/isWorkspaceSelectionSource.ts",
@@ -1815,6 +1831,8 @@
       "path": "src/features/workspace/adapters/inbound/react/executeRepositorySourceCapabilityAsync.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/workspace/adapters/inbound/react/isRecord.ts",
+        "src/features/workspace/adapters/inbound/react/isRepositoryOption.ts",
         "src/features/workspace/adapters/inbound/react/toRuntimeRepository.ts",
         "src/features/workspace/application/use-cases/isWorkspaceSelectionSource.ts",
         "src/features/workspace/composition/loadWorkspaceProjectSourceAsync.ts"
@@ -1837,11 +1855,41 @@
       ]
     },
     {
+      "path": "src/features/workspace/adapters/inbound/react/isRecord.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "isRecord"
+      ]
+    },
+    {
+      "path": "src/features/workspace/adapters/inbound/react/isRepositoryColorState.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/workspace/adapters/inbound/react/isRecord.ts"
+      ],
+      "exports": [
+        "isRepositoryColorState"
+      ]
+    },
+    {
+      "path": "src/features/workspace/adapters/inbound/react/isRepositoryOption.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/workspace/adapters/inbound/react/isRecord.ts",
+        "src/features/workspace/composition/loadWorkspaceProjectSourceAsync.ts"
+      ],
+      "exports": [
+        "isRepositoryOption"
+      ]
+    },
+    {
       "path": "src/features/workspace/adapters/inbound/react/MobileWorkspaceTools.tsx",
       "isEntrypoint": false,
       "dependencies": [
         "src/features/settings/adapters/inbound/react/SettingsContext.ts",
         "src/features/settings/adapters/inbound/react/useSettings.ts",
+        "src/features/workspace/adapters/inbound/react/workspaceModalStyles.ts",
         "src/features/workspace/adapters/inbound/react/WorkspaceModalTitle.tsx",
         "src/features/workspace/adapters/inbound/react/WorkspacePanels.tsx",
         "src/features/workspace/adapters/inbound/react/WorkspaceSidebar.tsx"
@@ -1876,6 +1924,7 @@
         "src/features/workspace/adapters/inbound/react/useRepositorySourcePublication.ts",
         "src/features/workspace/adapters/inbound/react/WorkspaceControls.tsx",
         "src/features/workspace/adapters/inbound/react/workspaceControlTypes.ts",
+        "src/features/workspace/adapters/inbound/react/workspaceModalStyles.ts",
         "src/features/workspace/adapters/inbound/react/WorkspaceModalTitle.tsx",
         "src/features/workspace/composition/loadWorkspaceProjectSourceAsync.ts"
       ],
@@ -1898,7 +1947,11 @@
     {
       "path": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
       "isEntrypoint": false,
-      "dependencies": [],
+      "dependencies": [
+        "src/features/workspace/adapters/inbound/react/isRecord.ts",
+        "src/features/workspace/adapters/inbound/react/isRepositoryColorState.ts",
+        "src/features/workspace/adapters/inbound/react/workspaceModalStyles.ts"
+      ],
       "exports": [
         "RepositorySourceColorPicker"
       ]
@@ -2110,6 +2163,16 @@
       ],
       "exports": [
         "WorkspaceLayout"
+      ]
+    },
+    {
+      "path": "src/features/workspace/adapters/inbound/react/workspaceModalStyles.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "modalBackdropStyle",
+        "modalOverlayStyle",
+        "modalSurfaceStyle"
       ]
     },
     {
@@ -2845,6 +2908,14 @@
       "exports": []
     },
     {
+      "path": "test/e2e/assertFixtureBuildAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "assertFixtureBuildAsync"
+      ]
+    },
+    {
       "path": "test/e2e/compoundSelectionBrowser.ts",
       "isEntrypoint": false,
       "dependencies": [],
@@ -2893,6 +2964,7 @@
         "src/features/graph-view/adapters/inbound/react/createGraphViewModel.ts",
         "src/features/graph-view/utils/projectVisibleGraph.ts",
         "src/features/settings/utils/readSettingsEnvironment.ts",
+        "test/e2e/assertFixtureBuildAsync.ts",
         "test/e2e/fixtureWorkspace.ts"
       ],
       "exports": []
@@ -3037,7 +3109,9 @@
     {
       "path": "test/e2e/workspaceLoadingBrowser.ts",
       "isEntrypoint": false,
-      "dependencies": [],
+      "dependencies": [
+        "test/e2e/assertFixtureBuildAsync.ts"
+      ],
       "exports": []
     },
     {
@@ -7345,7 +7419,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/offline-export/adapters/outbound/bun/buildOfflineWorkspaceBundle.ts",
-        "line": 8,
+        "line": 7,
         "column": 1
       }
     },
@@ -7356,7 +7430,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/offline-export/adapters/outbound/bun/buildOfflineWorkspaceBundle.ts",
-        "line": 38,
+        "line": 37,
         "column": 1
       }
     },
@@ -7367,7 +7441,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/offline-export/adapters/outbound/bun/buildOfflineWorkspaceBundle.ts",
-        "line": 66,
+        "line": 65,
         "column": 1
       }
     },
@@ -7642,7 +7716,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/project-analysis/adapters/outbound/source-metadata/readDelphiProjectFileMetadata.ts",
-        "line": 9,
+        "line": 10,
         "column": 1
       }
     },
@@ -7653,7 +7727,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/project-analysis/adapters/outbound/source-metadata/readDelphiProjectFileMetadata.ts",
-        "line": 29,
+        "line": 27,
         "column": 1
       }
     },
@@ -7664,7 +7738,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/project-analysis/adapters/outbound/source-metadata/readDelphiProjectFileMetadata.ts",
-        "line": 36,
+        "line": 34,
         "column": 1
       }
     },
@@ -7708,7 +7782,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/project-analysis/adapters/outbound/source-metadata/readKotlinProjectFileMetadata.ts",
-        "line": 9,
+        "line": 8,
         "column": 1
       }
     },
@@ -7719,7 +7793,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/project-analysis/adapters/outbound/source-metadata/readKotlinProjectFileMetadata.ts",
-        "line": 29,
+        "line": 20,
         "column": 1
       }
     },
@@ -7730,7 +7804,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/project-analysis/adapters/outbound/source-metadata/readKotlinProjectFileMetadata.ts",
-        "line": 35,
+        "line": 26,
         "column": 1
       }
     },
@@ -7741,7 +7815,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/project-analysis/adapters/outbound/source-metadata/readPythonProjectFileMetadata.ts",
-        "line": 9,
+        "line": 10,
         "column": 1
       }
     },
@@ -7752,7 +7826,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/project-analysis/adapters/outbound/source-metadata/readPythonProjectFileMetadata.ts",
-        "line": 29,
+        "line": 27,
         "column": 1
       }
     },
@@ -7763,7 +7837,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/project-analysis/adapters/outbound/source-metadata/readPythonProjectFileMetadata.ts",
-        "line": 37,
+        "line": 35,
+        "column": 1
+      }
+    },
+    {
+      "name": "readSourceProjectFileMetadata",
+      "description": "Read one source file within the project and describe it with language-specific extraction.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/project-analysis/adapters/outbound/source-metadata/readSourceProjectFileMetadata.ts",
+        "line": 9,
         "column": 1
       }
     },
@@ -9545,7 +9630,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts",
-        "line": 12,
+        "line": 16,
         "column": 1
       }
     },
@@ -9556,7 +9641,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts",
-        "line": 48,
+        "line": 52,
         "column": 1
       }
     },
@@ -9567,7 +9652,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts",
-        "line": 69,
+        "line": 73,
         "column": 1
       }
     },
@@ -9578,7 +9663,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts",
-        "line": 100,
+        "line": 104,
         "column": 1
       }
     },
@@ -9589,7 +9674,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts",
-        "line": 128,
+        "line": 132,
         "column": 1
       }
     },
@@ -9600,7 +9685,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts",
-        "line": 134,
+        "line": 138,
         "column": 1
       }
     },
@@ -9611,7 +9696,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts",
-        "line": 152,
+        "line": 156,
         "column": 1
       }
     },
@@ -9622,7 +9707,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts",
-        "line": 167,
+        "line": 171,
         "column": 1
       }
     },
@@ -9633,7 +9718,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts",
-        "line": 176,
+        "line": 180,
         "column": 1
       }
     },
@@ -9644,7 +9729,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts",
-        "line": 220,
+        "line": 224,
         "column": 1
       }
     },
@@ -9655,40 +9740,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts",
-        "line": 236,
-        "column": 1
-      }
-    },
-    {
-      "name": "isRepositoryOption",
-      "description": "Confirm an inventory row before it becomes a workspace selection snapshot.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts",
-        "line": 252,
-        "column": 1
-      }
-    },
-    {
-      "name": "isRepositoryColorState",
-      "description": "Confirm one serialized picker value before it reaches repository color persistence.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts",
-        "line": 264,
-        "column": 1
-      }
-    },
-    {
-      "name": "isRecord",
-      "description": "Narrow serializable values to records before field reads.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts",
-        "line": 276,
+        "line": 240,
         "column": 1
       }
     },
@@ -9699,7 +9751,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts",
-        "line": 281,
+        "line": 256,
         "column": 1
       }
     },
@@ -9765,7 +9817,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/executeRepositorySourceCapabilityAsync.ts",
-        "line": 15,
+        "line": 18,
         "column": 1
       }
     },
@@ -9776,7 +9828,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/executeRepositorySourceCapabilityAsync.ts",
-        "line": 32,
+        "line": 35,
         "column": 1
       }
     },
@@ -9787,7 +9839,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/executeRepositorySourceCapabilityAsync.ts",
-        "line": 39,
+        "line": 42,
         "column": 1
       }
     },
@@ -9798,7 +9850,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/executeRepositorySourceCapabilityAsync.ts",
-        "line": 74,
+        "line": 77,
         "column": 1
       }
     },
@@ -9809,7 +9861,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/executeRepositorySourceCapabilityAsync.ts",
-        "line": 106,
+        "line": 109,
         "column": 1
       }
     },
@@ -9820,7 +9872,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/executeRepositorySourceCapabilityAsync.ts",
-        "line": 124,
+        "line": 127,
         "column": 1
       }
     },
@@ -9831,7 +9883,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/executeRepositorySourceCapabilityAsync.ts",
-        "line": 140,
+        "line": 143,
         "column": 1
       }
     },
@@ -9842,18 +9894,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/executeRepositorySourceCapabilityAsync.ts",
-        "line": 150,
-        "column": 1
-      }
-    },
-    {
-      "name": "isRepositoryOption",
-      "description": "Confirm an inventory row before it becomes Runtime-visible state.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/workspace/adapters/inbound/react/executeRepositorySourceCapabilityAsync.ts",
-        "line": 163,
+        "line": 153,
         "column": 1
       }
     },
@@ -9864,7 +9905,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/executeRepositorySourceCapabilityAsync.ts",
-        "line": 175,
+        "line": 166,
         "column": 1
       }
     },
@@ -9875,18 +9916,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/executeRepositorySourceCapabilityAsync.ts",
-        "line": 188,
-        "column": 1
-      }
-    },
-    {
-      "name": "isRecord",
-      "description": "Narrow serializable values to records before field reads.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/workspace/adapters/inbound/react/executeRepositorySourceCapabilityAsync.ts",
-        "line": 202,
+        "line": 179,
         "column": 1
       }
     },
@@ -9897,7 +9927,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/executeRepositorySourceCapabilityAsync.ts",
-        "line": 207,
+        "line": 193,
         "column": 1
       }
     },
@@ -9908,7 +9938,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/executeRepositorySourceCapabilityAsync.ts",
-        "line": 212,
+        "line": 198,
         "column": 1
       }
     },
@@ -9919,7 +9949,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/executeRepositorySourceCapabilityAsync.ts",
-        "line": 217,
+        "line": 203,
         "column": 1
       }
     },
@@ -9930,7 +9960,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/executeRepositorySourceCapabilityAsync.ts",
-        "line": 222,
+        "line": 208,
         "column": 1
       }
     },
@@ -9941,7 +9971,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/executeRepositorySourceCapabilityAsync.ts",
-        "line": 227,
+        "line": 213,
         "column": 1
       }
     },
@@ -9952,7 +9982,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/executeRepositorySourceCapabilityAsync.ts",
-        "line": 233,
+        "line": 219,
         "column": 1
       }
     },
@@ -9963,7 +9993,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/executeRepositorySourceCapabilityAsync.ts",
-        "line": 254,
+        "line": 240,
         "column": 1
       }
     },
@@ -9974,7 +10004,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/executeRepositorySourceCapabilityAsync.ts",
-        "line": 260,
+        "line": 246,
         "column": 1
       }
     },
@@ -9985,7 +10015,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/executeRepositorySourceCapabilityAsync.ts",
-        "line": 267,
+        "line": 253,
         "column": 1
       }
     },
@@ -9996,7 +10026,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/executeRepositorySourceCapabilityAsync.ts",
-        "line": 284,
+        "line": 270,
         "column": 1
       }
     },
@@ -10007,7 +10037,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/executeRepositorySourceCapabilityAsync.ts",
-        "line": 297,
+        "line": 283,
         "column": 1
       }
     },
@@ -10133,13 +10163,46 @@
       }
     },
     {
+      "name": "isRecord",
+      "description": "Narrow serializable values to records before field reads.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/react/isRecord.ts",
+        "line": 2,
+        "column": 1
+      }
+    },
+    {
+      "name": "isRepositoryColorState",
+      "description": "Validate one serialized picker state.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/react/isRepositoryColorState.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "isRepositoryOption",
+      "description": "Confirm an inventory row before it becomes a workspace selection snapshot.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/react/isRepositoryOption.ts",
+        "line": 6,
+        "column": 1
+      }
+    },
+    {
       "name": "MobileWorkspaceTools",
       "description": "Presents the existing workspace tools without mounting a second graph or navigation state.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/MobileWorkspaceTools.tsx",
-        "line": 16,
+        "line": 18,
         "column": 1
       }
     },
@@ -10194,7 +10257,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/ProjectSourceForm.tsx",
-        "line": 27,
+        "line": 28,
         "column": 1
       }
     },
@@ -10205,7 +10268,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/ProjectSourceForm.tsx",
-        "line": 76,
+        "line": 77,
         "column": 1
       }
     },
@@ -10216,7 +10279,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/ProjectSourceForm.tsx",
-        "line": 116,
+        "line": 117,
         "column": 1
       }
     },
@@ -10227,7 +10290,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/ProjectSourceForm.tsx",
-        "line": 129,
+        "line": 130,
         "column": 1
       }
     },
@@ -10238,7 +10301,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/ProjectSourceForm.tsx",
-        "line": 169,
+        "line": 170,
         "column": 1
       }
     },
@@ -10249,7 +10312,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/ProjectSourceForm.tsx",
-        "line": 177,
+        "line": 178,
         "column": 11
       }
     },
@@ -10260,7 +10323,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/ProjectSourceForm.tsx",
-        "line": 216,
+        "line": 194,
         "column": 1
       }
     },
@@ -10271,7 +10334,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/ProjectSourceForm.tsx",
-        "line": 254,
+        "line": 232,
         "column": 1
       }
     },
@@ -10282,7 +10345,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/ProjectSourceForm.tsx",
-        "line": 267,
+        "line": 245,
         "column": 1
       }
     },
@@ -10304,7 +10367,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
-        "line": 15,
+        "line": 19,
         "column": 1
       }
     },
@@ -10315,7 +10378,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
-        "line": 40,
+        "line": 44,
         "column": 1
       }
     },
@@ -10326,7 +10389,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
-        "line": 54,
+        "line": 58,
         "column": 1
       }
     },
@@ -10337,7 +10400,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
-        "line": 60,
+        "line": 64,
         "column": 1
       }
     },
@@ -10348,7 +10411,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
-        "line": 67,
+        "line": 71,
         "column": 9
       }
     },
@@ -10359,7 +10422,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
-        "line": 79,
+        "line": 83,
         "column": 1
       }
     },
@@ -10370,7 +10433,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
-        "line": 92,
+        "line": 96,
         "column": 1
       }
     },
@@ -10381,7 +10444,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
-        "line": 116,
+        "line": 120,
         "column": 1
       }
     },
@@ -10392,7 +10455,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
-        "line": 117,
+        "line": 121,
         "column": 9
       }
     },
@@ -10403,7 +10466,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
-        "line": 157,
+        "line": 145,
         "column": 1
       }
     },
@@ -10414,7 +10477,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
-        "line": 169,
+        "line": 157,
         "column": 1
       }
     },
@@ -10425,7 +10488,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
-        "line": 193,
+        "line": 181,
         "column": 1
       }
     },
@@ -10436,7 +10499,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
-        "line": 212,
+        "line": 200,
         "column": 1
       }
     },
@@ -10447,7 +10510,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
-        "line": 231,
+        "line": 219,
         "column": 1
       }
     },
@@ -10458,7 +10521,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
-        "line": 249,
+        "line": 237,
         "column": 1
       }
     },
@@ -10469,7 +10532,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
-        "line": 255,
+        "line": 243,
         "column": 1
       }
     },
@@ -10480,7 +10543,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
-        "line": 270,
+        "line": 258,
         "column": 1
       }
     },
@@ -10491,29 +10554,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
-        "line": 290,
-        "column": 1
-      }
-    },
-    {
-      "name": "isRepositoryColorState",
-      "description": "Validate one serialized picker state.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
-        "line": 295,
-        "column": 1
-      }
-    },
-    {
-      "name": "isRecord",
-      "description": "Narrow serializable values to records.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
-        "line": 311,
+        "line": 278,
         "column": 1
       }
     },
@@ -14107,6 +14148,11 @@
       },
       {
         "fromPath": "test/e2e/multiProjectBrowser.ts",
+        "toPath": "test/e2e/assertFixtureBuildAsync.ts",
+        "sourcePath": "test/e2e/multiProjectBrowser.ts"
+      },
+      {
+        "fromPath": "test/e2e/multiProjectBrowser.ts",
         "toPath": "test/e2e/fixtureWorkspace.ts",
         "sourcePath": "test/e2e/multiProjectBrowser.ts"
       },
@@ -14114,6 +14160,11 @@
         "fromPath": "test/e2e/offlineWorkspace.ts",
         "toPath": "test/e2e/productionCompoundCanvas.ts",
         "sourcePath": "test/e2e/offlineWorkspace.ts"
+      },
+      {
+        "fromPath": "test/e2e/workspaceLoadingBrowser.ts",
+        "toPath": "test/e2e/assertFixtureBuildAsync.ts",
+        "sourcePath": "test/e2e/workspaceLoadingBrowser.ts"
       },
       {
         "fromPath": "test/src/capabilities.spec.ts",
@@ -16656,6 +16707,11 @@
         "sourcePath": "src/features/project-analysis/adapters/outbound/source-metadata/readDelphiProjectFileMetadata.ts"
       },
       {
+        "fromPath": "src/features/project-analysis/adapters/outbound/source-metadata/readDelphiProjectFileMetadata.ts",
+        "toPath": "src/features/project-analysis/adapters/outbound/source-metadata/readSourceProjectFileMetadata.ts",
+        "sourcePath": "src/features/project-analysis/adapters/outbound/source-metadata/readDelphiProjectFileMetadata.ts"
+      },
+      {
         "fromPath": "src/features/project-analysis/adapters/outbound/source-metadata/readJavaProjectFileMetadata.ts",
         "toPath": "src/types/projectFiles.ts",
         "sourcePath": "src/features/project-analysis/adapters/outbound/source-metadata/readJavaProjectFileMetadata.ts"
@@ -16666,9 +16722,24 @@
         "sourcePath": "src/features/project-analysis/adapters/outbound/source-metadata/readKotlinProjectFileMetadata.ts"
       },
       {
+        "fromPath": "src/features/project-analysis/adapters/outbound/source-metadata/readKotlinProjectFileMetadata.ts",
+        "toPath": "src/features/project-analysis/adapters/outbound/source-metadata/readSourceProjectFileMetadata.ts",
+        "sourcePath": "src/features/project-analysis/adapters/outbound/source-metadata/readKotlinProjectFileMetadata.ts"
+      },
+      {
         "fromPath": "src/features/project-analysis/adapters/outbound/source-metadata/readPythonProjectFileMetadata.ts",
         "toPath": "src/types/projectFiles.ts",
         "sourcePath": "src/features/project-analysis/adapters/outbound/source-metadata/readPythonProjectFileMetadata.ts"
+      },
+      {
+        "fromPath": "src/features/project-analysis/adapters/outbound/source-metadata/readPythonProjectFileMetadata.ts",
+        "toPath": "src/features/project-analysis/adapters/outbound/source-metadata/readSourceProjectFileMetadata.ts",
+        "sourcePath": "src/features/project-analysis/adapters/outbound/source-metadata/readPythonProjectFileMetadata.ts"
+      },
+      {
+        "fromPath": "src/features/project-analysis/adapters/outbound/source-metadata/readSourceProjectFileMetadata.ts",
+        "toPath": "src/types/projectFiles.ts",
+        "sourcePath": "src/features/project-analysis/adapters/outbound/source-metadata/readSourceProjectFileMetadata.ts"
       },
       {
         "fromPath": "src/features/project-analysis/adapters/outbound/source-metadata/readTypeScriptProjectFileMetadata.ts",
@@ -16891,6 +16962,21 @@
         "sourcePath": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts"
       },
       {
+        "fromPath": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts",
+        "toPath": "src/features/workspace/adapters/inbound/react/isRecord.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts",
+        "toPath": "src/features/workspace/adapters/inbound/react/isRepositoryColorState.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts",
+        "toPath": "src/features/workspace/adapters/inbound/react/isRepositoryOption.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts"
+      },
+      {
         "fromPath": "src/features/workspace/adapters/inbound/react/createWorkspaceDefinition.ts",
         "toPath": "src/features/workspace/composition/loadWorkspaceProjectSourceAsync.ts",
         "sourcePath": "src/features/workspace/adapters/inbound/react/createWorkspaceDefinition.ts"
@@ -16926,6 +17012,16 @@
         "sourcePath": "src/features/workspace/adapters/inbound/react/executeRepositorySourceCapabilityAsync.ts"
       },
       {
+        "fromPath": "src/features/workspace/adapters/inbound/react/executeRepositorySourceCapabilityAsync.ts",
+        "toPath": "src/features/workspace/adapters/inbound/react/isRecord.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeRepositorySourceCapabilityAsync.ts"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/executeRepositorySourceCapabilityAsync.ts",
+        "toPath": "src/features/workspace/adapters/inbound/react/isRepositoryOption.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeRepositorySourceCapabilityAsync.ts"
+      },
+      {
         "fromPath": "src/features/workspace/adapters/inbound/react/initializeRepositoryDefaultBranchesAsync.ts",
         "toPath": "src/features/workspace/adapters/inbound/react/executeRepositorySourceCapabilityAsync.ts",
         "sourcePath": "src/features/workspace/adapters/inbound/react/initializeRepositoryDefaultBranchesAsync.ts"
@@ -16944,6 +17040,21 @@
         "fromPath": "src/features/workspace/adapters/inbound/react/initializeRepositoryDefaultBranchesAsync.ts",
         "toPath": "src/features/workspace/utils/settleBoundedAsync.ts",
         "sourcePath": "src/features/workspace/adapters/inbound/react/initializeRepositoryDefaultBranchesAsync.ts"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/isRepositoryColorState.ts",
+        "toPath": "src/features/workspace/adapters/inbound/react/isRecord.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/isRepositoryColorState.ts"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/isRepositoryOption.ts",
+        "toPath": "src/features/workspace/composition/loadWorkspaceProjectSourceAsync.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/isRepositoryOption.ts"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/isRepositoryOption.ts",
+        "toPath": "src/features/workspace/adapters/inbound/react/isRecord.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/isRepositoryOption.ts"
       },
       {
         "fromPath": "src/features/workspace/adapters/inbound/react/MobileWorkspaceTools.tsx",
@@ -16968,6 +17079,11 @@
       {
         "fromPath": "src/features/workspace/adapters/inbound/react/MobileWorkspaceTools.tsx",
         "toPath": "src/features/workspace/adapters/inbound/react/WorkspaceSidebar.tsx",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/MobileWorkspaceTools.tsx"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/MobileWorkspaceTools.tsx",
+        "toPath": "src/features/workspace/adapters/inbound/react/workspaceModalStyles.ts",
         "sourcePath": "src/features/workspace/adapters/inbound/react/MobileWorkspaceTools.tsx"
       },
       {
@@ -17046,9 +17162,29 @@
         "sourcePath": "src/features/workspace/adapters/inbound/react/ProjectSourceForm.tsx"
       },
       {
+        "fromPath": "src/features/workspace/adapters/inbound/react/ProjectSourceForm.tsx",
+        "toPath": "src/features/workspace/adapters/inbound/react/workspaceModalStyles.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/ProjectSourceForm.tsx"
+      },
+      {
         "fromPath": "src/features/workspace/adapters/inbound/react/RepositoryLoadFailures.tsx",
         "toPath": "src/types/workspace.ts",
         "sourcePath": "src/features/workspace/adapters/inbound/react/RepositoryLoadFailures.tsx"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
+        "toPath": "src/features/workspace/adapters/inbound/react/isRecord.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
+        "toPath": "src/features/workspace/adapters/inbound/react/isRepositoryColorState.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
+        "toPath": "src/features/workspace/adapters/inbound/react/workspaceModalStyles.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx"
       },
       {
         "fromPath": "src/features/workspace/adapters/inbound/react/RepositorySourceRuntime.tsx",
@@ -18082,6 +18218,18 @@
         "sourcePath": "test/benchmarks/graphPresentation.ts"
       },
       {
+        "fromSymbol": "assertFixtureBuildAsync",
+        "toSymbol": "access",
+        "callExpression": "access",
+        "sourcePath": "test/e2e/assertFixtureBuildAsync.ts"
+      },
+      {
+        "fromSymbol": "assertFixtureBuildAsync",
+        "toSymbol": "resolve",
+        "callExpression": "resolve",
+        "sourcePath": "test/e2e/assertFixtureBuildAsync.ts"
+      },
+      {
         "fromSymbol": "test/e2e/compoundSelectionBrowser.ts",
         "toSymbol": "mkdtemp",
         "callExpression": "mkdtemp",
@@ -18904,18 +19052,6 @@
         "sourcePath": "test/e2e/multiProjectBrowser.ts"
       },
       {
-        "fromSymbol": "assertFixtureBuildAsync",
-        "toSymbol": "access",
-        "callExpression": "access",
-        "sourcePath": "test/e2e/multiProjectBrowser.ts"
-      },
-      {
-        "fromSymbol": "assertFixtureBuildAsync",
-        "toSymbol": "resolve",
-        "callExpression": "resolve",
-        "sourcePath": "test/e2e/multiProjectBrowser.ts"
-      },
-      {
         "fromSymbol": "startFixtureServerAsync",
         "toSymbol": "spawn",
         "callExpression": "spawn",
@@ -19096,6 +19232,36 @@
         "sourcePath": "test/e2e/multiProjectBrowser.ts"
       },
       {
+        "fromSymbol": "toggleCatalogAsync",
+        "toSymbol": "repositoryPickerButton",
+        "callExpression": "repositoryPickerButton",
+        "sourcePath": "test/e2e/multiProjectBrowser.ts"
+      },
+      {
+        "fromSymbol": "openAndToggleCatalogAsync",
+        "toSymbol": "openWorkspaceAsync",
+        "callExpression": "openWorkspaceAsync",
+        "sourcePath": "test/e2e/multiProjectBrowser.ts"
+      },
+      {
+        "fromSymbol": "openAndToggleCatalogAsync",
+        "toSymbol": "openRepositorySourceDialogAsync",
+        "callExpression": "openRepositorySourceDialogAsync",
+        "sourcePath": "test/e2e/multiProjectBrowser.ts"
+      },
+      {
+        "fromSymbol": "openAndToggleCatalogAsync",
+        "toSymbol": "repositoryPickerButton",
+        "callExpression": "repositoryPickerButton",
+        "sourcePath": "test/e2e/multiProjectBrowser.ts"
+      },
+      {
+        "fromSymbol": "openBulkPendingWorkspaceAsync",
+        "toSymbol": "waitForWorkspaceLoadingCompleteAsync",
+        "callExpression": "waitForWorkspaceLoadingCompleteAsync",
+        "sourcePath": "test/e2e/multiProjectBrowser.ts"
+      },
+      {
         "fromSymbol": "openWorkspaceMenuAsync",
         "toSymbol": "openRepositorySourceDialogAsync",
         "callExpression": "openRepositorySourceDialogAsync",
@@ -19213,6 +19379,12 @@
         "fromSymbol": "test/e2e/multiProjectBrowser.ts",
         "toSymbol": "repositoryPickerButton",
         "callExpression": "repositoryPickerButton",
+        "sourcePath": "test/e2e/multiProjectBrowser.ts"
+      },
+      {
+        "fromSymbol": "test/e2e/multiProjectBrowser.ts",
+        "toSymbol": "toggleCatalogAsync",
+        "callExpression": "toggleCatalogAsync",
         "sourcePath": "test/e2e/multiProjectBrowser.ts"
       },
       {
@@ -19337,6 +19509,12 @@
       },
       {
         "fromSymbol": "test/e2e/multiProjectBrowser.ts",
+        "toSymbol": "openAndToggleCatalogAsync",
+        "callExpression": "openAndToggleCatalogAsync",
+        "sourcePath": "test/e2e/multiProjectBrowser.ts"
+      },
+      {
+        "fromSymbol": "test/e2e/multiProjectBrowser.ts",
         "toSymbol": "assertMeasuredViewportOccupancyAsync",
         "callExpression": "assertMeasuredViewportOccupancyAsync",
         "sourcePath": "test/e2e/multiProjectBrowser.ts"
@@ -19385,8 +19563,8 @@
       },
       {
         "fromSymbol": "test/e2e/multiProjectBrowser.ts",
-        "toSymbol": "waitForWorkspaceLoadingCompleteAsync",
-        "callExpression": "waitForWorkspaceLoadingCompleteAsync",
+        "toSymbol": "openBulkPendingWorkspaceAsync",
+        "callExpression": "openBulkPendingWorkspaceAsync",
         "sourcePath": "test/e2e/multiProjectBrowser.ts"
       },
       {
@@ -20303,18 +20481,6 @@
       },
       {
         "fromSymbol": "runAcceptanceAsync",
-        "toSymbol": "resolve",
-        "callExpression": "resolve",
-        "sourcePath": "test/e2e/workspaceLoadingBrowser.ts"
-      },
-      {
-        "fromSymbol": "assertFixtureBuildAsync",
-        "toSymbol": "access",
-        "callExpression": "access",
-        "sourcePath": "test/e2e/workspaceLoadingBrowser.ts"
-      },
-      {
-        "fromSymbol": "assertFixtureBuildAsync",
         "toSymbol": "resolve",
         "callExpression": "resolve",
         "sourcePath": "test/e2e/workspaceLoadingBrowser.ts"
@@ -30011,26 +30177,20 @@
       },
       {
         "fromSymbol": "readDelphiProjectFileMetadata",
-        "toSymbol": "readTextFileWithinRoot",
-        "callExpression": "readTextFileWithinRoot",
+        "toSymbol": "readSourceProjectFileMetadata",
+        "callExpression": "readSourceProjectFileMetadata",
         "sourcePath": "src/features/project-analysis/adapters/outbound/source-metadata/readDelphiProjectFileMetadata.ts"
       },
       {
-        "fromSymbol": "readDelphiProjectFileMetadata",
+        "fromSymbol": "src/features/project-analysis/adapters/outbound/source-metadata/readDelphiProjectFileMetadata.ts",
         "toSymbol": "extractClassName",
         "callExpression": "extractClassName",
         "sourcePath": "src/features/project-analysis/adapters/outbound/source-metadata/readDelphiProjectFileMetadata.ts"
       },
       {
-        "fromSymbol": "readDelphiProjectFileMetadata",
+        "fromSymbol": "src/features/project-analysis/adapters/outbound/source-metadata/readDelphiProjectFileMetadata.ts",
         "toSymbol": "extractUnitPath",
         "callExpression": "extractUnitPath",
-        "sourcePath": "src/features/project-analysis/adapters/outbound/source-metadata/readDelphiProjectFileMetadata.ts"
-      },
-      {
-        "fromSymbol": "readDelphiProjectFileMetadata",
-        "toSymbol": "toPortablePath",
-        "callExpression": "toPortablePath",
         "sourcePath": "src/features/project-analysis/adapters/outbound/source-metadata/readDelphiProjectFileMetadata.ts"
       },
       {
@@ -30071,50 +30231,38 @@
       },
       {
         "fromSymbol": "readKotlinProjectFileMetadata",
-        "toSymbol": "readTextFileWithinRoot",
-        "callExpression": "readTextFileWithinRoot",
+        "toSymbol": "readSourceProjectFileMetadata",
+        "callExpression": "readSourceProjectFileMetadata",
         "sourcePath": "src/features/project-analysis/adapters/outbound/source-metadata/readKotlinProjectFileMetadata.ts"
       },
       {
-        "fromSymbol": "readKotlinProjectFileMetadata",
+        "fromSymbol": "src/features/project-analysis/adapters/outbound/source-metadata/readKotlinProjectFileMetadata.ts",
         "toSymbol": "extractClassName",
         "callExpression": "extractClassName",
         "sourcePath": "src/features/project-analysis/adapters/outbound/source-metadata/readKotlinProjectFileMetadata.ts"
       },
       {
-        "fromSymbol": "readKotlinProjectFileMetadata",
+        "fromSymbol": "src/features/project-analysis/adapters/outbound/source-metadata/readKotlinProjectFileMetadata.ts",
         "toSymbol": "extractPackage",
         "callExpression": "extractPackage",
         "sourcePath": "src/features/project-analysis/adapters/outbound/source-metadata/readKotlinProjectFileMetadata.ts"
       },
       {
-        "fromSymbol": "readKotlinProjectFileMetadata",
-        "toSymbol": "toPortablePath",
-        "callExpression": "toPortablePath",
-        "sourcePath": "src/features/project-analysis/adapters/outbound/source-metadata/readKotlinProjectFileMetadata.ts"
-      },
-      {
         "fromSymbol": "readPythonProjectFileMetadata",
-        "toSymbol": "readTextFileWithinRoot",
-        "callExpression": "readTextFileWithinRoot",
+        "toSymbol": "readSourceProjectFileMetadata",
+        "callExpression": "readSourceProjectFileMetadata",
         "sourcePath": "src/features/project-analysis/adapters/outbound/source-metadata/readPythonProjectFileMetadata.ts"
       },
       {
-        "fromSymbol": "readPythonProjectFileMetadata",
+        "fromSymbol": "src/features/project-analysis/adapters/outbound/source-metadata/readPythonProjectFileMetadata.ts",
         "toSymbol": "extractClassName",
         "callExpression": "extractClassName",
         "sourcePath": "src/features/project-analysis/adapters/outbound/source-metadata/readPythonProjectFileMetadata.ts"
       },
       {
-        "fromSymbol": "readPythonProjectFileMetadata",
+        "fromSymbol": "src/features/project-analysis/adapters/outbound/source-metadata/readPythonProjectFileMetadata.ts",
         "toSymbol": "extractModulePath",
         "callExpression": "extractModulePath",
-        "sourcePath": "src/features/project-analysis/adapters/outbound/source-metadata/readPythonProjectFileMetadata.ts"
-      },
-      {
-        "fromSymbol": "readPythonProjectFileMetadata",
-        "toSymbol": "toPortablePath",
-        "callExpression": "toPortablePath",
         "sourcePath": "src/features/project-analysis/adapters/outbound/source-metadata/readPythonProjectFileMetadata.ts"
       },
       {
@@ -30122,6 +30270,24 @@
         "toSymbol": "toPortablePath",
         "callExpression": "toPortablePath",
         "sourcePath": "src/features/project-analysis/adapters/outbound/source-metadata/readPythonProjectFileMetadata.ts"
+      },
+      {
+        "fromSymbol": "readSourceProjectFileMetadata",
+        "toSymbol": "readTextFileWithinRoot",
+        "callExpression": "readTextFileWithinRoot",
+        "sourcePath": "src/features/project-analysis/adapters/outbound/source-metadata/readSourceProjectFileMetadata.ts"
+      },
+      {
+        "fromSymbol": "readSourceProjectFileMetadata",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "src/features/project-analysis/adapters/outbound/source-metadata/readSourceProjectFileMetadata.ts"
+      },
+      {
+        "fromSymbol": "readSourceProjectFileMetadata",
+        "toSymbol": "toPortablePath",
+        "callExpression": "toPortablePath",
+        "sourcePath": "src/features/project-analysis/adapters/outbound/source-metadata/readSourceProjectFileMetadata.ts"
       },
       {
         "fromSymbol": "readTypeScriptProjectFileMetadata",
@@ -31252,18 +31418,6 @@
         "sourcePath": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts"
       },
       {
-        "fromSymbol": "isRepositoryOption",
-        "toSymbol": "isRecord",
-        "callExpression": "isRecord",
-        "sourcePath": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts"
-      },
-      {
-        "fromSymbol": "isRepositoryColorState",
-        "toSymbol": "isRecord",
-        "callExpression": "isRecord",
-        "sourcePath": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts"
-      },
-      {
         "fromSymbol": "isRepositorySourceState",
         "toSymbol": "isRecord",
         "callExpression": "isRecord",
@@ -31423,12 +31577,6 @@
         "fromSymbol": "src/features/workspace/adapters/inbound/react/executeRepositorySourceCapabilityAsync.ts",
         "toSymbol": "isRepositoryOption",
         "callExpression": "isRepositoryOption",
-        "sourcePath": "src/features/workspace/adapters/inbound/react/executeRepositorySourceCapabilityAsync.ts"
-      },
-      {
-        "fromSymbol": "isRepositoryOption",
-        "toSymbol": "isRecord",
-        "callExpression": "isRecord",
         "sourcePath": "src/features/workspace/adapters/inbound/react/executeRepositorySourceCapabilityAsync.ts"
       },
       {
@@ -31616,6 +31764,18 @@
         "toSymbol": "isRecord",
         "callExpression": "isRecord",
         "sourcePath": "src/features/workspace/adapters/inbound/react/initializeRepositoryDefaultBranchesAsync.ts"
+      },
+      {
+        "fromSymbol": "isRepositoryColorState",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/isRepositoryColorState.ts"
+      },
+      {
+        "fromSymbol": "isRepositoryOption",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/isRepositoryOption.ts"
       },
       {
         "fromSymbol": "MobileWorkspaceTools",
@@ -31859,12 +32019,6 @@
       },
       {
         "fromSymbol": "toColorToneDefinition",
-        "toSymbol": "isRecord",
-        "callExpression": "isRecord",
-        "sourcePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx"
-      },
-      {
-        "fromSymbol": "isRepositoryColorState",
         "toSymbol": "isRecord",
         "callExpression": "isRecord",
         "sourcePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx"
