@@ -23,7 +23,10 @@ interface GraphZoomControlsProps {
   readonly onFit: () => void;
 }
 
-/*** Renders graph zoom controls through ZORA except for the retained range slider. */
+/***
+ * Renders graph zoom controls through ZORA except for the retained range slider.
+ * The slider stays disabled until the GraphView controller can apply its input.
+ */
 export function GraphZoomControls({
   controller,
   maxZoom,
@@ -54,13 +57,14 @@ export function GraphZoomControls({
       <input
         aria-label="Zoom"
         className={styles.slider}
+        disabled={controller === null}
         id="zoom"
         max={maxZoom}
         min={minZoom}
         step="any"
         style={{
           accentColor: theme.semantics.brand.base,
-          cursor: 'pointer',
+          cursor: controller === null ? 'default' : 'pointer',
         }}
         type="range"
         value={zoom}
