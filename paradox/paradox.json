@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.24.156",
+      "value": "v0.24.157",
       "color": "cb3837"
     },
     {
@@ -6523,12 +6523,12 @@
     },
     {
       "name": "GraphZoomControls",
-      "description": "Renders graph zoom controls through ZORA except for the retained range slider.",
+      "description": "Renders graph zoom controls through ZORA except for the retained range slider.\nThe slider stays disabled until the GraphView controller can apply its input.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/graph-view/adapters/inbound/react/GraphZoomControls.tsx",
-        "line": 27,
+        "line": 30,
         "column": 1
       }
     },
@@ -6539,7 +6539,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/graph-view/adapters/inbound/react/GraphZoomControls.tsx",
-        "line": 37,
+        "line": 40,
         "column": 9
       }
     },
@@ -24227,6 +24227,18 @@
         "fromSymbol": "test/src/features/graph-view/graphViewport.spec.tsx",
         "toSymbol": "slider",
         "callExpression": "slider",
+        "sourcePath": "test/src/features/graph-view/graphViewport.spec.tsx"
+      },
+      {
+        "fromSymbol": "renderControls",
+        "toSymbol": "act",
+        "callExpression": "act",
+        "sourcePath": "test/src/features/graph-view/graphViewport.spec.tsx"
+      },
+      {
+        "fromSymbol": "test/src/features/graph-view/graphViewport.spec.tsx",
+        "toSymbol": "renderControls",
+        "callExpression": "renderControls",
         "sourcePath": "test/src/features/graph-view/graphViewport.spec.tsx"
       },
       {
