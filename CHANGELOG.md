@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.24.171
+
+### Patch Changes
+
+- f3156fc: Update dependencies: `@ankhorage/repository`.
+
 ## 0.24.170
 
 ### Patch Changes
