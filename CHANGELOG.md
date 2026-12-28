@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.24.173
+
+### Patch Changes
+
+- afbaae5: Update dependencies: `@ankhorage/runtime`.
+
 ## 0.24.172
 
 ### Patch Changes
