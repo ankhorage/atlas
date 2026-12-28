@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.24.175
+
+### Patch Changes
+
+- b6ba6a9: Update dependencies: `@ankhorage/repository`.
+
 ## 0.24.174
 
 ### Patch Changes
