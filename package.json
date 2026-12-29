@@ -179,6 +179,7 @@
     }
   },
   "scripts": {
+    "app:materialize": "bun src/features/application-materialization/adapters/inbound/bun/runAtlasApplicationMaterializationAsync.ts",
     "build": "bun run build:package && bun src/features/offline-export/adapters/outbound/bun/buildOfflineWorkspaceBundle.ts && next build",
     "build:package": "rm -rf dist && bun build --target=node --format=esm --outdir dist --root src --bundle src/capabilities/index.ts src/cli/index.ts && bun build --target=node --format=esm --outdir dist --root . --bundle bin/atlas.ts && bun x tsc -p tsconfig.package.json",
     "dev": "next dev",
@@ -252,6 +253,7 @@
     "@ankhorage/ankh": "^0.13.57",
     "@ankhorage/devtools": "^4.0.8",
     "@ankhorage/paradox": "^0.7.7",
+    "@ankhorage/projects": "^2.20.0",
     "@types/bun": "^1.4.5",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.3",
