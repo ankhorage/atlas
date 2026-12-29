@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.24.180
+
+### Patch Changes
+
+- 7d8817c: Update dependencies: `@ankhorage/runtime`.
+- 9a3fe4b: Resolve optional Next.js App Router catch-all route endpoints through the published dependency graph projection.
+
 ## 0.24.179
 
 ### Patch Changes
