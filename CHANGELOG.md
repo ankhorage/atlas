@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.24.178
+
+### Patch Changes
+
+- 9823b96: Update dependencies: `@ankhorage/runtime`.
+
 ## 0.24.177
 
 ### Patch Changes
