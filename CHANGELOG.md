@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.24.189
+
+### Patch Changes
+
+- ad23e32: Update dependencies: `@ankhorage/runtime`.
+
 ## 0.24.188
 
 ### Patch Changes
