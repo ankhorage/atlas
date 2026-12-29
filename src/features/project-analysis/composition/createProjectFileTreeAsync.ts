@@ -219,11 +219,11 @@ function isMetadataSourceFile(relativeFile: string, language: Language): boolean
     case Language.TypeScript:
       return extension === '.ts' || extension === '.tsx';
     case Language.Cpp:
-      return ['.cpp', '.cc', '.cxx', '.h', '.hpp', '.hxx'].includes(extension);
+      return ['.cc', '.cpp', '.cxx', '.h', '.hpp', '.hxx'].includes(extension);
     case Language.Python:
       return extension === '.py';
     case Language.Delphi:
-      return ['.pas', '.pp', '.dpr'].includes(extension);
+      return ['.dpr', '.pas', '.pp'].includes(extension);
     case Language.Kotlin:
       return extension === '.kt' || extension === '.kts';
     default:
@@ -235,12 +235,12 @@ function isMetadataSourceFile(relativeFile: string, language: Language): boolean
 function assertSupportedLanguage(language: Language): void {
   if (
     ![
-      Language.Java,
-      Language.TypeScript,
       Language.Cpp,
-      Language.Python,
       Language.Delphi,
+      Language.Java,
       Language.Kotlin,
+      Language.Python,
+      Language.TypeScript,
     ].includes(language)
   ) {
     throw new Error(

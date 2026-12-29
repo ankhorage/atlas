@@ -275,12 +275,7 @@ export interface WorkspaceRepositoryRuntime {
 
 export interface WorkspaceRepositoryRuntimeDependencies {
   readonly cache?: WorkspaceAnalysisCache<RepositoryAnalysis>;
-  readonly inspectAsync?: (path: string) => Promise<ProjectInspection>;
-  readonly materializeAsync?: (
-    source: ProjectSource,
-    signal?: AbortSignal,
-    authentication?: GitHubRepositoryAuthentication
-  ) => Promise<ResolvedProjectSource>;
+  readonly persistence?: GraphPersistencePort;
   readonly resolveRevisionAsync: (
     url: string,
     authentication: GitHubRepositoryAuthentication,
@@ -289,16 +284,21 @@ export interface WorkspaceRepositoryRuntimeDependencies {
     readonly repository: { readonly id: string };
     readonly revision: { readonly commitSha: string };
   }>;
-  readonly persistence?: GraphPersistencePort;
+  readonly inspectAsync?: (path: string) => Promise<ProjectInspection>;
+  readonly materializeAsync?: (
+    source: ProjectSource,
+    signal?: AbortSignal,
+    authentication?: GitHubRepositoryAuthentication
+  ) => Promise<ResolvedProjectSource>;
 }
 
 interface WorkspaceRepositoryRuntimeInput {
+  readonly repositories: readonly GitHubRepositoryDiscoveryRepository[];
+  readonly source: string;
   readonly authentication?: GitHubRepositoryAuthentication;
   readonly authorizationScope?: string;
-  readonly repositories: readonly GitHubRepositoryDiscoveryRepository[];
   /*** Receive credential-free snapshots as individual repositories complete, in completion order. */
   readonly onProgress?: WorkspaceRepositoryProgress;
-  readonly source: string;
 }
 
 export interface WorkspaceRepositoryAuthorization {

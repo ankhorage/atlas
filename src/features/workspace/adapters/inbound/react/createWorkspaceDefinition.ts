@@ -8,7 +8,7 @@ import type {
 /*** Builds a safe, versioned workspace description from the staged source selection. */
 export function createWorkspaceDefinition(
   input: CreateWorkspaceDefinitionInput
-): WorkspaceDefinition | null {
+): null | WorkspaceDefinition {
   const sources = createWorkspaceSources(input.source, input.repositories, input.selectedIds);
   return sources.length === 0
     ? null
@@ -56,7 +56,7 @@ function createWorkspaceSources(
 }
 
 /*** Return a credential-free canonical repository URL or reject the value as an owner candidate. */
-function normalizeRepositoryUrl(value: string): string | null {
+function normalizeRepositoryUrl(value: string): null | string {
   try {
     const url = new URL(value.startsWith('github.com/') ? `https://${value}` : value);
     return url.protocol === 'https:' &&
@@ -72,7 +72,7 @@ function normalizeRepositoryUrl(value: string): string | null {
 }
 
 /*** Normalize owner forms accepted by Repository discovery without admitting URL path state. */
-function normalizeOwner(value: string): string | null {
+function normalizeOwner(value: string): null | string {
   const owner = value
     .replace(/^@/u, '')
     .replace(/^https:\/\/github\.com\//u, '')
@@ -81,11 +81,11 @@ function normalizeOwner(value: string): string | null {
 }
 
 interface CreateWorkspaceDefinitionInput {
-  readonly branchSelections?: Readonly<Record<string, string>>;
   readonly id: string;
   readonly name: string;
-  readonly repositories?: readonly WorkspaceRepositoryOption[];
   readonly selectedIds: ReadonlySet<string>;
   readonly settings: WorkspacePresentationSettings;
   readonly source: string;
+  readonly branchSelections?: Readonly<Record<string, string>>;
+  readonly repositories?: readonly WorkspaceRepositoryOption[];
 }

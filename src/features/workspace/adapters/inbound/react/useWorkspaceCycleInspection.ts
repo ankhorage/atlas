@@ -8,7 +8,7 @@ import type { CycleInspection } from '@/types/auditVisualization';
 export function useWorkspaceCycleInspection() {
   const [inspection, setInspection] = useState<CycleInspection | null>(null);
   const [hiddenEvidence, setHiddenEvidence] = useState(false);
-  const [revealedId, setRevealedId] = useState<string | null>(null);
+  const [revealedId, setRevealedId] = useState<null | string>(null);
   const change = (next: CycleInspection | null) => {
     setInspection(next);
     setHiddenEvidence(false);

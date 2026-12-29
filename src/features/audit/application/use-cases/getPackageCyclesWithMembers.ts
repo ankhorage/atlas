@@ -17,8 +17,8 @@ export function getPackageCyclesWithMembers(
   graph: PackageDependencyGraph
 ): {
   cycles: PackageCycleDetail[];
-  packageSet: Set<TUniquePackageName>;
   graph: PackageDependencyGraph;
+  packageSet: Set<TUniquePackageName>;
 } {
   const cycleGraph = addPackageContainmentEdges(graph);
   const sccs = findCyclicComponents(cycleGraph);
@@ -84,7 +84,7 @@ function collectFiles(root: ProjectFileTree): readonly ProjectFileMetadata[] {
 
 /*** Distinguish project file metadata from recursive directory records. */
 function isProjectFileMetadata(
-  entry: ProjectFileTree | ProjectFileMetadata
+  entry: ProjectFileMetadata | ProjectFileTree
 ): entry is ProjectFileMetadata {
   return 'path' in entry && typeof entry.path === 'string' && 'package' in entry;
 }

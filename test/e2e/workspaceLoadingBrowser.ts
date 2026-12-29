@@ -3,6 +3,7 @@ import { spawn, type ChildProcess } from 'node:child_process';
 import { resolve } from 'node:path';
 
 import { chromium, type Browser, type Page } from 'playwright-core';
+import { assertFixtureBuildAsync } from './assertFixtureBuildAsync';
 
 const browserPath = process.env.ATLAS_CHROME;
 if (browserPath === undefined) throw new Error('Missing ENV: ATLAS_CHROME');
@@ -53,7 +54,7 @@ await runAcceptanceAsync();
 async function runAcceptanceAsync(): Promise<void> {
   await mkdir(evidenceDirectory, { recursive: true });
   try {
-    await assertFixtureBuildAsync();
+    await assertFixtureBuildAsync(fixtureBuildDirectory);
     await startFixtureServerAsync();
     await waitForServerAsync();
     browser = await chromium.launch({ executablePath: browserPath, headless: true });
@@ -72,14 +73,6 @@ async function runAcceptanceAsync(): Promise<void> {
         'report.json'
       )}.`
     );
-}
-
-/*** Refuses to run unless the fixture was built by the paired Next production-build command. */
-async function assertFixtureBuildAsync(): Promise<void> {
-  await Promise.all([
-    access(resolve(fixtureBuildDirectory, 'BUILD_ID')),
-    access(resolve(fixtureBuildDirectory, 'static')),
-  ]);
 }
 
 /*** Starts one owned production server for every browser scenario in the acceptance matrix. */

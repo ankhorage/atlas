@@ -17,7 +17,7 @@ export interface RuleDagNodeData extends Readonly<Record<string, unknown>> {
   readonly provenance: RuleExecutionProvenance;
   readonly ruleId: string;
   readonly scope: string;
-  readonly status: RuleResultStatus | null;
+  readonly status: null | RuleResultStatus;
 }
 
 interface RuleDagEdgeData extends Readonly<Record<string, unknown>> {
@@ -25,8 +25,8 @@ interface RuleDagEdgeData extends Readonly<Record<string, unknown>> {
 }
 
 export interface RuleDagProjection {
-  readonly graph: Graph<RuleDagNodeData, RuleDagEdgeData>;
   readonly availableFacets: readonly RuleEvaluationPlanFacet[];
+  readonly graph: Graph<RuleDagNodeData, RuleDagEdgeData>;
 }
 
 export interface RuleFacetFilter {
@@ -82,7 +82,7 @@ export function projectRuleDag(
 }
 
 /*** Returns the status label without fabricating a result for a plan-only rule instance. */
-export function formatRuleDagStatus(status: RuleResultStatus | null): string {
+export function formatRuleDagStatus(status: null | RuleResultStatus): string {
   return status ?? 'NOT EXECUTED';
 }
 

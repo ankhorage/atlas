@@ -6,9 +6,9 @@ import type { ProjectFileTree } from '@/types/projectFiles';
 
 export interface ProjectSnapshot {
   readonly files: ProjectFileTree;
-  readonly packageGraph: PackageDependencyGraph;
-  readonly sourceGraph: SourceGraph;
   readonly language: ParserSelection;
+  readonly packageGraph: PackageDependencyGraph;
   readonly projectPath: string;
+  readonly sourceGraph: SourceGraph;
   readonly timeStart: number;
 }

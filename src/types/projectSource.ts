@@ -5,17 +5,17 @@ export type ProjectSource =
   | { readonly kind: 'github'; readonly url: string; readonly revision?: string };
 
 export interface ResolvedProjectSource {
-  readonly rootPath: string;
   readonly projectName: string;
+  readonly rootPath: string;
   readonly source: ProjectSource;
   readonly revision?: string;
   readonly cleanupAsync: () => Promise<void>;
 }
 
 interface GitHubProjectMaterialization {
-  readonly rootPath: string;
   readonly projectName: string;
   readonly revision: string;
+  readonly rootPath: string;
   readonly cleanupAsync: () => Promise<void>;
 }
 
@@ -35,7 +35,7 @@ export interface SourceJarMaterializer {
 }
 
 export interface LocalProjectMaterialization {
-  readonly rootPath: string;
   readonly projectName: string;
+  readonly rootPath: string;
   readonly cleanupAsync: () => Promise<void>;
 }

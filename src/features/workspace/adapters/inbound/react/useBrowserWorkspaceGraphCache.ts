@@ -43,9 +43,9 @@ export function useBrowserWorkspaceGraphCache(input: BrowserWorkspaceGraphCacheI
 interface BrowserWorkspaceGraphCacheInput {
   readonly projectName: string;
   readonly repositoryIds: readonly string[];
-  readonly setLiveWorkspace: (
-    value: LiveWorkspace | ((current: LiveWorkspace) => LiveWorkspace)
-  ) => void;
   readonly source: string;
   readonly workspace: LiveWorkspace['workspace'];
+  readonly setLiveWorkspace: (
+    value: ((current: LiveWorkspace) => LiveWorkspace) | LiveWorkspace
+  ) => void;
 }

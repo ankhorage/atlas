@@ -71,12 +71,12 @@ function WorkspaceHeaderActions(props: WorkspaceHeaderProps) {
         <ProjectSourceForm
           activeWorkspaceId={props.workspaceScope}
           currentSource={props.currentSource}
-          repositories={props.repositories}
-          repositoryColorTones={props.repositoryColorTones}
-          selectionRequired={props.selectionRequired}
           renderAuthControls={onWorkspaceOpen => (
             <GitHubAuthControls auth={props.githubAuth} onWorkspaceOpen={onWorkspaceOpen} />
           )}
+          repositories={props.repositories}
+          repositoryColorTones={props.repositoryColorTones}
+          selectionRequired={props.selectionRequired}
           onSelection={props.onSelection}
         />
       )}
@@ -113,7 +113,7 @@ function createBreadcrumbItems(
 function findRepositoryBreadcrumbs(
   currentPackage: string,
   projectTree: readonly ProjectTreeNode[]
-): readonly BreadcrumbItem[] | null {
+): null | readonly BreadcrumbItem[] {
   const match = projectTree
     .flatMap(owner => (owner.children ?? []).map(repository => ({ owner, repository })))
     .find(
@@ -163,11 +163,11 @@ function normalizeGraphPackage(path: string): string {
 
 interface WorkspaceHeaderProps {
   readonly currentPackage: string;
-  readonly currentSource?: string;
   readonly githubAuth: GitHubAuthView;
-  readonly offline?: boolean;
   readonly projectName: string;
   readonly projectTree: readonly ProjectTreeNode[];
+  readonly currentSource?: string;
+  readonly offline?: boolean;
   readonly repositories?: readonly WorkspaceRepositoryOption[];
   readonly repositoryColorTones?: readonly ColorToneDefinition[];
   readonly selectionRequired?: boolean;

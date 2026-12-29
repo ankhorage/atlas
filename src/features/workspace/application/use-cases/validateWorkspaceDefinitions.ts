@@ -12,7 +12,7 @@ import { isRepositoryId } from '@/utils/isRepositoryId';
 /*** Validate the browser-persisted workspace contract before it influences discovery or presentation. */
 export function validateWorkspaceDefinitions(
   value: unknown
-): readonly WorkspaceDefinition[] | null {
+): null | readonly WorkspaceDefinition[] {
   if (!Array.isArray(value)) return null;
   const definitions = value.map(validateWorkspaceDefinition);
   if (definitions.some((definition): definition is null => definition === null)) return null;
@@ -22,7 +22,7 @@ export function validateWorkspaceDefinitions(
   return new Set(valid.map(definition => definition.id)).size === valid.length ? valid : null;
 }
 
-function validateWorkspaceDefinition(value: unknown): WorkspaceDefinition | null {
+function validateWorkspaceDefinition(value: unknown): null | WorkspaceDefinition {
   if (
     !isRecord(value) ||
     value.version !== 1 ||
@@ -47,7 +47,7 @@ function validateWorkspaceDefinition(value: unknown): WorkspaceDefinition | null
 }
 
 /** Preserve safe slash-containing branch names in existing portable workspace definitions. */
-function validateBranchSelections(value: unknown): Readonly<Record<string, string>> | null {
+function validateBranchSelections(value: unknown): null | Readonly<Record<string, string>> {
   if (value === undefined) return {};
   if (!isRecord(value) || Object.keys(value).length > 256) return null;
   return Object.entries(value).every(
@@ -58,7 +58,7 @@ function validateBranchSelections(value: unknown): Readonly<Record<string, strin
 }
 
 /*** Validate non-empty sources and reject ambiguous duplicate source identities. */
-function validateSources(value: unknown): readonly WorkspaceSource[] | null {
+function validateSources(value: unknown): null | readonly WorkspaceSource[] {
   if (!Array.isArray(value) || value.length === 0) return null;
   const sources = value.map(validateSource);
   if (sources.some((source): source is null => source === null)) return null;
@@ -72,7 +72,7 @@ function validateSources(value: unknown): readonly WorkspaceSource[] | null {
 }
 
 /*** Validate one safe GitHub source without allowing credentials or local host paths. */
-function validateSource(value: unknown): WorkspaceSource | null {
+function validateSource(value: unknown): null | WorkspaceSource {
   if (!isRecord(value) || typeof value.kind !== 'string') return null;
   if (value.kind === 'github-owner') {
     if (!isGitHubOwner(value.owner) || !Array.isArray(value.excludedRepositoryIds)) return null;
@@ -91,7 +91,7 @@ function validateSource(value: unknown): WorkspaceSource | null {
 }
 
 /*** Validate bounded, serializable graph presentation settings. */
-function validateSettings(value: unknown): WorkspacePresentationSettings | null {
+function validateSettings(value: unknown): null | WorkspacePresentationSettings {
   if (!isRecord(value)) return null;
   const {
     dependencyPrefix,

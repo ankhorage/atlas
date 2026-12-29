@@ -10,7 +10,7 @@ import {
 
 /*** Create a same-origin logout route that clears this browser's local session, not copied stateless cookies. */
 export function createGitHubLogoutRoute(
-  signOutAsync: (cookieHeader: string | null) => Promise<boolean>
+  signOutAsync: (cookieHeader: null | string) => Promise<boolean>
 ): (request: Request) => Promise<Response> {
   return async request => {
     if (request.headers.get('origin') !== new URL(request.url).origin)
@@ -28,8 +28,8 @@ export function createGitHubLogoutRoute(
 
 /*** Attempt provider cleanup without allowing an unavailable provider to retain browser credentials. */
 async function clearAdapterSessionAsync(
-  signOutAsync: (cookieHeader: string | null) => Promise<boolean>,
-  cookieHeader: string | null
+  signOutAsync: (cookieHeader: null | string) => Promise<boolean>,
+  cookieHeader: null | string
 ): Promise<void> {
   try {
     await signOutAsync(cookieHeader);

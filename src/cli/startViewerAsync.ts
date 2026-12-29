@@ -65,7 +65,7 @@ async function findFreePortAsync(preferred?: number): Promise<number> {
 }
 
 /*** Checks candidate ports in order and returns the first actual listening port. */
-async function findAvailablePortAsync(candidates: readonly number[]): Promise<number | null> {
+async function findAvailablePortAsync(candidates: readonly number[]): Promise<null | number> {
   if (candidates.length === 0) return null;
 
   const [candidate] = candidates;
@@ -74,7 +74,7 @@ async function findAvailablePortAsync(candidates: readonly number[]): Promise<nu
 }
 
 /*** Temporarily binds one port and returns its actual assigned value when available. */
-async function claimAvailablePortAsync(port: number): Promise<number | null> {
+async function claimAvailablePortAsync(port: number): Promise<null | number> {
   return new Promise(resolvePort => {
     const server = net.createServer();
     server.once('error', () => resolvePort(null));

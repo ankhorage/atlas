@@ -1,11 +1,19 @@
 'use client';
+import { useSyncExternalStore } from 'react';
+
 import { COLOR_HARMONIES, parseHexColor } from '@ankhorage/color-theory';
 import type { StateAdapter } from '@ankhorage/contracts';
 import { Button } from '@ankhorage/zora/web/button';
 import { ColorPicker, type ColorToneDefinition } from '@ankhorage/zora/web/color-picker';
-import { Dialog } from '@ankhorage/zora/web/dialog';
+import { Modal } from '@ankhorage/zora/web/modal';
 import { Popover } from '@ankhorage/zora/web/popover';
-import { useSyncExternalStore } from 'react';
+import { Pressable } from '@ankhorage/zora/web/pressable';
+import { Surface } from '@ankhorage/zora/web/surface';
+import { View } from '@ankhorage/zora/web/view';
+
+import { isRecord } from './isRecord';
+import { isRepositoryColorState } from './isRepositoryColorState';
+import { modalBackdropStyle, modalOverlayStyle } from './workspaceModalStyles';
 
 /*** Render one Runtime-backed color trigger inside its manifest-owned repository row. */
 export function RepositorySourceColorPicker({
@@ -52,7 +60,7 @@ function readRuntimeRepositorySourceState(stateAdapter: StateAdapter) {
   return result.ok ? result.data : undefined;
 }
 
-/*** Render the existing popover and dialog presentations from Runtime flags. */
+/*** Render the existing popover and modal presentations from Runtime flags. */
 function RepositoryColorPickerHosts(props: {
   readonly color: RepositoryColorPickerState;
   readonly repositoryId: string;
@@ -88,8 +96,6 @@ function setPresentationFlag(
 function RepositoryColorPopover(props: RepositoryColorPickerHostProps) {
   return (
     <Popover
-      placement="bottom-start"
-      open={props.color.popoverOpen}
       anchor={({ toggle }) => (
         <button
           aria-label={`Change color for ${props.repositoryLabel}`}
@@ -98,6 +104,8 @@ function RepositoryColorPopover(props: RepositoryColorPickerHostProps) {
           onClick={toggle}
         />
       )}
+      open={props.color.popoverOpen}
+      placement="bottom-start"
       onOpenChange={open => props.setPresentation('popoverOpen', open)}
     >
       <RepositoryColorPickerContent
@@ -108,22 +116,30 @@ function RepositoryColorPopover(props: RepositoryColorPickerHostProps) {
   );
 }
 
-/*** Host the picker in its fallback dialog when the popover lacks space. */
+/*** Hosts the picker in its fallback modal when the popover lacks space. */
 function RepositoryColorDialog(props: RepositoryColorPickerHostProps) {
+  const dismiss = () => props.setPresentation('dialogOpen', false);
   return (
-    <Dialog
-      closeOnBackdrop
-      visible={props.color.dialogOpen}
-      width="wide"
-      onDismiss={() => props.setPresentation('dialogOpen', false)}
-    >
-      <RepositoryColorPickerContent
-        {...props}
-        onDismiss={() => props.setPresentation('dialogOpen', false)}
-      />
-    </Dialog>
+    <Modal transparent visible={props.color.dialogOpen} onRequestClose={dismiss}>
+      <View style={modalOverlayStyle}>
+        <Pressable
+          accessibilityLabel={`Close color picker for ${props.repositoryLabel}`}
+          style={modalBackdropStyle}
+          onPress={dismiss}
+        />
+        <Surface radius="l" style={modalSurfaceStyle} variant="raised">
+          <RepositoryColorPickerContent {...props} onDismiss={dismiss} />
+        </Surface>
+      </View>
+    </Modal>
   );
 }
+
+const modalSurfaceStyle = {
+  maxHeight: '100%',
+  padding: 24,
+  width: 560,
+} as const;
 
 /*** Render the shared wheel and reset control for each supported presentation. */
 function RepositoryColorPickerContent(
@@ -184,7 +200,7 @@ function RepositoryColorReset({
 function setPickerValue(
   stateAdapter: StateAdapter,
   repositoryId: string,
-  value: { readonly harmony?: string; readonly primaryColor: string; readonly tone?: string }
+  value: { readonly primaryColor: string; readonly harmony?: string; readonly tone?: string }
 ) {
   void stateAdapter.set(
     ['repositorySource', 'colors', repositoryId, 'primaryColor'],
@@ -263,33 +279,12 @@ function isColorHarmony(value: unknown): value is (typeof COLOR_HARMONIES)[numbe
   return typeof value === 'string' && COLOR_HARMONIES.some(harmony => harmony === value);
 }
 
-/*** Validate one serialized picker state. */
-function isRepositoryColorState(value: unknown): value is {
-  readonly defaultColor: string;
-  readonly dialogOpen?: boolean;
-  readonly harmony?: string;
-  readonly popoverOpen?: boolean;
-  readonly primaryColor: string;
-  readonly tone?: string;
-} {
-  return (
-    isRecord(value) &&
-    typeof value.defaultColor === 'string' &&
-    typeof value.primaryColor === 'string'
-  );
-}
-
-/*** Narrow serializable values to records. */
-function isRecord(value: unknown): value is Readonly<Record<string, unknown>> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
-}
-
 interface RepositoryColorPickerState {
   readonly defaultColor: NonNullable<ReturnType<typeof parseHexColor>>;
   readonly dialogOpen: boolean;
-  readonly harmony?: (typeof COLOR_HARMONIES)[number];
   readonly popoverOpen: boolean;
   readonly primaryColor: NonNullable<ReturnType<typeof parseHexColor>>;
+  readonly harmony?: (typeof COLOR_HARMONIES)[number];
   readonly tone?: string;
 }
 
@@ -297,7 +292,7 @@ interface RepositoryColorPickerHostProps {
   readonly color: RepositoryColorPickerState;
   readonly repositoryId: string;
   readonly repositoryLabel: string;
-  readonly setPresentation: (key: 'dialogOpen' | 'popoverOpen', value: boolean) => unknown;
   readonly stateAdapter: StateAdapter;
   readonly tones: readonly ColorToneDefinition[];
+  readonly setPresentation: (key: 'dialogOpen' | 'popoverOpen', value: boolean) => unknown;
 }

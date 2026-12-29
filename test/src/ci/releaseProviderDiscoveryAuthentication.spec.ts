@@ -23,11 +23,7 @@ function getEnvironmentValue(step: string, name: string): string | undefined {
 describe('[release provider discovery authentication]', () => {
   it('keeps build steps tokenless and retains scoped tokens for release writes', async () => {
     const workflow = await readFile(workflowPath, 'utf8');
-    const buildSteps = [
-      'Build package',
-      'Verify standalone packed install',
-      'Publish unpublished packages',
-    ];
+    const buildSteps = ['Build package', 'Verify standalone packed install'];
 
     for (const name of buildSteps) {
       const step = getReleaseStep(workflow, name);
@@ -48,10 +44,17 @@ describe('[release provider discovery authentication]', () => {
     const finalize = getReleaseStep(workflow, 'Finalize Changesets v3 tag and GitHub release');
 
     assert.equal(checkout.includes('token: ${{ steps.release-token.outputs.token }}'), true);
-    assert.equal(prepareReleaseCandidate.includes('bun run version-packages'), true);
+    assert.equal(prepareReleaseCandidate.includes('bun run devtools:changeset:version'), true);
     assert.equal(prepareReleaseCandidate.includes('git push origin HEAD:main'), false);
-    assert.equal(publish.includes('bun run changeset -- publish'), true);
-    assert.equal(verifyPublication.includes('npm view "$package_spec"'), true);
+    assert.equal(publish.includes('ankh devtools changeset publish'), true);
+    // Publish discovers Ankh providers with the workflow token, never the scoped release token.
+    assert.equal(getEnvironmentValue(publish, 'GH_TOKEN'), '${{ github.token }}');
+    assert.equal(getEnvironmentValue(publish, 'GITHUB_TOKEN'), undefined);
+    assert.equal(publish.includes('steps.release-token.outputs.token'), false);
+    assert.equal(
+      verifyPublication.includes('https://registry.npmjs.org/${registry_package_name}'),
+      true
+    );
     assert.equal(verifyPublication.includes('EXPECTED_INTEGRITY="$integrity"'), true);
     assert.equal(verifyPublication.includes('sha512-${createHash("sha512")'), true);
     assert.equal(

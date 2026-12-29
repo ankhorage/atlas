@@ -9,7 +9,7 @@ import {
 export async function discoverWorkspaceGitHubSourcesAsync(
   sourceValue: string,
   excludedRepositoryIds: ReadonlySet<string>,
-  selectedRepositoryIds?: ReadonlySet<string> | 'all',
+  selectedRepositoryIds?: 'all' | ReadonlySet<string>,
   authentication: GitHubRepositoryAuthentication = 'anonymous',
   discoverAuthenticatedInventoryAsync: DiscoverAuthenticatedInventoryAsync = discoverGitHubAuthenticatedUserRepositoriesAsync,
   discoverRepositoriesAsync: DiscoverRepositoriesAsync = discoverGitHubRepositoriesAsync

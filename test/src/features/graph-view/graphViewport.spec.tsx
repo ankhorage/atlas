@@ -217,6 +217,46 @@ describe('[graph viewport controls]', () => {
     }
   });
 
+  it('disables the zoom slider until a controller can apply its input', async () => {
+    const host = render(<div />);
+    const root = createRoot(host.container);
+    const controller: GraphViewController = {
+      fit: () => {},
+      getViewport: () => ({ zoom: 1, pan: { x: 0, y: 0 } }),
+      getZoomRange: () => ({ min: 0.5, max: 2 }),
+      setPan: () => {},
+      setZoom: () => {},
+      zoomBy: () => {},
+    };
+    const renderControls = async (nextController: GraphViewController | null) => {
+      await act(async () =>
+        root.render(
+          <ZoraProvider mode="light">
+            <GraphZoomControls
+              controller={nextController}
+              maxZoom={2}
+              minZoom={0.5}
+              onFit={() => {}}
+              zoom={1}
+            />
+          </ZoraProvider>
+        )
+      );
+    };
+    const slider = () => host.container.querySelector<HTMLInputElement>('input[type="range"]')!;
+
+    try {
+      await renderControls(null);
+      expect(slider().disabled).toBe(true);
+
+      await renderControls(controller);
+      expect(slider().disabled).toBe(false);
+    } finally {
+      await act(async () => root.unmount());
+      host.unmount();
+    }
+  });
+
   it('refits once when the visible topology grows or shrinks', async () => {
     const fits: (GraphViewFitOptions | undefined)[] = [];
     const positions = new Map([

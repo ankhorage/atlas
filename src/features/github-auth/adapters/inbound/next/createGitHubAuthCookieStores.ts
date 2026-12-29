@@ -53,6 +53,6 @@ interface GitHubAuthCookieStoreInput {
 
 interface GitHubAuthCookieStores {
   readonly authorizationAttempts: GitHubAuthorizationAttemptStore;
-  readonly readAuthorizationAttempt: () => GitHubAuthorizationAttempt | undefined;
   readonly sessions: GitHubSessionStore;
+  readonly readAuthorizationAttempt: () => GitHubAuthorizationAttempt | undefined;
 }

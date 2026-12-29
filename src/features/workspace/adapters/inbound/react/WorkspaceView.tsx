@@ -1,6 +1,7 @@
 'use client';
-import type { ColorToneDefinition } from '@ankhorage/zora';
 import { useEffect, useRef, useState } from 'react';
+
+import type { ColorToneDefinition } from '@ankhorage/zora';
 
 import type { AuditExportActions } from '@/features/audit/adapters/inbound/react/AuditExportPanel';
 import type { GitHubAuthView } from '@/features/github-auth/adapters/inbound/next/readGitHubAuthViewAsync';
@@ -74,7 +75,7 @@ function useWorkspaceClientRuntime(input: {
   readonly liveWorkspace: LiveWorkspace;
   readonly repositories: readonly WorkspaceRepositoryOption[] | undefined;
   readonly setLiveWorkspace: (
-    value: LiveWorkspace | ((current: LiveWorkspace) => LiveWorkspace)
+    value: ((current: LiveWorkspace) => LiveWorkspace) | LiveWorkspace
   ) => void;
 }) {
   const selectedIds = selectedRepositoryIds(input.repositories, input.initialSelectedRepositoryIds);
@@ -191,7 +192,7 @@ function useRestoreWorkspaceSelection(
 /*** Keep only the most recent retry response eligible to replace the live workspace state. */
 function useWorkspaceRepositoryRetry(
   liveWorkspace: LiveWorkspace,
-  setLiveWorkspace: (value: LiveWorkspace | ((current: LiveWorkspace) => LiveWorkspace)) => void
+  setLiveWorkspace: (value: ((current: LiveWorkspace) => LiveWorkspace) | LiveWorkspace) => void
 ): ((repositoryId: string) => Promise<void>) | undefined {
   const latestRetry = useRef(0);
   if (liveWorkspace.runtimeId === undefined) return undefined;
@@ -211,7 +212,7 @@ async function retryRepositoryAsync(
   repositoryId: string,
   projectName: string,
   latestRetry: { current: number },
-  setLiveWorkspace: (value: LiveWorkspace | ((current: LiveWorkspace) => LiveWorkspace)) => void
+  setLiveWorkspace: (value: ((current: LiveWorkspace) => LiveWorkspace) | LiveWorkspace) => void
 ): Promise<void> {
   if (runtimeId === undefined) throw new Error('The workspace runtime is unavailable.');
   const requestId = ++latestRetry.current;
@@ -265,18 +266,18 @@ function resolveWorkspaceProjectIdentity(
 }
 
 interface WorkspaceViewProps {
+  readonly projectName: string;
+  readonly workspace: WorkspaceLoadResult;
   readonly auditExportActions?: AuditExportActions;
   readonly currentSource?: string;
   readonly githubAuth?: GitHubAuthView;
   readonly initialSelectedRepositoryIds?: readonly string[];
   readonly offline?: boolean;
-  readonly projectName: string;
   readonly repositories?: readonly WorkspaceRepositoryOption[];
   readonly repositoryColorTones?: readonly ColorToneDefinition[];
   readonly repositoryStatuses?: readonly WorkspaceRepositoryLoadStatus[];
-  readonly selectionRequired?: boolean;
   readonly runtimeId?: string;
+  readonly selectionRequired?: boolean;
   readonly workspaceScope?: string;
-  readonly workspace: WorkspaceLoadResult;
   readonly onRetry?: (repositoryId: string) => Promise<void>;
 }

@@ -1,6 +1,7 @@
+import type { ElementsDefinition, LayoutOptions, StylesheetJson } from 'cytoscape';
+
 import type { GraphViewStyleRule } from '@ankhorage/zora/web/graph-view';
 import type { ZoraRuntimeTheme } from '@ankhorage/zora/web/runtime';
-import type { ElementsDefinition, LayoutOptions, StylesheetJson } from 'cytoscape';
 
 import { getStyle as getBreadthfirstStyle } from '@/features/graph-view/adapters/inbound/cytoscape/breadthfirst/style';
 import { getStyle as getCircleStyle } from '@/features/graph-view/adapters/inbound/cytoscape/circle/style';

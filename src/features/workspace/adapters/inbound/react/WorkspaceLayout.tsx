@@ -220,44 +220,44 @@ function resolveWorkspaceProjectIdentity(
 }
 
 interface WorkspaceLayoutProps {
-  readonly auditExportActions?: AuditExportActions;
-  readonly currentSource?: string;
   readonly githubAuth: GitHubAuthView;
   readonly liveWorkspace: LiveWorkspace;
-  readonly offline?: boolean;
   readonly projectName: string;
-  readonly onRetry?: (repositoryId: string) => Promise<void>;
-  readonly onSelection: (detail: WorkspaceSelectionEventDetail) => void;
+  readonly auditExportActions?: AuditExportActions;
+  readonly currentSource?: string;
+  readonly offline?: boolean;
   readonly repositories?: readonly WorkspaceRepositoryOption[];
   readonly repositoryColorTones?: readonly ColorToneDefinition[];
   readonly selectionError?: string;
   readonly selectionRequired?: boolean;
   readonly workspaceScope?: string;
+  readonly onSelection: (detail: WorkspaceSelectionEventDetail) => void;
+  readonly onRetry?: (repositoryId: string) => Promise<void>;
 }
 
 interface WorkspaceHeaderSlotProps {
-  readonly currentSource?: string;
   readonly githubAuth: GitHubAuthView;
   readonly navigation: ReturnType<typeof useWorkspaceNavigation>;
-  readonly offline?: boolean;
   readonly projectName: string;
-  readonly onSelection: (detail: WorkspaceSelectionEventDetail) => void;
+  readonly currentSource?: string;
+  readonly offline?: boolean;
   readonly repositories?: readonly WorkspaceRepositoryOption[];
   readonly repositoryColorTones?: readonly ColorToneDefinition[];
   readonly selectionRequired?: boolean;
   readonly workspaceScope?: string;
+  readonly onSelection: (detail: WorkspaceSelectionEventDetail) => void;
 }
 
 interface WorkspaceMainProps {
-  readonly auditExportActions?: AuditExportActions;
-  readonly currentSource?: string;
   readonly githubAuth: GitHubAuthView;
   readonly navigation: ReturnType<typeof useWorkspaceNavigation>;
-  readonly offline?: boolean;
-  readonly onRetry?: (repositoryId: string) => Promise<void>;
   readonly projectName: string;
+  readonly workspace: WorkspaceLoadResult;
+  readonly auditExportActions?: AuditExportActions;
+  readonly currentSource?: string;
+  readonly offline?: boolean;
   readonly repositoryStatuses?: readonly WorkspaceRepositoryLoadStatus[];
   readonly selectionError?: string;
   readonly selectionRequired?: boolean;
-  readonly workspace: WorkspaceLoadResult;
+  readonly onRetry?: (repositoryId: string) => Promise<void>;
 }

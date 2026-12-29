@@ -1,7 +1,8 @@
 'use client';
 
-import type { GradientRenderer } from '@ankhorage/zora/web/gradient-renderer-provider';
 import type React from 'react';
+
+import type { GradientRenderer } from '@ankhorage/zora/web/gradient-renderer-provider';
 
 type GradientRendererProps = React.ComponentProps<GradientRenderer>;
 type GradientPoint = NonNullable<GradientRendererProps['end']>;

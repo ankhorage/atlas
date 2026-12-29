@@ -1,5 +1,6 @@
-import type { ZoraRuntimeTheme } from '@ankhorage/zora/web/runtime';
 import type { ElementsDefinition, StylesheetJson } from 'cytoscape';
+
+import type { ZoraRuntimeTheme } from '@ankhorage/zora/web/runtime';
 
 import {
   getGraphPalette,
@@ -170,12 +171,12 @@ function getCompoundStyles(colors: GraphPalette): StylesheetJson {
     {
       selector: 'node:parent.auditCycle, node:parent.auditCycle:selected',
       style: {
-        'underlay-opacity': 0,
         'border-color': 'data(auditCycleColor)',
         'border-opacity': 0.8,
+        color: 'data(auditCycleColor)',
         'outline-color': 'data(auditCycleColor)',
         'outline-width': 2,
-        color: 'data(auditCycleColor)',
+        'underlay-opacity': 0,
       },
     },
   ];

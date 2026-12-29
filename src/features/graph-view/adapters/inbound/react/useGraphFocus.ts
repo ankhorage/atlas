@@ -64,10 +64,10 @@ function ensureCycleProjection(input: UseGraphFocusInput): boolean {
 }
 
 interface UseGraphFocusInput {
-  readonly cycleHighlights: readonly CycleHighlight[];
   readonly currentPackage: string;
-  readonly setCurrentPackage: (path: string) => void;
-  readonly setSubPackageDepth: (depth: number) => void;
+  readonly cycleHighlights: readonly CycleHighlight[];
   readonly subPackageDepth: number;
   readonly visibleElements: ElementsDefinition | null;
+  readonly setCurrentPackage: (path: string) => void;
+  readonly setSubPackageDepth: (depth: number) => void;
 }

@@ -8,29 +8,29 @@ import type { ProjectFileTree } from '@/types/projectFiles';
 import type { ProjectTreeNode } from '@/types/projectTree';
 
 export interface ProjectOverview {
+  readonly evaluation: Audit['evaluation'];
   readonly packageGraph: PackageDependencyGraph;
   readonly projectIdentity: string;
   readonly tree: readonly ProjectTreeNode[];
-  readonly evaluation: Audit['evaluation'];
 }
 
 /** A portable Atlas-owned workspace payload for an online or embedded host. */
 export interface WorkspaceSnapshot {
-  readonly version: 1;
   readonly audit: Audit;
+  readonly version: 1;
   readonly navigationTree?: readonly ProjectTreeNode[];
 }
 
 export type WorkspaceLoadResult =
-  | { readonly ok: true; readonly value: ProjectOverview }
-  | { readonly ok: false; readonly error: string };
+  | { readonly error: string; readonly ok: false }
+  | { readonly ok: true; readonly value: ProjectOverview };
 
 /*** Describes the transient outcome of loading one selected repository without changing its saved definition. */
 export interface WorkspaceRepositoryLoadStatus {
-  readonly failure?: WorkspaceRepositoryFailure;
-  readonly description?: string;
   readonly repository: WorkspaceRepositoryIdentity;
   readonly status: 'cancelled' | 'failed' | 'loading' | 'successful';
+  readonly description?: string;
+  readonly failure?: WorkspaceRepositoryFailure;
 }
 
 /*** A credential-free repository record returned by authorized workspace inventory discovery. */
@@ -45,11 +45,11 @@ export interface WorkspaceRepositoryInventoryOption {
 /*** The browser-to-server diff for one progressively analyzed workspace selection. */
 export interface WorkspaceSelectionRequest {
   readonly addedRepositoryIds: readonly string[];
-  readonly branchSelections?: Readonly<Record<string, string>>;
   readonly generation: number;
   readonly removedRepositoryIds: readonly string[];
-  readonly runtimeId?: string;
   readonly source: string;
+  readonly branchSelections?: Readonly<Record<string, string>>;
+  readonly runtimeId?: string;
 }
 
 /*** A bounded, provider-safe explanation that may cross the workspace transport boundary. */
@@ -68,11 +68,11 @@ export type WorkspaceRepositoryFailureCategory =
   | 'authorization'
   | 'cancelled'
   | 'not-found'
+  | 'parsing'
   | 'primary-rate-limit'
   | 'rate-limited'
-  | 'secondary-rate-limit'
-  | 'parsing'
   | 'runtime-limit'
+  | 'secondary-rate-limit'
   | 'timeout'
   | 'unknown'
   | 'upstream';
@@ -89,34 +89,34 @@ interface WorkspaceRepositoryIdentity {
 
 /** A user-named, browser-portable description of a GitHub workspace. */
 export interface WorkspaceDefinition {
-  readonly version: 1;
   readonly id: string;
   readonly name: string;
-  readonly sources: readonly WorkspaceSource[];
   readonly settings: WorkspacePresentationSettings;
+  readonly sources: readonly WorkspaceSource[];
+  readonly version: 1;
   readonly branchSelections?: Readonly<Record<string, string>>;
 }
 
 /** Preserve owner-wide inclusion independently from explicit repository selections. */
 export type WorkspaceSource =
   | {
+      readonly excludedRepositoryIds: readonly string[];
       readonly kind: 'github-owner';
       readonly owner: string;
-      readonly excludedRepositoryIds: readonly string[];
     }
   | { readonly kind: 'github-repository'; readonly repositoryId: string; readonly url: string };
 
 /** Persist only graph presentation choices; analysis data belongs in the revision cache. */
 export interface WorkspacePresentationSettings {
+  readonly dependencyKinds: readonly ('dev' | 'optional' | 'peer' | 'runtime')[];
   readonly dependencyPrefix: string;
-  readonly dependencyKinds: readonly ('runtime' | 'dev' | 'peer' | 'optional')[];
-  readonly showCompoundNodes: boolean;
-  readonly showVendorPackages: boolean;
-  readonly subPackageDepth: number;
   readonly layout: string;
-  readonly spacing: number;
   /** Explicit repository-only #RRGGBB overrides. Absent entries use the fixed graph default. */
   readonly repositoryColors: Readonly<Record<string, string>>;
+  readonly showCompoundNodes: boolean;
+  readonly showVendorPackages: boolean;
+  readonly spacing: number;
+  readonly subPackageDepth: number;
 }
 
 /** Immutable identity for a safely reusable GitHub analysis within one authorization scope. */

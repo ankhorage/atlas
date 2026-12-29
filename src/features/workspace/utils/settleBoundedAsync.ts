@@ -4,7 +4,7 @@ export async function settleBoundedAsync<Input, Output>(
   concurrency: number,
   operation: (input: Input, signal: AbortSignal | undefined) => Promise<Output>,
   signal?: AbortSignal,
-  onSettled?: (input: Input, outcome: PromiseSettledResult<Output>) => void | Promise<void>
+  onSettled?: (input: Input, outcome: PromiseSettledResult<Output>) => Promise<void> | void
 ): Promise<readonly PromiseSettledResult<Output>[]> {
   if (!Number.isSafeInteger(concurrency) || concurrency < 1)
     throw new Error('Concurrency must be a positive integer.');

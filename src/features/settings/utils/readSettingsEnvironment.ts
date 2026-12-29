@@ -1,5 +1,6 @@
-import { readEnvBoolean, readEnvNumber, readEnvString } from '@ankhorage/utility/node/env';
 import type { LayoutOptions } from 'cytoscape';
+
+import { readEnvBoolean, readEnvNumber, readEnvString } from '@ankhorage/utility/node/env';
 
 /*** Reads and validates Atlas viewer defaults from public settings environment variables. */
 export function readSettingsEnvironment(): SettingsEnvironment {
@@ -44,10 +45,10 @@ function isSupportedLayout(value: string | undefined): value is LayoutOptions['n
 }
 
 interface SettingsEnvironment {
-  readonly showCycles: boolean;
   readonly cytoscapeLayout: LayoutOptions['name'];
   readonly cytoscapeLayoutSpacing: number;
   readonly showCompoundNodes: boolean;
+  readonly showCycles: boolean;
   readonly showVendorPackages: boolean;
   readonly subPackageDepth: number;
 }

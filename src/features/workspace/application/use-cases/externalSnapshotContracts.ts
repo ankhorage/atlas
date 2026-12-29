@@ -157,10 +157,10 @@ function isDependencyImportEvidence(value: unknown): boolean {
 
 /*** Validates one package graph edge. */
 function isPackageGraphEdge(value: unknown): value is {
+  readonly data: PackageDependencyEdgeData;
   readonly id: string;
   readonly source: string;
   readonly target: string;
-  readonly data: PackageDependencyEdgeData;
 } {
   return (
     validation.isRecord(value) &&
@@ -176,7 +176,7 @@ function isPackageGraphEdge(value: unknown): value is {
 /*** Validates one package graph node. */
 function isPackageGraphNode(
   value: unknown
-): value is { readonly id: string; readonly data: PackageDependencyNodeData } {
+): value is { readonly data: PackageDependencyNodeData; readonly id: string } {
   return (
     validation.isRecord(value) &&
     typeof value.id === 'string' &&

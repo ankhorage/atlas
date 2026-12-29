@@ -4,7 +4,7 @@ import type { ProjectTreeNode } from '@/types/projectTree';
 export function resolveProjectTreeGraphNodeId(
   node: ProjectTreeNode,
   graphNodeIds: readonly string[]
-): string | null {
+): null | string {
   if (node.kind === 'virtual')
     return node.graphPackage !== '' && graphNodeIds.includes(node.graphPackage)
       ? node.graphPackage
@@ -26,7 +26,7 @@ export function resolveProjectTreeGraphNodeId(
 }
 
 /*** Reads the stable filesystem path encoded in one directory tree id. */
-function readDirectoryPath(id: string): string | null {
+function readDirectoryPath(id: string): null | string {
   const prefix = 'directory:';
   return id.startsWith(prefix) ? id.slice(prefix.length) : null;
 }

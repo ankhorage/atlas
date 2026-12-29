@@ -32,8 +32,8 @@ export function buildProjectTree(
 
 /*** Sorts folders before files while keeping each group alphabetic. */
 function compareEntries(
-  [leftName, left]: [string, ProjectFileTree | ProjectFileMetadata],
-  [rightName, right]: [string, ProjectFileTree | ProjectFileMetadata]
+  [leftName, left]: [string, ProjectFileMetadata | ProjectFileTree],
+  [rightName, right]: [string, ProjectFileMetadata | ProjectFileTree]
 ) {
   const kindDelta = Number(isProjectFileMetadata(left)) - Number(isProjectFileMetadata(right));
   return kindDelta || leftName.localeCompare(rightName);
@@ -57,7 +57,7 @@ function getCommonGraphPackage(children: readonly ProjectTreeNode[]): string {
 
 /*** Distinguishes project file metadata from recursive directory records without relying on class names. */
 function isProjectFileMetadata(
-  value: ProjectFileTree | ProjectFileMetadata
+  value: ProjectFileMetadata | ProjectFileTree
 ): value is ProjectFileMetadata {
   return 'path' in value && typeof value.path === 'string' && 'package' in value;
 }

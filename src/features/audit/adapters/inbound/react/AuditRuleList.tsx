@@ -24,16 +24,16 @@ export function AuditRuleList({
         .filter(rule => rule.status === 'failed')
         .map(rule => (
           <RuleDetails
-            key={rule.id}
-            evaluation={evaluation}
-            rule={rule}
             cycleSelection={cycleSelection}
+            evaluation={evaluation}
             inspectedCycleId={inspectedCycleId}
+            key={rule.id}
+            rule={rule}
             onCycleInspectionChange={onCycleInspectionChange}
           />
         ))}
       {genericFindings.map((finding, index) => (
-        <GenericRuleFindingDetails key={finding.ruleId + ':' + index} finding={finding} />
+        <GenericRuleFindingDetails finding={finding} key={finding.ruleId + ':' + index} />
       ))}
     </View>
   );
@@ -90,9 +90,9 @@ function GenericRuleFindingDetails({ finding }: { readonly finding: RuleFinding 
 }
 
 interface AuditRuleListProps {
-  readonly inspectedCycleId?: string | null;
-  readonly evaluation: Audit['evaluation'];
   readonly cycleSelection: CycleSelection;
+  readonly evaluation: Audit['evaluation'];
+  readonly inspectedCycleId?: null | string;
   readonly onCycleInspectionChange: (inspection: CycleInspection | null) => void;
 }
 

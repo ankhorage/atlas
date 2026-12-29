@@ -1,8 +1,9 @@
 'use client';
 
+import React from 'react';
+
 import { Button } from '@ankhorage/zora/web/button';
 import { Surface } from '@ankhorage/zora/web/surface';
-import React from 'react';
 
 import type { AuditExportActions } from '@/features/audit/adapters/inbound/react/AuditExportPanel';
 import type { useCycleSelection } from '@/features/audit/adapters/inbound/react/useCycleSelection';
@@ -33,29 +34,29 @@ export function WorkspacePanels(props: WorkspacePanelsProps) {
           cycleSelection={props.cycleSelection}
           evaluation={props.evaluation}
           inspectedCycleId={props.cycleInspection.inspection?.id ?? null}
+          offline={props.offline}
           projectTree={props.navigation.projectTree}
           selectedTreeIds={props.navigation.selectedTreeIds}
           onCycleInspectionChange={props.cycleInspection.change}
           onProjectTreeSelect={props.navigation.selectProjectTreeNode}
-          offline={props.offline}
           onToolChange={setActiveTool}
         />
       )}
       <WorkspaceContent
-        cycleInspection={props.cycleInspection.inspection}
         cycleEvidenceHidden={props.cycleInspection.hiddenEvidence}
+        cycleInspection={props.cycleInspection.inspection}
         cycleSelection={props.cycleSelection}
         navigation={props.navigation}
         projectError={props.projectError}
         repositoryStatuses={props.repositoryStatuses}
+        revealedCycleId={props.cycleInspection.revealedId}
         selectionError={props.selectionError}
         showAnonymousBulkLoginHint={props.showAnonymousBulkLoginHint}
-        onRetry={props.onRetry}
-        revealedCycleId={props.cycleInspection.revealedId}
         onCloseInspection={() => props.cycleInspection.change(null)}
         onCycleEvidenceVisibilityChange={props.cycleInspection.setHiddenEvidence}
-        onRevealCycle={props.cycleInspection.reveal}
         onOpenTools={() => setToolsOpen(true)}
+        onRetry={props.onRetry}
+        onRevealCycle={props.cycleInspection.reveal}
       />
       <MobileWorkspaceTools
         activeTool={activeTool}
@@ -97,9 +98,9 @@ function WorkspaceContent(props: WorkspaceContentProps) {
       ) : (
         <WorkspaceGraph
           currentPackage={props.navigation.currentPackage}
+          cycleEvidenceHidden={props.cycleEvidenceHidden}
           cycleHighlights={props.cycleSelection.highlights}
           cycleInspection={props.cycleInspection}
-          cycleEvidenceHidden={props.cycleEvidenceHidden}
           packageGraph={props.navigation.packageGraph}
           revealedCycleId={props.revealedCycleId}
           selectedGraphNodeIds={props.navigation.selectedGraphNodeIds}
@@ -121,9 +122,9 @@ function RepositoryLoadStatus({
   statuses,
   onRetry,
 }: {
-  readonly selectionError?: string;
   readonly showAnonymousBulkLoginHint: boolean;
   readonly statuses: readonly WorkspaceRepositoryLoadStatus[] | undefined;
+  readonly selectionError?: string;
   readonly onRetry?: (repositoryId: string) => Promise<void>;
 }) {
   const summary = repositoryLoadSummary(statuses ?? []);
@@ -229,30 +230,30 @@ function WorkspaceError({ message }: { readonly message: string }) {
 }
 
 export interface WorkspacePanelsProps {
-  readonly auditExportActions?: AuditExportActions;
-  readonly currentSource?: string;
   readonly cycleInspection: ReturnType<typeof useWorkspaceCycleInspection>;
   readonly cycleSelection: ReturnType<typeof useCycleSelection>;
   readonly evaluation: Audit['evaluation'] | null;
   readonly navigation: ReturnType<typeof useWorkspaceNavigation>;
+  readonly projectError: null | string;
+  readonly showAnonymousBulkLoginHint: boolean;
+  readonly auditExportActions?: AuditExportActions;
+  readonly currentSource?: string;
   readonly offline?: boolean;
-  readonly projectError: string | null;
   readonly repositoryStatuses?: readonly WorkspaceRepositoryLoadStatus[];
   readonly selectionError?: string;
-  readonly showAnonymousBulkLoginHint: boolean;
   readonly onRetry?: (repositoryId: string) => Promise<void>;
 }
 
 interface WorkspaceContentProps {
-  readonly cycleInspection: ReturnType<typeof useWorkspaceCycleInspection>['inspection'];
   readonly cycleEvidenceHidden: boolean;
+  readonly cycleInspection: ReturnType<typeof useWorkspaceCycleInspection>['inspection'];
   readonly cycleSelection: ReturnType<typeof useCycleSelection>;
   readonly navigation: ReturnType<typeof useWorkspaceNavigation>;
-  readonly projectError: string | null;
+  readonly projectError: null | string;
+  readonly revealedCycleId: null | string;
+  readonly showAnonymousBulkLoginHint: boolean;
   readonly repositoryStatuses?: readonly WorkspaceRepositoryLoadStatus[];
   readonly selectionError?: string;
-  readonly revealedCycleId: string | null;
-  readonly showAnonymousBulkLoginHint: boolean;
   readonly onCloseInspection: () => void;
   readonly onCycleEvidenceVisibilityChange: (hidden: boolean) => void;
   readonly onOpenTools: () => void;

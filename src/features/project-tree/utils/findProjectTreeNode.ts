@@ -4,7 +4,7 @@ import type { ProjectTreeNode } from '@/types/projectTree';
 export function findProjectTreeNode(
   nodes: readonly ProjectTreeNode[],
   id: string
-): ProjectTreeNode | null {
+): null | ProjectTreeNode {
   for (const node of nodes) {
     if (node.id === id) return node;
     const nested = node.children ? findProjectTreeNode(node.children, id) : null;

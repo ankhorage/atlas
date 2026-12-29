@@ -11,11 +11,11 @@ export function GitHubAuthControls({ auth, onWorkspaceOpen }: GitHubAuthControls
   const isAuthenticated = auth.status === 'authenticated';
   return (
     <>
-      <form id="atlas-github-login" action="/api/auth/github/login" method="post" />
-      <form id="atlas-github-private-login" action="/api/auth/github/login" method="post">
+      <form action="/api/auth/github/login" id="atlas-github-login" method="post" />
+      <form action="/api/auth/github/login" id="atlas-github-private-login" method="post">
         <input name="privateRepositoryAccess" type="hidden" value="true" />
       </form>
-      <form id="atlas-github-logout" action="/api/auth/github/logout" method="post" />
+      <form action="/api/auth/github/logout" id="atlas-github-logout" method="post" />
       <PopoverMenu
         actions={
           isAuthenticated

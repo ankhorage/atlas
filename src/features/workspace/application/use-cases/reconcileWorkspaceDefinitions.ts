@@ -20,6 +20,6 @@ export function reconcileWorkspaceDefinitions(
 }
 
 export type WorkspaceDefinitionOperation =
-  | { readonly kind: 'save'; readonly workspace: WorkspaceDefinition }
-  | { readonly kind: 'rename'; readonly id: string; readonly name: string }
-  | { readonly kind: 'delete'; readonly id: string };
+  | { readonly id: string; readonly kind: 'delete' }
+  | { readonly id: string; readonly kind: 'rename'; readonly name: string }
+  | { readonly kind: 'save'; readonly workspace: WorkspaceDefinition };

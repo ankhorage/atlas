@@ -34,14 +34,8 @@ export function WorkspaceGraph({
   return (
     <DependencyGraphView
       currentPackage={currentPackage}
-      setCurrentPackage={setCurrentPackage}
-      packageGraph={packageGraph}
-      selectedNodeIds={selectedGraphNodeIds}
       cycleHighlights={cycleHighlights}
       cycleInspection={cycleInspection}
-      onNodeSelect={onGraphNodeSelect}
-      onCycleEvidenceVisibilityChange={onCycleEvidenceVisibilityChange}
-      revealedCycle={revealedCycleId === cycleInspection?.id ? cycleInspection : null}
       overlay={
         cycleInspection === null ? null : (
           <CycleInspector
@@ -52,21 +46,27 @@ export function WorkspaceGraph({
           />
         )
       }
+      packageGraph={packageGraph}
+      revealedCycle={revealedCycleId === cycleInspection?.id ? cycleInspection : null}
+      selectedNodeIds={selectedGraphNodeIds}
+      setCurrentPackage={setCurrentPackage}
+      onCycleEvidenceVisibilityChange={onCycleEvidenceVisibilityChange}
+      onNodeSelect={onGraphNodeSelect}
     />
   );
 }
 
 interface WorkspaceGraphProps {
   readonly currentPackage: string;
+  readonly cycleEvidenceHidden: boolean;
   readonly cycleHighlights: readonly CycleHighlight[];
   readonly cycleInspection: CycleInspection | null;
-  readonly cycleEvidenceHidden: boolean;
-  readonly revealedCycleId: string | null;
-  readonly packageGraph: PackageDependencyGraph | null;
+  readonly packageGraph: null | PackageDependencyGraph;
+  readonly revealedCycleId: null | string;
   readonly selectedGraphNodeIds: readonly string[];
-  readonly setCurrentPackage: (path: string) => void;
-  readonly onGraphNodeSelect: (id: string, intent: SelectionIntent) => void;
   readonly onCloseInspection: () => void;
   readonly onCycleEvidenceVisibilityChange: (hidden: boolean) => void;
+  readonly onGraphNodeSelect: (id: string, intent: SelectionIntent) => void;
   readonly onRevealCycle: () => void;
+  readonly setCurrentPackage: (path: string) => void;
 }

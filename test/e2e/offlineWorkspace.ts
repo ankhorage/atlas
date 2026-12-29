@@ -85,6 +85,8 @@ async function assertWorkspace(page: Page, runtimeAttempts: readonly string[]): 
   await page.getByRole('tree', { name: 'Project tree' }).waitFor();
 
   const zoom = page.getByLabel('Zoom');
+  // The slider is enabled once the GraphView controller can apply keyboard input.
+  await page.getByRole('slider', { disabled: false, name: 'Zoom' }).waitFor();
   const initialZoom = await zoom.inputValue();
   await zoom.focus();
   await page.keyboard.press('ArrowRight');

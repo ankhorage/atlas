@@ -1,11 +1,12 @@
 'use client';
 
+import { useMemo, useState } from 'react';
+
 import type {
   GraphViewEdge,
   GraphViewElementEvent,
   GraphViewNode,
 } from '@ankhorage/zora/web/graph-view';
-import { useMemo, useState } from 'react';
 
 import { applyGraphInteractionPresentation } from '@/features/graph-view/adapters/inbound/react/applyGraphInteractionPresentation';
 import { reduceGraphInteraction } from '@/features/graph-view/domain/reduceGraphInteraction';
@@ -26,7 +27,7 @@ export function useGraphInteractions(
     const parents = new Set(parentById.values());
     return new Set(nodes.filter(node => !parents.has(node.id)).map(node => node.id));
   }, [nodes, parentById]);
-  const [hoveredNodeId, setHoveredNodeId] = useState<string | null>(null);
+  const [hoveredNodeId, setHoveredNodeId] = useState<null | string>(null);
   const interaction = useMemo<GraphInteractionState>(
     () => ({
       hoveredNodeId: hoveredNodeId !== null && leafIds.has(hoveredNodeId) ? hoveredNodeId : null,

@@ -19,9 +19,9 @@ function loadWorkspace(source: string | undefined, authorization: GitHubReposito
 
 interface HomeProps {
   readonly searchParams: Promise<{
-    readonly source?: string | readonly string[];
-    readonly example?: string | readonly string[];
-    readonly cache?: string | readonly string[];
-    readonly workspace?: string | readonly string[];
+    readonly cache?: readonly string[] | string;
+    readonly example?: readonly string[] | string;
+    readonly source?: readonly string[] | string;
+    readonly workspace?: readonly string[] | string;
   }>;
 }

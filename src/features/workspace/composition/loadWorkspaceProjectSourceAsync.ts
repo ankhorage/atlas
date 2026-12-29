@@ -34,13 +34,13 @@ import { getProjectName } from '@/utils/getProjectName';
 import { parseProjectPath } from '@/utils/parseProjectPath';
 
 export interface WorkspaceProjectSourceResult {
-  readonly currentSource?: string;
-  readonly repositoryStatuses?: readonly WorkspaceRepositoryLoadStatus[];
-  readonly repositories?: readonly WorkspaceRepositoryOption[];
-  readonly runtimeId?: string;
-  readonly selectionRequired?: boolean;
   readonly projectName: string;
   readonly workspace: WorkspaceLoadResult;
+  readonly currentSource?: string;
+  readonly repositories?: readonly WorkspaceRepositoryOption[];
+  readonly repositoryStatuses?: readonly WorkspaceRepositoryLoadStatus[];
+  readonly runtimeId?: string;
+  readonly selectionRequired?: boolean;
 }
 
 /*** Retry one failed repository through the process-local runtime that owns its retained snapshots. */
@@ -181,7 +181,7 @@ async function loadGitHubWorkspaceAsync(
   materializeAsync: (source: ProjectSource, signal?: AbortSignal) => Promise<ResolvedProjectSource>,
   discoverAsync: typeof discoverWorkspaceGitHubSourcesAsync,
   resolveRevisionAsync: GitHubRevisionResolver,
-  runtime: WorkspaceRepositoryRuntime | undefined,
+  runtime: undefined | WorkspaceRepositoryRuntime,
   signal?: AbortSignal,
   authentication: GitHubRepositoryAuthentication = 'anonymous',
   authorizationScope = 'anonymous'
@@ -201,7 +201,7 @@ async function loadGitHubWorkspaceAsync(
       projectName: 'Choose GitHub repositories',
       repositories,
       selectionRequired: true,
-      workspace: { ok: false, error: 'Choose one or more repositories to inspect.' },
+      workspace: { error: 'Choose one or more repositories to inspect.', ok: false },
     };
   const workspaceRuntime =
     runtime ??
@@ -253,9 +253,9 @@ function toRepositoryOptions(
 
 /*** Decode persisted exclusion identities without changing the established source query format. */
 function parseGitHubWorkspaceSource(value: string): {
-  readonly source: string;
   readonly excludedRepositoryIds: ReadonlySet<string>;
-  readonly selectedRepositoryIds?: ReadonlySet<string> | 'all';
+  readonly source: string;
+  readonly selectedRepositoryIds?: 'all' | ReadonlySet<string>;
 } {
   const [source, selection = ''] = value.split('|');
   const [kind, repositoryIds = ''] = selection.split('=');

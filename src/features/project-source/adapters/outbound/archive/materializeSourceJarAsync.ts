@@ -21,8 +21,8 @@ interface SourceJarLimits {
 }
 
 interface SourceJarMaterializationOptions {
-  readonly signal?: AbortSignal;
   readonly limits?: Partial<SourceJarLimits>;
+  readonly signal?: AbortSignal;
 }
 
 const SOURCE_JAR_LIMITS: SourceJarLimits = {

@@ -1,8 +1,9 @@
 import { createCipheriv, createDecipheriv, randomBytes } from 'node:crypto';
 
+import type { ResponseCookies } from 'next/dist/server/web/spec-extension/cookies';
+
 import type { GitHubAuthorizationAttempt } from '@ankhorage/auth-github';
 import type { AuthSession } from '@ankhorage/contracts/auth';
-import type { ResponseCookies } from 'next/dist/server/web/spec-extension/cookies';
 
 /*** Keep GitHub credentials encrypted and authenticated in host-only browser cookies. */
 const githubAuthCookieNames = {
@@ -102,7 +103,7 @@ function cookieOptions() {
 }
 
 /*** Decode a verified session only in a server route or server component. */
-export function readGitHubAuthSession(cookieHeader: string | null): AuthSession | undefined {
+export function readGitHubAuthSession(cookieHeader: null | string): AuthSession | undefined {
   const session = readCookie(cookieHeader, githubAuthCookieNames.session);
   const opened =
     session === undefined ? undefined : openCookieValue<AuthSession>(session, 'session');
@@ -111,7 +112,7 @@ export function readGitHubAuthSession(cookieHeader: string | null): AuthSession 
 
 /*** Decode a verified authorization attempt only for the OAuth callback. */
 export function readGitHubAuthAttempt(
-  cookieHeader: string | null
+  cookieHeader: null | string
 ): GitHubAuthorizationAttempt | undefined {
   const attempt = readCookie(cookieHeader, githubAuthCookieNames.attempt);
   const opened =
@@ -122,7 +123,7 @@ export function readGitHubAuthAttempt(
 }
 
 /*** Read a callback destination only after authenticating its opaque host cookie. */
-export function readGitHubAuthReturnTo(cookieHeader: string | null): string | undefined {
+export function readGitHubAuthReturnTo(cookieHeader: null | string): string | undefined {
   const value = readCookie(cookieHeader, githubAuthCookieNames.returnTo);
   const opened =
     value === undefined
@@ -132,7 +133,7 @@ export function readGitHubAuthReturnTo(cookieHeader: string | null): string | un
 }
 
 /*** Report a successful private-scope authorization marker without treating it as a token. */
-export function readGitHubPrivateAccess(cookieHeader: string | null): boolean {
+export function readGitHubPrivateAccess(cookieHeader: null | string): boolean {
   return readGitHubCookieFlag(
     cookieHeader,
     githubAuthCookieNames.privateAccess,
@@ -142,7 +143,7 @@ export function readGitHubPrivateAccess(cookieHeader: string | null): boolean {
 }
 
 /*** Report the in-flight consent request only at the callback boundary. */
-export function readGitHubPrivateAccessRequest(cookieHeader: string | null): boolean {
+export function readGitHubPrivateAccessRequest(cookieHeader: null | string): boolean {
   return readGitHubCookieFlag(
     cookieHeader,
     githubAuthCookieNames.privateAccessRequest,
@@ -208,7 +209,7 @@ function isExpired(expiresAt: number | undefined): boolean {
 }
 
 /*** Read only an exact host-owned cookie name. */
-function readCookie(cookieHeader: string | null, name: string): string | undefined {
+function readCookie(cookieHeader: null | string, name: string): string | undefined {
   return cookieHeader?.match(new RegExp(`(?:^|;\\s*)${name}=([^;]+)`, 'u'))?.[1];
 }
 
@@ -219,7 +220,7 @@ function isSafeAtlasPath(value: unknown): value is string {
 
 /*** Decode a short-lived boolean marker without widening cookie parsing to callers. */
 function readGitHubCookieFlag(
-  cookieHeader: string | null,
+  cookieHeader: null | string,
   name: string,
   purpose: CookiePurpose,
   property: 'enabled' | 'requested'

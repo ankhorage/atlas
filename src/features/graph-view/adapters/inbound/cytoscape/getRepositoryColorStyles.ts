@@ -59,12 +59,12 @@ function getRepositoryCompoundStyles(): StylesheetJson {
     {
       selector: 'node:parent.repositoryOwned.auditCycle',
       style: {
-        'underlay-opacity': 0,
         'border-color': 'data(auditCycleColor)',
         'border-opacity': 0.8,
+        color: 'data(auditCycleColor)',
         'outline-color': 'data(auditCycleColor)',
         'outline-width': 2,
-        color: 'data(auditCycleColor)',
+        'underlay-opacity': 0,
       },
     },
   ];

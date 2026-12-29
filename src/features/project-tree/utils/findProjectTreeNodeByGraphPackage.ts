@@ -4,7 +4,7 @@ import type { ProjectTreeNode } from '@/types/projectTree';
 export function findProjectTreeNodeByGraphPackage(
   nodes: readonly ProjectTreeNode[],
   graphPackage: string
-): ProjectTreeNode | null {
+): null | ProjectTreeNode {
   const matches = collectProjectTreePackageMatches(nodes, graphPackage);
   return matches.find(node => node.kind === 'directory') ?? matches.at(0) ?? null;
 }

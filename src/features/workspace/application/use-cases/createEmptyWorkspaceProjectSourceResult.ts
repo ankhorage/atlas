@@ -9,6 +9,6 @@ export function createEmptyWorkspaceProjectSourceResult(): {
   return {
     projectName: 'Choose GitHub repositories',
     selectionRequired: true,
-    workspace: { ok: false, error: 'Choose one or more repositories to inspect.' },
+    workspace: { error: 'Choose one or more repositories to inspect.', ok: false },
   };
 }

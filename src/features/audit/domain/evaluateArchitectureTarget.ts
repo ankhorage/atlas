@@ -6,7 +6,7 @@ import type { AuditArchitectureEvaluation, AuditArchitectureTarget } from '@/typ
 
 const MODEL_EVALUATION_CONFIG: RulesConfig = {
   version: 1,
-  rules: [{ id: 'architecture-dependency-direction', enabled: true }],
+  rules: [{ enabled: true, id: 'architecture-dependency-direction' }],
 };
 
 /*** Evaluate only an explicitly configured architecture model or profile target. */

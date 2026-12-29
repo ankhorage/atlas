@@ -9,17 +9,17 @@ import type { RepositoryAnalysis, WorkspaceRepositoryLoadStatus } from '@/types/
 export interface WorkspaceRuntimeState {
   active: boolean;
   readonly authorizationScope: string;
-  abortController?: AbortController;
   readonly entries: Map<string, RepositoryAnalysis>;
   generation: number;
   repositories: readonly GitHubRepositoryDiscoveryRepository[];
   readonly source: string;
   readonly statuses: Map<string, WorkspaceRepositoryLoadStatus>;
+  abortController?: AbortController;
 }
 
 export type WorkspaceRepositoryProgress = (
   result: WorkspaceRepositoryRuntimeResult
-) => void | Promise<void>;
+) => Promise<void> | void;
 
 /*** Load one bounded batch and retain only credential-free workspace analysis results. */
 export async function loadWorkspaceRepositoryBatchAsync(
@@ -74,7 +74,7 @@ async function publishWorkspaceProgress(
   workspace: WorkspaceRuntimeState,
   runtimeId: string,
   generation: number,
-  onProgress: WorkspaceRepositoryProgress | undefined
+  onProgress: undefined | WorkspaceRepositoryProgress
 ): Promise<void> {
   if (workspace.generation !== generation) return;
   await onProgress?.(

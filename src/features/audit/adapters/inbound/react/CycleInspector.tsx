@@ -104,6 +104,7 @@ function EvidenceEdge({ edge, index }: EvidenceEdgeProps) {
         ) : (
           edge.via.map((evidence, evidenceIndex) => (
             <Text
+              selectable
               key={
                 evidence.filePath +
                 ':' +
@@ -113,7 +114,6 @@ function EvidenceEdge({ edge, index }: EvidenceEdgeProps) {
                 ':' +
                 evidenceIndex
               }
-              selectable
               variant="code"
             >
               {evidence.filePath} {t('audit.imports')} {evidence.importName}
@@ -126,8 +126,8 @@ function EvidenceEdge({ edge, index }: EvidenceEdgeProps) {
 }
 
 interface CycleInspectorProps {
-  readonly hiddenEvidence?: boolean;
   readonly inspection: CycleInspection;
+  readonly hiddenEvidence?: boolean;
   readonly onClose: () => void;
   readonly onReveal?: () => void;
 }

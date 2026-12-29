@@ -1,5 +1,6 @@
-import { arraysEqual, dedupeBy } from '@ankhorage/utility/array';
 import { useState } from 'react';
+
+import { arraysEqual, dedupeBy } from '@ankhorage/utility/array';
 
 import { getProjectTreeAncestorIds } from '@/features/project-tree/utils/getProjectTreeAncestorIds';
 import type { ProjectTreeNode } from '@/types/projectTree';
@@ -59,7 +60,7 @@ function revealSelections(
 }
 
 interface ProjectTreeExpansionState {
+  readonly ids: readonly string[];
   readonly nodes: readonly ProjectTreeNode[];
   readonly selectedIds: readonly string[];
-  readonly ids: readonly string[];
 }

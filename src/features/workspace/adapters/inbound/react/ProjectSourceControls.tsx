@@ -23,8 +23,8 @@ export function ProjectSourceControls({
       {sourceForm.inventoryError ? <span role="status">{sourceForm.inventoryError}</span> : null}
       <RepositoryCopyButton sourceForm={sourceForm} />
       <WorkspaceControl
-        sourceForm={sourceForm}
         open={workspaceOpen}
+        sourceForm={sourceForm}
         onOpenChange={onWorkspaceOpenChange}
       />
     </>
@@ -37,22 +37,22 @@ function WorkspaceControl({
   open,
   onOpenChange,
 }: {
-  readonly sourceForm: ProjectSourceFormModel;
   readonly open: boolean;
+  readonly sourceForm: ProjectSourceFormModel;
   readonly onOpenChange: (open: boolean) => void;
 }) {
   return (
     <WorkspaceControls
       activeWorkspaceId={sourceForm.activeWorkspaceId}
       branchSelections={sourceForm.branchSelections}
+      open={open}
       repositories={sourceForm.repositories}
       selectedIds={sourceForm.selectedIds}
       settings={sourceForm.settings}
       source={sourceForm.source}
-      open={open}
       onDeleteWorkspace={sourceForm.deleteWorkspace}
-      onOpenWorkspace={sourceForm.openWorkspace}
       onOpenChange={onOpenChange}
+      onOpenWorkspace={sourceForm.openWorkspace}
     />
   );
 }
@@ -83,25 +83,25 @@ function RepositoryCopyButton({ sourceForm }: { readonly sourceForm: ProjectSour
 }
 
 interface ProjectSourceControlsProps {
-  readonly showSelectionNotice?: boolean;
   readonly sourceForm: ProjectSourceFormModel;
-  readonly onWorkspaceOpenChange: (open: boolean) => void;
   readonly workspaceOpen: boolean;
+  readonly showSelectionNotice?: boolean;
+  readonly onWorkspaceOpenChange: (open: boolean) => void;
 }
 
 interface ProjectSourceFormModel {
-  readonly activeWorkspaceId?: string;
   readonly branchSelections: Readonly<Record<string, string>>;
-  readonly copyRepositoryLinks: () => void;
-  readonly deleteWorkspace: () => void;
-  readonly inventoryError?: string;
-  readonly openWorkspace: (detail: WorkspaceOpenDetail) => void;
   readonly repositories: readonly WorkspaceRepositoryOption[];
   readonly repositoryColorTones: readonly ColorToneDefinition[];
   readonly selectedIds: ReadonlySet<string>;
   readonly selectedRepositories: readonly WorkspaceRepositoryOption[];
   readonly selectionSupported: boolean;
   readonly settings: SettingsContextValue;
-  readonly stateAdapter: StateAdapter;
   readonly source: string;
+  readonly stateAdapter: StateAdapter;
+  readonly activeWorkspaceId?: string;
+  readonly inventoryError?: string;
+  readonly copyRepositoryLinks: () => void;
+  readonly deleteWorkspace: () => void;
+  readonly openWorkspace: (detail: WorkspaceOpenDetail) => void;
 }

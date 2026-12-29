@@ -27,12 +27,12 @@ class WorkspaceRepositoryOperationError extends Error {
 
 /*** Extract a known safe diagnostic envelope while keeping the original provider error internal. */
 export function workspaceRepositoryOperationDiagnostic(error: unknown):
+  | undefined
   | {
       readonly cause: unknown;
       readonly correlationId: string;
       readonly stage: WorkspaceRepositoryFailureStage;
-    }
-  | undefined {
+    } {
   return error instanceof WorkspaceRepositoryOperationError
     ? { cause: error.cause, correlationId: error.correlationId, stage: error.stage }
     : undefined;

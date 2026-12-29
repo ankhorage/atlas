@@ -212,6 +212,11 @@ describe('[WorkspaceView]', () => {
       ),
       true
     );
+    const close = [...document.body.querySelectorAll<HTMLButtonElement>('button')].find(button =>
+      button.textContent?.includes('Done')
+    );
+    await React.act(async () => close?.click());
+    assert.equal(document.body.textContent?.includes('Repository source'), false);
     unmount();
   });
 
