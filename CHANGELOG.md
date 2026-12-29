@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.24.187
+
+### Patch Changes
+
+- ed2c153: Update dependencies: `@ankhorage/infra`.
+
 ## 0.24.186
 
 ### Patch Changes
