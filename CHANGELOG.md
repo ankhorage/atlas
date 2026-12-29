@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.24.185
+
+### Patch Changes
+
+- cf3a694: Update dependencies: `@ankhorage/project-detector`.
+
 ## 0.24.184
 
 ### Patch Changes
