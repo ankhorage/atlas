@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.24.189",
+      "value": "v0.24.190",
       "color": "cb3837"
     },
     {
@@ -457,6 +457,46 @@
       "dependencies": [],
       "exports": [
         "repositoryColor"
+      ]
+    },
+    {
+      "path": "src/features/application-materialization/adapters/inbound/bun/runAtlasApplicationMaterializationAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/application-materialization/composition/materializeAtlasApplicationAsync.ts",
+        "src/utils/resolveAtlasPackageRoot.ts"
+      ],
+      "exports": [
+        "runAtlasApplicationMaterializationAsync"
+      ]
+    },
+    {
+      "path": "src/features/application-materialization/adapters/outbound/bun/writeAtlasCapabilityExecutorAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/application-materialization/constants/capabilityExecutor.ts"
+      ],
+      "exports": [
+        "writeAtlasCapabilityExecutorAsync"
+      ]
+    },
+    {
+      "path": "src/features/application-materialization/composition/materializeAtlasApplicationAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/application-materialization/adapters/outbound/bun/writeAtlasCapabilityExecutorAsync.ts",
+        "src/features/application-materialization/constants/capabilityExecutor.ts"
+      ],
+      "exports": [
+        "materializeAtlasApplicationAsync"
+      ]
+    },
+    {
+      "path": "src/features/application-materialization/constants/capabilityExecutor.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "ATLAS_CAPABILITY_EXECUTOR"
       ]
     },
     {
@@ -3309,6 +3349,14 @@
       "exports": []
     },
     {
+      "path": "test/src/features/application-materialization/materializeAtlasApplicationAsync.spec.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/application-materialization/composition/materializeAtlasApplicationAsync.ts"
+      ],
+      "exports": []
+    },
+    {
       "path": "test/src/features/audit/AuditRuleList.spec.tsx",
       "isEntrypoint": false,
       "dependencies": [
@@ -4758,6 +4806,50 @@
       "sourceLocation": {
         "filePath": "src/cli/startViewerSourceAsync.ts",
         "line": 7,
+        "column": 1
+      }
+    },
+    {
+      "name": "runAtlasApplicationMaterializationAsync",
+      "description": "Replace Atlas's generated application under its ignored `.ankh` directory with a fresh one.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/application-materialization/adapters/inbound/bun/runAtlasApplicationMaterializationAsync.ts",
+        "line": 8,
+        "column": 1
+      }
+    },
+    {
+      "name": "writeAtlasCapabilityExecutorAsync",
+      "description": "Bundle Atlas's Repository capability executor into the materialized application. Published\nAnkhorage packages stay imports so the generated application resolves its own released copies.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/application-materialization/adapters/outbound/bun/writeAtlasCapabilityExecutorAsync.ts",
+        "line": 11,
+        "column": 1
+      }
+    },
+    {
+      "name": "materializeAtlasApplicationAsync",
+      "description": "Materialize the Atlas application from its own root manifest through the published Projects and\nExpo Runtime owners, without catalog Template provenance.\n\nDeclared internal APIs are served by Atlas's own origin, so the generated application calls them\nwith the browser cookie session. The target directory must exist and be empty.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/application-materialization/composition/materializeAtlasApplicationAsync.ts",
+        "line": 20,
+        "column": 1
+      }
+    },
+    {
+      "name": "readApplicationManifestAsync",
+      "description": "Read the canonical manifest and fail before anything is written when it is invalid.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/application-materialization/composition/materializeAtlasApplicationAsync.ts",
+        "line": 53,
         "column": 1
       }
     },
@@ -14327,6 +14419,16 @@
         "sourcePath": "src/cli/commands/export/runExportCommand.ts"
       },
       {
+        "fromPath": "src/features/application-materialization/composition/materializeAtlasApplicationAsync.ts",
+        "toPath": "src/features/application-materialization/adapters/outbound/bun/writeAtlasCapabilityExecutorAsync.ts",
+        "sourcePath": "src/features/application-materialization/composition/materializeAtlasApplicationAsync.ts"
+      },
+      {
+        "fromPath": "src/features/application-materialization/composition/materializeAtlasApplicationAsync.ts",
+        "toPath": "src/features/application-materialization/constants/capabilityExecutor.ts",
+        "sourcePath": "src/features/application-materialization/composition/materializeAtlasApplicationAsync.ts"
+      },
+      {
         "fromPath": "src/features/audit/composition/createAuditAsync.ts",
         "toPath": "src/features/audit/application/use-cases/createAuditFromSnapshot.ts",
         "sourcePath": "src/features/audit/composition/createAuditAsync.ts"
@@ -15000,6 +15102,11 @@
         "fromPath": "test/e2e/next-fixture-app/app/page.tsx",
         "toPath": "test/e2e/fixtureWorkspace.ts",
         "sourcePath": "test/e2e/next-fixture-app/app/page.tsx"
+      },
+      {
+        "fromPath": "test/src/features/application-materialization/materializeAtlasApplicationAsync.spec.ts",
+        "toPath": "src/features/application-materialization/composition/materializeAtlasApplicationAsync.ts",
+        "sourcePath": "test/src/features/application-materialization/materializeAtlasApplicationAsync.spec.ts"
       },
       {
         "fromPath": "test/src/features/audit/AuditRuleList.spec.tsx",
@@ -16305,6 +16412,21 @@
         "fromPath": "src/app/api/auth/github/logout/route.ts",
         "toPath": "src/features/github-auth/composition/createGitHubAuthAdapterAsync.ts",
         "sourcePath": "src/app/api/auth/github/logout/route.ts"
+      },
+      {
+        "fromPath": "src/features/application-materialization/adapters/inbound/bun/runAtlasApplicationMaterializationAsync.ts",
+        "toPath": "src/features/application-materialization/composition/materializeAtlasApplicationAsync.ts",
+        "sourcePath": "src/features/application-materialization/adapters/inbound/bun/runAtlasApplicationMaterializationAsync.ts"
+      },
+      {
+        "fromPath": "src/features/application-materialization/adapters/inbound/bun/runAtlasApplicationMaterializationAsync.ts",
+        "toPath": "src/utils/resolveAtlasPackageRoot.ts",
+        "sourcePath": "src/features/application-materialization/adapters/inbound/bun/runAtlasApplicationMaterializationAsync.ts"
+      },
+      {
+        "fromPath": "src/features/application-materialization/adapters/outbound/bun/writeAtlasCapabilityExecutorAsync.ts",
+        "toPath": "src/features/application-materialization/constants/capabilityExecutor.ts",
+        "sourcePath": "src/features/application-materialization/adapters/outbound/bun/writeAtlasCapabilityExecutorAsync.ts"
       },
       {
         "fromPath": "src/features/audit/adapters/inbound/react/ArchitectureAnalysisPanel.tsx",
@@ -21158,6 +21280,42 @@
         "sourcePath": "src/cli/commands/export/runExportCommand.ts"
       },
       {
+        "fromSymbol": "materializeAtlasApplicationAsync",
+        "toSymbol": "readApplicationManifestAsync",
+        "callExpression": "readApplicationManifestAsync",
+        "sourcePath": "src/features/application-materialization/composition/materializeAtlasApplicationAsync.ts"
+      },
+      {
+        "fromSymbol": "materializeAtlasApplicationAsync",
+        "toSymbol": "createExpoProjectMaterializer",
+        "callExpression": "createExpoProjectMaterializer",
+        "sourcePath": "src/features/application-materialization/composition/materializeAtlasApplicationAsync.ts"
+      },
+      {
+        "fromSymbol": "materializeAtlasApplicationAsync",
+        "toSymbol": "writeAtlasCapabilityExecutorAsync",
+        "callExpression": "writeAtlasCapabilityExecutorAsync",
+        "sourcePath": "src/features/application-materialization/composition/materializeAtlasApplicationAsync.ts"
+      },
+      {
+        "fromSymbol": "readApplicationManifestAsync",
+        "toSymbol": "readFile",
+        "callExpression": "readFile",
+        "sourcePath": "src/features/application-materialization/composition/materializeAtlasApplicationAsync.ts"
+      },
+      {
+        "fromSymbol": "readApplicationManifestAsync",
+        "toSymbol": "resolve",
+        "callExpression": "resolve",
+        "sourcePath": "src/features/application-materialization/composition/materializeAtlasApplicationAsync.ts"
+      },
+      {
+        "fromSymbol": "readApplicationManifestAsync",
+        "toSymbol": "parseAppManifest",
+        "callExpression": "parseAppManifest",
+        "sourcePath": "src/features/application-materialization/composition/materializeAtlasApplicationAsync.ts"
+      },
+      {
         "fromSymbol": "createAuditAsync",
         "toSymbol": "createAuditFromSnapshot",
         "callExpression": "createAuditFromSnapshot",
@@ -22866,6 +23024,78 @@
         "toSymbol": "loadFixtureWorkspaceAsync",
         "callExpression": "loadFixtureWorkspaceAsync",
         "sourcePath": "test/e2e/next-fixture-app/app/page.tsx"
+      },
+      {
+        "fromSymbol": "test/src/features/application-materialization/materializeAtlasApplicationAsync.spec.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "test/src/features/application-materialization/materializeAtlasApplicationAsync.spec.ts"
+      },
+      {
+        "fromSymbol": "test/src/features/application-materialization/materializeAtlasApplicationAsync.spec.ts",
+        "toSymbol": "before",
+        "callExpression": "before",
+        "sourcePath": "test/src/features/application-materialization/materializeAtlasApplicationAsync.spec.ts"
+      },
+      {
+        "fromSymbol": "test/src/features/application-materialization/materializeAtlasApplicationAsync.spec.ts",
+        "toSymbol": "mkdtemp",
+        "callExpression": "mkdtemp",
+        "sourcePath": "test/src/features/application-materialization/materializeAtlasApplicationAsync.spec.ts"
+      },
+      {
+        "fromSymbol": "test/src/features/application-materialization/materializeAtlasApplicationAsync.spec.ts",
+        "toSymbol": "resolve",
+        "callExpression": "resolve",
+        "sourcePath": "test/src/features/application-materialization/materializeAtlasApplicationAsync.spec.ts"
+      },
+      {
+        "fromSymbol": "test/src/features/application-materialization/materializeAtlasApplicationAsync.spec.ts",
+        "toSymbol": "tmpdir",
+        "callExpression": "tmpdir",
+        "sourcePath": "test/src/features/application-materialization/materializeAtlasApplicationAsync.spec.ts"
+      },
+      {
+        "fromSymbol": "test/src/features/application-materialization/materializeAtlasApplicationAsync.spec.ts",
+        "toSymbol": "materializeAtlasApplicationAsync",
+        "callExpression": "materializeAtlasApplicationAsync",
+        "sourcePath": "test/src/features/application-materialization/materializeAtlasApplicationAsync.spec.ts"
+      },
+      {
+        "fromSymbol": "test/src/features/application-materialization/materializeAtlasApplicationAsync.spec.ts",
+        "toSymbol": "after",
+        "callExpression": "after",
+        "sourcePath": "test/src/features/application-materialization/materializeAtlasApplicationAsync.spec.ts"
+      },
+      {
+        "fromSymbol": "test/src/features/application-materialization/materializeAtlasApplicationAsync.spec.ts",
+        "toSymbol": "rm",
+        "callExpression": "rm",
+        "sourcePath": "test/src/features/application-materialization/materializeAtlasApplicationAsync.spec.ts"
+      },
+      {
+        "fromSymbol": "test/src/features/application-materialization/materializeAtlasApplicationAsync.spec.ts",
+        "toSymbol": "it",
+        "callExpression": "it",
+        "sourcePath": "test/src/features/application-materialization/materializeAtlasApplicationAsync.spec.ts"
+      },
+      {
+        "fromSymbol": "test/src/features/application-materialization/materializeAtlasApplicationAsync.spec.ts",
+        "toSymbol": "readFile",
+        "callExpression": "readFile",
+        "sourcePath": "test/src/features/application-materialization/materializeAtlasApplicationAsync.spec.ts"
+      },
+      {
+        "fromSymbol": "test/src/features/application-materialization/materializeAtlasApplicationAsync.spec.ts",
+        "toSymbol": "executeRepositorySourceCapabilityAsync",
+        "callExpression": "executeRepositorySourceCapabilityAsync",
+        "sourcePath": "test/src/features/application-materialization/materializeAtlasApplicationAsync.spec.ts"
+      },
+      {
+        "fromSymbol": "test/src/features/application-materialization/materializeAtlasApplicationAsync.spec.ts",
+        "toSymbol": "createRuntimeMemoryStateAdapter",
+        "callExpression": "createRuntimeMemoryStateAdapter",
+        "sourcePath": "test/src/features/application-materialization/materializeAtlasApplicationAsync.spec.ts"
       },
       {
         "fromSymbol": "test/src/features/audit/AuditRuleList.spec.tsx",
@@ -28650,6 +28880,72 @@
         "toSymbol": "createGitHubAuthAdapterAsync",
         "callExpression": "createGitHubAuthAdapterAsync",
         "sourcePath": "src/app/api/auth/github/logout/route.ts"
+      },
+      {
+        "fromSymbol": "runAtlasApplicationMaterializationAsync",
+        "toSymbol": "resolveAtlasPackageRoot",
+        "callExpression": "resolveAtlasPackageRoot",
+        "sourcePath": "src/features/application-materialization/adapters/inbound/bun/runAtlasApplicationMaterializationAsync.ts"
+      },
+      {
+        "fromSymbol": "runAtlasApplicationMaterializationAsync",
+        "toSymbol": "resolve",
+        "callExpression": "resolve",
+        "sourcePath": "src/features/application-materialization/adapters/inbound/bun/runAtlasApplicationMaterializationAsync.ts"
+      },
+      {
+        "fromSymbol": "runAtlasApplicationMaterializationAsync",
+        "toSymbol": "rm",
+        "callExpression": "rm",
+        "sourcePath": "src/features/application-materialization/adapters/inbound/bun/runAtlasApplicationMaterializationAsync.ts"
+      },
+      {
+        "fromSymbol": "runAtlasApplicationMaterializationAsync",
+        "toSymbol": "mkdir",
+        "callExpression": "mkdir",
+        "sourcePath": "src/features/application-materialization/adapters/inbound/bun/runAtlasApplicationMaterializationAsync.ts"
+      },
+      {
+        "fromSymbol": "runAtlasApplicationMaterializationAsync",
+        "toSymbol": "materializeAtlasApplicationAsync",
+        "callExpression": "materializeAtlasApplicationAsync",
+        "sourcePath": "src/features/application-materialization/adapters/inbound/bun/runAtlasApplicationMaterializationAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/application-materialization/adapters/inbound/bun/runAtlasApplicationMaterializationAsync.ts",
+        "toSymbol": "runAtlasApplicationMaterializationAsync",
+        "callExpression": "runAtlasApplicationMaterializationAsync",
+        "sourcePath": "src/features/application-materialization/adapters/inbound/bun/runAtlasApplicationMaterializationAsync.ts"
+      },
+      {
+        "fromSymbol": "writeAtlasCapabilityExecutorAsync",
+        "toSymbol": "build",
+        "callExpression": "build",
+        "sourcePath": "src/features/application-materialization/adapters/outbound/bun/writeAtlasCapabilityExecutorAsync.ts"
+      },
+      {
+        "fromSymbol": "writeAtlasCapabilityExecutorAsync",
+        "toSymbol": "resolve",
+        "callExpression": "resolve",
+        "sourcePath": "src/features/application-materialization/adapters/outbound/bun/writeAtlasCapabilityExecutorAsync.ts"
+      },
+      {
+        "fromSymbol": "writeAtlasCapabilityExecutorAsync",
+        "toSymbol": "mkdir",
+        "callExpression": "mkdir",
+        "sourcePath": "src/features/application-materialization/adapters/outbound/bun/writeAtlasCapabilityExecutorAsync.ts"
+      },
+      {
+        "fromSymbol": "writeAtlasCapabilityExecutorAsync",
+        "toSymbol": "dirname",
+        "callExpression": "dirname",
+        "sourcePath": "src/features/application-materialization/adapters/outbound/bun/writeAtlasCapabilityExecutorAsync.ts"
+      },
+      {
+        "fromSymbol": "writeAtlasCapabilityExecutorAsync",
+        "toSymbol": "writeFile",
+        "callExpression": "writeFile",
+        "sourcePath": "src/features/application-materialization/adapters/outbound/bun/writeAtlasCapabilityExecutorAsync.ts"
       },
       {
         "fromSymbol": "src/features/audit/adapters/inbound/react/ArchitectureAnalysisPanel.tsx",

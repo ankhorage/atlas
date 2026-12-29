@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.24.190
+
+### Patch Changes
+
+- 1e745e5: Add `app:materialize`, which generates the Atlas application from the root manifest through the published Projects materializer. The served UI is unchanged.
+
 ## 0.24.189
 
 ### Patch Changes

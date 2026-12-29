@@ -233,6 +233,21 @@
       <small>1 function</small>
     </button>
   </li><li>
+    <button class="nav-button" type="button" data-target="src/features/application-materialization/adapters/inbound/bun/runAtlasApplicationMaterializationAsync.ts">
+      src/features/application-materialization/adapters/inbound/bun/runAtlasApplicationMaterializationAsync.ts
+      <small>1 function</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/application-materialization/adapters/outbound/bun/writeAtlasCapabilityExecutorAsync.ts">
+      src/features/application-materialization/adapters/outbound/bun/writeAtlasCapabilityExecutorAsync.ts
+      <small>1 function</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/application-materialization/composition/materializeAtlasApplicationAsync.ts">
+      src/features/application-materialization/composition/materializeAtlasApplicationAsync.ts
+      <small>2 functions</small>
+    </button>
+  </li><li>
     <button class="nav-button" type="button" data-target="src/features/audit/adapters/inbound/react/ArchitectureAnalysisPanel.tsx">
       src/features/audit/adapters/inbound/react/ArchitectureAnalysisPanel.tsx
       <small>2 functions</small>
@@ -1189,7 +1204,7 @@
       <div class="summary">
         <div><strong>2</strong><span class="muted">public exports</span></div>
         <div><strong>0</strong><span class="muted">components</span></div>
-        <div><strong>382</strong><span class="muted">modules</span></div>
+        <div><strong>387</strong><span class="muted">modules</span></div>
         <div><strong>1</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
@@ -1402,6 +1417,26 @@ The canonical CLI surface is exposed through Ankh. Use `audit` for rule evaluati
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>repositoryColor</code></p>
+  </article><article class="item" data-search="src/features/application-materialization/adapters/inbound/bun/runAtlasApplicationMaterializationAsync.ts src/features/application-materialization/composition/materializeAtlasApplicationAsync.ts src/utils/resolveAtlasPackageRoot.ts runAtlasApplicationMaterializationAsync">
+    <h3>src/features/application-materialization/adapters/inbound/bun/runAtlasApplicationMaterializationAsync.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/application-materialization/composition/materializeAtlasApplicationAsync.ts</code>, <code>src/utils/resolveAtlasPackageRoot.ts</code></p>
+    <p><strong>Exports:</strong> <code>runAtlasApplicationMaterializationAsync</code></p>
+  </article><article class="item" data-search="src/features/application-materialization/adapters/outbound/bun/writeAtlasCapabilityExecutorAsync.ts src/features/application-materialization/constants/capabilityExecutor.ts writeAtlasCapabilityExecutorAsync">
+    <h3>src/features/application-materialization/adapters/outbound/bun/writeAtlasCapabilityExecutorAsync.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/application-materialization/constants/capabilityExecutor.ts</code></p>
+    <p><strong>Exports:</strong> <code>writeAtlasCapabilityExecutorAsync</code></p>
+  </article><article class="item" data-search="src/features/application-materialization/composition/materializeAtlasApplicationAsync.ts src/features/application-materialization/adapters/outbound/bun/writeAtlasCapabilityExecutorAsync.ts src/features/application-materialization/constants/capabilityExecutor.ts materializeAtlasApplicationAsync">
+    <h3>src/features/application-materialization/composition/materializeAtlasApplicationAsync.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/application-materialization/adapters/outbound/bun/writeAtlasCapabilityExecutorAsync.ts</code>, <code>src/features/application-materialization/constants/capabilityExecutor.ts</code></p>
+    <p><strong>Exports:</strong> <code>materializeAtlasApplicationAsync</code></p>
+  </article><article class="item" data-search="src/features/application-materialization/constants/capabilityExecutor.ts ATLAS_CAPABILITY_EXECUTOR">
+    <h3>src/features/application-materialization/constants/capabilityExecutor.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <code>ATLAS_CAPABILITY_EXECUTOR</code></p>
   </article><article class="item" data-search="src/features/audit/adapters/inbound/react/ArchitectureAnalysisPanel.tsx src/types/audit.ts ArchitectureAnalysisPanel">
     <h3>src/features/audit/adapters/inbound/react/ArchitectureAnalysisPanel.tsx</h3>
     <p class="muted">Referenced module</p>
@@ -2687,6 +2722,11 @@ The canonical CLI surface is exposed through Ankh. Use `audit` for rule evaluati
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/cli/runAuditAsync.ts</code>, <code>src/types/audit.ts</code></p>
     <p><strong>Exports:</strong> <span class="empty">None</span></p>
+  </article><article class="item" data-search="test/src/features/application-materialization/materializeAtlasApplicationAsync.spec.ts src/features/application-materialization/composition/materializeAtlasApplicationAsync.ts">
+    <h3>test/src/features/application-materialization/materializeAtlasApplicationAsync.spec.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/application-materialization/composition/materializeAtlasApplicationAsync.ts</code></p>
+    <p><strong>Exports:</strong> <span class="empty">None</span></p>
   </article><article class="item" data-search="test/src/features/audit/AuditRuleList.spec.tsx src/features/audit/adapters/inbound/react/AuditRuleList.tsx src/types/audit.ts">
     <h3>test/src/features/audit/AuditRuleList.spec.tsx</h3>
     <p class="muted">Referenced module</p>
@@ -3328,6 +3368,19 @@ The canonical CLI surface is exposed through Ankh. Use `audit` for rule evaluati
   module_src_cli_startViewerSourceAsync_ts --&gt; module_src_types_cli_ts
   module_src_constants_repositoryColor_ts[&quot;src/constants/repositoryColor.ts&quot;]
   package__ankhorage_atlas -.-&gt; module_src_constants_repositoryColor_ts
+  module_src_features_application_materialization_adapters_inbound_bun_runAtlasApplicationMaterializationAsync_ts[&quot;src/features/application-materialization/adapters/inbound/bun/runAtlasApplicationMaterializationAsync.ts&quot;]
+  package__ankhorage_atlas -.-&gt; module_src_features_application_materialization_adapters_inbound_bun_runAtlasApplicationMaterializationAsync_ts
+  module_src_features_application_materialization_adapters_inbound_bun_runAtlasApplicationMaterializationAsync_ts --&gt; module_src_features_application_materialization_composition_materializeAtlasApplicationAsync_ts
+  module_src_features_application_materialization_adapters_inbound_bun_runAtlasApplicationMaterializationAsync_ts --&gt; module_src_utils_resolveAtlasPackageRoot_ts
+  module_src_features_application_materialization_adapters_outbound_bun_writeAtlasCapabilityExecutorAsync_ts[&quot;src/features/application-materialization/adapters/outbound/bun/writeAtlasCapabilityExecutorAsync.ts&quot;]
+  package__ankhorage_atlas -.-&gt; module_src_features_application_materialization_adapters_outbound_bun_writeAtlasCapabilityExecutorAsync_ts
+  module_src_features_application_materialization_adapters_outbound_bun_writeAtlasCapabilityExecutorAsync_ts --&gt; module_src_features_application_materialization_constants_capabilityExecutor_ts
+  module_src_features_application_materialization_composition_materializeAtlasApplicationAsync_ts[&quot;src/features/application-materialization/composition/materializeAtlasApplicationAsync.ts&quot;]
+  package__ankhorage_atlas -.-&gt; module_src_features_application_materialization_composition_materializeAtlasApplicationAsync_ts
+  module_src_features_application_materialization_composition_materializeAtlasApplicationAsync_ts --&gt; module_src_features_application_materialization_adapters_outbound_bun_writeAtlasCapabilityExecutorAsync_ts
+  module_src_features_application_materialization_composition_materializeAtlasApplicationAsync_ts --&gt; module_src_features_application_materialization_constants_capabilityExecutor_ts
+  module_src_features_application_materialization_constants_capabilityExecutor_ts[&quot;src/features/application-materialization/constants/capabilityExecutor.ts&quot;]
+  package__ankhorage_atlas -.-&gt; module_src_features_application_materialization_constants_capabilityExecutor_ts
   module_src_features_audit_adapters_inbound_react_ArchitectureAnalysisPanel_tsx[&quot;src/features/audit/adapters/inbound/react/ArchitectureAnalysisPanel.tsx&quot;]
   package__ankhorage_atlas -.-&gt; module_src_features_audit_adapters_inbound_react_ArchitectureAnalysisPanel_tsx
   module_src_features_audit_adapters_inbound_react_ArchitectureAnalysisPanel_tsx --&gt; module_src_types_audit_ts
@@ -4366,6 +4419,9 @@ The canonical CLI surface is exposed through Ankh. Use `audit` for rule evaluati
   package__ankhorage_atlas -.-&gt; module_test_src_cli_runAuditAsync_spec_ts
   module_test_src_cli_runAuditAsync_spec_ts --&gt; module_src_cli_runAuditAsync_ts
   module_test_src_cli_runAuditAsync_spec_ts --&gt; module_src_types_audit_ts
+  module_test_src_features_application_materialization_materializeAtlasApplicationAsync_spec_ts[&quot;test/src/features/application-materialization/materializeAtlasApplicationAsync.spec.ts&quot;]
+  package__ankhorage_atlas -.-&gt; module_test_src_features_application_materialization_materializeAtlasApplicationAsync_spec_ts
+  module_test_src_features_application_materialization_materializeAtlasApplicationAsync_spec_ts --&gt; module_src_features_application_materialization_composition_materializeAtlasApplicationAsync_ts
   module_test_src_features_audit_AuditRuleList_spec_tsx[&quot;test/src/features/audit/AuditRuleList.spec.tsx&quot;]
   package__ankhorage_atlas -.-&gt; module_test_src_features_audit_AuditRuleList_spec_tsx
   module_test_src_features_audit_AuditRuleList_spec_tsx --&gt; module_src_features_audit_adapters_inbound_react_AuditRuleList_tsx
@@ -4876,6 +4932,19 @@ The canonical CLI surface is exposed through Ankh. Use `audit` for rule evaluati
   module_src_cli_startViewerSourceAsync_ts --&gt; module_src_types_cli_ts
   module_src_constants_repositoryColor_ts[&quot;src/constants/repositoryColor.ts&quot;]
   package__ankhorage_atlas -.-&gt; module_src_constants_repositoryColor_ts
+  module_src_features_application_materialization_adapters_inbound_bun_runAtlasApplicationMaterializationAsync_ts[&quot;src/features/application-materialization/adapters/inbound/bun/runAtlasApplicationMaterializationAsync.ts&quot;]
+  package__ankhorage_atlas -.-&gt; module_src_features_application_materialization_adapters_inbound_bun_runAtlasApplicationMaterializationAsync_ts
+  module_src_features_application_materialization_adapters_inbound_bun_runAtlasApplicationMaterializationAsync_ts --&gt; module_src_features_application_materialization_composition_materializeAtlasApplicationAsync_ts
+  module_src_features_application_materialization_adapters_inbound_bun_runAtlasApplicationMaterializationAsync_ts --&gt; module_src_utils_resolveAtlasPackageRoot_ts
+  module_src_features_application_materialization_adapters_outbound_bun_writeAtlasCapabilityExecutorAsync_ts[&quot;src/features/application-materialization/adapters/outbound/bun/writeAtlasCapabilityExecutorAsync.ts&quot;]
+  package__ankhorage_atlas -.-&gt; module_src_features_application_materialization_adapters_outbound_bun_writeAtlasCapabilityExecutorAsync_ts
+  module_src_features_application_materialization_adapters_outbound_bun_writeAtlasCapabilityExecutorAsync_ts --&gt; module_src_features_application_materialization_constants_capabilityExecutor_ts
+  module_src_features_application_materialization_composition_materializeAtlasApplicationAsync_ts[&quot;src/features/application-materialization/composition/materializeAtlasApplicationAsync.ts&quot;]
+  package__ankhorage_atlas -.-&gt; module_src_features_application_materialization_composition_materializeAtlasApplicationAsync_ts
+  module_src_features_application_materialization_composition_materializeAtlasApplicationAsync_ts --&gt; module_src_features_application_materialization_adapters_outbound_bun_writeAtlasCapabilityExecutorAsync_ts
+  module_src_features_application_materialization_composition_materializeAtlasApplicationAsync_ts --&gt; module_src_features_application_materialization_constants_capabilityExecutor_ts
+  module_src_features_application_materialization_constants_capabilityExecutor_ts[&quot;src/features/application-materialization/constants/capabilityExecutor.ts&quot;]
+  package__ankhorage_atlas -.-&gt; module_src_features_application_materialization_constants_capabilityExecutor_ts
   module_src_features_audit_adapters_inbound_react_ArchitectureAnalysisPanel_tsx[&quot;src/features/audit/adapters/inbound/react/ArchitectureAnalysisPanel.tsx&quot;]
   package__ankhorage_atlas -.-&gt; module_src_features_audit_adapters_inbound_react_ArchitectureAnalysisPanel_tsx
   module_src_features_audit_adapters_inbound_react_ArchitectureAnalysisPanel_tsx --&gt; module_src_types_audit_ts
@@ -5914,6 +5983,9 @@ The canonical CLI surface is exposed through Ankh. Use `audit` for rule evaluati
   package__ankhorage_atlas -.-&gt; module_test_src_cli_runAuditAsync_spec_ts
   module_test_src_cli_runAuditAsync_spec_ts --&gt; module_src_cli_runAuditAsync_ts
   module_test_src_cli_runAuditAsync_spec_ts --&gt; module_src_types_audit_ts
+  module_test_src_features_application_materialization_materializeAtlasApplicationAsync_spec_ts[&quot;test/src/features/application-materialization/materializeAtlasApplicationAsync.spec.ts&quot;]
+  package__ankhorage_atlas -.-&gt; module_test_src_features_application_materialization_materializeAtlasApplicationAsync_spec_ts
+  module_test_src_features_application_materialization_materializeAtlasApplicationAsync_spec_ts --&gt; module_src_features_application_materialization_composition_materializeAtlasApplicationAsync_ts
   module_test_src_features_audit_AuditRuleList_spec_tsx[&quot;test/src/features/audit/AuditRuleList.spec.tsx&quot;]
   package__ankhorage_atlas -.-&gt; module_test_src_features_audit_AuditRuleList_spec_tsx
   module_test_src_features_audit_AuditRuleList_spec_tsx --&gt; module_src_features_audit_adapters_inbound_react_AuditRuleList_tsx
@@ -6319,6 +6391,10 @@ The canonical CLI surface is exposed through Ankh. Use `audit` for rule evaluati
   module_src_cli_startViewerAsync_ts[&quot;src/cli/startViewerAsync.ts&quot;]
   module_src_cli_startViewerSourceAsync_ts[&quot;src/cli/startViewerSourceAsync.ts&quot;]
   module_src_constants_repositoryColor_ts[&quot;src/constants/repositoryColor.ts&quot;]
+  module_src_features_application_materialization_adapters_inbound_bun_runAtlasApplicationMaterializationAsync_ts[&quot;src/features/application-materialization/adapters/inbound/bun/runAtlasApplicationMaterializationAsync.ts&quot;]
+  module_src_features_application_materialization_adapters_outbound_bun_writeAtlasCapabilityExecutorAsync_ts[&quot;src/features/application-materialization/adapters/outbound/bun/writeAtlasCapabilityExecutorAsync.ts&quot;]
+  module_src_features_application_materialization_composition_materializeAtlasApplicationAsync_ts[&quot;src/features/application-materialization/composition/materializeAtlasApplicationAsync.ts&quot;]
+  module_src_features_application_materialization_constants_capabilityExecutor_ts[&quot;src/features/application-materialization/constants/capabilityExecutor.ts&quot;]
   module_src_features_audit_adapters_inbound_react_ArchitectureAnalysisPanel_tsx[&quot;src/features/audit/adapters/inbound/react/ArchitectureAnalysisPanel.tsx&quot;]
   module_src_features_audit_adapters_inbound_react_AuditExportPanel_tsx[&quot;src/features/audit/adapters/inbound/react/AuditExportPanel.tsx&quot;]
   module_src_features_audit_adapters_inbound_react_AuditRuleList_tsx[&quot;src/features/audit/adapters/inbound/react/AuditRuleList.tsx&quot;]
@@ -6576,6 +6652,7 @@ The canonical CLI surface is exposed through Ankh. Use `audit` for rule evaluati
   module_test_src_cli_formatAuditRuleFailures_spec_ts[&quot;test/src/cli/formatAuditRuleFailures.spec.ts&quot;]
   module_test_src_cli_parseAtlasCliArgs_spec_ts[&quot;test/src/cli/parseAtlasCliArgs.spec.ts&quot;]
   module_test_src_cli_runAuditAsync_spec_ts[&quot;test/src/cli/runAuditAsync.spec.ts&quot;]
+  module_test_src_features_application_materialization_materializeAtlasApplicationAsync_spec_ts[&quot;test/src/features/application-materialization/materializeAtlasApplicationAsync.spec.ts&quot;]
   module_test_src_features_audit_AuditRuleList_spec_tsx[&quot;test/src/features/audit/AuditRuleList.spec.tsx&quot;]
   module_test_src_features_audit_AuditRulePanel_spec_tsx[&quot;test/src/features/audit/AuditRulePanel.spec.tsx&quot;]
   module_test_src_features_audit_CycleInspector_spec_tsx[&quot;test/src/features/audit/CycleInspector.spec.tsx&quot;]
@@ -6736,6 +6813,11 @@ The canonical CLI surface is exposed through Ankh. Use `audit` for rule evaluati
   module_src_cli_startViewerSourceAsync_ts --&gt; module_src_features_project_source_application_use_cases_parseProjectSource_ts
   module_src_cli_startViewerSourceAsync_ts --&gt; module_src_features_project_source_composition_loadProjectSourceAsync_ts
   module_src_cli_startViewerSourceAsync_ts --&gt; module_src_types_cli_ts
+  module_src_features_application_materialization_adapters_inbound_bun_runAtlasApplicationMaterializationAsync_ts --&gt; module_src_features_application_materialization_composition_materializeAtlasApplicationAsync_ts
+  module_src_features_application_materialization_adapters_inbound_bun_runAtlasApplicationMaterializationAsync_ts --&gt; module_src_utils_resolveAtlasPackageRoot_ts
+  module_src_features_application_materialization_adapters_outbound_bun_writeAtlasCapabilityExecutorAsync_ts --&gt; module_src_features_application_materialization_constants_capabilityExecutor_ts
+  module_src_features_application_materialization_composition_materializeAtlasApplicationAsync_ts --&gt; module_src_features_application_materialization_adapters_outbound_bun_writeAtlasCapabilityExecutorAsync_ts
+  module_src_features_application_materialization_composition_materializeAtlasApplicationAsync_ts --&gt; module_src_features_application_materialization_constants_capabilityExecutor_ts
   module_src_features_audit_adapters_inbound_react_ArchitectureAnalysisPanel_tsx --&gt; module_src_types_audit_ts
   module_src_features_audit_adapters_inbound_react_AuditRuleList_tsx --&gt; module_src_features_audit_adapters_inbound_react_CyclicDependenciesRuleDetails_tsx
   module_src_features_audit_adapters_inbound_react_AuditRuleList_tsx --&gt; module_src_types_audit_ts
@@ -7260,6 +7342,7 @@ The canonical CLI surface is exposed through Ankh. Use `audit` for rule evaluati
   module_test_src_cli_parseAtlasCliArgs_spec_ts --&gt; module_src_cli_parseAtlasCliArgs_ts
   module_test_src_cli_runAuditAsync_spec_ts --&gt; module_src_cli_runAuditAsync_ts
   module_test_src_cli_runAuditAsync_spec_ts --&gt; module_src_types_audit_ts
+  module_test_src_features_application_materialization_materializeAtlasApplicationAsync_spec_ts --&gt; module_src_features_application_materialization_composition_materializeAtlasApplicationAsync_ts
   module_test_src_features_audit_AuditRuleList_spec_tsx --&gt; module_src_features_audit_adapters_inbound_react_AuditRuleList_tsx
   module_test_src_features_audit_AuditRuleList_spec_tsx --&gt; module_src_types_audit_ts
   module_test_src_features_audit_AuditRulePanel_spec_tsx --&gt; module_src_features_audit_adapters_inbound_react_ArchitectureAnalysisPanel_tsx
@@ -7483,6 +7566,10 @@ The canonical CLI surface is exposed through Ankh. Use `audit` for rule evaluati
   module_src_cli_startViewerAsync_ts[&quot;src/cli/startViewerAsync.ts&quot;]
   module_src_cli_startViewerSourceAsync_ts[&quot;src/cli/startViewerSourceAsync.ts&quot;]
   module_src_constants_repositoryColor_ts[&quot;src/constants/repositoryColor.ts&quot;]
+  module_src_features_application_materialization_adapters_inbound_bun_runAtlasApplicationMaterializationAsync_ts[&quot;src/features/application-materialization/adapters/inbound/bun/runAtlasApplicationMaterializationAsync.ts&quot;]
+  module_src_features_application_materialization_adapters_outbound_bun_writeAtlasCapabilityExecutorAsync_ts[&quot;src/features/application-materialization/adapters/outbound/bun/writeAtlasCapabilityExecutorAsync.ts&quot;]
+  module_src_features_application_materialization_composition_materializeAtlasApplicationAsync_ts[&quot;src/features/application-materialization/composition/materializeAtlasApplicationAsync.ts&quot;]
+  module_src_features_application_materialization_constants_capabilityExecutor_ts[&quot;src/features/application-materialization/constants/capabilityExecutor.ts&quot;]
   module_src_features_audit_adapters_inbound_react_ArchitectureAnalysisPanel_tsx[&quot;src/features/audit/adapters/inbound/react/ArchitectureAnalysisPanel.tsx&quot;]
   module_src_features_audit_adapters_inbound_react_AuditExportPanel_tsx[&quot;src/features/audit/adapters/inbound/react/AuditExportPanel.tsx&quot;]
   module_src_features_audit_adapters_inbound_react_AuditRuleList_tsx[&quot;src/features/audit/adapters/inbound/react/AuditRuleList.tsx&quot;]
@@ -7740,6 +7827,7 @@ The canonical CLI surface is exposed through Ankh. Use `audit` for rule evaluati
   module_test_src_cli_formatAuditRuleFailures_spec_ts[&quot;test/src/cli/formatAuditRuleFailures.spec.ts&quot;]
   module_test_src_cli_parseAtlasCliArgs_spec_ts[&quot;test/src/cli/parseAtlasCliArgs.spec.ts&quot;]
   module_test_src_cli_runAuditAsync_spec_ts[&quot;test/src/cli/runAuditAsync.spec.ts&quot;]
+  module_test_src_features_application_materialization_materializeAtlasApplicationAsync_spec_ts[&quot;test/src/features/application-materialization/materializeAtlasApplicationAsync.spec.ts&quot;]
   module_test_src_features_audit_AuditRuleList_spec_tsx[&quot;test/src/features/audit/AuditRuleList.spec.tsx&quot;]
   module_test_src_features_audit_AuditRulePanel_spec_tsx[&quot;test/src/features/audit/AuditRulePanel.spec.tsx&quot;]
   module_test_src_features_audit_CycleInspector_spec_tsx[&quot;test/src/features/audit/CycleInspector.spec.tsx&quot;]
@@ -7900,6 +7988,11 @@ The canonical CLI surface is exposed through Ankh. Use `audit` for rule evaluati
   module_src_cli_startViewerSourceAsync_ts --&gt; module_src_features_project_source_application_use_cases_parseProjectSource_ts
   module_src_cli_startViewerSourceAsync_ts --&gt; module_src_features_project_source_composition_loadProjectSourceAsync_ts
   module_src_cli_startViewerSourceAsync_ts --&gt; module_src_types_cli_ts
+  module_src_features_application_materialization_adapters_inbound_bun_runAtlasApplicationMaterializationAsync_ts --&gt; module_src_features_application_materialization_composition_materializeAtlasApplicationAsync_ts
+  module_src_features_application_materialization_adapters_inbound_bun_runAtlasApplicationMaterializationAsync_ts --&gt; module_src_utils_resolveAtlasPackageRoot_ts
+  module_src_features_application_materialization_adapters_outbound_bun_writeAtlasCapabilityExecutorAsync_ts --&gt; module_src_features_application_materialization_constants_capabilityExecutor_ts
+  module_src_features_application_materialization_composition_materializeAtlasApplicationAsync_ts --&gt; module_src_features_application_materialization_adapters_outbound_bun_writeAtlasCapabilityExecutorAsync_ts
+  module_src_features_application_materialization_composition_materializeAtlasApplicationAsync_ts --&gt; module_src_features_application_materialization_constants_capabilityExecutor_ts
   module_src_features_audit_adapters_inbound_react_ArchitectureAnalysisPanel_tsx --&gt; module_src_types_audit_ts
   module_src_features_audit_adapters_inbound_react_AuditRuleList_tsx --&gt; module_src_features_audit_adapters_inbound_react_CyclicDependenciesRuleDetails_tsx
   module_src_features_audit_adapters_inbound_react_AuditRuleList_tsx --&gt; module_src_types_audit_ts
@@ -8424,6 +8517,7 @@ The canonical CLI surface is exposed through Ankh. Use `audit` for rule evaluati
   module_test_src_cli_parseAtlasCliArgs_spec_ts --&gt; module_src_cli_parseAtlasCliArgs_ts
   module_test_src_cli_runAuditAsync_spec_ts --&gt; module_src_cli_runAuditAsync_ts
   module_test_src_cli_runAuditAsync_spec_ts --&gt; module_src_types_audit_ts
+  module_test_src_features_application_materialization_materializeAtlasApplicationAsync_spec_ts --&gt; module_src_features_application_materialization_composition_materializeAtlasApplicationAsync_ts
   module_test_src_features_audit_AuditRuleList_spec_tsx --&gt; module_src_features_audit_adapters_inbound_react_AuditRuleList_tsx
   module_test_src_features_audit_AuditRuleList_spec_tsx --&gt; module_src_types_audit_ts
   module_test_src_features_audit_AuditRulePanel_spec_tsx --&gt; module_src_features_audit_adapters_inbound_react_ArchitectureAnalysisPanel_tsx
@@ -8649,6 +8743,10 @@ The canonical CLI surface is exposed through Ankh. Use `audit` for rule evaluati
   module_src_cli_startViewerAsync_ts[&quot;src/cli/startViewerAsync.ts&quot;]
   module_src_cli_startViewerSourceAsync_ts[&quot;src/cli/startViewerSourceAsync.ts&quot;]
   module_src_constants_repositoryColor_ts[&quot;src/constants/repositoryColor.ts&quot;]
+  module_src_features_application_materialization_adapters_inbound_bun_runAtlasApplicationMaterializationAsync_ts[&quot;src/features/application-materialization/adapters/inbound/bun/runAtlasApplicationMaterializationAsync.ts&quot;]
+  module_src_features_application_materialization_adapters_outbound_bun_writeAtlasCapabilityExecutorAsync_ts[&quot;src/features/application-materialization/adapters/outbound/bun/writeAtlasCapabilityExecutorAsync.ts&quot;]
+  module_src_features_application_materialization_composition_materializeAtlasApplicationAsync_ts[&quot;src/features/application-materialization/composition/materializeAtlasApplicationAsync.ts&quot;]
+  module_src_features_application_materialization_constants_capabilityExecutor_ts[&quot;src/features/application-materialization/constants/capabilityExecutor.ts&quot;]
   module_src_features_audit_adapters_inbound_react_ArchitectureAnalysisPanel_tsx[&quot;src/features/audit/adapters/inbound/react/ArchitectureAnalysisPanel.tsx&quot;]
   module_src_features_audit_adapters_inbound_react_AuditExportPanel_tsx[&quot;src/features/audit/adapters/inbound/react/AuditExportPanel.tsx&quot;]
   module_src_features_audit_adapters_inbound_react_AuditRuleList_tsx[&quot;src/features/audit/adapters/inbound/react/AuditRuleList.tsx&quot;]
@@ -8906,6 +9004,7 @@ The canonical CLI surface is exposed through Ankh. Use `audit` for rule evaluati
   module_test_src_cli_formatAuditRuleFailures_spec_ts[&quot;test/src/cli/formatAuditRuleFailures.spec.ts&quot;]
   module_test_src_cli_parseAtlasCliArgs_spec_ts[&quot;test/src/cli/parseAtlasCliArgs.spec.ts&quot;]
   module_test_src_cli_runAuditAsync_spec_ts[&quot;test/src/cli/runAuditAsync.spec.ts&quot;]
+  module_test_src_features_application_materialization_materializeAtlasApplicationAsync_spec_ts[&quot;test/src/features/application-materialization/materializeAtlasApplicationAsync.spec.ts&quot;]
   module_test_src_features_audit_AuditRuleList_spec_tsx[&quot;test/src/features/audit/AuditRuleList.spec.tsx&quot;]
   module_test_src_features_audit_AuditRulePanel_spec_tsx[&quot;test/src/features/audit/AuditRulePanel.spec.tsx&quot;]
   module_test_src_features_audit_CycleInspector_spec_tsx[&quot;test/src/features/audit/CycleInspector.spec.tsx&quot;]
@@ -9039,6 +9138,10 @@ The canonical CLI surface is exposed through Ankh. Use `audit` for rule evaluati
   module_src_cli_startViewerAsync_ts[&quot;src/cli/startViewerAsync.ts&quot;]
   module_src_cli_startViewerSourceAsync_ts[&quot;src/cli/startViewerSourceAsync.ts&quot;]
   module_src_constants_repositoryColor_ts[&quot;src/constants/repositoryColor.ts&quot;]
+  module_src_features_application_materialization_adapters_inbound_bun_runAtlasApplicationMaterializationAsync_ts[&quot;src/features/application-materialization/adapters/inbound/bun/runAtlasApplicationMaterializationAsync.ts&quot;]
+  module_src_features_application_materialization_adapters_outbound_bun_writeAtlasCapabilityExecutorAsync_ts[&quot;src/features/application-materialization/adapters/outbound/bun/writeAtlasCapabilityExecutorAsync.ts&quot;]
+  module_src_features_application_materialization_composition_materializeAtlasApplicationAsync_ts[&quot;src/features/application-materialization/composition/materializeAtlasApplicationAsync.ts&quot;]
+  module_src_features_application_materialization_constants_capabilityExecutor_ts[&quot;src/features/application-materialization/constants/capabilityExecutor.ts&quot;]
   module_src_features_audit_adapters_inbound_react_ArchitectureAnalysisPanel_tsx[&quot;src/features/audit/adapters/inbound/react/ArchitectureAnalysisPanel.tsx&quot;]
   module_src_features_audit_adapters_inbound_react_AuditExportPanel_tsx[&quot;src/features/audit/adapters/inbound/react/AuditExportPanel.tsx&quot;]
   module_src_features_audit_adapters_inbound_react_AuditRuleList_tsx[&quot;src/features/audit/adapters/inbound/react/AuditRuleList.tsx&quot;]
@@ -9296,6 +9399,7 @@ The canonical CLI surface is exposed through Ankh. Use `audit` for rule evaluati
   module_test_src_cli_formatAuditRuleFailures_spec_ts[&quot;test/src/cli/formatAuditRuleFailures.spec.ts&quot;]
   module_test_src_cli_parseAtlasCliArgs_spec_ts[&quot;test/src/cli/parseAtlasCliArgs.spec.ts&quot;]
   module_test_src_cli_runAuditAsync_spec_ts[&quot;test/src/cli/runAuditAsync.spec.ts&quot;]
+  module_test_src_features_application_materialization_materializeAtlasApplicationAsync_spec_ts[&quot;test/src/features/application-materialization/materializeAtlasApplicationAsync.spec.ts&quot;]
   module_test_src_features_audit_AuditRuleList_spec_tsx[&quot;test/src/features/audit/AuditRuleList.spec.tsx&quot;]
   module_test_src_features_audit_AuditRulePanel_spec_tsx[&quot;test/src/features/audit/AuditRulePanel.spec.tsx&quot;]
   module_test_src_features_audit_CycleInspector_spec_tsx[&quot;test/src/features/audit/CycleInspector.spec.tsx&quot;]
@@ -9715,6 +9819,42 @@ The canonical CLI surface is exposed through Ankh. Use `audit` for rule evaluati
     <h3>startViewerSourceAsync</h3>
     <p class="muted"><code>src/cli/startViewerSourceAsync.ts:7:1</code></p>
     <p>Resolve one local or GitHub source and keep it alive for the viewer lifecycle.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-application-materialization-adapters-inbound-bun-runatlasapplicationmaterializationasync-ts" class="view" data-view="src/features/application-materialization/adapters/inbound/bun/runAtlasApplicationMaterializationAsync.ts" hidden>
+    <section class="panel">
+      <h2>src/features/application-materialization/adapters/inbound/bun/runAtlasApplicationMaterializationAsync.ts</h2>
+      <article class="item" data-search="runAtlasApplicationMaterializationAsync src/features/application-materialization/adapters/inbound/bun/runAtlasApplicationMaterializationAsync.ts Replace Atlas&#39;s generated application under its ignored `.ankh` directory with a fresh one.">
+    <h3>runAtlasApplicationMaterializationAsync</h3>
+    <p class="muted"><code>src/features/application-materialization/adapters/inbound/bun/runAtlasApplicationMaterializationAsync.ts:8:1</code></p>
+    <p>Replace Atlas&#39;s generated application under its ignored `.ankh` directory with a fresh one.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-application-materialization-adapters-outbound-bun-writeatlascapabilityexecutorasync-ts" class="view" data-view="src/features/application-materialization/adapters/outbound/bun/writeAtlasCapabilityExecutorAsync.ts" hidden>
+    <section class="panel">
+      <h2>src/features/application-materialization/adapters/outbound/bun/writeAtlasCapabilityExecutorAsync.ts</h2>
+      <article class="item" data-search="writeAtlasCapabilityExecutorAsync src/features/application-materialization/adapters/outbound/bun/writeAtlasCapabilityExecutorAsync.ts Bundle Atlas&#39;s Repository capability executor into the materialized application. Published&#10;Ankhorage packages stay imports so the generated application resolves its own released copies.">
+    <h3>writeAtlasCapabilityExecutorAsync</h3>
+    <p class="muted"><code>src/features/application-materialization/adapters/outbound/bun/writeAtlasCapabilityExecutorAsync.ts:11:1</code></p>
+    <p>Bundle Atlas&#39;s Repository capability executor into the materialized application. Published
+Ankhorage packages stay imports so the generated application resolves its own released copies.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-application-materialization-composition-materializeatlasapplicationasync-ts" class="view" data-view="src/features/application-materialization/composition/materializeAtlasApplicationAsync.ts" hidden>
+    <section class="panel">
+      <h2>src/features/application-materialization/composition/materializeAtlasApplicationAsync.ts</h2>
+      <article class="item" data-search="materializeAtlasApplicationAsync src/features/application-materialization/composition/materializeAtlasApplicationAsync.ts Materialize the Atlas application from its own root manifest through the published Projects and&#10;Expo Runtime owners, without catalog Template provenance.&#10;&#10;Declared internal APIs are served by Atlas&#39;s own origin, so the generated application calls them&#10;with the browser cookie session. The target directory must exist and be empty.">
+    <h3>materializeAtlasApplicationAsync</h3>
+    <p class="muted"><code>src/features/application-materialization/composition/materializeAtlasApplicationAsync.ts:20:1</code></p>
+    <p>Materialize the Atlas application from its own root manifest through the published Projects and
+Expo Runtime owners, without catalog Template provenance.
+
+Declared internal APIs are served by Atlas&#39;s own origin, so the generated application calls them
+with the browser cookie session. The target directory must exist and be empty.</p>
+</article><article class="item" data-search="readApplicationManifestAsync src/features/application-materialization/composition/materializeAtlasApplicationAsync.ts Read the canonical manifest and fail before anything is written when it is invalid.">
+    <h3>readApplicationManifestAsync</h3>
+    <p class="muted"><code>src/features/application-materialization/composition/materializeAtlasApplicationAsync.ts:53:1</code></p>
+    <p>Read the canonical manifest and fail before anything is written when it is invalid.</p>
 </article>
     </section>
   </section><section id="view-src-features-audit-adapters-inbound-react-architectureanalysispanel-tsx" class="view" data-view="src/features/audit/adapters/inbound/react/ArchitectureAnalysisPanel.tsx" hidden>
