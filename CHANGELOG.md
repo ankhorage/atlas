@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.24.193
+
+### Patch Changes
+
+- d653cef: Update dependencies: `@ankhorage/repository`.
+- f399471: Update dependencies: `@ankhorage/runtime`.
+
 ## 0.24.192
 
 ### Patch Changes
