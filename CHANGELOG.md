@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.24.191
+
+### Patch Changes
+
+- dfd1fda: Register the existing repository color picker in the materialized application through Projects
+  `componentRegistryEntries`, bound to the shared Runtime StateAdapter, and update Ankhorage
+  dependencies, including ZORA 36.12.3.
+
 ## 0.24.190
 
 ### Patch Changes

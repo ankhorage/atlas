@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.24.190",
+      "value": "v0.24.191",
       "color": "cb3837"
     },
     {
@@ -471,21 +471,20 @@
       ]
     },
     {
-      "path": "src/features/application-materialization/adapters/outbound/bun/writeAtlasCapabilityExecutorAsync.ts",
+      "path": "src/features/application-materialization/adapters/outbound/bun/writeAtlasApplicationModuleAsync.ts",
       "isEntrypoint": false,
-      "dependencies": [
-        "src/features/application-materialization/constants/capabilityExecutor.ts"
-      ],
+      "dependencies": [],
       "exports": [
-        "writeAtlasCapabilityExecutorAsync"
+        "writeAtlasApplicationModuleAsync"
       ]
     },
     {
       "path": "src/features/application-materialization/composition/materializeAtlasApplicationAsync.ts",
       "isEntrypoint": false,
       "dependencies": [
-        "src/features/application-materialization/adapters/outbound/bun/writeAtlasCapabilityExecutorAsync.ts",
-        "src/features/application-materialization/constants/capabilityExecutor.ts"
+        "src/features/application-materialization/adapters/outbound/bun/writeAtlasApplicationModuleAsync.ts",
+        "src/features/application-materialization/constants/capabilityExecutor.ts",
+        "src/features/application-materialization/constants/componentRegistryEntry.ts"
       ],
       "exports": [
         "materializeAtlasApplicationAsync"
@@ -497,6 +496,14 @@
       "dependencies": [],
       "exports": [
         "ATLAS_CAPABILITY_EXECUTOR"
+      ]
+    },
+    {
+      "path": "src/features/application-materialization/constants/componentRegistryEntry.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "ATLAS_COLOR_PICKER_REGISTRY_ENTRY"
       ]
     },
     {
@@ -1982,6 +1989,17 @@
       ],
       "exports": [
         "RepositoryLoadFailures"
+      ]
+    },
+    {
+      "path": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickerEntry.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/theme/adapters/inbound/react/ZoraGradientRenderer.tsx",
+        "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx"
+      ],
+      "exports": [
+        "RepositorySourceColorPickerEntry"
       ]
     },
     {
@@ -3973,6 +3991,15 @@
       "exports": []
     },
     {
+      "path": "test/src/features/workspace/RepositorySourceColorPickerEntry.spec.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "ankh.config.json",
+        "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickerEntry.tsx"
+      ],
+      "exports": []
+    },
+    {
       "path": "test/src/features/workspace/RepositorySourceColorPickers.spec.tsx",
       "isEntrypoint": false,
       "dependencies": [
@@ -4821,13 +4848,13 @@
       }
     },
     {
-      "name": "writeAtlasCapabilityExecutorAsync",
-      "description": "Bundle Atlas's Repository capability executor into the materialized application. Published\nAnkhorage packages stay imports so the generated application resolves its own released copies.",
+      "name": "writeAtlasApplicationModuleAsync",
+      "description": "Bundle one application-owned module into the materialized application. React and published\nAnkhorage packages stay imports so the generated application resolves its own released copies.",
       "see": [],
       "security": [],
       "sourceLocation": {
-        "filePath": "src/features/application-materialization/adapters/outbound/bun/writeAtlasCapabilityExecutorAsync.ts",
-        "line": 11,
+        "filePath": "src/features/application-materialization/adapters/outbound/bun/writeAtlasApplicationModuleAsync.ts",
+        "line": 9,
         "column": 1
       }
     },
@@ -4838,7 +4865,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/application-materialization/composition/materializeAtlasApplicationAsync.ts",
-        "line": 20,
+        "line": 21,
+        "column": 1
+      }
+    },
+    {
+      "name": "writeApplicationModulesAsync",
+      "description": "Write the application-owned modules that the generated shell and registry import.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/application-materialization/composition/materializeAtlasApplicationAsync.ts",
+        "line": 55,
         "column": 1
       }
     },
@@ -4849,7 +4887,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/application-materialization/composition/materializeAtlasApplicationAsync.ts",
-        "line": 53,
+        "line": 71,
         "column": 1
       }
     },
@@ -10453,6 +10491,17 @@
       }
     },
     {
+      "name": "RepositorySourceColorPickerEntry",
+      "description": "Register the existing repository color picker with a materialized application, which passes only\nmanifest props, so the shared StateAdapter comes from the enclosing Runtime application scope.\nThe generated shell installs no gradient renderer, which the picker requires, so Atlas's own\nrenderer travels with this component.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickerEntry.tsx",
+        "line": 15,
+        "column": 1
+      }
+    },
+    {
       "name": "RepositorySourceColorPicker",
       "description": "Render one Runtime-backed color trigger inside its manifest-owned repository row.",
       "see": [],
@@ -14420,12 +14469,17 @@
       },
       {
         "fromPath": "src/features/application-materialization/composition/materializeAtlasApplicationAsync.ts",
-        "toPath": "src/features/application-materialization/adapters/outbound/bun/writeAtlasCapabilityExecutorAsync.ts",
+        "toPath": "src/features/application-materialization/adapters/outbound/bun/writeAtlasApplicationModuleAsync.ts",
         "sourcePath": "src/features/application-materialization/composition/materializeAtlasApplicationAsync.ts"
       },
       {
         "fromPath": "src/features/application-materialization/composition/materializeAtlasApplicationAsync.ts",
         "toPath": "src/features/application-materialization/constants/capabilityExecutor.ts",
+        "sourcePath": "src/features/application-materialization/composition/materializeAtlasApplicationAsync.ts"
+      },
+      {
+        "fromPath": "src/features/application-materialization/composition/materializeAtlasApplicationAsync.ts",
+        "toPath": "src/features/application-materialization/constants/componentRegistryEntry.ts",
         "sourcePath": "src/features/application-materialization/composition/materializeAtlasApplicationAsync.ts"
       },
       {
@@ -15749,6 +15803,16 @@
         "sourcePath": "test/src/features/workspace/repositoryDefaultBranches.spec.ts"
       },
       {
+        "fromPath": "test/src/features/workspace/RepositorySourceColorPickerEntry.spec.tsx",
+        "toPath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickerEntry.tsx",
+        "sourcePath": "test/src/features/workspace/RepositorySourceColorPickerEntry.spec.tsx"
+      },
+      {
+        "fromPath": "test/src/features/workspace/RepositorySourceColorPickerEntry.spec.tsx",
+        "toPath": "ankh.config.json",
+        "sourcePath": "test/src/features/workspace/RepositorySourceColorPickerEntry.spec.tsx"
+      },
+      {
         "fromPath": "test/src/features/workspace/RepositorySourceColorPickers.spec.tsx",
         "toPath": "src/features/theme/adapters/inbound/react/ZoraRuntimeProvider.tsx",
         "sourcePath": "test/src/features/workspace/RepositorySourceColorPickers.spec.tsx"
@@ -16422,11 +16486,6 @@
         "fromPath": "src/features/application-materialization/adapters/inbound/bun/runAtlasApplicationMaterializationAsync.ts",
         "toPath": "src/utils/resolveAtlasPackageRoot.ts",
         "sourcePath": "src/features/application-materialization/adapters/inbound/bun/runAtlasApplicationMaterializationAsync.ts"
-      },
-      {
-        "fromPath": "src/features/application-materialization/adapters/outbound/bun/writeAtlasCapabilityExecutorAsync.ts",
-        "toPath": "src/features/application-materialization/constants/capabilityExecutor.ts",
-        "sourcePath": "src/features/application-materialization/adapters/outbound/bun/writeAtlasCapabilityExecutorAsync.ts"
       },
       {
         "fromPath": "src/features/audit/adapters/inbound/react/ArchitectureAnalysisPanel.tsx",
@@ -17292,6 +17351,16 @@
         "fromPath": "src/features/workspace/adapters/inbound/react/RepositoryLoadFailures.tsx",
         "toPath": "src/types/workspace.ts",
         "sourcePath": "src/features/workspace/adapters/inbound/react/RepositoryLoadFailures.tsx"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickerEntry.tsx",
+        "toPath": "src/features/theme/adapters/inbound/react/ZoraGradientRenderer.tsx",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickerEntry.tsx"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickerEntry.tsx",
+        "toPath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickerEntry.tsx"
       },
       {
         "fromPath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
@@ -20728,6 +20797,12 @@
         "sourcePath": "test/src/packageManifest.spec.ts"
       },
       {
+        "fromSymbol": "test/src/packageManifest.spec.ts",
+        "toSymbol": "toInvocationBindings",
+        "callExpression": "toInvocationBindings",
+        "sourcePath": "test/src/packageManifest.spec.ts"
+      },
+      {
         "fromSymbol": "getAuditAction",
         "toSymbol": "createProjectSourceAuditAsync",
         "callExpression": "createProjectSourceAuditAsync",
@@ -21293,8 +21368,14 @@
       },
       {
         "fromSymbol": "materializeAtlasApplicationAsync",
-        "toSymbol": "writeAtlasCapabilityExecutorAsync",
-        "callExpression": "writeAtlasCapabilityExecutorAsync",
+        "toSymbol": "writeApplicationModulesAsync",
+        "callExpression": "writeApplicationModulesAsync",
+        "sourcePath": "src/features/application-materialization/composition/materializeAtlasApplicationAsync.ts"
+      },
+      {
+        "fromSymbol": "writeApplicationModulesAsync",
+        "toSymbol": "writeAtlasApplicationModuleAsync",
+        "callExpression": "writeAtlasApplicationModuleAsync",
         "sourcePath": "src/features/application-materialization/composition/materializeAtlasApplicationAsync.ts"
       },
       {
@@ -26170,6 +26251,48 @@
         "sourcePath": "test/src/features/workspace/repositoryDefaultBranches.spec.ts"
       },
       {
+        "fromSymbol": "test/src/features/workspace/RepositorySourceColorPickerEntry.spec.tsx",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "test/src/features/workspace/RepositorySourceColorPickerEntry.spec.tsx"
+      },
+      {
+        "fromSymbol": "test/src/features/workspace/RepositorySourceColorPickerEntry.spec.tsx",
+        "toSymbol": "it",
+        "callExpression": "it",
+        "sourcePath": "test/src/features/workspace/RepositorySourceColorPickerEntry.spec.tsx"
+      },
+      {
+        "fromSymbol": "test/src/features/workspace/RepositorySourceColorPickerEntry.spec.tsx",
+        "toSymbol": "parseAppManifest",
+        "callExpression": "parseAppManifest",
+        "sourcePath": "test/src/features/workspace/RepositorySourceColorPickerEntry.spec.tsx"
+      },
+      {
+        "fromSymbol": "test/src/features/workspace/RepositorySourceColorPickerEntry.spec.tsx",
+        "toSymbol": "createRuntimeMemoryStateAdapter",
+        "callExpression": "createRuntimeMemoryStateAdapter",
+        "sourcePath": "test/src/features/workspace/RepositorySourceColorPickerEntry.spec.tsx"
+      },
+      {
+        "fromSymbol": "test/src/features/workspace/RepositorySourceColorPickerEntry.spec.tsx",
+        "toSymbol": "render",
+        "callExpression": "render",
+        "sourcePath": "test/src/features/workspace/RepositorySourceColorPickerEntry.spec.tsx"
+      },
+      {
+        "fromSymbol": "test/src/features/workspace/RepositorySourceColorPickerEntry.spec.tsx",
+        "toSymbol": "resolve",
+        "callExpression": "resolve",
+        "sourcePath": "test/src/features/workspace/RepositorySourceColorPickerEntry.spec.tsx"
+      },
+      {
+        "fromSymbol": "test/src/features/workspace/RepositorySourceColorPickerEntry.spec.tsx",
+        "toSymbol": "unmount",
+        "callExpression": "unmount",
+        "sourcePath": "test/src/features/workspace/RepositorySourceColorPickerEntry.spec.tsx"
+      },
+      {
         "fromSymbol": "test/src/features/workspace/RepositorySourceColorPickers.spec.tsx",
         "toSymbol": "describe",
         "callExpression": "describe",
@@ -28918,34 +29041,34 @@
         "sourcePath": "src/features/application-materialization/adapters/inbound/bun/runAtlasApplicationMaterializationAsync.ts"
       },
       {
-        "fromSymbol": "writeAtlasCapabilityExecutorAsync",
+        "fromSymbol": "writeAtlasApplicationModuleAsync",
         "toSymbol": "build",
         "callExpression": "build",
-        "sourcePath": "src/features/application-materialization/adapters/outbound/bun/writeAtlasCapabilityExecutorAsync.ts"
+        "sourcePath": "src/features/application-materialization/adapters/outbound/bun/writeAtlasApplicationModuleAsync.ts"
       },
       {
-        "fromSymbol": "writeAtlasCapabilityExecutorAsync",
+        "fromSymbol": "writeAtlasApplicationModuleAsync",
         "toSymbol": "resolve",
         "callExpression": "resolve",
-        "sourcePath": "src/features/application-materialization/adapters/outbound/bun/writeAtlasCapabilityExecutorAsync.ts"
+        "sourcePath": "src/features/application-materialization/adapters/outbound/bun/writeAtlasApplicationModuleAsync.ts"
       },
       {
-        "fromSymbol": "writeAtlasCapabilityExecutorAsync",
+        "fromSymbol": "writeAtlasApplicationModuleAsync",
         "toSymbol": "mkdir",
         "callExpression": "mkdir",
-        "sourcePath": "src/features/application-materialization/adapters/outbound/bun/writeAtlasCapabilityExecutorAsync.ts"
+        "sourcePath": "src/features/application-materialization/adapters/outbound/bun/writeAtlasApplicationModuleAsync.ts"
       },
       {
-        "fromSymbol": "writeAtlasCapabilityExecutorAsync",
+        "fromSymbol": "writeAtlasApplicationModuleAsync",
         "toSymbol": "dirname",
         "callExpression": "dirname",
-        "sourcePath": "src/features/application-materialization/adapters/outbound/bun/writeAtlasCapabilityExecutorAsync.ts"
+        "sourcePath": "src/features/application-materialization/adapters/outbound/bun/writeAtlasApplicationModuleAsync.ts"
       },
       {
-        "fromSymbol": "writeAtlasCapabilityExecutorAsync",
+        "fromSymbol": "writeAtlasApplicationModuleAsync",
         "toSymbol": "writeFile",
         "callExpression": "writeFile",
-        "sourcePath": "src/features/application-materialization/adapters/outbound/bun/writeAtlasCapabilityExecutorAsync.ts"
+        "sourcePath": "src/features/application-materialization/adapters/outbound/bun/writeAtlasApplicationModuleAsync.ts"
       },
       {
         "fromSymbol": "src/features/audit/adapters/inbound/react/ArchitectureAnalysisPanel.tsx",
@@ -32240,6 +32363,12 @@
         "toSymbol": "onRetry",
         "callExpression": "onRetry",
         "sourcePath": "src/features/workspace/adapters/inbound/react/RepositoryLoadFailures.tsx"
+      },
+      {
+        "fromSymbol": "RepositorySourceColorPickerEntry",
+        "toSymbol": "useManifestContext",
+        "callExpression": "useManifestContext",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickerEntry.tsx"
       },
       {
         "fromSymbol": "RepositorySourceColorPicker",
