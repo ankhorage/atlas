@@ -3,8 +3,9 @@ import type { ColorToneDefinition } from '@ankhorage/zora';
 import { AppHeader } from '@ankhorage/zora/web/app-header';
 import { type BreadcrumbItem, Breadcrumbs } from '@ankhorage/zora/web/breadcrumbs';
 import { Heading } from '@ankhorage/zora/web/heading';
+import { IconButton } from '@ankhorage/zora/web/icon-button';
 import { Image } from '@ankhorage/zora/web/image';
-import { ThemeModeToggle } from '@ankhorage/zora/web/theme-mode-toggle';
+import { useZoraTheme } from '@ankhorage/zora/web/runtime';
 
 import type { GitHubAuthView } from '@/features/github-auth/adapters/inbound/next/readGitHubAuthViewAsync';
 import { GitHubAuthControls } from '@/features/github-auth/adapters/inbound/react/GitHubAuthControls';
@@ -61,6 +62,7 @@ function WorkspaceIdentity(props: WorkspaceHeaderProps) {
 
 /*** Renders repository access and theme controls without expanding the workspace header row. */
 function WorkspaceHeaderActions(props: WorkspaceHeaderProps) {
+  const { mode, setMode } = useZoraTheme();
   return (
     <>
       {props.offline ? (
@@ -78,7 +80,13 @@ function WorkspaceHeaderActions(props: WorkspaceHeaderProps) {
           onSelection={props.onSelection}
         />
       )}
-      <ThemeModeToggle size="m" />
+      <IconButton
+        icon={{ name: mode === 'dark' ? 'sunny-outline' : 'moon-outline' }}
+        label={`Switch to ${mode === 'dark' ? 'light' : 'dark'} mode`}
+        size="m"
+        variant="ghost"
+        onPress={() => setMode(mode === 'dark' ? 'light' : 'dark')}
+      />
     </>
   );
 }
