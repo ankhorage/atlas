@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.24.195
+
+### Patch Changes
+
+- 31170eb: Update dependencies: `@ankhorage/zora`.
+- a023e4f: Update dependencies: `@ankhorage/contracts`.
+
 ## 0.24.194
 
 ### Patch Changes
