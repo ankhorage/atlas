@@ -7,7 +7,9 @@ import {
   type CreateExpoProjectMaterializerInput,
 } from '@ankhorage/projects';
 
+import { readAtlasApplicationDependenciesAsync } from '@/features/application-materialization/adapters/outbound/bun/readAtlasApplicationDependenciesAsync';
 import { writeAtlasApplicationModuleAsync } from '@/features/application-materialization/adapters/outbound/bun/writeAtlasApplicationModuleAsync';
+import { ATLAS_BINDING_CONTEXT } from '@/features/application-materialization/constants/bindingContext';
 import { ATLAS_CAPABILITY_EXECUTOR } from '@/features/application-materialization/constants/capabilityExecutor';
 import { ATLAS_COLOR_PICKER_REGISTRY_ENTRY } from '@/features/application-materialization/constants/componentRegistryEntry';
 
@@ -23,7 +25,11 @@ export async function materializeAtlasApplicationAsync(input: AtlasApplicationIn
   const savedAt = new Date(0).toISOString();
   const revision = { id: manifest.metadata.version, manifest, savedAt };
   const result = await createExpoProjectMaterializer({
+    applicationBindingContext: ATLAS_BINDING_CONTEXT,
     applicationCapabilityExecutor: ATLAS_CAPABILITY_EXECUTOR,
+    applicationDependencies: await readAtlasApplicationDependenciesAsync(
+      input.applicationDirectory
+    ),
     applicationDirectory: input.applicationDirectory,
     componentRegistryEntries: [ATLAS_COLOR_PICKER_REGISTRY_ENTRY],
     navigator: {
@@ -61,6 +67,12 @@ async function writeApplicationModulesAsync(input: AtlasApplicationInput) {
   });
   await writeAtlasApplicationModuleAsync({
     ...input,
+    declarationSource: BINDING_CONTEXT_DECLARATION,
+    moduleSpecifier: ATLAS_BINDING_CONTEXT.moduleSpecifier,
+    sourcePath: `${APPLICATION_MODULE_SOURCE_DIRECTORY}/${ATLAS_BINDING_CONTEXT.exportName}.ts`,
+  });
+  await writeAtlasApplicationModuleAsync({
+    ...input,
     declarationSource: COLOR_PICKER_DECLARATION,
     moduleSpecifier: ATLAS_COLOR_PICKER_REGISTRY_ENTRY.moduleSpecifier,
     sourcePath: `${APPLICATION_MODULE_SOURCE_DIRECTORY}/${ATLAS_COLOR_PICKER_REGISTRY_ENTRY.exportName}.tsx`,
@@ -83,6 +95,11 @@ const APPLICATION_MODULE_SOURCE_DIRECTORY = 'src/features/workspace/adapters/inb
 const CAPABILITY_EXECUTOR_DECLARATION = `import type { ExpoRuntimeApplicationCapabilityExecutor } from '@ankhorage/expo-runtime/generated-app';
 
 export declare const ${ATLAS_CAPABILITY_EXECUTOR.exportName}: ExpoRuntimeApplicationCapabilityExecutor;
+`;
+
+const BINDING_CONTEXT_DECLARATION = `import type { ExpoRuntimeApplicationBindingContextResolver } from '@ankhorage/expo-runtime/generated-app';
+
+export declare const ${ATLAS_BINDING_CONTEXT.exportName}: ExpoRuntimeApplicationBindingContextResolver;
 `;
 
 const COLOR_PICKER_DECLARATION = `import type { ReactNode } from 'react';

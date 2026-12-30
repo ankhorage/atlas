@@ -119,9 +119,18 @@ describe('[package manifest]', () => {
     assert.equal(isAppManifest(manifest), true);
     if (!isAppManifest(manifest)) return;
     assert.equal(manifest.state?.provider, 'legend');
-    const source = manifest.screens['repository-source'];
+    const header = manifest.screens.workspace?.root.children?.[0];
     assert.deepEqual(
-      source?.root.children?.map(node => [node.id, node.type]),
+      header?.children?.map(node => [node.id, node.type]),
+      [
+        ['workspace-brand', 'Heading'],
+        ['repository-source-controls', 'View'],
+        ['workspace-theme-mode-toggle', 'ThemeModeToggle'],
+      ]
+    );
+    const source = header?.children?.find(node => node.id === 'repository-source-controls');
+    assert.deepEqual(
+      source?.children?.map(node => [node.id, node.type]),
       [
         ['repository-source-owner', 'TextInput'],
         ['repository-source-discovery-status', 'Text'],
@@ -172,7 +181,7 @@ describe('[package manifest]', () => {
         value: { capability: 'state.repositorySource.owner' },
       });
     }
-    const picker = source?.root.children?.find(node => node.id === 'repository-source-picker');
+    const picker = source?.children?.find(node => node.id === 'repository-source-picker');
     assert.equal(picker?.type, 'Popover');
     assert.deepEqual(
       manifest.dataBindings?.['repository-source-picker']?.props?.triggerLabel?.value,
