@@ -1,7 +1,8 @@
 'use client';
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 import type { createRepositorySourceRuntime } from '@/features/workspace/adapters/inbound/react/createRepositorySourceRuntime';
+import { createSelectionPublisher } from '@/features/workspace/adapters/inbound/react/createSelectionPublisher';
 import type {
   RepositorySourceState,
   WorkspaceSelectionEventDetail,
@@ -18,11 +19,7 @@ export function useRepositorySourcePublication(
     value: ((current: RepositorySourceState) => RepositorySourceState) | RepositorySourceState
   ) => void
 ) {
-  const { publish, publishedSelectionKey } = useSelectionPublisher(
-    sourceRuntime,
-    onSelection,
-    setSourceState
-  );
+  const { publish, publisher } = useSelectionPublisher(sourceRuntime, onSelection, setSourceState);
   useEffect(() => {
     const subscription = sourceRuntime.stateAdapter.subscribe('repositorySource', () =>
       publish(false)
@@ -32,10 +29,10 @@ export function useRepositorySourcePublication(
     };
   }, [publish, sourceRuntime]);
   useDefaultBranchInitialization(sourceRuntime.stateAdapter);
-  return useWorkspaceActivation(sourceRuntime, publish, publishedSelectionKey);
+  return useWorkspaceActivation(sourceRuntime, publish, publisher);
 }
 
-/*** Publishes request-relevant Runtime selection changes, optionally superseding the running analysis. */
+/*** Publishes request-relevant Runtime selection changes into the Atlas analysis stream. */
 function useSelectionPublisher(
   sourceRuntime: ReturnType<typeof createRepositorySourceRuntime>,
   onSelection: (detail: WorkspaceSelectionEventDetail) => void,
@@ -43,38 +40,30 @@ function useSelectionPublisher(
     value: ((current: RepositorySourceState) => RepositorySourceState) | RepositorySourceState
   ) => void
 ) {
-  const publishedSelectionKey = useRef(createSelectionKey(sourceRuntime.materializeSelection()));
-  const deferredSupersede = useRef(false);
+  const [publisher] = useState(() => createSelectionPublisher(sourceRuntime));
   const publish = useCallback(
     (supersede: boolean) => {
-      sourceRuntime.ensureRepositoryColors();
-      const { pending, ...state } = sourceRuntime.materializeSelection();
-      const selectionKey = createSelectionKey(state);
-      // A chosen branch cannot be compared with the analyzed one until its default is known.
-      if (pending) deferredSupersede.current ||= supersede;
-      const replaces = !pending && (supersede || deferredSupersede.current);
-      if (replaces) deferredSupersede.current = false;
-      if (pending || (selectionKey === publishedSelectionKey.current && !replaces)) return;
-      publishedSelectionKey.current = selectionKey;
-      onSelection(replaces ? { ...state, supersede: true } : state);
+      const detail = publisher.takePublication(supersede);
+      if (detail === undefined) return;
+      onSelection(detail);
       setSourceState(current => ({
         ...current,
-        branchSelections: state.branchSelections,
-        repositories: state.repositories,
-        selectedIds: new Set(state.selectedIds),
-        source: state.source,
+        branchSelections: detail.branchSelections,
+        repositories: detail.repositories,
+        selectedIds: new Set(detail.selectedIds),
+        source: detail.source,
       }));
     },
-    [onSelection, setSourceState, sourceRuntime]
+    [onSelection, publisher, setSourceState]
   );
-  return { publish, publishedSelectionKey };
+  return { publish, publisher };
 }
 
 /*** Restores a saved workspace into Runtime and supersedes the previous analysis; newer activations cancel older ones. */
 function useWorkspaceActivation(
   sourceRuntime: ReturnType<typeof createRepositorySourceRuntime>,
   publish: (supersede: boolean) => void,
-  publishedSelectionKey: { readonly current: string }
+  publisher: ReturnType<typeof createSelectionPublisher>
 ) {
   const activation = useRef<AbortController | undefined>(undefined);
   useEffect(() => () => activation.current?.abort(), []);
@@ -83,27 +72,16 @@ function useWorkspaceActivation(
       activation.current?.abort();
       const controller = new AbortController();
       activation.current = controller;
-      const previousKey = publishedSelectionKey.current;
+      const previousKey = publisher.publishedSelectionKey();
       void restoreSavedWorkspaceAsync({
         detail,
         onRestored: () => {
-          // A restored selection that differs from the displayed one supersedes any running analysis.
-          if (createSelectionKey(sourceRuntime.materializeSelection()) !== previousKey)
-            publish(true);
+          if (publisher.isRestoredSelectionNew(previousKey)) publish(true);
         },
         runtime: sourceRuntime,
         signal: controller.signal,
       });
     },
-    [publish, publishedSelectionKey, sourceRuntime]
+    [publish, publisher, sourceRuntime]
   );
-}
-
-/*** Creates the request-relevant Runtime projection used to ignore presentation-only updates. */
-function createSelectionKey(detail: WorkspaceSelectionEventDetail): string {
-  return JSON.stringify({
-    branchSelections: detail.branchSelections,
-    selectedIds: detail.selectedIds,
-    source: detail.source,
-  });
 }

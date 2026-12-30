@@ -1,4 +1,4 @@
-import { mkdtemp, readdir, readFile, rm } from 'node:fs/promises';
+import { mkdtemp, readdir, readFile, rm, symlink } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
 
@@ -17,6 +17,8 @@ describe('[materializeAtlasApplicationAsync]', () => {
       resolveLockfileAsync: () => Promise.resolve(''),
       targetDirectory,
     });
+    // The generated modules import published packages that Atlas itself has installed.
+    await symlink(resolve(process.cwd(), 'node_modules'), resolve(targetDirectory, 'node_modules'));
   });
 
   after(async () => {
@@ -39,14 +41,11 @@ describe('[materializeAtlasApplicationAsync]', () => {
 
     assert.equal(shell.includes('createSameOriginInternalRuntimeOperationTransport'), true);
     assert.equal(shell.includes('["dependency-graph"]'), true);
-    assert.equal(shell.includes("from '@/atlas/executeRepositorySourceCapabilityAsync';"), true);
+    assert.equal(shell.includes("from '@/atlas/executeAtlasCapabilityAsync';"), true);
   });
 
-  it('writes the existing Repository executor as a self-contained module', async () => {
-    const modulePath = resolve(
-      targetDirectory,
-      'src/atlas/executeRepositorySourceCapabilityAsync.js'
-    );
+  it('writes the application executor as a self-contained module', async () => {
+    const modulePath = resolve(targetDirectory, 'src/atlas/executeAtlasCapabilityAsync.js');
     const source = await readFile(modulePath, 'utf8');
     const imports = new Bun.Transpiler({ loader: 'js' }).scanImports(source);
 
@@ -54,8 +53,8 @@ describe('[materializeAtlasApplicationAsync]', () => {
       imports.filter(({ path }) => !path.startsWith('@ankhorage/')),
       []
     );
-    const { executeRepositorySourceCapabilityAsync } = await import(modulePath);
-    const result = await executeRepositorySourceCapabilityAsync(
+    const { executeAtlasCapabilityAsync } = await import(modulePath);
+    const result = await executeAtlasCapabilityAsync(
       { capability: 'repository.ownerInput', input: { source: 'ankhorage' } },
       createRuntimeMemoryStateAdapter()
     );
@@ -92,17 +91,14 @@ describe('[materializeAtlasApplicationAsync]', () => {
       resolve(targetDirectory, 'src/generated/runtimeShell.tsx'),
       'utf8'
     );
-    const { resolveRepositorySourceBindingContext } = await import(
-      resolve(targetDirectory, 'src/atlas/resolveRepositorySourceBindingContext.js')
+    const { resolveAtlasBindingContext } = await import(
+      resolve(targetDirectory, 'src/atlas/resolveAtlasBindingContext.js')
     );
     const stateAdapter = createRuntimeMemoryStateAdapter();
 
     assert.equal(shell.includes('<GeneratedApplicationBindingContext'), true);
-    assert.equal(shell.includes('["repositorySource"]'), true);
-    assert.equal(
-      resolveRepositorySourceBindingContext(stateAdapter).triggerLabel,
-      'Repositories (0/0)'
-    );
+    assert.equal(shell.includes('["account","repositorySource","savedWorkspaces"]'), true);
+    assert.equal(resolveAtlasBindingContext(stateAdapter).triggerLabel, 'Repositories (0/0)');
     await stateAdapter.set('repositorySource', {
       branches: {},
       owner: 'ankhorage',
@@ -118,10 +114,7 @@ describe('[materializeAtlasApplicationAsync]', () => {
       selectionDefault: true,
       selectionOverrides: {},
     });
-    assert.equal(
-      resolveRepositorySourceBindingContext(stateAdapter).triggerLabel,
-      'Repositories (1/1)'
-    );
+    assert.equal(resolveAtlasBindingContext(stateAdapter).triggerLabel, 'Repositories (1/1)');
   });
 
   it('declares every package the application-owned modules import', async () => {
@@ -158,5 +151,7 @@ describe('[materializeAtlasApplicationAsync]', () => {
 
     assert.equal(registry.includes('Heading'), true);
     assert.equal(registry.includes('ThemeModeToggle'), true);
+    assert.equal(registry.includes('Avatar'), true);
+    assert.equal(registry.includes('Image'), true);
   });
 });

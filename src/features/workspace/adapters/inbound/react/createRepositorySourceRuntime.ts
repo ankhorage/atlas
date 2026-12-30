@@ -1,4 +1,5 @@
 'use client';
+import type { StateAdapter } from '@ankhorage/contracts';
 import { createRuntimeMemoryStateAdapter } from '@ankhorage/runtime';
 
 import { createRuntimeRepositoryColor } from '@/features/workspace/adapters/inbound/react/createRuntimeRepositoryColor';
@@ -40,10 +41,18 @@ export function createRepositorySourceRuntime(input: RepositorySourceRuntimeInpu
       },
     },
   });
+  return bindRepositorySourceRuntime(stateAdapter, input.settings);
+}
+
+/*** Binds the repository-source operations to whichever Runtime state the hosting application owns. */
+export function bindRepositorySourceRuntime(
+  stateAdapter: StateAdapter,
+  settings: RepositorySourceColorSettings
+) {
   return {
-    ensureRepositoryColors: () => ensureRepositoryColors(stateAdapter, input.settings),
+    ensureRepositoryColors: () => ensureRepositoryColors(stateAdapter, settings),
     materializeSelection: () => materializeRepositorySelection(stateAdapter),
-    persistColors: () => persistRepositoryColors(stateAdapter, input.settings),
+    persistColors: () => persistRepositoryColors(stateAdapter, settings),
     restoreWorkspace: (restore: RepositorySourceWorkspaceRestore) =>
       restoreRepositorySourceWorkspace(stateAdapter, restore),
     stateAdapter,
@@ -52,7 +61,7 @@ export function createRepositorySourceRuntime(input: RepositorySourceRuntimeInpu
 
 /*** Replaces the Runtime picker state with one saved workspace in a single write so observers never see a partial source. */
 function restoreRepositorySourceWorkspace(
-  stateAdapter: ReturnType<typeof createRuntimeMemoryStateAdapter>,
+  stateAdapter: StateAdapter,
   restore: RepositorySourceWorkspaceRestore
 ): readonly WorkspaceRepositoryOption[] | undefined {
   const current = stateAdapter.get('repositorySource');
@@ -103,15 +112,15 @@ function createRestoredRepositorySourceState(
 }
 
 /*** Create one serializable Runtime picker value from the persisted repository override. */
-function toRuntimeRepositoryColor(settings: SettingsContextValue) {
+function toRuntimeRepositoryColor(settings: RepositorySourceColorSettings) {
   return (repository: WorkspaceRepositoryOption) =>
     [repository.id, createRuntimeRepositoryColor(repository, settings)] as const;
 }
 
 /*** Supply default picker state for repositories discovered after the initial server inventory. */
 function ensureRepositoryColors(
-  stateAdapter: ReturnType<typeof createRuntimeMemoryStateAdapter>,
-  settings: SettingsContextValue
+  stateAdapter: StateAdapter,
+  settings: RepositorySourceColorSettings
 ): void {
   const repositories = stateAdapter.get('repositorySource.repositories');
   const colors = stateAdapter.get('repositorySource.colors');
@@ -127,9 +136,7 @@ function ensureRepositoryColors(
 }
 
 /*** Materialize effective selection from the default plus only its exceptional repository values. */
-function materializeRepositorySelection(
-  stateAdapter: ReturnType<typeof createRuntimeMemoryStateAdapter>
-): RepositorySourceRuntimeState {
+function materializeRepositorySelection(stateAdapter: StateAdapter): RepositorySourceRuntimeState {
   const root = stateAdapter.get('repositorySource');
   const value = root.ok ? root.data : undefined;
   if (!isRepositorySourceState(value))
@@ -188,8 +195,8 @@ function readBranchState(value: unknown): {
 
 /*** Mirrors Runtime's canonical picker selection into the established repository color persistence. */
 function persistRepositoryColors(
-  stateAdapter: ReturnType<typeof createRuntimeMemoryStateAdapter>,
-  settings: SettingsContextValue
+  stateAdapter: StateAdapter,
+  settings: RepositorySourceColorSettings
 ): void {
   const colors = stateAdapter.get('repositorySource.colors');
   if (!colors.ok || !isRecord(colors.data)) return;
@@ -201,6 +208,11 @@ function persistRepositoryColors(
     );
   }
 }
+
+type RepositorySourceColorSettings = Pick<
+  SettingsContextValue,
+  'repositoryColors' | 'setRepositoryColor'
+>;
 
 interface RestoredRepositorySourceInput {
   readonly branchSelections: Readonly<Record<string, string>>;
