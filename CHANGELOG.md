@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.24.204
+
+### Patch Changes
+
+- e2f2def: Update dependencies: `@ankhorage/runtime`.
+
 ## 0.24.203
 
 ### Patch Changes
