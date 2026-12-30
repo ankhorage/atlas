@@ -23,14 +23,15 @@ import { Text } from '@ankhorage/zora/web/text';
 import { TextInput } from '@ankhorage/zora/web/text-input';
 import { View } from '@ankhorage/zora/web/view';
 
-import { createRepositorySourceBindingContext } from '@/features/workspace/adapters/inbound/react/createRepositorySourceRuntime';
+import { createManifestSubtreeScreen } from '@/features/workspace/adapters/inbound/react/createManifestSubtreeScreen';
 import { executeRepositorySourceCapabilityAsync } from '@/features/workspace/adapters/inbound/react/executeRepositorySourceCapabilityAsync';
 import { RepositorySourceColorPicker } from '@/features/workspace/adapters/inbound/react/RepositorySourceColorPickers';
+import { resolveRepositorySourceBindingContext } from '@/features/workspace/adapters/inbound/react/resolveRepositorySourceBindingContext';
 
 import appManifest from '../../../../../../ankh.config.json';
 
 const manifest = readManifest();
-const screen = manifest.screens['repository-source'];
+const screen = createManifestSubtreeScreen(manifest, 'workspace', 'repository-source-controls');
 const registry = createComponentRegistry({
   Button,
   Card,
@@ -46,7 +47,7 @@ const registry = createComponentRegistry({
 
 /*** Renders the manifest-owned repository controls through Runtime and its authorized host transport. */
 export function RepositorySourceRuntime(props: RepositorySourceRuntimeProps) {
-  const repositorySource = useRuntimeRepositorySourceState(props.stateAdapter);
+  useRuntimeRepositorySourceState(props.stateAdapter);
   const executeCapability = useCallback(
     (args: RuntimeCapabilityExecutionArgs) =>
       executeRepositorySourceCapabilityAsync(args, props.stateAdapter),
@@ -62,7 +63,7 @@ export function RepositorySourceRuntime(props: RepositorySourceRuntimeProps) {
   return (
     <RuntimeRendererConfigProvider
       value={{
-        bindingContext: createRepositorySourceBindingContext(repositorySource),
+        bindingContext: resolveRepositorySourceBindingContext(props.stateAdapter),
         executeCapability: runtimeExecutor,
         resolveEventCapability: resolveZoraEventCapability,
       }}

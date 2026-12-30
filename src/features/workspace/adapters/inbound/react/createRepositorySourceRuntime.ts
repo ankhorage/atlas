@@ -1,8 +1,9 @@
 'use client';
 import { createRuntimeMemoryStateAdapter } from '@ankhorage/runtime';
 
-import { repositoryColor } from '@/constants/repositoryColor';
+import { createRuntimeRepositoryColor } from '@/features/workspace/adapters/inbound/react/createRuntimeRepositoryColor';
 import type { WorkspaceSelectionEventDetail } from '@/features/workspace/adapters/inbound/react/ProjectSourceForm';
+import { toRuntimeColorTone } from '@/features/workspace/adapters/inbound/react/toRuntimeColorTone';
 import { toRuntimeRepository } from '@/features/workspace/adapters/inbound/react/toRuntimeRepository';
 import { isWorkspaceSelectionSource } from '@/features/workspace/application/use-cases/isWorkspaceSelectionSource';
 import type { WorkspaceRepositoryOption } from '@/features/workspace/composition/loadWorkspaceProjectSourceAsync';
@@ -11,6 +12,7 @@ import type { SettingsContextValue } from '@/types/settings';
 import { isRecord } from './isRecord';
 import { isRepositoryColorState } from './isRepositoryColorState';
 import { isRepositoryOption } from './isRepositoryOption';
+import { isRepositorySourceState } from './isRepositorySourceState';
 
 /*** Creates the one Runtime state authority shared by desktop and mobile repository controls. */
 export function createRepositorySourceRuntime(input: RepositorySourceRuntimeInput) {
@@ -100,34 +102,6 @@ function createRestoredRepositorySourceState(
   };
 }
 
-/*** Projects the Runtime-owned picker snapshot for declarative manifest reads. */
-export function createRepositorySourceBindingContext(value: unknown): Record<string, unknown> {
-  if (!isRepositorySourceState(value))
-    return {
-      selectedCount: 0,
-      totalCount: 0,
-      triggerLabel: 'Repositories (0/0)',
-      visibleRepositories: [],
-    };
-  const search = typeof value.search === 'string' ? value.search.toLocaleLowerCase() : '';
-  const visibleRepositories = value.repositories
-    .filter(repository =>
-      `${repository.owner}/${repository.name}`.toLocaleLowerCase().includes(search)
-    )
-    .map(repository => ({ ...repository, label: `${repository.owner}/${repository.name}` }));
-  const selectedCount = value.repositories.filter(
-    repository => value.selectionOverrides[repository.id] ?? value.selectionDefault
-  ).length;
-  const totalCount = value.repositories.length;
-  return {
-    selectedCount,
-    pickerDisabled: value.owner.includes(','),
-    totalCount,
-    triggerLabel: `Repositories (${selectedCount}/${totalCount})`,
-    visibleRepositories,
-  };
-}
-
 /*** Create one serializable Runtime picker value from the persisted repository override. */
 function toRuntimeRepositoryColor(settings: SettingsContextValue) {
   return (repository: WorkspaceRepositoryOption) =>
@@ -150,30 +124,6 @@ function ensureRepositoryColors(
       createRuntimeRepositoryColor(repository, settings)
     );
   }
-}
-
-/*** Create one serializable Runtime picker value from the persisted repository override. */
-function createRuntimeRepositoryColor(
-  repository: WorkspaceRepositoryOption,
-  settings: Pick<SettingsContextValue, 'repositoryColors'>
-) {
-  const defaultColor = repositoryColor.default;
-  return {
-    defaultColor,
-    dialogOpen: false,
-    popoverOpen: false,
-    primaryColor: settings.repositoryColors[repository.id] ?? defaultColor,
-    tone: 'jewel-on-neutral-light',
-  };
-}
-
-/*** Copy the consumer-owned tone catalogue into Runtime's serializable state. */
-function toRuntimeColorTone(tone: RepositorySourceRuntimeInput['repositoryColorTones'][number]) {
-  return {
-    accent: tone.accent,
-    accentTarget: { chroma: tone.accentTarget.chroma, lightness: tone.accentTarget.lightness },
-    id: tone.id,
-  };
 }
 
 /*** Materialize effective selection from the default plus only its exceptional repository values. */
@@ -250,27 +200,6 @@ function persistRepositoryColors(
       value.primaryColor === value.defaultColor ? undefined : value.primaryColor.toUpperCase()
     );
   }
-}
-
-/*** Keep state that Runtime owns serializable and shaped for dynamic manifest paths. */
-function isRepositorySourceState(value: unknown): value is {
-  readonly branches: Readonly<Record<string, unknown>>;
-  readonly owner: string;
-  readonly repositories: readonly WorkspaceRepositoryOption[];
-  readonly selectionDefault: boolean;
-  readonly selectionOverrides: Readonly<Record<string, boolean>>;
-  readonly search?: string;
-} {
-  return (
-    isRecord(value) &&
-    typeof value.owner === 'string' &&
-    Array.isArray(value.repositories) &&
-    value.repositories.every(isRepositoryOption) &&
-    typeof value.selectionDefault === 'boolean' &&
-    isRecord(value.selectionOverrides) &&
-    Object.values(value.selectionOverrides).every(selected => typeof selected === 'boolean') &&
-    isRecord(value.branches)
-  );
 }
 
 interface RestoredRepositorySourceInput {

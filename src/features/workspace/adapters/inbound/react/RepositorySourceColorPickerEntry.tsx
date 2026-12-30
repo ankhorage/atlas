@@ -1,10 +1,13 @@
 'use client';
+import { useEffect } from 'react';
+
 import { useManifestContext } from '@ankhorage/runtime';
 import { GradientRendererProvider } from '@ankhorage/zora/web/gradient-renderer-provider';
 
 import { ZoraGradientRenderer } from '@/features/theme/adapters/inbound/react/ZoraGradientRenderer';
 
 import { RepositorySourceColorPicker } from './RepositorySourceColorPickers';
+import { seedRepositoryColorState } from './seedRepositoryColorState';
 
 /***
  * Register the existing repository color picker with a materialized application, which passes only
@@ -20,6 +23,9 @@ export function RepositorySourceColorPickerEntry({
   readonly repositoryLabel: string;
 }) {
   const { stateAdapter } = useManifestContext();
+  useEffect(() => {
+    if (stateAdapter !== undefined) seedRepositoryColorState(stateAdapter, repositoryId);
+  }, [repositoryId, stateAdapter]);
   if (stateAdapter === undefined) return null;
   return (
     <GradientRendererProvider renderer={ZoraGradientRenderer}>
