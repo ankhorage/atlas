@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.24.193",
+      "value": "v0.24.194",
       "color": "cb3837"
     },
     {
@@ -471,6 +471,16 @@
       ]
     },
     {
+      "path": "src/features/application-materialization/adapters/outbound/bun/readAtlasApplicationDependenciesAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/application-materialization/constants/applicationDependencies.ts"
+      ],
+      "exports": [
+        "readAtlasApplicationDependenciesAsync"
+      ]
+    },
+    {
       "path": "src/features/application-materialization/adapters/outbound/bun/writeAtlasApplicationModuleAsync.ts",
       "isEntrypoint": false,
       "dependencies": [],
@@ -482,12 +492,30 @@
       "path": "src/features/application-materialization/composition/materializeAtlasApplicationAsync.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/application-materialization/adapters/outbound/bun/readAtlasApplicationDependenciesAsync.ts",
         "src/features/application-materialization/adapters/outbound/bun/writeAtlasApplicationModuleAsync.ts",
+        "src/features/application-materialization/constants/bindingContext.ts",
         "src/features/application-materialization/constants/capabilityExecutor.ts",
         "src/features/application-materialization/constants/componentRegistryEntry.ts"
       ],
       "exports": [
         "materializeAtlasApplicationAsync"
+      ]
+    },
+    {
+      "path": "src/features/application-materialization/constants/applicationDependencies.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "ATLAS_APPLICATION_DEPENDENCY_NAMES"
+      ]
+    },
+    {
+      "path": "src/features/application-materialization/constants/bindingContext.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "ATLAS_BINDING_CONTEXT"
       ]
     },
     {
@@ -1834,22 +1862,52 @@
       ]
     },
     {
+      "path": "src/features/workspace/adapters/inbound/react/createManifestSubtreeScreen.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "createManifestSubtreeScreen"
+      ]
+    },
+    {
+      "path": "src/features/workspace/adapters/inbound/react/createRepositorySourceBindingContext.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/workspace/adapters/inbound/react/isRepositorySourceState.ts"
+      ],
+      "exports": [
+        "createRepositorySourceBindingContext"
+      ]
+    },
+    {
       "path": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts",
       "isEntrypoint": false,
       "dependencies": [
-        "src/constants/repositoryColor.ts",
+        "src/features/workspace/adapters/inbound/react/createRuntimeRepositoryColor.ts",
         "src/features/workspace/adapters/inbound/react/isRecord.ts",
         "src/features/workspace/adapters/inbound/react/isRepositoryColorState.ts",
         "src/features/workspace/adapters/inbound/react/isRepositoryOption.ts",
+        "src/features/workspace/adapters/inbound/react/isRepositorySourceState.ts",
         "src/features/workspace/adapters/inbound/react/ProjectSourceForm.tsx",
+        "src/features/workspace/adapters/inbound/react/toRuntimeColorTone.ts",
         "src/features/workspace/adapters/inbound/react/toRuntimeRepository.ts",
         "src/features/workspace/application/use-cases/isWorkspaceSelectionSource.ts",
         "src/features/workspace/composition/loadWorkspaceProjectSourceAsync.ts",
         "src/types/settings.ts"
       ],
       "exports": [
-        "createRepositorySourceBindingContext",
         "createRepositorySourceRuntime"
+      ]
+    },
+    {
+      "path": "src/features/workspace/adapters/inbound/react/createRuntimeRepositoryColor.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/constants/repositoryColor.ts",
+        "src/types/settings.ts"
+      ],
+      "exports": [
+        "createRuntimeRepositoryColor"
       ]
     },
     {
@@ -1931,6 +1989,18 @@
       ]
     },
     {
+      "path": "src/features/workspace/adapters/inbound/react/isRepositorySourceState.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/workspace/adapters/inbound/react/isRecord.ts",
+        "src/features/workspace/adapters/inbound/react/isRepositoryOption.ts",
+        "src/features/workspace/composition/loadWorkspaceProjectSourceAsync.ts"
+      ],
+      "exports": [
+        "isRepositorySourceState"
+      ]
+    },
+    {
       "path": "src/features/workspace/adapters/inbound/react/MobileWorkspaceTools.tsx",
       "isEntrypoint": false,
       "dependencies": [
@@ -1996,7 +2066,8 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/theme/adapters/inbound/react/ZoraGradientRenderer.tsx",
-        "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx"
+        "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
+        "src/features/workspace/adapters/inbound/react/seedRepositoryColorState.ts"
       ],
       "exports": [
         "RepositorySourceColorPickerEntry"
@@ -2019,12 +2090,23 @@
       "isEntrypoint": false,
       "dependencies": [
         "ankh.config.json",
-        "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts",
+        "src/features/workspace/adapters/inbound/react/createManifestSubtreeScreen.ts",
         "src/features/workspace/adapters/inbound/react/executeRepositorySourceCapabilityAsync.ts",
-        "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx"
+        "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
+        "src/features/workspace/adapters/inbound/react/resolveRepositorySourceBindingContext.ts"
       ],
       "exports": [
         "RepositorySourceRuntime"
+      ]
+    },
+    {
+      "path": "src/features/workspace/adapters/inbound/react/resolveRepositorySourceBindingContext.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/workspace/adapters/inbound/react/createRepositorySourceBindingContext.ts"
+      ],
+      "exports": [
+        "resolveRepositorySourceBindingContext"
       ]
     },
     {
@@ -2038,6 +2120,26 @@
       ],
       "exports": [
         "restoreSavedWorkspaceAsync"
+      ]
+    },
+    {
+      "path": "src/features/workspace/adapters/inbound/react/seedRepositoryColorState.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/workspace/adapters/inbound/react/createRuntimeRepositoryColor.ts",
+        "src/features/workspace/adapters/inbound/react/isRepositoryColorState.ts",
+        "src/features/workspace/adapters/inbound/react/toRuntimeColorTone.ts"
+      ],
+      "exports": [
+        "seedRepositoryColorState"
+      ]
+    },
+    {
+      "path": "src/features/workspace/adapters/inbound/react/toRuntimeColorTone.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "toRuntimeColorTone"
       ]
     },
     {
@@ -3905,6 +4007,15 @@
       "exports": []
     },
     {
+      "path": "test/src/features/workspace/createManifestSubtreeScreen.spec.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "ankh.config.json",
+        "src/features/workspace/adapters/inbound/react/createManifestSubtreeScreen.ts"
+      ],
+      "exports": []
+    },
+    {
       "path": "test/src/features/workspace/createWorkspaceInventoryRoute.spec.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -4026,6 +4137,14 @@
         "src/features/workspace/adapters/inbound/react/restoreSavedWorkspaceAsync.ts",
         "src/types/settings.ts",
         "src/types/workspace.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "test/src/features/workspace/seedRepositoryColorState.spec.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/workspace/adapters/inbound/react/seedRepositoryColorState.ts"
       ],
       "exports": []
     },
@@ -4848,6 +4967,17 @@
       }
     },
     {
+      "name": "readAtlasApplicationDependenciesAsync",
+      "description": "Declare the application-owned dependencies with the ranges Atlas itself is built against.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/application-materialization/adapters/outbound/bun/readAtlasApplicationDependenciesAsync.ts",
+        "line": 7,
+        "column": 1
+      }
+    },
+    {
       "name": "writeAtlasApplicationModuleAsync",
       "description": "Bundle one application-owned module into the materialized application. React and published\nAnkhorage packages stay imports so the generated application resolves its own released copies.",
       "see": [],
@@ -4865,7 +4995,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/application-materialization/composition/materializeAtlasApplicationAsync.ts",
-        "line": 21,
+        "line": 23,
         "column": 1
       }
     },
@@ -4876,7 +5006,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/application-materialization/composition/materializeAtlasApplicationAsync.ts",
-        "line": 55,
+        "line": 61,
         "column": 1
       }
     },
@@ -4887,7 +5017,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/application-materialization/composition/materializeAtlasApplicationAsync.ts",
-        "line": 71,
+        "line": 83,
         "column": 1
       }
     },
@@ -9754,13 +9884,46 @@
       }
     },
     {
+      "name": "createManifestSubtreeScreen",
+      "description": "Present one manifest-owned node of a screen as its own Runtime screen, without the screen's data\nloaders, so the served workspace renders the same definition as the materialized application.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/react/createManifestSubtreeScreen.ts",
+        "line": 7,
+        "column": 1
+      }
+    },
+    {
+      "name": "findNode",
+      "description": "Find one node by its manifest identity.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/react/createManifestSubtreeScreen.ts",
+        "line": 19,
+        "column": 1
+      }
+    },
+    {
+      "name": "createRepositorySourceBindingContext",
+      "description": "Projects the Runtime-owned picker snapshot for declarative manifest reads.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/react/createRepositorySourceBindingContext.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
       "name": "createRepositorySourceRuntime",
       "description": "Creates the one Runtime state authority shared by desktop and mobile repository controls.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts",
-        "line": 16,
+        "line": 18,
         "column": 1
       }
     },
@@ -9771,7 +9934,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts",
-        "line": 52,
+        "line": 54,
         "column": 1
       }
     },
@@ -9782,18 +9945,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts",
-        "line": 73,
-        "column": 1
-      }
-    },
-    {
-      "name": "createRepositorySourceBindingContext",
-      "description": "Projects the Runtime-owned picker snapshot for declarative manifest reads.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts",
-        "line": 104,
+        "line": 75,
         "column": 1
       }
     },
@@ -9804,7 +9956,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts",
-        "line": 132,
+        "line": 106,
         "column": 1
       }
     },
@@ -9815,29 +9967,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts",
-        "line": 138,
-        "column": 1
-      }
-    },
-    {
-      "name": "createRuntimeRepositoryColor",
-      "description": "Create one serializable Runtime picker value from the persisted repository override.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts",
-        "line": 156,
-        "column": 1
-      }
-    },
-    {
-      "name": "toRuntimeColorTone",
-      "description": "Copy the consumer-owned tone catalogue into Runtime's serializable state.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts",
-        "line": 171,
+        "line": 112,
         "column": 1
       }
     },
@@ -9848,7 +9978,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts",
-        "line": 180,
+        "line": 130,
         "column": 1
       }
     },
@@ -9859,7 +9989,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts",
-        "line": 224,
+        "line": 174,
         "column": 1
       }
     },
@@ -9870,18 +10000,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts",
-        "line": 240,
+        "line": 190,
         "column": 1
       }
     },
     {
-      "name": "isRepositorySourceState",
-      "description": "Keep state that Runtime owns serializable and shaped for dynamic manifest paths.",
+      "name": "createRuntimeRepositoryColor",
+      "description": "Create one serializable Runtime picker value from the persisted repository override.",
       "see": [],
       "security": [],
       "sourceLocation": {
-        "filePath": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts",
-        "line": 256,
+        "filePath": "src/features/workspace/adapters/inbound/react/createRuntimeRepositoryColor.ts",
+        "line": 5,
         "column": 1
       }
     },
@@ -10326,6 +10456,17 @@
       }
     },
     {
+      "name": "isRepositorySourceState",
+      "description": "Keep state that Runtime owns serializable and shaped for dynamic manifest paths.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/react/isRepositorySourceState.ts",
+        "line": 7,
+        "column": 1
+      }
+    },
+    {
       "name": "MobileWorkspaceTools",
       "description": "Presents the existing workspace tools without mounting a second graph or navigation state.",
       "see": [],
@@ -10497,7 +10638,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickerEntry.tsx",
-        "line": 15,
+        "line": 18,
         "column": 1
       }
     },
@@ -10706,7 +10847,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceRuntime.tsx",
-        "line": 48,
+        "line": 49,
         "column": 1
       }
     },
@@ -10717,7 +10858,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceRuntime.tsx",
-        "line": 93,
+        "line": 94,
         "column": 1
       }
     },
@@ -10728,7 +10869,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceRuntime.tsx",
-        "line": 107,
+        "line": 108,
         "column": 1
       }
     },
@@ -10739,7 +10880,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceRuntime.tsx",
-        "line": 113,
+        "line": 114,
         "column": 1
       }
     },
@@ -10750,7 +10891,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceRuntime.tsx",
-        "line": 129,
+        "line": 130,
         "column": 1
       }
     },
@@ -10761,7 +10902,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceRuntime.tsx",
-        "line": 136,
+        "line": 137,
         "column": 1
       }
     },
@@ -10772,7 +10913,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceRuntime.tsx",
-        "line": 141,
+        "line": 142,
         "column": 1
       }
     },
@@ -10783,7 +10924,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceRuntime.tsx",
-        "line": 146,
+        "line": 147,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveRepositorySourceBindingContext",
+      "description": "Project the shared Runtime state into the manifest's repository-source `context.*` bindings.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/react/resolveRepositorySourceBindingContext.ts",
+        "line": 6,
         "column": 1
       }
     },
@@ -10817,6 +10969,28 @@
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/restoreSavedWorkspaceAsync.ts",
         "line": 35,
+        "column": 1
+      }
+    },
+    {
+      "name": "seedRepositoryColorState",
+      "description": "Supply the picker state that a materialized application does not receive from a server-rendered\ninventory. Existing tones and colors are kept, so a host that already owns them is unaffected.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/react/seedRepositoryColorState.ts",
+        "line": 13,
+        "column": 1
+      }
+    },
+    {
+      "name": "toRuntimeColorTone",
+      "description": "Copy the consumer-owned tone catalogue into Runtime's serializable state.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/react/toRuntimeColorTone.ts",
+        "line": 4,
         "column": 1
       }
     },
@@ -14469,7 +14643,17 @@
       },
       {
         "fromPath": "src/features/application-materialization/composition/materializeAtlasApplicationAsync.ts",
+        "toPath": "src/features/application-materialization/adapters/outbound/bun/readAtlasApplicationDependenciesAsync.ts",
+        "sourcePath": "src/features/application-materialization/composition/materializeAtlasApplicationAsync.ts"
+      },
+      {
+        "fromPath": "src/features/application-materialization/composition/materializeAtlasApplicationAsync.ts",
         "toPath": "src/features/application-materialization/adapters/outbound/bun/writeAtlasApplicationModuleAsync.ts",
+        "sourcePath": "src/features/application-materialization/composition/materializeAtlasApplicationAsync.ts"
+      },
+      {
+        "fromPath": "src/features/application-materialization/composition/materializeAtlasApplicationAsync.ts",
+        "toPath": "src/features/application-materialization/constants/bindingContext.ts",
         "sourcePath": "src/features/application-materialization/composition/materializeAtlasApplicationAsync.ts"
       },
       {
@@ -15723,6 +15907,16 @@
         "sourcePath": "test/src/features/workspace/createBrowserWorkspaceSessionStore.spec.ts"
       },
       {
+        "fromPath": "test/src/features/workspace/createManifestSubtreeScreen.spec.ts",
+        "toPath": "src/features/workspace/adapters/inbound/react/createManifestSubtreeScreen.ts",
+        "sourcePath": "test/src/features/workspace/createManifestSubtreeScreen.spec.ts"
+      },
+      {
+        "fromPath": "test/src/features/workspace/createManifestSubtreeScreen.spec.ts",
+        "toPath": "ankh.config.json",
+        "sourcePath": "test/src/features/workspace/createManifestSubtreeScreen.spec.ts"
+      },
+      {
         "fromPath": "test/src/features/workspace/createWorkspaceInventoryRoute.spec.ts",
         "toPath": "src/features/workspace/adapters/inbound/next/createWorkspaceInventoryRoute.ts",
         "sourcePath": "test/src/features/workspace/createWorkspaceInventoryRoute.spec.ts"
@@ -15856,6 +16050,11 @@
         "fromPath": "test/src/features/workspace/restoreSavedWorkspaceAsync.spec.ts",
         "toPath": "src/types/workspace.ts",
         "sourcePath": "test/src/features/workspace/restoreSavedWorkspaceAsync.spec.ts"
+      },
+      {
+        "fromPath": "test/src/features/workspace/seedRepositoryColorState.spec.ts",
+        "toPath": "src/features/workspace/adapters/inbound/react/seedRepositoryColorState.ts",
+        "sourcePath": "test/src/features/workspace/seedRepositoryColorState.spec.ts"
       },
       {
         "fromPath": "test/src/features/workspace/settleBoundedAsync.spec.ts",
@@ -16488,6 +16687,11 @@
         "sourcePath": "src/features/application-materialization/adapters/inbound/bun/runAtlasApplicationMaterializationAsync.ts"
       },
       {
+        "fromPath": "src/features/application-materialization/adapters/outbound/bun/readAtlasApplicationDependenciesAsync.ts",
+        "toPath": "src/features/application-materialization/constants/applicationDependencies.ts",
+        "sourcePath": "src/features/application-materialization/adapters/outbound/bun/readAtlasApplicationDependenciesAsync.ts"
+      },
+      {
         "fromPath": "src/features/audit/adapters/inbound/react/ArchitectureAnalysisPanel.tsx",
         "toPath": "src/types/audit.ts",
         "sourcePath": "src/features/audit/adapters/inbound/react/ArchitectureAnalysisPanel.tsx"
@@ -17113,13 +17317,23 @@
         "sourcePath": "src/features/workspace/adapters/inbound/react/applyWorkspacePresentationSettings.ts"
       },
       {
+        "fromPath": "src/features/workspace/adapters/inbound/react/createRepositorySourceBindingContext.ts",
+        "toPath": "src/features/workspace/adapters/inbound/react/isRepositorySourceState.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/createRepositorySourceBindingContext.ts"
+      },
+      {
         "fromPath": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts",
-        "toPath": "src/constants/repositoryColor.ts",
+        "toPath": "src/features/workspace/adapters/inbound/react/createRuntimeRepositoryColor.ts",
         "sourcePath": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts"
       },
       {
         "fromPath": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts",
         "toPath": "src/features/workspace/adapters/inbound/react/ProjectSourceForm.tsx",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts",
+        "toPath": "src/features/workspace/adapters/inbound/react/toRuntimeColorTone.ts",
         "sourcePath": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts"
       },
       {
@@ -17156,6 +17370,21 @@
         "fromPath": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts",
         "toPath": "src/features/workspace/adapters/inbound/react/isRepositoryOption.ts",
         "sourcePath": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts",
+        "toPath": "src/features/workspace/adapters/inbound/react/isRepositorySourceState.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/createRuntimeRepositoryColor.ts",
+        "toPath": "src/constants/repositoryColor.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/createRuntimeRepositoryColor.ts"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/createRuntimeRepositoryColor.ts",
+        "toPath": "src/types/settings.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/createRuntimeRepositoryColor.ts"
       },
       {
         "fromPath": "src/features/workspace/adapters/inbound/react/createWorkspaceDefinition.ts",
@@ -17236,6 +17465,21 @@
         "fromPath": "src/features/workspace/adapters/inbound/react/isRepositoryOption.ts",
         "toPath": "src/features/workspace/adapters/inbound/react/isRecord.ts",
         "sourcePath": "src/features/workspace/adapters/inbound/react/isRepositoryOption.ts"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/isRepositorySourceState.ts",
+        "toPath": "src/features/workspace/composition/loadWorkspaceProjectSourceAsync.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/isRepositorySourceState.ts"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/isRepositorySourceState.ts",
+        "toPath": "src/features/workspace/adapters/inbound/react/isRecord.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/isRepositorySourceState.ts"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/isRepositorySourceState.ts",
+        "toPath": "src/features/workspace/adapters/inbound/react/isRepositoryOption.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/isRepositorySourceState.ts"
       },
       {
         "fromPath": "src/features/workspace/adapters/inbound/react/MobileWorkspaceTools.tsx",
@@ -17363,6 +17607,11 @@
         "sourcePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickerEntry.tsx"
       },
       {
+        "fromPath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickerEntry.tsx",
+        "toPath": "src/features/workspace/adapters/inbound/react/seedRepositoryColorState.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickerEntry.tsx"
+      },
+      {
         "fromPath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
         "toPath": "src/features/workspace/adapters/inbound/react/isRecord.ts",
         "sourcePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx"
@@ -17379,7 +17628,7 @@
       },
       {
         "fromPath": "src/features/workspace/adapters/inbound/react/RepositorySourceRuntime.tsx",
-        "toPath": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts",
+        "toPath": "src/features/workspace/adapters/inbound/react/createManifestSubtreeScreen.ts",
         "sourcePath": "src/features/workspace/adapters/inbound/react/RepositorySourceRuntime.tsx"
       },
       {
@@ -17394,8 +17643,18 @@
       },
       {
         "fromPath": "src/features/workspace/adapters/inbound/react/RepositorySourceRuntime.tsx",
+        "toPath": "src/features/workspace/adapters/inbound/react/resolveRepositorySourceBindingContext.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/RepositorySourceRuntime.tsx"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/RepositorySourceRuntime.tsx",
         "toPath": "ankh.config.json",
         "sourcePath": "src/features/workspace/adapters/inbound/react/RepositorySourceRuntime.tsx"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/resolveRepositorySourceBindingContext.ts",
+        "toPath": "src/features/workspace/adapters/inbound/react/createRepositorySourceBindingContext.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/resolveRepositorySourceBindingContext.ts"
       },
       {
         "fromPath": "src/features/workspace/adapters/inbound/react/restoreSavedWorkspaceAsync.ts",
@@ -17416,6 +17675,21 @@
         "fromPath": "src/features/workspace/adapters/inbound/react/restoreSavedWorkspaceAsync.ts",
         "toPath": "src/features/workspace/application/use-cases/isWorkspaceSelectionSource.ts",
         "sourcePath": "src/features/workspace/adapters/inbound/react/restoreSavedWorkspaceAsync.ts"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/seedRepositoryColorState.ts",
+        "toPath": "src/features/workspace/adapters/inbound/react/createRuntimeRepositoryColor.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/seedRepositoryColorState.ts"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/seedRepositoryColorState.ts",
+        "toPath": "src/features/workspace/adapters/inbound/react/toRuntimeColorTone.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/seedRepositoryColorState.ts"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/seedRepositoryColorState.ts",
+        "toPath": "src/features/workspace/adapters/inbound/react/isRepositoryColorState.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/seedRepositoryColorState.ts"
       },
       {
         "fromPath": "src/features/workspace/adapters/inbound/react/toRuntimeRepository.ts",
@@ -21368,6 +21642,12 @@
       },
       {
         "fromSymbol": "materializeAtlasApplicationAsync",
+        "toSymbol": "readAtlasApplicationDependenciesAsync",
+        "callExpression": "readAtlasApplicationDependenciesAsync",
+        "sourcePath": "src/features/application-materialization/composition/materializeAtlasApplicationAsync.ts"
+      },
+      {
+        "fromSymbol": "materializeAtlasApplicationAsync",
         "toSymbol": "writeApplicationModulesAsync",
         "callExpression": "writeApplicationModulesAsync",
         "sourcePath": "src/features/application-materialization/composition/materializeAtlasApplicationAsync.ts"
@@ -23176,6 +23456,18 @@
         "fromSymbol": "test/src/features/application-materialization/materializeAtlasApplicationAsync.spec.ts",
         "toSymbol": "createRuntimeMemoryStateAdapter",
         "callExpression": "createRuntimeMemoryStateAdapter",
+        "sourcePath": "test/src/features/application-materialization/materializeAtlasApplicationAsync.spec.ts"
+      },
+      {
+        "fromSymbol": "test/src/features/application-materialization/materializeAtlasApplicationAsync.spec.ts",
+        "toSymbol": "resolveRepositorySourceBindingContext",
+        "callExpression": "resolveRepositorySourceBindingContext",
+        "sourcePath": "test/src/features/application-materialization/materializeAtlasApplicationAsync.spec.ts"
+      },
+      {
+        "fromSymbol": "test/src/features/application-materialization/materializeAtlasApplicationAsync.spec.ts",
+        "toSymbol": "readdir",
+        "callExpression": "readdir",
         "sourcePath": "test/src/features/application-materialization/materializeAtlasApplicationAsync.spec.ts"
       },
       {
@@ -25849,6 +26141,30 @@
         "sourcePath": "test/src/features/workspace/createBrowserWorkspaceSessionStore.spec.ts"
       },
       {
+        "fromSymbol": "test/src/features/workspace/createManifestSubtreeScreen.spec.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "test/src/features/workspace/createManifestSubtreeScreen.spec.ts"
+      },
+      {
+        "fromSymbol": "test/src/features/workspace/createManifestSubtreeScreen.spec.ts",
+        "toSymbol": "parseAppManifest",
+        "callExpression": "parseAppManifest",
+        "sourcePath": "test/src/features/workspace/createManifestSubtreeScreen.spec.ts"
+      },
+      {
+        "fromSymbol": "test/src/features/workspace/createManifestSubtreeScreen.spec.ts",
+        "toSymbol": "it",
+        "callExpression": "it",
+        "sourcePath": "test/src/features/workspace/createManifestSubtreeScreen.spec.ts"
+      },
+      {
+        "fromSymbol": "test/src/features/workspace/createManifestSubtreeScreen.spec.ts",
+        "toSymbol": "createManifestSubtreeScreen",
+        "callExpression": "createManifestSubtreeScreen",
+        "sourcePath": "test/src/features/workspace/createManifestSubtreeScreen.spec.ts"
+      },
+      {
         "fromSymbol": "test/src/features/workspace/createWorkspaceInventoryRoute.spec.ts",
         "toSymbol": "describe",
         "callExpression": "describe",
@@ -26411,6 +26727,30 @@
         "toSymbol": "restoreFetch",
         "callExpression": "restoreFetch",
         "sourcePath": "test/src/features/workspace/restoreSavedWorkspaceAsync.spec.ts"
+      },
+      {
+        "fromSymbol": "test/src/features/workspace/seedRepositoryColorState.spec.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "test/src/features/workspace/seedRepositoryColorState.spec.ts"
+      },
+      {
+        "fromSymbol": "test/src/features/workspace/seedRepositoryColorState.spec.ts",
+        "toSymbol": "it",
+        "callExpression": "it",
+        "sourcePath": "test/src/features/workspace/seedRepositoryColorState.spec.ts"
+      },
+      {
+        "fromSymbol": "test/src/features/workspace/seedRepositoryColorState.spec.ts",
+        "toSymbol": "createRuntimeMemoryStateAdapter",
+        "callExpression": "createRuntimeMemoryStateAdapter",
+        "sourcePath": "test/src/features/workspace/seedRepositoryColorState.spec.ts"
+      },
+      {
+        "fromSymbol": "test/src/features/workspace/seedRepositoryColorState.spec.ts",
+        "toSymbol": "seedRepositoryColorState",
+        "callExpression": "seedRepositoryColorState",
+        "sourcePath": "test/src/features/workspace/seedRepositoryColorState.spec.ts"
       },
       {
         "fromSymbol": "test/src/features/workspace/settleBoundedAsync.spec.ts",
@@ -29039,6 +29379,18 @@
         "toSymbol": "runAtlasApplicationMaterializationAsync",
         "callExpression": "runAtlasApplicationMaterializationAsync",
         "sourcePath": "src/features/application-materialization/adapters/inbound/bun/runAtlasApplicationMaterializationAsync.ts"
+      },
+      {
+        "fromSymbol": "readAtlasApplicationDependenciesAsync",
+        "toSymbol": "readFile",
+        "callExpression": "readFile",
+        "sourcePath": "src/features/application-materialization/adapters/outbound/bun/readAtlasApplicationDependenciesAsync.ts"
+      },
+      {
+        "fromSymbol": "readAtlasApplicationDependenciesAsync",
+        "toSymbol": "resolve",
+        "callExpression": "resolve",
+        "sourcePath": "src/features/application-materialization/adapters/outbound/bun/readAtlasApplicationDependenciesAsync.ts"
       },
       {
         "fromSymbol": "writeAtlasApplicationModuleAsync",
@@ -31723,6 +32075,24 @@
         "sourcePath": "src/features/workspace/adapters/inbound/react/applyWorkspacePresentationSettings.ts"
       },
       {
+        "fromSymbol": "createManifestSubtreeScreen",
+        "toSymbol": "findNode",
+        "callExpression": "findNode",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/createManifestSubtreeScreen.ts"
+      },
+      {
+        "fromSymbol": "src/features/workspace/adapters/inbound/react/createManifestSubtreeScreen.ts",
+        "toSymbol": "findNode",
+        "callExpression": "findNode",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/createManifestSubtreeScreen.ts"
+      },
+      {
+        "fromSymbol": "createRepositorySourceBindingContext",
+        "toSymbol": "isRepositorySourceState",
+        "callExpression": "isRepositorySourceState",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/createRepositorySourceBindingContext.ts"
+      },
+      {
         "fromSymbol": "createRepositorySourceRuntime",
         "toSymbol": "createRuntimeMemoryStateAdapter",
         "callExpression": "createRuntimeMemoryStateAdapter",
@@ -31783,12 +32153,6 @@
         "sourcePath": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts"
       },
       {
-        "fromSymbol": "createRepositorySourceBindingContext",
-        "toSymbol": "isRepositorySourceState",
-        "callExpression": "isRepositorySourceState",
-        "sourcePath": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts"
-      },
-      {
         "fromSymbol": "ensureRepositoryColors",
         "toSymbol": "isRecord",
         "callExpression": "isRecord",
@@ -31846,12 +32210,6 @@
         "fromSymbol": "persistRepositoryColors",
         "toSymbol": "setRepositoryColor",
         "callExpression": "settings.setRepositoryColor",
-        "sourcePath": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts"
-      },
-      {
-        "fromSymbol": "isRepositorySourceState",
-        "toSymbol": "isRecord",
-        "callExpression": "isRecord",
         "sourcePath": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts"
       },
       {
@@ -32209,6 +32567,12 @@
         "sourcePath": "src/features/workspace/adapters/inbound/react/isRepositoryOption.ts"
       },
       {
+        "fromSymbol": "isRepositorySourceState",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/isRepositorySourceState.ts"
+      },
+      {
         "fromSymbol": "MobileWorkspaceTools",
         "toSymbol": "useSettings",
         "callExpression": "useSettings",
@@ -32371,6 +32735,18 @@
         "sourcePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickerEntry.tsx"
       },
       {
+        "fromSymbol": "RepositorySourceColorPickerEntry",
+        "toSymbol": "useEffect",
+        "callExpression": "useEffect",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickerEntry.tsx"
+      },
+      {
+        "fromSymbol": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickerEntry.tsx",
+        "toSymbol": "seedRepositoryColorState",
+        "callExpression": "seedRepositoryColorState",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickerEntry.tsx"
+      },
+      {
         "fromSymbol": "RepositorySourceColorPicker",
         "toSymbol": "useRuntimeRepositorySourceState",
         "callExpression": "useRuntimeRepositorySourceState",
@@ -32468,6 +32844,12 @@
       },
       {
         "fromSymbol": "src/features/workspace/adapters/inbound/react/RepositorySourceRuntime.tsx",
+        "toSymbol": "createManifestSubtreeScreen",
+        "callExpression": "createManifestSubtreeScreen",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/RepositorySourceRuntime.tsx"
+      },
+      {
+        "fromSymbol": "src/features/workspace/adapters/inbound/react/RepositorySourceRuntime.tsx",
         "toSymbol": "createComponentRegistry",
         "callExpression": "createComponentRegistry",
         "sourcePath": "src/features/workspace/adapters/inbound/react/RepositorySourceRuntime.tsx"
@@ -32504,8 +32886,8 @@
       },
       {
         "fromSymbol": "RepositorySourceRuntime",
-        "toSymbol": "createRepositorySourceBindingContext",
-        "callExpression": "createRepositorySourceBindingContext",
+        "toSymbol": "resolveRepositorySourceBindingContext",
+        "callExpression": "resolveRepositorySourceBindingContext",
         "sourcePath": "src/features/workspace/adapters/inbound/react/RepositorySourceRuntime.tsx"
       },
       {
@@ -32563,6 +32945,12 @@
         "sourcePath": "src/features/workspace/adapters/inbound/react/RepositorySourceRuntime.tsx"
       },
       {
+        "fromSymbol": "resolveRepositorySourceBindingContext",
+        "toSymbol": "createRepositorySourceBindingContext",
+        "callExpression": "createRepositorySourceBindingContext",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/resolveRepositorySourceBindingContext.ts"
+      },
+      {
         "fromSymbol": "restoreSavedWorkspaceAsync",
         "toSymbol": "isWorkspaceSelectionSource",
         "callExpression": "isWorkspaceSelectionSource",
@@ -32597,6 +32985,18 @@
         "toSymbol": "isRecord",
         "callExpression": "isRecord",
         "sourcePath": "src/features/workspace/adapters/inbound/react/restoreSavedWorkspaceAsync.ts"
+      },
+      {
+        "fromSymbol": "seedRepositoryColorState",
+        "toSymbol": "isRepositoryColorState",
+        "callExpression": "isRepositoryColorState",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/seedRepositoryColorState.ts"
+      },
+      {
+        "fromSymbol": "seedRepositoryColorState",
+        "toSymbol": "createRuntimeRepositoryColor",
+        "callExpression": "createRuntimeRepositoryColor",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/seedRepositoryColorState.ts"
       },
       {
         "fromSymbol": "useAuthRedirectWorkspaceRestore",
