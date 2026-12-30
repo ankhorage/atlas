@@ -7,8 +7,9 @@ import {
   type CreateExpoProjectMaterializerInput,
 } from '@ankhorage/projects';
 
-import { writeAtlasCapabilityExecutorAsync } from '@/features/application-materialization/adapters/outbound/bun/writeAtlasCapabilityExecutorAsync';
+import { writeAtlasApplicationModuleAsync } from '@/features/application-materialization/adapters/outbound/bun/writeAtlasApplicationModuleAsync';
 import { ATLAS_CAPABILITY_EXECUTOR } from '@/features/application-materialization/constants/capabilityExecutor';
+import { ATLAS_COLOR_PICKER_REGISTRY_ENTRY } from '@/features/application-materialization/constants/componentRegistryEntry';
 
 /***
  * Materialize the Atlas application from its own root manifest through the published Projects and
@@ -24,6 +25,7 @@ export async function materializeAtlasApplicationAsync(input: AtlasApplicationIn
   const result = await createExpoProjectMaterializer({
     applicationCapabilityExecutor: ATLAS_CAPABILITY_EXECUTOR,
     applicationDirectory: input.applicationDirectory,
+    componentRegistryEntries: [ATLAS_COLOR_PICKER_REGISTRY_ENTRY],
     navigator: {
       bindings: { guards: {}, screens: {} },
       expoRouterVersion: EXPO_ROUTER_VERSION,
@@ -45,8 +47,24 @@ export async function materializeAtlasApplicationAsync(input: AtlasApplicationIn
     },
     revision,
   });
-  await writeAtlasCapabilityExecutorAsync(input);
+  await writeApplicationModulesAsync(input);
   return result;
+}
+
+/*** Write the application-owned modules that the generated shell and registry import. */
+async function writeApplicationModulesAsync(input: AtlasApplicationInput) {
+  await writeAtlasApplicationModuleAsync({
+    ...input,
+    declarationSource: CAPABILITY_EXECUTOR_DECLARATION,
+    moduleSpecifier: ATLAS_CAPABILITY_EXECUTOR.moduleSpecifier,
+    sourcePath: `${APPLICATION_MODULE_SOURCE_DIRECTORY}/${ATLAS_CAPABILITY_EXECUTOR.exportName}.ts`,
+  });
+  await writeAtlasApplicationModuleAsync({
+    ...input,
+    declarationSource: COLOR_PICKER_DECLARATION,
+    moduleSpecifier: ATLAS_COLOR_PICKER_REGISTRY_ENTRY.moduleSpecifier,
+    sourcePath: `${APPLICATION_MODULE_SOURCE_DIRECTORY}/${ATLAS_COLOR_PICKER_REGISTRY_ENTRY.exportName}.tsx`,
+  });
 }
 
 /*** Read the canonical manifest and fail before anything is written when it is invalid. */
@@ -59,6 +77,21 @@ async function readApplicationManifestAsync(applicationDirectory: string) {
 
 /*** Navigator requires an exact Expo Router release for the SDK that Expo Runtime generates. */
 const EXPO_ROUTER_VERSION = '58.1.2';
+
+const APPLICATION_MODULE_SOURCE_DIRECTORY = 'src/features/workspace/adapters/inbound/react';
+
+const CAPABILITY_EXECUTOR_DECLARATION = `import type { ExpoRuntimeApplicationCapabilityExecutor } from '@ankhorage/expo-runtime/generated-app';
+
+export declare const ${ATLAS_CAPABILITY_EXECUTOR.exportName}: ExpoRuntimeApplicationCapabilityExecutor;
+`;
+
+const COLOR_PICKER_DECLARATION = `import type { ReactNode } from 'react';
+
+export declare function ${ATLAS_COLOR_PICKER_REGISTRY_ENTRY.exportName}(props: {
+  readonly repositoryId: string;
+  readonly repositoryLabel: string;
+}): ReactNode;
+`;
 
 interface AtlasApplicationInput {
   readonly applicationDirectory: string;

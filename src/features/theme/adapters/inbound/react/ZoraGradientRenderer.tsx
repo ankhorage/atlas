@@ -22,7 +22,7 @@ export function ZoraGradientRenderer({
       style={{
         backgroundImage: createGradientBackground(colors, end, locations, start),
         display: 'flex',
-        flex: layout.flex ?? undefined,
+        flex: layout.flex,
         height: resolveCssLength(layout.height),
         minHeight: resolveCssLength(layout.minHeight),
         minWidth: resolveCssLength(layout.minWidth),

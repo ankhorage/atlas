@@ -61,4 +61,29 @@ describe('[materializeAtlasApplicationAsync]', () => {
     );
     assert.deepEqual(result, { data: { owner: 'ankhorage' }, ok: true });
   });
+
+  it('registers the existing color picker with the shared Runtime StateAdapter', async () => {
+    const registry = await readFile(
+      resolve(targetDirectory, 'src/generated/runtimeComponentRegistry.tsx'),
+      'utf8'
+    );
+    const source = await readFile(
+      resolve(targetDirectory, 'src/atlas/RepositorySourceColorPickerEntry.js'),
+      'utf8'
+    );
+    const imports = new Bun.Transpiler({ loader: 'js' }).scanImports(source);
+
+    assert.equal(registry.includes("from '@/atlas/RepositorySourceColorPickerEntry';"), true);
+    assert.equal(registry.includes("'RepositorySourceColorPicker': "), true);
+    assert.equal(
+      imports.some(({ path }) => path === 'react/jsx-runtime'),
+      true
+    );
+    assert.deepEqual(
+      imports.filter(({ path }) => !/^(@ankhorage\/|react($|\/jsx-runtime$))/u.test(path)),
+      []
+    );
+    assert.equal(source.includes('useManifestContext'), true);
+    assert.equal(source.includes('createRuntimeMemoryStateAdapter'), false);
+  });
 });

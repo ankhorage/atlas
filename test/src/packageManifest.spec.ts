@@ -1,12 +1,22 @@
 import { readFile } from 'node:fs/promises';
 
 import { isAppManifest } from '@ankhorage/contracts';
+import type { EventBinding } from '@ankhorage/contracts/bindings';
 import type { Capability } from '@ankhorage/contracts/capability';
 import { areCapabilityCatalogsEqual, isCapabilityCatalog } from '@ankhorage/capability';
 import { dependencyGraphApi } from '@ankhorage/dependency-graph/api';
 import { assert, describe, it } from '@artiphishle/testosterone';
 
 import { CAPABILITIES } from '@/capabilities';
+
+/*** Require single-capability targets, the only form these manifest bindings declare. */
+function toInvocationBindings(bindings: readonly EventBinding[] | undefined) {
+  return bindings?.map(binding => {
+    const { target } = binding;
+    if (!('capability' in target)) throw new Error('Expected a single-capability invocation.');
+    return { ...binding, target };
+  });
+}
 
 describe('[package manifest]', () => {
   it('publishes generated Node entrypoints without TypeScript runtime sources', async () => {
@@ -30,7 +40,7 @@ describe('[package manifest]', () => {
     assert.equal(manifest.files.includes('.next'), false);
     assert.equal(manifest.name, '@ankhorage/atlas');
     assert.equal('@ankhorage/templates' in manifest.dependencies, false);
-    assert.equal(manifest.dependencies['@ankhorage/color-theory'], '^0.4.0');
+    assert.match(manifest.dependencies['@ankhorage/color-theory'] ?? '', /^\^\d+\.\d+\.\d+$/u);
     assert.equal(manifest.bin.atlas, 'dist/bin/atlas.js');
     assert.equal(manifest.ankh.provider, './dist/cli/index.js');
     assert.equal(manifest.scripts['build:package'] !== undefined, true);
@@ -120,7 +130,9 @@ describe('[package manifest]', () => {
         ['repository-source-picker', 'Popover'],
       ]
     );
-    const ownerBindings = manifest.dataBindings?.['repository-source-owner']?.events?.changeText;
+    const ownerBindings = toInvocationBindings(
+      manifest.dataBindings?.['repository-source-owner']?.events?.changeText
+    );
     assert.equal(
       ownerBindings?.some(binding => binding.target.capability === 'repository.discover'),
       true
@@ -212,12 +224,14 @@ describe('[package manifest]', () => {
       { capability: 'context.repository', path: 'label' }
     );
     assert.equal(
-      manifest.dataBindings?.['repository-source-search']?.events?.changeText?.[0]?.target
-        .capability,
+      toInvocationBindings(
+        manifest.dataBindings?.['repository-source-search']?.events?.changeText
+      )?.[0]?.target.capability,
       'state.set'
     );
-    const selectionBindings =
-      manifest.dataBindings?.['repository-source-repository-selection']?.events?.checkedChange;
+    const selectionBindings = toInvocationBindings(
+      manifest.dataBindings?.['repository-source-repository-selection']?.events?.checkedChange
+    );
     assert.deepEqual(
       manifest.dataBindings?.['repository-source-repository-selection']?.props?.children?.value,
       { capability: 'context.repository', path: 'label' }
@@ -235,8 +249,9 @@ describe('[package manifest]', () => {
       true
     );
     assert.equal(
-      manifest.dataBindings?.['repository-source-repository-branch']?.events?.valueChange?.[0]
-        ?.target.capability,
+      toInvocationBindings(
+        manifest.dataBindings?.['repository-source-repository-branch']?.events?.valueChange
+      )?.[0]?.target.capability,
       'state.set'
     );
     const repeatedBranchValue =

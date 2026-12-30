@@ -294,5 +294,5 @@ interface RepositoryColorPickerHostProps {
   readonly repositoryLabel: string;
   readonly stateAdapter: StateAdapter;
   readonly tones: readonly ColorToneDefinition[];
-  readonly setPresentation: (key: 'dialogOpen' | 'popoverOpen', value: boolean) => unknown;
+  readonly setPresentation: (key: 'dialogOpen' | 'popoverOpen', value: boolean) => void;
 }
