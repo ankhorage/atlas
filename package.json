@@ -235,7 +235,7 @@
     "@ankhorage/repository": "^0.15.38",
     "@ankhorage/rules": "^0.7.0",
     "@ankhorage/rules-architecture": "^0.8.0",
-    "@ankhorage/runtime": "^6.14.7",
+    "@ankhorage/runtime": "^6.15.0",
     "@ankhorage/utility": "^1.15.1",
     "@ankhorage/zora": "36.12.4",
     "@artiphishle/testosterone": "^0.3.11",
