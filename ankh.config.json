@@ -125,7 +125,7 @@
             "props": {
               "direction": "row",
               "align": "center",
-              "justify": "between",
+              "justify": "space-between",
               "gap": "m",
               "wrap": "wrap"
             },
