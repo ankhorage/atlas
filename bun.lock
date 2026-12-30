@@ -10,7 +10,7 @@
         "@ankhorage/auth-github": "^0.2.1",
         "@ankhorage/capability": "^0.2.4",
         "@ankhorage/color-theory": "^0.5.0",
-        "@ankhorage/contracts": "^31.15.0",
+        "@ankhorage/contracts": "^31.16.0",
         "@ankhorage/dependency-graph": "1.5.3",
         "@ankhorage/graph": "^0.5.0",
         "@ankhorage/graph-cytoscape": "^0.3.0",
