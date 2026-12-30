@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.24.197
+
+### Patch Changes
+
+- dbff716: Update dependencies: `@ankhorage/runtime`.
+
 ## 0.24.196
 
 ### Patch Changes
