@@ -11,7 +11,10 @@ import { readAtlasApplicationDependenciesAsync } from '@/features/application-ma
 import { writeAtlasApplicationModuleAsync } from '@/features/application-materialization/adapters/outbound/bun/writeAtlasApplicationModuleAsync';
 import { ATLAS_BINDING_CONTEXT } from '@/features/application-materialization/constants/bindingContext';
 import { ATLAS_CAPABILITY_EXECUTOR } from '@/features/application-materialization/constants/capabilityExecutor';
-import { ATLAS_COLOR_PICKER_REGISTRY_ENTRY } from '@/features/application-materialization/constants/componentRegistryEntry';
+import {
+  ATLAS_COLOR_PICKER_REGISTRY_ENTRY,
+  ATLAS_WORKSPACE_PANELS_REGISTRY_ENTRY,
+} from '@/features/application-materialization/constants/componentRegistryEntry';
 
 /***
  * Materialize the Atlas application from its own root manifest through the published Projects and
@@ -31,7 +34,10 @@ export async function materializeAtlasApplicationAsync(input: AtlasApplicationIn
       input.applicationDirectory
     ),
     applicationDirectory: input.applicationDirectory,
-    componentRegistryEntries: [ATLAS_COLOR_PICKER_REGISTRY_ENTRY],
+    componentRegistryEntries: [
+      ATLAS_COLOR_PICKER_REGISTRY_ENTRY,
+      ATLAS_WORKSPACE_PANELS_REGISTRY_ENTRY,
+    ],
     navigator: {
       bindings: { guards: {}, screens: {} },
       expoRouterVersion: EXPO_ROUTER_VERSION,
@@ -77,6 +83,12 @@ async function writeApplicationModulesAsync(input: AtlasApplicationInput) {
     moduleSpecifier: ATLAS_COLOR_PICKER_REGISTRY_ENTRY.moduleSpecifier,
     sourcePath: `${APPLICATION_MODULE_SOURCE_DIRECTORY}/${ATLAS_COLOR_PICKER_REGISTRY_ENTRY.exportName}.tsx`,
   });
+  await writeAtlasApplicationModuleAsync({
+    ...input,
+    declarationSource: WORKSPACE_PANELS_DECLARATION,
+    moduleSpecifier: ATLAS_WORKSPACE_PANELS_REGISTRY_ENTRY.moduleSpecifier,
+    sourcePath: `${APPLICATION_MODULE_SOURCE_DIRECTORY}/${ATLAS_WORKSPACE_PANELS_REGISTRY_ENTRY.exportName}.tsx`,
+  });
 }
 
 /*** Read the canonical manifest and fail before anything is written when it is invalid. */
@@ -108,6 +120,11 @@ export declare function ${ATLAS_COLOR_PICKER_REGISTRY_ENTRY.exportName}(props: {
   readonly repositoryId: string;
   readonly repositoryLabel: string;
 }): ReactNode;
+`;
+
+const WORKSPACE_PANELS_DECLARATION = `import type { ReactNode } from 'react';
+
+export declare function ${ATLAS_WORKSPACE_PANELS_REGISTRY_ENTRY.exportName}(): ReactNode;
 `;
 
 interface AtlasApplicationInput {

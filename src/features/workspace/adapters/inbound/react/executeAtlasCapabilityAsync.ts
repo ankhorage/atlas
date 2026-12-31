@@ -8,6 +8,7 @@ import { executeAccountCapabilityAsync } from '@/features/github-auth/adapters/i
 import { executeRepositorySelectionCapabilityAsync } from '@/features/workspace/adapters/inbound/react/executeRepositorySelectionCapabilityAsync';
 import { executeRepositorySourceCapabilityAsync } from '@/features/workspace/adapters/inbound/react/executeRepositorySourceCapabilityAsync';
 import { executeSavedWorkspaceCapabilityAsync } from '@/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync';
+import { executeWorkspaceAnalysisCapabilityAsync } from '@/features/workspace/adapters/inbound/react/executeWorkspaceAnalysisCapabilityAsync';
 import { openRepositorySourceSession } from '@/features/workspace/adapters/inbound/react/openRepositorySourceSession';
 import { saveAuthRedirectSelection } from '@/features/workspace/adapters/inbound/react/saveAuthRedirectSelection';
 
@@ -23,6 +24,8 @@ export function executeAtlasCapabilityAsync(
         window.sessionStorage
       )
     );
+  if (args.capability.startsWith('workspace.'))
+    return executeWorkspaceAnalysisCapabilityAsync(args, stateAdapter);
   if (args.capability.startsWith('savedWorkspaces.'))
     return executeSavedWorkspaceCapabilityAsync(args, stateAdapter);
   if (SELECTION_CAPABILITIES.has(args.capability))

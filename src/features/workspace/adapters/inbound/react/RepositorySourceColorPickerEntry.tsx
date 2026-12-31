@@ -7,7 +7,7 @@ import { GradientRendererProvider } from '@ankhorage/zora/web/gradient-renderer-
 import { createBrowserSettings } from '@/features/settings/adapters/outbound/browser/createBrowserSettings';
 import { ZoraGradientRenderer } from '@/features/theme/adapters/inbound/react/ZoraGradientRenderer';
 
-import { readActiveWorkspaceId } from './readActiveWorkspaceId';
+import { readSettingsScope } from './readSettingsScope';
 import { RepositorySourceColorPicker } from './RepositorySourceColorPickers';
 import { seedRepositoryColorState } from './seedRepositoryColorState';
 
@@ -27,7 +27,7 @@ export function RepositorySourceColorPickerEntry({
   const { stateAdapter } = useManifestContext();
   useEffect(() => {
     if (stateAdapter === undefined) return;
-    const scope = readActiveWorkspaceId(stateAdapter) ?? 'default';
+    const scope = readSettingsScope(stateAdapter);
     seedRepositoryColorState(
       stateAdapter,
       repositoryId,

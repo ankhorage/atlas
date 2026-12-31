@@ -13,11 +13,13 @@ import { createWorkspaceId } from '@/features/workspace/adapters/inbound/react/c
 import { createWorkspaceOpenDetail } from '@/features/workspace/adapters/inbound/react/createWorkspaceOpenDetail';
 import { hasUnsavedWorkspaceChanges } from '@/features/workspace/adapters/inbound/react/hasUnsavedWorkspaceChanges';
 import { openRepositorySourceSession } from '@/features/workspace/adapters/inbound/react/openRepositorySourceSession';
+import { openWorkspaceAnalysisSession } from '@/features/workspace/adapters/inbound/react/openWorkspaceAnalysisSession';
 import { readActiveWorkspaceId } from '@/features/workspace/adapters/inbound/react/readActiveWorkspaceId';
 import { restoreSavedWorkspaceAsync } from '@/features/workspace/adapters/inbound/react/restoreSavedWorkspaceAsync';
 import type { WorkspaceRestoreDetail } from '@/features/workspace/adapters/inbound/react/workspaceControlTypes';
 import { createBrowserWorkspaceSessionStore } from '@/features/workspace/adapters/outbound/browser/createBrowserWorkspaceSessionStore';
 import { createBrowserWorkspaceStore } from '@/features/workspace/adapters/outbound/browser/createBrowserWorkspaceStore';
+import { isWorkspaceSelectionSource } from '@/features/workspace/application/use-cases/isWorkspaceSelectionSource';
 import type { WorkspaceDefinition } from '@/types/workspace';
 
 import { isRecord } from './isRecord';
@@ -54,6 +56,7 @@ function loadSavedWorkspaces(stateAdapter: StateAdapter): void {
   loadedStates.add(stateAdapter);
   publishDefinitions(stateAdapter, readStore().load());
   stateAdapter.subscribe('repositorySource', () => publishUnsavedState(stateAdapter));
+  stateAdapter.subscribe('workspaceSettings.revision', () => publishUnsavedState(stateAdapter));
   const redirected = createBrowserWorkspaceSessionStore(window.sessionStorage).consume();
   const requested = new URLSearchParams(window.location.search).get('workspace');
   const definition = readDefinition(requested ?? undefined);
@@ -98,7 +101,22 @@ function activateWorkspace(stateAdapter: StateAdapter, detail: WorkspaceRestoreD
   const controller = new AbortController();
   activations.set(stateAdapter, controller);
   const previousKey = publisher.publishedSelectionKey();
+  const analysis = openWorkspaceAnalysisSession(stateAdapter);
+  analysis.claim();
   void stateAdapter.set('savedWorkspaces.message', '');
+  if (!isWorkspaceSelectionSource(detail.source)) {
+    // Several sources or a repository URL have no picker diff; load them as a whole.
+    void analysis
+      .loadAsync({
+        branchSelections: detail.branchSelections,
+        repositoryIds: [],
+        source: withExclusions(detail),
+      })
+      .then(loaded => {
+        if (!loaded && !controller.signal.aborted) reportRestoreFailure(stateAdapter);
+      });
+    return;
+  }
   void restoreSavedWorkspaceAsync({
     detail,
     onRestored: () => {
@@ -107,12 +125,23 @@ function activateWorkspace(stateAdapter: StateAdapter, detail: WorkspaceRestoreD
     runtime: sourceRuntime,
     signal: controller.signal,
   }).then(restored => {
-    if (!restored && !controller.signal.aborted)
-      void stateAdapter.set(
-        'savedWorkspaces.message',
-        'This workspace selection could not be restored.'
-      );
+    if (!restored && !controller.signal.aborted) reportRestoreFailure(stateAdapter);
   });
+}
+
+/*** Encode saved exclusions in the source query format the server already accepts. */
+function withExclusions(detail: WorkspaceRestoreDetail): string {
+  return detail.excludedRepositoryIds.length === 0
+    ? detail.source
+    : `${detail.source}|exclude=${detail.excludedRepositoryIds.join(',')}`;
+}
+
+/*** Tell the saved-workspace controls that the selection could not be restored. */
+function reportRestoreFailure(stateAdapter: StateAdapter): void {
+  void stateAdapter.set(
+    'savedWorkspaces.message',
+    'This workspace selection could not be restored.'
+  );
 }
 
 /*** Save the current selection under either the open or a newly named workspace. */

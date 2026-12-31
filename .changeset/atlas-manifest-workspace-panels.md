@@ -1,0 +1,5 @@
+---
+'@ankhorage/atlas': patch
+---
+
+Show the analyzed workspace in the materialized Atlas application: direct repository URL and multi-source restoration, manifest breadcrumbs, and the existing graph, tree, rules, audit export, filter and settings panels. Same-origin `GET /api/workspace/load` and `GET /api/audit` routes serve the workspace and its audit exports.

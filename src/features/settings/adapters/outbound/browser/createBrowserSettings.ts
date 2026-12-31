@@ -7,7 +7,7 @@ import { isRepositoryColors } from '@/utils/isRepositoryColors';
  * provider, so a host without that provider shares the same preferences.
  */
 export function createBrowserSettings(
-  storage: Storage,
+  storage: Pick<Storage, 'getItem' | 'setItem'>,
   workspaceScope: string
 ): SettingsContextValue {
   const json = createJsonStorage(storage);
@@ -27,7 +27,7 @@ export function createBrowserSettings(
 }
 
 /*** Read and write JSON values, treating unreadable entries as absent. */
-function createJsonStorage(storage: Storage) {
+function createJsonStorage(storage: Pick<Storage, 'getItem' | 'setItem'>) {
   return {
     read: <Value>(key: string, fallback: Value): Value => {
       try {

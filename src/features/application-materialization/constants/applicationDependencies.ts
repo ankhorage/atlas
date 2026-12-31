@@ -4,5 +4,6 @@
  */
 export const ATLAS_APPLICATION_DEPENDENCY_NAMES = [
   '@ankhorage/color-theory',
+  '@ankhorage/graph-cytoscape',
   '@ankhorage/utility',
 ] as const;

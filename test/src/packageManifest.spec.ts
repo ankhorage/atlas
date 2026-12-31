@@ -88,6 +88,7 @@ describe('[package manifest]', () => {
       { capability: 'repository.publishSelection' },
       { capability: 'repository.persistColors' },
       { capability: 'savedWorkspaces.load' },
+      { capability: 'workspace.start' },
       { capability: 'account.load' },
       {
         capability: 'api.dependency-graph.dependency-graph',

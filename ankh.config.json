@@ -157,6 +157,16 @@
                       "level": 3,
                       "size": "h5"
                     }
+                  },
+                  {
+                    "id": "workspace-breadcrumbs",
+                    "type": "Breadcrumbs",
+                    "props": {
+                      "compact": true,
+                      "separator": "›",
+                      "items": [],
+                      "testID": "workspace-breadcrumbs"
+                    }
                   }
                 ]
               },
@@ -516,6 +526,10 @@
                 }
               }
             ]
+          },
+          {
+            "id": "workspace-panels",
+            "type": "AtlasWorkspacePanels"
           }
         ]
       },
@@ -531,6 +545,9 @@
         },
         {
           "capability": "savedWorkspaces.load"
+        },
+        {
+          "capability": "workspace.start"
         },
         {
           "capability": "account.load"
@@ -1609,6 +1626,32 @@
             "capability": "context.accountAvatarSource"
           }
         }
+      }
+    },
+    "workspace-breadcrumbs": {
+      "componentId": "workspace-breadcrumbs",
+      "componentType": "Breadcrumbs",
+      "props": {
+        "items": {
+          "value": {
+            "capability": "context.breadcrumbs"
+          }
+        }
+      },
+      "events": {
+        "itemPress": [
+          {
+            "target": {
+              "capability": "workspace.navigate",
+              "input": {
+                "id": {
+                  "capability": "breadcrumbs.itemPress",
+                  "path": "payload.id"
+                }
+              }
+            }
+          }
+        ]
       }
     }
   },

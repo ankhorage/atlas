@@ -97,7 +97,12 @@ describe('[materializeAtlasApplicationAsync]', () => {
     const stateAdapter = createRuntimeMemoryStateAdapter();
 
     assert.equal(shell.includes('<GeneratedApplicationBindingContext'), true);
-    assert.equal(shell.includes('["account","repositorySource","savedWorkspaces"]'), true);
+    assert.equal(
+      shell.includes(
+        '["account","repositorySource","savedWorkspaces","workspaceAnalysis","workspaceNavigation"]'
+      ),
+      true
+    );
     assert.equal(resolveAtlasBindingContext(stateAdapter).triggerLabel, 'Repositories (0/0)');
     await stateAdapter.set('repositorySource', {
       branches: {},
@@ -129,6 +134,7 @@ describe('[materializeAtlasApplicationAsync]', () => {
     );
     const packageNames = sources
       .flatMap(source => new Bun.Transpiler({ loader: 'js' }).scanImports(source))
+      .filter(({ path }) => !path.startsWith('./'))
       .map(({ path }) =>
         path
           .split('/')
@@ -153,5 +159,33 @@ describe('[materializeAtlasApplicationAsync]', () => {
     assert.equal(registry.includes('ThemeModeToggle'), true);
     assert.equal(registry.includes('Avatar'), true);
     assert.equal(registry.includes('Image'), true);
+  });
+
+  it('registers the existing workspace panels with their stylesheets', async () => {
+    const registry = await readFile(
+      resolve(targetDirectory, 'src/generated/runtimeComponentRegistry.tsx'),
+      'utf8'
+    );
+    const source = await readFile(
+      resolve(targetDirectory, 'src/atlas/WorkspacePanelsEntry.js'),
+      'utf8'
+    );
+    const imports = new Bun.Transpiler({ loader: 'js' }).scanImports(source);
+    const files = await readdir(resolve(targetDirectory, 'src/atlas'));
+
+    assert.equal(registry.includes("'AtlasWorkspacePanels': "), true);
+    assert.equal(registry.includes('Breadcrumbs'), true);
+    assert.deepEqual(
+      imports.filter(
+        ({ path }) =>
+          path.startsWith('@ankhorage/zora/web/') && path !== '@ankhorage/zora/web/graph-view'
+      ),
+      []
+    );
+    assert.deepEqual(
+      imports.filter(({ path }) => path.endsWith('.css') && !files.includes(path.slice(2))),
+      []
+    );
+    assert.equal(files.includes('DependencyGraphView.module.css'), true);
   });
 });

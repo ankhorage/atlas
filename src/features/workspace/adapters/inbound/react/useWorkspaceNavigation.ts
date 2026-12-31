@@ -11,8 +11,12 @@ import type { ProjectTreeNode } from '@/types/projectTree';
 import type { WorkspaceLoadResult } from '@/types/workspace';
 
 /*** Own package-scope navigation and the independent logical selection shared by TreeView and GraphView. */
-export function useWorkspaceNavigation(workspace: WorkspaceLoadResult) {
-  const [currentPackage, setCurrentPackage] = useState('');
+export function useWorkspaceNavigation(
+  workspace: WorkspaceLoadResult,
+  packageScope?: readonly [string, (path: string) => void]
+) {
+  const localScope = useState('');
+  const [currentPackage, setCurrentPackage] = packageScope ?? localScope;
   const packageGraph = workspace.ok ? workspace.value.packageGraph : null;
   const projectTree = workspace.ok ? workspace.value.tree : [];
   const packageIds = useMemo(

@@ -10,6 +10,7 @@ import {
   readGitHubRepositoryAuthenticationAsync,
 } from '@/features/github-auth/adapters/inbound/next/readGitHubAuthViewAsync';
 import { WorkspaceView } from '@/features/workspace/adapters/inbound/react/WorkspaceView';
+import { readWorkspaceRequest } from '@/features/workspace/application/use-cases/readWorkspaceRequest';
 import type { WorkspaceProjectSourceResult } from '@/features/workspace/composition/loadWorkspaceProjectSourceAsync';
 
 /*** Renders the real Atlas workspace page from an explicitly composed server-side loader. */
@@ -20,15 +21,13 @@ export async function AtlasWorkspacePage({ loadWorkspace, searchParams }: AtlasW
     readGitHubAuthViewAsync(),
     readGitHubRepositoryAuthenticationAsync(),
   ]);
-  const source = readSource(params);
-  const repositoryIds = readRepositoryIds(readSearchParam(params.repositories));
-  const result =
+  const { loadSource, repositoryIds, source } = readWorkspaceRequest(params);
+  const result = await loadWorkspace(
     readSearchParam(params.cache) === '1' && source !== undefined && repositoryIds.length > 0
-      ? await loadWorkspace(undefined, repositoryAuthentication)
-      : await loadWorkspace(
-          withRepositorySelection(source, readSearchParam(params.repositories)),
-          repositoryAuthentication
-        );
+      ? undefined
+      : loadSource,
+    repositoryAuthentication
+  );
 
   return (
     <WorkspaceView
@@ -51,20 +50,6 @@ export async function AtlasWorkspacePage({ loadWorkspace, searchParams }: AtlasW
   );
 }
 
-function readSource(params: Awaited<AtlasWorkspacePageProps['searchParams']>): string | undefined {
-  const example = readSearchParam(params.example);
-  if (example === 'java' || example === 'typescript') return `example:${example}`;
-  return readSearchParam(params.source);
-}
-
-function readRepositoryIds(value: string | undefined): readonly string[] {
-  if (value === undefined) return [];
-  return value
-    .split(',')
-    .filter(id => id.length > 0 && id.length <= 256)
-    .toSorted();
-}
-
 /*** Select the serializable Tone props required by ZORA from the published Color Theory catalog. */
 function createColorToneDefinitions(
   catalog: typeof TONE_PAIR_CATALOG
@@ -75,15 +60,6 @@ function createColorToneDefinitions(
 /*** Read one scalar search parameter while ignoring repeated values. */
 function readSearchParam(value: readonly string[] | string | undefined): string | undefined {
   return typeof value === 'string' ? value : undefined;
-}
-
-/*** Keep repository ids in an explicit query field while the server validates them against discovery. */
-function withRepositorySelection(
-  source: string | undefined,
-  repositories: string | undefined
-): string | undefined {
-  if (source === undefined || repositories === undefined || source.includes('|')) return source;
-  return `${source}|include=${repositories}`;
 }
 
 interface AtlasWorkspacePageProps {
