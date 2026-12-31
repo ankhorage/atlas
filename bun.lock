@@ -37,7 +37,7 @@
         "yauzl": "^3.4.0",
       },
       "devDependencies": {
-        "@ankhorage/ankh": "^0.13.68",
+        "@ankhorage/ankh": "^0.13.70",
         "@ankhorage/devtools": "^4.0.64",
         "@ankhorage/paradox": "^0.7.8",
         "@ankhorage/projects": "^2.24.0",
@@ -56,7 +56,7 @@
   "packages": {
     "2g": ["2g@1.0.1", "", { "peerDependencies": { "typescript": ">=5.8.0" }, "optionalPeers": ["typescript"], "bin": { "2g": "bin/cli.js" } }, "sha512-+uViadKOS/wwR4pFu5g8TPn3QHpKqoX19JHCnp8k/3cLpImdcXozwvZA6Q/5PeW3AcU8neL8faaMidBcv7o8CA=="],
 
-    "@ankhorage/ankh": ["@ankhorage/ankh@0.13.68", "", { "dependencies": { "@ankhorage/capability": "^0.2.4", "@ankhorage/contracts": "^31.16.1", "yaml": "^2.9.1" }, "bin": { "ankh": "dist/bin.js" } }, "sha512-zUtpi8ChqXdWV6YSdR57EuYnAdiQ36NitotXq01IF/+ylTytLK7SK+WMhnt0w+ldw0XeoUyHZrPfc2Nq+mQmgQ=="],
+    "@ankhorage/ankh": ["@ankhorage/ankh@0.13.70", "", { "dependencies": { "@ankhorage/capability": "^0.2.4", "@ankhorage/contracts": "^31.17.1", "yaml": "^2.9.1" }, "bin": { "ankh": "dist/bin.js" } }, "sha512-w9/1B1Fvy/kdqUOfBUfUwN2O5C3GM3DVXOwp7rFJinC+MZW2ImspOWyd2aPfUuRl+EJX44QNyr8CGpHfb7Lo2Q=="],
 
     "@ankhorage/api": ["@ankhorage/api@0.12.0", "", { "dependencies": { "@ankhorage/capability": "^0.2.3", "@ankhorage/contracts": "^31.3.0" } }, "sha512-1tHLAT2DsF4axiEKhChzF0H/A+/W7KrfbG9mLPDe89cdCUiUSpi4buJL3vuZ+YAJTfc+1smeCyA2X0VkinnsVQ=="],
 
@@ -2549,8 +2549,6 @@
     "@ankhorage/dependency-graph/@ankhorage/utility": ["@ankhorage/utility@0.8.0", "", {}, "sha512-0ywzdqu1pO+n9yNhbJE5+JD4CeUQ1GEvMGbh8pccr8ieLFlYgTKMFWxH3XUk0Mw6P2ngelQU+PHC+kjJ/xL8Uw=="],
 
     "@ankhorage/graph-cytoscape/@ankhorage/graph": ["@ankhorage/graph@0.4.0", "", {}, "sha512-Pv3xL3dZCrLo3kqSTZzq5KFS7r/YwhYQBpkurMLOaOO71FzpTVJpoPYR8VVIKkh7dHJA+0zf3FKLkMQwJ6fC9g=="],
-
-    "@ankhorage/infra/@ankhorage/ankh": ["@ankhorage/ankh@0.13.70", "", { "dependencies": { "@ankhorage/capability": "^0.2.4", "@ankhorage/contracts": "^31.17.1", "yaml": "^2.9.1" }, "bin": { "ankh": "dist/bin.js" } }, "sha512-w9/1B1Fvy/kdqUOfBUfUwN2O5C3GM3DVXOwp7rFJinC+MZW2ImspOWyd2aPfUuRl+EJX44QNyr8CGpHfb7Lo2Q=="],
 
     "@ankhorage/infra-local/@ankhorage/contracts": ["@ankhorage/contracts@27.1.0", "", { "dependencies": { "@ankhorage/color-theory": "^0.3.4", "@ankhorage/utility": "^1.11.0" } }, "sha512-unGdCNFTRN2Vk+fzWPHghJPoI24lauI150Lcb5Pv5PdMJaZOk7BnsDUYyiFaovIcgKqHDYSTR5r6qKa5hX5rtg=="],
 

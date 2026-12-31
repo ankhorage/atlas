@@ -250,7 +250,7 @@
     "yauzl": "^3.4.0"
   },
   "devDependencies": {
-    "@ankhorage/ankh": "^0.13.68",
+    "@ankhorage/ankh": "^0.13.70",
     "@ankhorage/devtools": "^4.0.64",
     "@ankhorage/paradox": "^0.7.8",
     "@ankhorage/projects": "^2.24.0",
