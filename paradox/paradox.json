@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.24.206",
+      "value": "v0.24.207",
       "color": "cb3837"
     },
     {
@@ -178,6 +178,16 @@
       ],
       "exports": [
         "POST"
+      ]
+    },
+    {
+      "path": "src/app/api/auth/github/session/route.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/github-auth/adapters/inbound/next/readGitHubAuthViewAsync.ts"
+      ],
+      "exports": [
+        "GET"
       ]
     },
     {
@@ -836,10 +846,19 @@
       ]
     },
     {
+      "path": "src/features/github-auth/adapters/inbound/react/executeAccountCapabilityAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "executeAccountCapabilityAsync"
+      ]
+    },
+    {
       "path": "src/features/github-auth/adapters/inbound/react/GitHubAuthControls.tsx",
       "isEntrypoint": false,
       "dependencies": [
-        "src/features/github-auth/adapters/inbound/next/readGitHubAuthViewAsync.ts"
+        "src/features/github-auth/adapters/inbound/next/readGitHubAuthViewAsync.ts",
+        "src/features/github-auth/constants/accountActions.ts"
       ],
       "exports": [
         "GitHubAuthControls"
@@ -866,6 +885,14 @@
         "createGitHubAuthAdapterAsync",
         "GitHubAuthAdapterAvailability",
         "GitHubAuthAdapterInput"
+      ]
+    },
+    {
+      "path": "src/features/github-auth/constants/accountActions.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "GITHUB_ACCOUNT_ACTIONS"
       ]
     },
     {
@@ -1743,6 +1770,18 @@
       ]
     },
     {
+      "path": "src/features/settings/adapters/outbound/browser/createBrowserSettings.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/settings/utils/readSettingsEnvironment.ts",
+        "src/types/settings.ts",
+        "src/utils/isRepositoryColors.ts"
+      ],
+      "exports": [
+        "createBrowserSettings"
+      ]
+    },
+    {
       "path": "src/features/settings/utils/readSettingsEnvironment.ts",
       "isEntrypoint": false,
       "dependencies": [],
@@ -1896,6 +1935,7 @@
         "src/types/settings.ts"
       ],
       "exports": [
+        "bindRepositorySourceRuntime",
         "createRepositorySourceRuntime"
       ]
     },
@@ -1911,6 +1951,17 @@
       ]
     },
     {
+      "path": "src/features/workspace/adapters/inbound/react/createSelectionPublisher.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/workspace/adapters/inbound/react/ProjectSourceForm.tsx",
+        "src/features/workspace/composition/loadWorkspaceProjectSourceAsync.ts"
+      ],
+      "exports": [
+        "createSelectionPublisher"
+      ]
+    },
+    {
       "path": "src/features/workspace/adapters/inbound/react/createWorkspaceDefinition.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -1919,6 +1970,16 @@
       ],
       "exports": [
         "createWorkspaceDefinition"
+      ]
+    },
+    {
+      "path": "src/features/workspace/adapters/inbound/react/createWorkspaceId.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/workspace.ts"
+      ],
+      "exports": [
+        "createWorkspaceId"
       ]
     },
     {
@@ -1933,6 +1994,32 @@
       ]
     },
     {
+      "path": "src/features/workspace/adapters/inbound/react/executeAtlasCapabilityAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/github-auth/adapters/inbound/react/executeAccountCapabilityAsync.ts",
+        "src/features/workspace/adapters/inbound/react/executeRepositorySelectionCapabilityAsync.ts",
+        "src/features/workspace/adapters/inbound/react/executeRepositorySourceCapabilityAsync.ts",
+        "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts",
+        "src/features/workspace/adapters/inbound/react/openRepositorySourceSession.ts",
+        "src/features/workspace/adapters/inbound/react/saveAuthRedirectSelection.ts"
+      ],
+      "exports": [
+        "executeAtlasCapabilityAsync"
+      ]
+    },
+    {
+      "path": "src/features/workspace/adapters/inbound/react/executeRepositorySelectionCapabilityAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/workspace/adapters/inbound/react/initializeRepositoryDefaultBranchesAsync.ts",
+        "src/features/workspace/adapters/inbound/react/openRepositorySourceSession.ts"
+      ],
+      "exports": [
+        "executeRepositorySelectionCapabilityAsync"
+      ]
+    },
+    {
       "path": "src/features/workspace/adapters/inbound/react/executeRepositorySourceCapabilityAsync.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -1944,6 +2031,40 @@
       ],
       "exports": [
         "executeRepositorySourceCapabilityAsync"
+      ]
+    },
+    {
+      "path": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/workspace/adapters/inbound/react/applyWorkspacePresentationSettings.ts",
+        "src/features/workspace/adapters/inbound/react/createWorkspaceDefinition.ts",
+        "src/features/workspace/adapters/inbound/react/createWorkspaceId.ts",
+        "src/features/workspace/adapters/inbound/react/createWorkspaceOpenDetail.ts",
+        "src/features/workspace/adapters/inbound/react/hasUnsavedWorkspaceChanges.ts",
+        "src/features/workspace/adapters/inbound/react/isRecord.ts",
+        "src/features/workspace/adapters/inbound/react/openRepositorySourceSession.ts",
+        "src/features/workspace/adapters/inbound/react/readActiveWorkspaceId.ts",
+        "src/features/workspace/adapters/inbound/react/restoreSavedWorkspaceAsync.ts",
+        "src/features/workspace/adapters/inbound/react/workspaceControlTypes.ts",
+        "src/features/workspace/adapters/outbound/browser/createBrowserWorkspaceSessionStore.ts",
+        "src/features/workspace/adapters/outbound/browser/createBrowserWorkspaceStore.ts",
+        "src/types/workspace.ts"
+      ],
+      "exports": [
+        "executeSavedWorkspaceCapabilityAsync"
+      ]
+    },
+    {
+      "path": "src/features/workspace/adapters/inbound/react/hasUnsavedWorkspaceChanges.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/workspace/adapters/inbound/react/createWorkspaceDefinition.ts",
+        "src/features/workspace/composition/loadWorkspaceProjectSourceAsync.ts",
+        "src/types/workspace.ts"
+      ],
+      "exports": [
+        "hasUnsavedWorkspaceChanges"
       ]
     },
     {
@@ -2016,6 +2137,21 @@
       ]
     },
     {
+      "path": "src/features/workspace/adapters/inbound/react/openRepositorySourceSession.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/settings/adapters/outbound/browser/createBrowserSettings.ts",
+        "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts",
+        "src/features/workspace/adapters/inbound/react/createSelectionPublisher.ts",
+        "src/features/workspace/adapters/inbound/react/isRecord.ts",
+        "src/features/workspace/adapters/inbound/react/readActiveWorkspaceId.ts",
+        "src/features/workspace/adapters/inbound/react/toRuntimeColorTone.ts"
+      ],
+      "exports": [
+        "openRepositorySourceSession"
+      ]
+    },
+    {
       "path": "src/features/workspace/adapters/inbound/react/ProjectSourceControls.tsx",
       "isEntrypoint": false,
       "dependencies": [
@@ -2052,6 +2188,14 @@
       ]
     },
     {
+      "path": "src/features/workspace/adapters/inbound/react/readActiveWorkspaceId.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "readActiveWorkspaceId"
+      ]
+    },
+    {
       "path": "src/features/workspace/adapters/inbound/react/RepositoryLoadFailures.tsx",
       "isEntrypoint": false,
       "dependencies": [
@@ -2065,7 +2209,9 @@
       "path": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickerEntry.tsx",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/settings/adapters/outbound/browser/createBrowserSettings.ts",
         "src/features/theme/adapters/inbound/react/ZoraGradientRenderer.tsx",
+        "src/features/workspace/adapters/inbound/react/readActiveWorkspaceId.ts",
         "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickers.tsx",
         "src/features/workspace/adapters/inbound/react/seedRepositoryColorState.ts"
       ],
@@ -2100,6 +2246,18 @@
       ]
     },
     {
+      "path": "src/features/workspace/adapters/inbound/react/resolveAtlasBindingContext.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/github-auth/constants/accountActions.ts",
+        "src/features/workspace/adapters/inbound/react/isRecord.ts",
+        "src/features/workspace/adapters/inbound/react/resolveRepositorySourceBindingContext.ts"
+      ],
+      "exports": [
+        "resolveAtlasBindingContext"
+      ]
+    },
+    {
       "path": "src/features/workspace/adapters/inbound/react/resolveRepositorySourceBindingContext.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -2120,6 +2278,18 @@
       ],
       "exports": [
         "restoreSavedWorkspaceAsync"
+      ]
+    },
+    {
+      "path": "src/features/workspace/adapters/inbound/react/saveAuthRedirectSelection.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts",
+        "src/features/workspace/adapters/outbound/browser/createBrowserWorkspaceSessionStore.ts",
+        "src/features/workspace/application/use-cases/isWorkspaceSelectionSource.ts"
+      ],
+      "exports": [
+        "saveAuthRedirectSelection"
       ]
     },
     {
@@ -2157,9 +2327,9 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts",
+        "src/features/workspace/adapters/inbound/react/saveAuthRedirectSelection.ts",
         "src/features/workspace/adapters/inbound/react/workspaceControlTypes.ts",
-        "src/features/workspace/adapters/outbound/browser/createBrowserWorkspaceSessionStore.ts",
-        "src/features/workspace/application/use-cases/isWorkspaceSelectionSource.ts"
+        "src/features/workspace/adapters/outbound/browser/createBrowserWorkspaceSessionStore.ts"
       ],
       "exports": [
         "useAuthRedirectWorkspaceRestore"
@@ -2199,6 +2369,7 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts",
+        "src/features/workspace/adapters/inbound/react/createSelectionPublisher.ts",
         "src/features/workspace/adapters/inbound/react/ProjectSourceForm.tsx",
         "src/features/workspace/adapters/inbound/react/restoreSavedWorkspaceAsync.ts",
         "src/features/workspace/adapters/inbound/react/useDefaultBranchInitialization.ts",
@@ -2251,7 +2422,9 @@
       "dependencies": [
         "src/features/workspace/adapters/inbound/react/applyWorkspacePresentationSettings.ts",
         "src/features/workspace/adapters/inbound/react/createWorkspaceDefinition.ts",
+        "src/features/workspace/adapters/inbound/react/createWorkspaceId.ts",
         "src/features/workspace/adapters/inbound/react/createWorkspaceOpenDetail.ts",
+        "src/features/workspace/adapters/inbound/react/hasUnsavedWorkspaceChanges.ts",
         "src/features/workspace/adapters/inbound/react/workspaceControlTypes.ts",
         "src/features/workspace/adapters/outbound/browser/createBrowserWorkspaceStore.ts",
         "src/types/settings.ts",
@@ -4059,6 +4232,15 @@
       "exports": []
     },
     {
+      "path": "test/src/features/workspace/executeAtlasCapabilityAsync.spec.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/workspace/adapters/inbound/react/executeAtlasCapabilityAsync.ts",
+        "src/features/workspace/adapters/inbound/react/resolveAtlasBindingContext.ts"
+      ],
+      "exports": []
+    },
+    {
       "path": "test/src/features/workspace/executeRepositorySourceCapabilityAsync.spec.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -4457,6 +4639,17 @@
       "sourceLocation": {
         "filePath": "src/app/api/auth/github/login/route.ts",
         "line": 66,
+        "column": 1
+      }
+    },
+    {
+      "name": "GET",
+      "description": "Serve the same client-safe account view that the server-rendered workspace receives.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/app/api/auth/github/session/route.ts",
+        "line": 4,
         "column": 1
       }
     },
@@ -6144,13 +6337,68 @@
       }
     },
     {
+      "name": "executeAccountCapabilityAsync",
+      "description": "Load the client-safe account view and run account actions through the existing same-origin GitHub\nroutes. Credentials stay in the server session.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/github-auth/adapters/inbound/react/executeAccountCapabilityAsync.ts",
+        "line": 11,
+        "column": 1
+      }
+    },
+    {
+      "name": "loadAccountAsync",
+      "description": "Publish the account view of the current server session into the shared state.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/github-auth/adapters/inbound/react/executeAccountCapabilityAsync.ts",
+        "line": 30,
+        "column": 1
+      }
+    },
+    {
+      "name": "submitAccountForm",
+      "description": "Submit the sign-in or sign-out form of the existing GitHub routes.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/github-auth/adapters/inbound/react/executeAccountCapabilityAsync.ts",
+        "line": 41,
+        "column": 1
+      }
+    },
+    {
+      "name": "readAction",
+      "description": "Accept only the account actions the manifest can offer.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/github-auth/adapters/inbound/react/executeAccountCapabilityAsync.ts",
+        "line": 57,
+        "column": 1
+      }
+    },
+    {
+      "name": "accountFailure",
+      "description": "Report a bounded account failure without server or credential details.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/github-auth/adapters/inbound/react/executeAccountCapabilityAsync.ts",
+        "line": 71,
+        "column": 1
+      }
+    },
+    {
       "name": "GitHubAuthControls",
       "description": "Keep account access in one compact avatar menu without exposing credentials to the client.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/github-auth/adapters/inbound/react/GitHubAuthControls.tsx",
-        "line": 9,
+        "line": 10,
         "column": 1
       }
     },
@@ -6161,7 +6409,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/github-auth/adapters/inbound/react/GitHubAuthControls.tsx",
-        "line": 59,
+        "line": 60,
         "column": 1
       }
     },
@@ -6172,7 +6420,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/github-auth/adapters/inbound/react/GitHubAuthControls.tsx",
-        "line": 90,
+        "line": 80,
         "column": 1
       }
     },
@@ -6183,7 +6431,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/github-auth/adapters/inbound/react/GitHubAuthControls.tsx",
-        "line": 95,
+        "line": 86,
         "column": 1
       }
     },
@@ -9433,6 +9681,105 @@
       }
     },
     {
+      "name": "createBrowserSettings",
+      "description": "Read and write the persisted Atlas settings outside React, under the storage keys of the settings\nprovider, so a host without that provider shares the same preferences.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/settings/adapters/outbound/browser/createBrowserSettings.ts",
+        "line": 9,
+        "column": 1
+      }
+    },
+    {
+      "name": "createJsonStorage",
+      "description": "Read and write JSON values, treating unreadable entries as absent.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/settings/adapters/outbound/browser/createBrowserSettings.ts",
+        "line": 30,
+        "column": 1
+      }
+    },
+    {
+      "name": "createGraphSettings",
+      "description": "Own the graph preferences that are shared by every workspace.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/settings/adapters/outbound/browser/createBrowserSettings.ts",
+        "line": 45,
+        "column": 1
+      }
+    },
+    {
+      "name": "showCompoundNodes",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/settings/adapters/outbound/browser/createBrowserSettings.ts",
+        "line": 47,
+        "column": 9
+      }
+    },
+    {
+      "name": "showVendorPackages",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/settings/adapters/outbound/browser/createBrowserSettings.ts",
+        "line": 48,
+        "column": 9
+      }
+    },
+    {
+      "name": "createDependencySettings",
+      "description": "Own the dependency visibility preferences of one workspace scope.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/settings/adapters/outbound/browser/createBrowserSettings.ts",
+        "line": 78,
+        "column": 1
+      }
+    },
+    {
+      "name": "readKinds",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/settings/adapters/outbound/browser/createBrowserSettings.ts",
+        "line": 82,
+        "column": 9
+      }
+    },
+    {
+      "name": "createRepositoryColorSettings",
+      "description": "Own the validated repository color overrides of one workspace scope.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/settings/adapters/outbound/browser/createBrowserSettings.ts",
+        "line": 109,
+        "column": 1
+      }
+    },
+    {
+      "name": "readColors",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/settings/adapters/outbound/browser/createBrowserSettings.ts",
+        "line": 113,
+        "column": 9
+      }
+    },
+    {
       "name": "readSettingsEnvironment",
       "description": "Reads and validates Atlas viewer defaults from public settings environment variables.",
       "see": [],
@@ -9923,7 +10270,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts",
-        "line": 18,
+        "line": 19,
+        "column": 1
+      }
+    },
+    {
+      "name": "bindRepositorySourceRuntime",
+      "description": "Binds the repository-source operations to whichever Runtime state the hosting application owns.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts",
+        "line": 48,
         "column": 1
       }
     },
@@ -9934,7 +10292,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts",
-        "line": 54,
+        "line": 63,
         "column": 1
       }
     },
@@ -9945,7 +10303,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts",
-        "line": 75,
+        "line": 84,
         "column": 1
       }
     },
@@ -9956,7 +10314,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts",
-        "line": 106,
+        "line": 115,
         "column": 1
       }
     },
@@ -9967,7 +10325,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts",
-        "line": 112,
+        "line": 121,
         "column": 1
       }
     },
@@ -9978,7 +10336,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts",
-        "line": 130,
+        "line": 139,
         "column": 1
       }
     },
@@ -9989,7 +10347,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts",
-        "line": 174,
+        "line": 181,
         "column": 1
       }
     },
@@ -10000,7 +10358,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts",
-        "line": 190,
+        "line": 197,
         "column": 1
       }
     },
@@ -10012,6 +10370,39 @@
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/createRuntimeRepositoryColor.ts",
         "line": 5,
+        "column": 1
+      }
+    },
+    {
+      "name": "createSelectionPublisher",
+      "description": "Publishes only request-relevant selection changes, optionally superseding the running analysis.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/react/createSelectionPublisher.ts",
+        "line": 5,
+        "column": 1
+      }
+    },
+    {
+      "name": "takePublication",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/react/createSelectionPublisher.ts",
+        "line": 9,
+        "column": 9
+      }
+    },
+    {
+      "name": "createSelectionKey",
+      "description": "Creates the request-relevant Runtime projection used to ignore presentation-only updates.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/react/createSelectionPublisher.ts",
+        "line": 31,
         "column": 1
       }
     },
@@ -10060,6 +10451,17 @@
       }
     },
     {
+      "name": "createWorkspaceId",
+      "description": "Derive a stable readable browser-local id while avoiding collisions with existing definitions.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/react/createWorkspaceId.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
       "name": "createWorkspaceOpenDetail",
       "description": "Convert a saved workspace definition into browser-local live-workspace navigation detail.",
       "see": [],
@@ -10067,6 +10469,50 @@
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/createWorkspaceOpenDetail.ts",
         "line": 5,
+        "column": 1
+      }
+    },
+    {
+      "name": "executeAtlasCapabilityAsync",
+      "description": "Route each application-owned capability of the materialized application to its adapter.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/react/executeAtlasCapabilityAsync.ts",
+        "line": 15,
+        "column": 1
+      }
+    },
+    {
+      "name": "executeRepositorySelectionCapabilityAsync",
+      "description": "Start the selection behaviors that the served workspace runs as React effects: default-branch\ninitialization, selection publication, and repository color persistence.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/react/executeRepositorySelectionCapabilityAsync.ts",
+        "line": 14,
+        "column": 1
+      }
+    },
+    {
+      "name": "initialize",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/react/executeRepositorySelectionCapabilityAsync.ts",
+        "line": 23,
+        "column": 13
+      }
+    },
+    {
+      "name": "readStarted",
+      "description": "Keep each behavior subscribed once, however often the screen is loaded.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/react/executeRepositorySelectionCapabilityAsync.ts",
+        "line": 36,
         "column": 1
       }
     },
@@ -10302,6 +10748,160 @@
       }
     },
     {
+      "name": "executeSavedWorkspaceCapabilityAsync",
+      "description": "Run the existing browser-local saved-workspace operations for manifest-declared controls.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts",
+        "line": 26,
+        "column": 1
+      }
+    },
+    {
+      "name": "loadSavedWorkspaces",
+      "description": "Publish the definitions once and restore the selection this page load has to continue with.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts",
+        "line": 52,
+        "column": 1
+      }
+    },
+    {
+      "name": "openSavedWorkspace",
+      "description": "Open one saved definition and keep its identity in the page address for the next load.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts",
+        "line": 74,
+        "column": 1
+      }
+    },
+    {
+      "name": "applyDefinitionSettings",
+      "description": "Restore a definition's saved graph presentation and repository colors.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts",
+        "line": 84,
+        "column": 1
+      }
+    },
+    {
+      "name": "activateWorkspace",
+      "description": "Restore one selection into the shared state; a newer activation cancels an older one.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts",
+        "line": 95,
+        "column": 1
+      }
+    },
+    {
+      "name": "saveWorkspace",
+      "description": "Save the current selection under either the open or a newly named workspace.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts",
+        "line": 119,
+        "column": 1
+      }
+    },
+    {
+      "name": "renameWorkspace",
+      "description": "Rename only the open persisted definition.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts",
+        "line": 144,
+        "column": 1
+      }
+    },
+    {
+      "name": "deleteWorkspace",
+      "description": "Require confirmation before deleting the open workspace and returning to an unsaved view.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts",
+        "line": 156,
+        "column": 1
+      }
+    },
+    {
+      "name": "publishDefinitions",
+      "description": "Project the persisted definitions into the choices the manifest Select renders.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts",
+        "line": 166,
+        "column": 1
+      }
+    },
+    {
+      "name": "publishUnsavedState",
+      "description": "Flag differences between the current selection and the open definition.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts",
+        "line": 178,
+        "column": 1
+      }
+    },
+    {
+      "name": "readDefinition",
+      "description": "Look one definition up in browser persistence.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts",
+        "line": 194,
+        "column": 1
+      }
+    },
+    {
+      "name": "readStore",
+      "description": "Use the same browser-local definitions as the served workspace.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts",
+        "line": 201,
+        "column": 1
+      }
+    },
+    {
+      "name": "readId",
+      "description": "Read the chosen definition identity from the manifest event input.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts",
+        "line": 206,
+        "column": 1
+      }
+    },
+    {
+      "name": "hasUnsavedWorkspaceChanges",
+      "description": "Compare the staged source and presentation values with the active saved configuration only.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/react/hasUnsavedWorkspaceChanges.ts",
+        "line": 6,
+        "column": 1
+      }
+    },
+    {
       "name": "initializeRepositoryDefaultBranchesAsync",
       "description": "Resolves the actual default branch of every selected repository that has none yet, through the shared Repository branch capability.",
       "see": [],
@@ -10478,6 +11078,50 @@
       }
     },
     {
+      "name": "openRepositorySourceSession",
+      "description": "Bind the existing repository-source operations to a materialized application's shared state, once\nper StateAdapter, with color persistence scoped to the open workspace.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/react/openRepositorySourceSession.ts",
+        "line": 16,
+        "column": 1
+      }
+    },
+    {
+      "name": "readSettings",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/react/openRepositorySourceSession.ts",
+        "line": 20,
+        "column": 9
+      }
+    },
+    {
+      "name": "publish",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/react/openRepositorySourceSession.ts",
+        "line": 33,
+        "column": 9
+      }
+    },
+    {
+      "name": "initializeRepositorySourceState",
+      "description": "Supply the picker fields that a server-rendered inventory provides to the served workspace.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/react/openRepositorySourceSession.ts",
+        "line": 49,
+        "column": 1
+      }
+    },
+    {
       "name": "ProjectSourceControls",
       "description": "Compose the existing repository workflow so desktop and mobile share one staged selection.",
       "see": [],
@@ -10621,6 +11265,17 @@
       }
     },
     {
+      "name": "readActiveWorkspaceId",
+      "description": "Read the saved workspace that is currently open in the shared Runtime state.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/react/readActiveWorkspaceId.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
       "name": "RepositoryLoadFailures",
       "description": "Render retry controls only for the terminal repository failures in the current operation.",
       "see": [],
@@ -10638,7 +11293,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickerEntry.tsx",
-        "line": 18,
+        "line": 20,
         "column": 1
       }
     },
@@ -10929,6 +11584,39 @@
       }
     },
     {
+      "name": "resolveAtlasBindingContext",
+      "description": "Project the repository, saved-workspace, and account state for declarative manifest reads.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/react/resolveAtlasBindingContext.ts",
+        "line": 9,
+        "column": 1
+      }
+    },
+    {
+      "name": "read",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/react/resolveAtlasBindingContext.ts",
+        "line": 10,
+        "column": 9
+      }
+    },
+    {
+      "name": "listAccountActions",
+      "description": "Offer exactly the actions that the served account menu offers for this session.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/react/resolveAtlasBindingContext.ts",
+        "line": 38,
+        "column": 1
+      }
+    },
+    {
       "name": "resolveRepositorySourceBindingContext",
       "description": "Project the shared Runtime state into the manifest's repository-source `context.*` bindings.",
       "see": [],
@@ -10969,6 +11657,17 @@
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/restoreSavedWorkspaceAsync.ts",
         "line": 35,
+        "column": 1
+      }
+    },
+    {
+      "name": "saveAuthRedirectSelection",
+      "description": "Keeps the current owner, exclusions, and branches for the page load that follows a redirect.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workspace/adapters/inbound/react/saveAuthRedirectSelection.ts",
+        "line": 6,
         "column": 1
       }
     },
@@ -11034,7 +11733,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/useAuthRedirectWorkspaceRestore.ts",
-        "line": 49,
+        "line": 40,
         "column": 1
       }
     },
@@ -11111,18 +11810,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/useRepositorySourcePublication.ts",
-        "line": 14,
+        "line": 15,
         "column": 1
       }
     },
     {
       "name": "useSelectionPublisher",
-      "description": "Publishes request-relevant Runtime selection changes, optionally superseding the running analysis.",
+      "description": "Publishes request-relevant Runtime selection changes into the Atlas analysis stream.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/useRepositorySourcePublication.ts",
-        "line": 39,
+        "line": 36,
         "column": 1
       }
     },
@@ -11133,18 +11832,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/useRepositorySourcePublication.ts",
-        "line": 74,
-        "column": 1
-      }
-    },
-    {
-      "name": "createSelectionKey",
-      "description": "Creates the request-relevant Runtime projection used to ignore presentation-only updates.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/workspace/adapters/inbound/react/useRepositorySourcePublication.ts",
-        "line": 103,
+        "line": 63,
         "column": 1
       }
     },
@@ -11529,7 +12217,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/WorkspaceControls.tsx",
-        "line": 25,
+        "line": 27,
         "column": 1
       }
     },
@@ -11540,18 +12228,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/WorkspaceControls.tsx",
-        "line": 59,
-        "column": 1
-      }
-    },
-    {
-      "name": "hasUnsavedChanges",
-      "description": "Compare the staged source and presentation values with the active saved configuration only.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/workspace/adapters/inbound/react/WorkspaceControls.tsx",
-        "line": 72,
+        "line": 61,
         "column": 1
       }
     },
@@ -11562,7 +12239,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/WorkspaceControls.tsx",
-        "line": 90,
+        "line": 74,
         "column": 1
       }
     },
@@ -11573,7 +12250,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/WorkspaceControls.tsx",
-        "line": 101,
+        "line": 85,
         "column": 1
       }
     },
@@ -11584,7 +12261,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/WorkspaceControls.tsx",
-        "line": 117,
+        "line": 101,
         "column": 1
       }
     },
@@ -11595,7 +12272,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/WorkspaceControls.tsx",
-        "line": 154,
+        "line": 138,
         "column": 1
       }
     },
@@ -11606,18 +12283,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/WorkspaceControls.tsx",
-        "line": 184,
-        "column": 1
-      }
-    },
-    {
-      "name": "createWorkspaceId",
-      "description": "Derive a stable readable browser-local id while avoiding collisions with existing definitions.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/workspace/adapters/inbound/react/WorkspaceControls.tsx",
-        "line": 213,
+        "line": 168,
         "column": 1
       }
     },
@@ -11628,7 +12294,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/WorkspaceControls.tsx",
-        "line": 227,
+        "line": 197,
         "column": 1
       }
     },
@@ -11639,7 +12305,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/WorkspaceControls.tsx",
-        "line": 246,
+        "line": 216,
         "column": 1
       }
     },
@@ -11650,7 +12316,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/WorkspaceControls.tsx",
-        "line": 262,
+        "line": 232,
         "column": 1
       }
     },
@@ -11661,7 +12327,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/workspace/adapters/inbound/react/WorkspaceControls.tsx",
-        "line": 272,
+        "line": 242,
         "column": 1
       }
     },
@@ -15957,6 +16623,16 @@
         "sourcePath": "test/src/features/workspace/createWorkspaceSelectionRoute.spec.ts"
       },
       {
+        "fromPath": "test/src/features/workspace/executeAtlasCapabilityAsync.spec.ts",
+        "toPath": "src/features/workspace/adapters/inbound/react/executeAtlasCapabilityAsync.ts",
+        "sourcePath": "test/src/features/workspace/executeAtlasCapabilityAsync.spec.ts"
+      },
+      {
+        "fromPath": "test/src/features/workspace/executeAtlasCapabilityAsync.spec.ts",
+        "toPath": "src/features/workspace/adapters/inbound/react/resolveAtlasBindingContext.ts",
+        "sourcePath": "test/src/features/workspace/executeAtlasCapabilityAsync.spec.ts"
+      },
+      {
         "fromPath": "test/src/features/workspace/executeRepositorySourceCapabilityAsync.spec.ts",
         "toPath": "src/features/workspace/adapters/inbound/react/executeRepositorySourceCapabilityAsync.ts",
         "sourcePath": "test/src/features/workspace/executeRepositorySourceCapabilityAsync.spec.ts"
@@ -16677,6 +17353,11 @@
         "sourcePath": "src/app/api/auth/github/logout/route.ts"
       },
       {
+        "fromPath": "src/app/api/auth/github/session/route.ts",
+        "toPath": "src/features/github-auth/adapters/inbound/next/readGitHubAuthViewAsync.ts",
+        "sourcePath": "src/app/api/auth/github/session/route.ts"
+      },
+      {
         "fromPath": "src/features/application-materialization/adapters/inbound/bun/runAtlasApplicationMaterializationAsync.ts",
         "toPath": "src/features/application-materialization/composition/materializeAtlasApplicationAsync.ts",
         "sourcePath": "src/features/application-materialization/adapters/inbound/bun/runAtlasApplicationMaterializationAsync.ts"
@@ -16829,6 +17510,11 @@
       {
         "fromPath": "src/features/github-auth/adapters/inbound/react/GitHubAuthControls.tsx",
         "toPath": "src/features/github-auth/adapters/inbound/next/readGitHubAuthViewAsync.ts",
+        "sourcePath": "src/features/github-auth/adapters/inbound/react/GitHubAuthControls.tsx"
+      },
+      {
+        "fromPath": "src/features/github-auth/adapters/inbound/react/GitHubAuthControls.tsx",
+        "toPath": "src/features/github-auth/constants/accountActions.ts",
         "sourcePath": "src/features/github-auth/adapters/inbound/react/GitHubAuthControls.tsx"
       },
       {
@@ -17217,6 +17903,21 @@
         "sourcePath": "src/features/settings/adapters/inbound/react/useSettings.ts"
       },
       {
+        "fromPath": "src/features/settings/adapters/outbound/browser/createBrowserSettings.ts",
+        "toPath": "src/features/settings/utils/readSettingsEnvironment.ts",
+        "sourcePath": "src/features/settings/adapters/outbound/browser/createBrowserSettings.ts"
+      },
+      {
+        "fromPath": "src/features/settings/adapters/outbound/browser/createBrowserSettings.ts",
+        "toPath": "src/types/settings.ts",
+        "sourcePath": "src/features/settings/adapters/outbound/browser/createBrowserSettings.ts"
+      },
+      {
+        "fromPath": "src/features/settings/adapters/outbound/browser/createBrowserSettings.ts",
+        "toPath": "src/utils/isRepositoryColors.ts",
+        "sourcePath": "src/features/settings/adapters/outbound/browser/createBrowserSettings.ts"
+      },
+      {
         "fromPath": "src/features/theme/adapters/inbound/react/ZoraRuntimeProvider.tsx",
         "toPath": "src/features/theme/adapters/inbound/react/ZoraGradientRenderer.tsx",
         "sourcePath": "src/features/theme/adapters/inbound/react/ZoraRuntimeProvider.tsx"
@@ -17387,6 +18088,16 @@
         "sourcePath": "src/features/workspace/adapters/inbound/react/createRuntimeRepositoryColor.ts"
       },
       {
+        "fromPath": "src/features/workspace/adapters/inbound/react/createSelectionPublisher.ts",
+        "toPath": "src/features/workspace/adapters/inbound/react/ProjectSourceForm.tsx",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/createSelectionPublisher.ts"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/createSelectionPublisher.ts",
+        "toPath": "src/features/workspace/composition/loadWorkspaceProjectSourceAsync.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/createSelectionPublisher.ts"
+      },
+      {
         "fromPath": "src/features/workspace/adapters/inbound/react/createWorkspaceDefinition.ts",
         "toPath": "src/features/workspace/composition/loadWorkspaceProjectSourceAsync.ts",
         "sourcePath": "src/features/workspace/adapters/inbound/react/createWorkspaceDefinition.ts"
@@ -17397,6 +18108,11 @@
         "sourcePath": "src/features/workspace/adapters/inbound/react/createWorkspaceDefinition.ts"
       },
       {
+        "fromPath": "src/features/workspace/adapters/inbound/react/createWorkspaceId.ts",
+        "toPath": "src/types/workspace.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/createWorkspaceId.ts"
+      },
+      {
         "fromPath": "src/features/workspace/adapters/inbound/react/createWorkspaceOpenDetail.ts",
         "toPath": "src/features/workspace/adapters/inbound/react/workspaceControlTypes.ts",
         "sourcePath": "src/features/workspace/adapters/inbound/react/createWorkspaceOpenDetail.ts"
@@ -17405,6 +18121,46 @@
         "fromPath": "src/features/workspace/adapters/inbound/react/createWorkspaceOpenDetail.ts",
         "toPath": "src/types/workspace.ts",
         "sourcePath": "src/features/workspace/adapters/inbound/react/createWorkspaceOpenDetail.ts"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/executeAtlasCapabilityAsync.ts",
+        "toPath": "src/features/github-auth/adapters/inbound/react/executeAccountCapabilityAsync.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeAtlasCapabilityAsync.ts"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/executeAtlasCapabilityAsync.ts",
+        "toPath": "src/features/workspace/adapters/inbound/react/executeRepositorySelectionCapabilityAsync.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeAtlasCapabilityAsync.ts"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/executeAtlasCapabilityAsync.ts",
+        "toPath": "src/features/workspace/adapters/inbound/react/executeRepositorySourceCapabilityAsync.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeAtlasCapabilityAsync.ts"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/executeAtlasCapabilityAsync.ts",
+        "toPath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeAtlasCapabilityAsync.ts"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/executeAtlasCapabilityAsync.ts",
+        "toPath": "src/features/workspace/adapters/inbound/react/openRepositorySourceSession.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeAtlasCapabilityAsync.ts"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/executeAtlasCapabilityAsync.ts",
+        "toPath": "src/features/workspace/adapters/inbound/react/saveAuthRedirectSelection.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeAtlasCapabilityAsync.ts"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/executeRepositorySelectionCapabilityAsync.ts",
+        "toPath": "src/features/workspace/adapters/inbound/react/initializeRepositoryDefaultBranchesAsync.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeRepositorySelectionCapabilityAsync.ts"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/executeRepositorySelectionCapabilityAsync.ts",
+        "toPath": "src/features/workspace/adapters/inbound/react/openRepositorySourceSession.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeRepositorySelectionCapabilityAsync.ts"
       },
       {
         "fromPath": "src/features/workspace/adapters/inbound/react/executeRepositorySourceCapabilityAsync.ts",
@@ -17430,6 +18186,86 @@
         "fromPath": "src/features/workspace/adapters/inbound/react/executeRepositorySourceCapabilityAsync.ts",
         "toPath": "src/features/workspace/adapters/inbound/react/isRepositoryOption.ts",
         "sourcePath": "src/features/workspace/adapters/inbound/react/executeRepositorySourceCapabilityAsync.ts"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts",
+        "toPath": "src/features/workspace/adapters/inbound/react/applyWorkspacePresentationSettings.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts",
+        "toPath": "src/features/workspace/adapters/inbound/react/createWorkspaceDefinition.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts",
+        "toPath": "src/features/workspace/adapters/inbound/react/createWorkspaceId.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts",
+        "toPath": "src/features/workspace/adapters/inbound/react/createWorkspaceOpenDetail.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts",
+        "toPath": "src/features/workspace/adapters/inbound/react/hasUnsavedWorkspaceChanges.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts",
+        "toPath": "src/features/workspace/adapters/inbound/react/openRepositorySourceSession.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts",
+        "toPath": "src/features/workspace/adapters/inbound/react/readActiveWorkspaceId.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts",
+        "toPath": "src/features/workspace/adapters/inbound/react/restoreSavedWorkspaceAsync.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts",
+        "toPath": "src/features/workspace/adapters/inbound/react/workspaceControlTypes.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts",
+        "toPath": "src/features/workspace/adapters/outbound/browser/createBrowserWorkspaceSessionStore.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts",
+        "toPath": "src/features/workspace/adapters/outbound/browser/createBrowserWorkspaceStore.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts",
+        "toPath": "src/types/workspace.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts",
+        "toPath": "src/features/workspace/adapters/inbound/react/isRecord.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/hasUnsavedWorkspaceChanges.ts",
+        "toPath": "src/features/workspace/adapters/inbound/react/createWorkspaceDefinition.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/hasUnsavedWorkspaceChanges.ts"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/hasUnsavedWorkspaceChanges.ts",
+        "toPath": "src/features/workspace/composition/loadWorkspaceProjectSourceAsync.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/hasUnsavedWorkspaceChanges.ts"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/hasUnsavedWorkspaceChanges.ts",
+        "toPath": "src/types/workspace.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/hasUnsavedWorkspaceChanges.ts"
       },
       {
         "fromPath": "src/features/workspace/adapters/inbound/react/initializeRepositoryDefaultBranchesAsync.ts",
@@ -17510,6 +18346,36 @@
         "fromPath": "src/features/workspace/adapters/inbound/react/MobileWorkspaceTools.tsx",
         "toPath": "src/features/workspace/adapters/inbound/react/workspaceModalStyles.ts",
         "sourcePath": "src/features/workspace/adapters/inbound/react/MobileWorkspaceTools.tsx"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/openRepositorySourceSession.ts",
+        "toPath": "src/features/settings/adapters/outbound/browser/createBrowserSettings.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/openRepositorySourceSession.ts"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/openRepositorySourceSession.ts",
+        "toPath": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/openRepositorySourceSession.ts"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/openRepositorySourceSession.ts",
+        "toPath": "src/features/workspace/adapters/inbound/react/createSelectionPublisher.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/openRepositorySourceSession.ts"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/openRepositorySourceSession.ts",
+        "toPath": "src/features/workspace/adapters/inbound/react/readActiveWorkspaceId.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/openRepositorySourceSession.ts"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/openRepositorySourceSession.ts",
+        "toPath": "src/features/workspace/adapters/inbound/react/toRuntimeColorTone.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/openRepositorySourceSession.ts"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/openRepositorySourceSession.ts",
+        "toPath": "src/features/workspace/adapters/inbound/react/isRecord.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/openRepositorySourceSession.ts"
       },
       {
         "fromPath": "src/features/workspace/adapters/inbound/react/ProjectSourceControls.tsx",
@@ -17598,7 +18464,17 @@
       },
       {
         "fromPath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickerEntry.tsx",
+        "toPath": "src/features/settings/adapters/outbound/browser/createBrowserSettings.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickerEntry.tsx"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickerEntry.tsx",
         "toPath": "src/features/theme/adapters/inbound/react/ZoraGradientRenderer.tsx",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickerEntry.tsx"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickerEntry.tsx",
+        "toPath": "src/features/workspace/adapters/inbound/react/readActiveWorkspaceId.ts",
         "sourcePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickerEntry.tsx"
       },
       {
@@ -17652,6 +18528,21 @@
         "sourcePath": "src/features/workspace/adapters/inbound/react/RepositorySourceRuntime.tsx"
       },
       {
+        "fromPath": "src/features/workspace/adapters/inbound/react/resolveAtlasBindingContext.ts",
+        "toPath": "src/features/github-auth/constants/accountActions.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/resolveAtlasBindingContext.ts"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/resolveAtlasBindingContext.ts",
+        "toPath": "src/features/workspace/adapters/inbound/react/resolveRepositorySourceBindingContext.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/resolveAtlasBindingContext.ts"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/resolveAtlasBindingContext.ts",
+        "toPath": "src/features/workspace/adapters/inbound/react/isRecord.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/resolveAtlasBindingContext.ts"
+      },
+      {
         "fromPath": "src/features/workspace/adapters/inbound/react/resolveRepositorySourceBindingContext.ts",
         "toPath": "src/features/workspace/adapters/inbound/react/createRepositorySourceBindingContext.ts",
         "sourcePath": "src/features/workspace/adapters/inbound/react/resolveRepositorySourceBindingContext.ts"
@@ -17675,6 +18566,21 @@
         "fromPath": "src/features/workspace/adapters/inbound/react/restoreSavedWorkspaceAsync.ts",
         "toPath": "src/features/workspace/application/use-cases/isWorkspaceSelectionSource.ts",
         "sourcePath": "src/features/workspace/adapters/inbound/react/restoreSavedWorkspaceAsync.ts"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/saveAuthRedirectSelection.ts",
+        "toPath": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/saveAuthRedirectSelection.ts"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/saveAuthRedirectSelection.ts",
+        "toPath": "src/features/workspace/adapters/outbound/browser/createBrowserWorkspaceSessionStore.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/saveAuthRedirectSelection.ts"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/saveAuthRedirectSelection.ts",
+        "toPath": "src/features/workspace/application/use-cases/isWorkspaceSelectionSource.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/saveAuthRedirectSelection.ts"
       },
       {
         "fromPath": "src/features/workspace/adapters/inbound/react/seedRepositoryColorState.ts",
@@ -17703,17 +18609,17 @@
       },
       {
         "fromPath": "src/features/workspace/adapters/inbound/react/useAuthRedirectWorkspaceRestore.ts",
+        "toPath": "src/features/workspace/adapters/inbound/react/saveAuthRedirectSelection.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/useAuthRedirectWorkspaceRestore.ts"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/useAuthRedirectWorkspaceRestore.ts",
         "toPath": "src/features/workspace/adapters/inbound/react/workspaceControlTypes.ts",
         "sourcePath": "src/features/workspace/adapters/inbound/react/useAuthRedirectWorkspaceRestore.ts"
       },
       {
         "fromPath": "src/features/workspace/adapters/inbound/react/useAuthRedirectWorkspaceRestore.ts",
         "toPath": "src/features/workspace/adapters/outbound/browser/createBrowserWorkspaceSessionStore.ts",
-        "sourcePath": "src/features/workspace/adapters/inbound/react/useAuthRedirectWorkspaceRestore.ts"
-      },
-      {
-        "fromPath": "src/features/workspace/adapters/inbound/react/useAuthRedirectWorkspaceRestore.ts",
-        "toPath": "src/features/workspace/application/use-cases/isWorkspaceSelectionSource.ts",
         "sourcePath": "src/features/workspace/adapters/inbound/react/useAuthRedirectWorkspaceRestore.ts"
       },
       {
@@ -17734,6 +18640,11 @@
       {
         "fromPath": "src/features/workspace/adapters/inbound/react/useRepositorySourcePublication.ts",
         "toPath": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/useRepositorySourcePublication.ts"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/useRepositorySourcePublication.ts",
+        "toPath": "src/features/workspace/adapters/inbound/react/createSelectionPublisher.ts",
         "sourcePath": "src/features/workspace/adapters/inbound/react/useRepositorySourcePublication.ts"
       },
       {
@@ -17813,7 +18724,17 @@
       },
       {
         "fromPath": "src/features/workspace/adapters/inbound/react/WorkspaceControls.tsx",
+        "toPath": "src/features/workspace/adapters/inbound/react/createWorkspaceId.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/WorkspaceControls.tsx"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/WorkspaceControls.tsx",
         "toPath": "src/features/workspace/adapters/inbound/react/createWorkspaceOpenDetail.ts",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/WorkspaceControls.tsx"
+      },
+      {
+        "fromPath": "src/features/workspace/adapters/inbound/react/WorkspaceControls.tsx",
+        "toPath": "src/features/workspace/adapters/inbound/react/hasUnsavedWorkspaceChanges.ts",
         "sourcePath": "src/features/workspace/adapters/inbound/react/WorkspaceControls.tsx"
       },
       {
@@ -23424,6 +24345,12 @@
       },
       {
         "fromSymbol": "test/src/features/application-materialization/materializeAtlasApplicationAsync.spec.ts",
+        "toSymbol": "symlink",
+        "callExpression": "symlink",
+        "sourcePath": "test/src/features/application-materialization/materializeAtlasApplicationAsync.spec.ts"
+      },
+      {
+        "fromSymbol": "test/src/features/application-materialization/materializeAtlasApplicationAsync.spec.ts",
         "toSymbol": "after",
         "callExpression": "after",
         "sourcePath": "test/src/features/application-materialization/materializeAtlasApplicationAsync.spec.ts"
@@ -23448,8 +24375,8 @@
       },
       {
         "fromSymbol": "test/src/features/application-materialization/materializeAtlasApplicationAsync.spec.ts",
-        "toSymbol": "executeRepositorySourceCapabilityAsync",
-        "callExpression": "executeRepositorySourceCapabilityAsync",
+        "toSymbol": "executeAtlasCapabilityAsync",
+        "callExpression": "executeAtlasCapabilityAsync",
         "sourcePath": "test/src/features/application-materialization/materializeAtlasApplicationAsync.spec.ts"
       },
       {
@@ -23460,8 +24387,8 @@
       },
       {
         "fromSymbol": "test/src/features/application-materialization/materializeAtlasApplicationAsync.spec.ts",
-        "toSymbol": "resolveRepositorySourceBindingContext",
-        "callExpression": "resolveRepositorySourceBindingContext",
+        "toSymbol": "resolveAtlasBindingContext",
+        "callExpression": "resolveAtlasBindingContext",
         "sourcePath": "test/src/features/application-materialization/materializeAtlasApplicationAsync.spec.ts"
       },
       {
@@ -26361,6 +27288,72 @@
         "toSymbol": "frame",
         "callExpression": "frame",
         "sourcePath": "test/src/features/workspace/createWorkspaceSelectionRoute.spec.ts"
+      },
+      {
+        "fromSymbol": "test/src/features/workspace/executeAtlasCapabilityAsync.spec.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "test/src/features/workspace/executeAtlasCapabilityAsync.spec.ts"
+      },
+      {
+        "fromSymbol": "test/src/features/workspace/executeAtlasCapabilityAsync.spec.ts",
+        "toSymbol": "beforeEach",
+        "callExpression": "beforeEach",
+        "sourcePath": "test/src/features/workspace/executeAtlasCapabilityAsync.spec.ts"
+      },
+      {
+        "fromSymbol": "test/src/features/workspace/executeAtlasCapabilityAsync.spec.ts",
+        "toSymbol": "createStorage",
+        "callExpression": "createStorage",
+        "sourcePath": "test/src/features/workspace/executeAtlasCapabilityAsync.spec.ts"
+      },
+      {
+        "fromSymbol": "test/src/features/workspace/executeAtlasCapabilityAsync.spec.ts",
+        "toSymbol": "afterEach",
+        "callExpression": "afterEach",
+        "sourcePath": "test/src/features/workspace/executeAtlasCapabilityAsync.spec.ts"
+      },
+      {
+        "fromSymbol": "test/src/features/workspace/executeAtlasCapabilityAsync.spec.ts",
+        "toSymbol": "it",
+        "callExpression": "it",
+        "sourcePath": "test/src/features/workspace/executeAtlasCapabilityAsync.spec.ts"
+      },
+      {
+        "fromSymbol": "test/src/features/workspace/executeAtlasCapabilityAsync.spec.ts",
+        "toSymbol": "createRuntimeMemoryStateAdapter",
+        "callExpression": "createRuntimeMemoryStateAdapter",
+        "sourcePath": "test/src/features/workspace/executeAtlasCapabilityAsync.spec.ts"
+      },
+      {
+        "fromSymbol": "test/src/features/workspace/executeAtlasCapabilityAsync.spec.ts",
+        "toSymbol": "runAsync",
+        "callExpression": "runAsync",
+        "sourcePath": "test/src/features/workspace/executeAtlasCapabilityAsync.spec.ts"
+      },
+      {
+        "fromSymbol": "test/src/features/workspace/executeAtlasCapabilityAsync.spec.ts",
+        "toSymbol": "settleAsync",
+        "callExpression": "settleAsync",
+        "sourcePath": "test/src/features/workspace/executeAtlasCapabilityAsync.spec.ts"
+      },
+      {
+        "fromSymbol": "test/src/features/workspace/executeAtlasCapabilityAsync.spec.ts",
+        "toSymbol": "read",
+        "callExpression": "read",
+        "sourcePath": "test/src/features/workspace/executeAtlasCapabilityAsync.spec.ts"
+      },
+      {
+        "fromSymbol": "test/src/features/workspace/executeAtlasCapabilityAsync.spec.ts",
+        "toSymbol": "resolveAtlasBindingContext",
+        "callExpression": "resolveAtlasBindingContext",
+        "sourcePath": "test/src/features/workspace/executeAtlasCapabilityAsync.spec.ts"
+      },
+      {
+        "fromSymbol": "runAsync",
+        "toSymbol": "executeAtlasCapabilityAsync",
+        "callExpression": "executeAtlasCapabilityAsync",
+        "sourcePath": "test/src/features/workspace/executeAtlasCapabilityAsync.spec.ts"
       },
       {
         "fromSymbol": "test/src/features/workspace/executeRepositorySourceCapabilityAsync.spec.ts",
@@ -29345,6 +30338,12 @@
         "sourcePath": "src/app/api/auth/github/logout/route.ts"
       },
       {
+        "fromSymbol": "GET",
+        "toSymbol": "readGitHubAuthViewAsync",
+        "callExpression": "readGitHubAuthViewAsync",
+        "sourcePath": "src/app/api/auth/github/session/route.ts"
+      },
+      {
         "fromSymbol": "runAtlasApplicationMaterializationAsync",
         "toSymbol": "resolveAtlasPackageRoot",
         "callExpression": "resolveAtlasPackageRoot",
@@ -30063,6 +31062,42 @@
         "toSymbol": "createGitHubAuthAdapterAsync",
         "callExpression": "createGitHubAuthAdapterAsync",
         "sourcePath": "src/features/github-auth/adapters/inbound/next/readGitHubAuthViewAsync.ts"
+      },
+      {
+        "fromSymbol": "executeAccountCapabilityAsync",
+        "toSymbol": "loadAccountAsync",
+        "callExpression": "loadAccountAsync",
+        "sourcePath": "src/features/github-auth/adapters/inbound/react/executeAccountCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "executeAccountCapabilityAsync",
+        "toSymbol": "readAction",
+        "callExpression": "readAction",
+        "sourcePath": "src/features/github-auth/adapters/inbound/react/executeAccountCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "executeAccountCapabilityAsync",
+        "toSymbol": "accountFailure",
+        "callExpression": "accountFailure",
+        "sourcePath": "src/features/github-auth/adapters/inbound/react/executeAccountCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "executeAccountCapabilityAsync",
+        "toSymbol": "beforeRedirect",
+        "callExpression": "beforeRedirect",
+        "sourcePath": "src/features/github-auth/adapters/inbound/react/executeAccountCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "executeAccountCapabilityAsync",
+        "toSymbol": "submitAccountForm",
+        "callExpression": "submitAccountForm",
+        "sourcePath": "src/features/github-auth/adapters/inbound/react/executeAccountCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "loadAccountAsync",
+        "toSymbol": "accountFailure",
+        "callExpression": "accountFailure",
+        "sourcePath": "src/features/github-auth/adapters/inbound/react/executeAccountCapabilityAsync.ts"
       },
       {
         "fromSymbol": "GitHubAuthControls",
@@ -31733,6 +32768,186 @@
         "sourcePath": "src/features/settings/adapters/inbound/react/useSettings.ts"
       },
       {
+        "fromSymbol": "createBrowserSettings",
+        "toSymbol": "createJsonStorage",
+        "callExpression": "createJsonStorage",
+        "sourcePath": "src/features/settings/adapters/outbound/browser/createBrowserSettings.ts"
+      },
+      {
+        "fromSymbol": "createBrowserSettings",
+        "toSymbol": "createGraphSettings",
+        "callExpression": "createGraphSettings",
+        "sourcePath": "src/features/settings/adapters/outbound/browser/createBrowserSettings.ts"
+      },
+      {
+        "fromSymbol": "createBrowserSettings",
+        "toSymbol": "createDependencySettings",
+        "callExpression": "createDependencySettings",
+        "sourcePath": "src/features/settings/adapters/outbound/browser/createBrowserSettings.ts"
+      },
+      {
+        "fromSymbol": "createBrowserSettings",
+        "toSymbol": "createRepositoryColorSettings",
+        "callExpression": "createRepositoryColorSettings",
+        "sourcePath": "src/features/settings/adapters/outbound/browser/createBrowserSettings.ts"
+      },
+      {
+        "fromSymbol": "createGraphSettings",
+        "toSymbol": "readSettingsEnvironment",
+        "callExpression": "readSettingsEnvironment",
+        "sourcePath": "src/features/settings/adapters/outbound/browser/createBrowserSettings.ts"
+      },
+      {
+        "fromSymbol": "showCompoundNodes",
+        "toSymbol": "read",
+        "callExpression": "read",
+        "sourcePath": "src/features/settings/adapters/outbound/browser/createBrowserSettings.ts"
+      },
+      {
+        "fromSymbol": "showVendorPackages",
+        "toSymbol": "read",
+        "callExpression": "read",
+        "sourcePath": "src/features/settings/adapters/outbound/browser/createBrowserSettings.ts"
+      },
+      {
+        "fromSymbol": "createGraphSettings",
+        "toSymbol": "read",
+        "callExpression": "read",
+        "sourcePath": "src/features/settings/adapters/outbound/browser/createBrowserSettings.ts"
+      },
+      {
+        "fromSymbol": "createGraphSettings",
+        "toSymbol": "showCompoundNodes",
+        "callExpression": "showCompoundNodes",
+        "sourcePath": "src/features/settings/adapters/outbound/browser/createBrowserSettings.ts"
+      },
+      {
+        "fromSymbol": "createGraphSettings",
+        "toSymbol": "showVendorPackages",
+        "callExpression": "showVendorPackages",
+        "sourcePath": "src/features/settings/adapters/outbound/browser/createBrowserSettings.ts"
+      },
+      {
+        "fromSymbol": "setCytoscapeLayout",
+        "toSymbol": "write",
+        "callExpression": "write",
+        "sourcePath": "src/features/settings/adapters/outbound/browser/createBrowserSettings.ts"
+      },
+      {
+        "fromSymbol": "setCytoscapeLayoutSpacing",
+        "toSymbol": "write",
+        "callExpression": "write",
+        "sourcePath": "src/features/settings/adapters/outbound/browser/createBrowserSettings.ts"
+      },
+      {
+        "fromSymbol": "setMaxSubPackageDepth",
+        "toSymbol": "write",
+        "callExpression": "write",
+        "sourcePath": "src/features/settings/adapters/outbound/browser/createBrowserSettings.ts"
+      },
+      {
+        "fromSymbol": "setSubPackageDepth",
+        "toSymbol": "write",
+        "callExpression": "write",
+        "sourcePath": "src/features/settings/adapters/outbound/browser/createBrowserSettings.ts"
+      },
+      {
+        "fromSymbol": "toggleShowCompoundNodes",
+        "toSymbol": "write",
+        "callExpression": "write",
+        "sourcePath": "src/features/settings/adapters/outbound/browser/createBrowserSettings.ts"
+      },
+      {
+        "fromSymbol": "toggleShowCompoundNodes",
+        "toSymbol": "showCompoundNodes",
+        "callExpression": "showCompoundNodes",
+        "sourcePath": "src/features/settings/adapters/outbound/browser/createBrowserSettings.ts"
+      },
+      {
+        "fromSymbol": "toggleShowVendorPackages",
+        "toSymbol": "write",
+        "callExpression": "write",
+        "sourcePath": "src/features/settings/adapters/outbound/browser/createBrowserSettings.ts"
+      },
+      {
+        "fromSymbol": "toggleShowVendorPackages",
+        "toSymbol": "showVendorPackages",
+        "callExpression": "showVendorPackages",
+        "sourcePath": "src/features/settings/adapters/outbound/browser/createBrowserSettings.ts"
+      },
+      {
+        "fromSymbol": "readKinds",
+        "toSymbol": "read",
+        "callExpression": "read",
+        "sourcePath": "src/features/settings/adapters/outbound/browser/createBrowserSettings.ts"
+      },
+      {
+        "fromSymbol": "createDependencySettings",
+        "toSymbol": "read",
+        "callExpression": "read",
+        "sourcePath": "src/features/settings/adapters/outbound/browser/createBrowserSettings.ts"
+      },
+      {
+        "fromSymbol": "createDependencySettings",
+        "toSymbol": "readKinds",
+        "callExpression": "readKinds",
+        "sourcePath": "src/features/settings/adapters/outbound/browser/createBrowserSettings.ts"
+      },
+      {
+        "fromSymbol": "setDependencyPackagePrefix",
+        "toSymbol": "write",
+        "callExpression": "write",
+        "sourcePath": "src/features/settings/adapters/outbound/browser/createBrowserSettings.ts"
+      },
+      {
+        "fromSymbol": "toggleDependencyKind",
+        "toSymbol": "readKinds",
+        "callExpression": "readKinds",
+        "sourcePath": "src/features/settings/adapters/outbound/browser/createBrowserSettings.ts"
+      },
+      {
+        "fromSymbol": "toggleDependencyKind",
+        "toSymbol": "write",
+        "callExpression": "write",
+        "sourcePath": "src/features/settings/adapters/outbound/browser/createBrowserSettings.ts"
+      },
+      {
+        "fromSymbol": "readColors",
+        "toSymbol": "read",
+        "callExpression": "read",
+        "sourcePath": "src/features/settings/adapters/outbound/browser/createBrowserSettings.ts"
+      },
+      {
+        "fromSymbol": "readColors",
+        "toSymbol": "isRepositoryColors",
+        "callExpression": "isRepositoryColors",
+        "sourcePath": "src/features/settings/adapters/outbound/browser/createBrowserSettings.ts"
+      },
+      {
+        "fromSymbol": "createRepositoryColorSettings",
+        "toSymbol": "readColors",
+        "callExpression": "readColors",
+        "sourcePath": "src/features/settings/adapters/outbound/browser/createBrowserSettings.ts"
+      },
+      {
+        "fromSymbol": "setRepositoryColor",
+        "toSymbol": "readColors",
+        "callExpression": "readColors",
+        "sourcePath": "src/features/settings/adapters/outbound/browser/createBrowserSettings.ts"
+      },
+      {
+        "fromSymbol": "setRepositoryColor",
+        "toSymbol": "isRepositoryColors",
+        "callExpression": "isRepositoryColors",
+        "sourcePath": "src/features/settings/adapters/outbound/browser/createBrowserSettings.ts"
+      },
+      {
+        "fromSymbol": "setRepositoryColor",
+        "toSymbol": "write",
+        "callExpression": "write",
+        "sourcePath": "src/features/settings/adapters/outbound/browser/createBrowserSettings.ts"
+      },
+      {
         "fromSymbol": "ZoraGradientRenderer",
         "toSymbol": "resolveGradientLayout",
         "callExpression": "resolveGradientLayout",
@@ -32111,6 +33326,12 @@
         "sourcePath": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts"
       },
       {
+        "fromSymbol": "createRepositorySourceRuntime",
+        "toSymbol": "bindRepositorySourceRuntime",
+        "callExpression": "bindRepositorySourceRuntime",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts"
+      },
+      {
         "fromSymbol": "ensureRepositoryColors",
         "toSymbol": "ensureRepositoryColors",
         "callExpression": "ensureRepositoryColors",
@@ -32213,6 +33434,48 @@
         "sourcePath": "src/features/workspace/adapters/inbound/react/createRepositorySourceRuntime.ts"
       },
       {
+        "fromSymbol": "createSelectionPublisher",
+        "toSymbol": "createSelectionKey",
+        "callExpression": "createSelectionKey",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/createSelectionPublisher.ts"
+      },
+      {
+        "fromSymbol": "createSelectionPublisher",
+        "toSymbol": "materializeSelection",
+        "callExpression": "sourceRuntime.materializeSelection",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/createSelectionPublisher.ts"
+      },
+      {
+        "fromSymbol": "takePublication",
+        "toSymbol": "ensureRepositoryColors",
+        "callExpression": "sourceRuntime.ensureRepositoryColors",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/createSelectionPublisher.ts"
+      },
+      {
+        "fromSymbol": "takePublication",
+        "toSymbol": "materializeSelection",
+        "callExpression": "sourceRuntime.materializeSelection",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/createSelectionPublisher.ts"
+      },
+      {
+        "fromSymbol": "takePublication",
+        "toSymbol": "createSelectionKey",
+        "callExpression": "createSelectionKey",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/createSelectionPublisher.ts"
+      },
+      {
+        "fromSymbol": "isRestoredSelectionNew",
+        "toSymbol": "createSelectionKey",
+        "callExpression": "createSelectionKey",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/createSelectionPublisher.ts"
+      },
+      {
+        "fromSymbol": "isRestoredSelectionNew",
+        "toSymbol": "materializeSelection",
+        "callExpression": "sourceRuntime.materializeSelection",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/createSelectionPublisher.ts"
+      },
+      {
         "fromSymbol": "createWorkspaceDefinition",
         "toSymbol": "createWorkspaceSources",
         "callExpression": "createWorkspaceSources",
@@ -32229,6 +33492,78 @@
         "toSymbol": "normalizeOwner",
         "callExpression": "normalizeOwner",
         "sourcePath": "src/features/workspace/adapters/inbound/react/createWorkspaceDefinition.ts"
+      },
+      {
+        "fromSymbol": "executeAtlasCapabilityAsync",
+        "toSymbol": "executeAccountCapabilityAsync",
+        "callExpression": "executeAccountCapabilityAsync",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeAtlasCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/workspace/adapters/inbound/react/executeAtlasCapabilityAsync.ts",
+        "toSymbol": "saveAuthRedirectSelection",
+        "callExpression": "saveAuthRedirectSelection",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeAtlasCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/workspace/adapters/inbound/react/executeAtlasCapabilityAsync.ts",
+        "toSymbol": "materializeSelection",
+        "callExpression": "openRepositorySourceSession(stateAdapter).sourceRuntime.materializeSelection",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeAtlasCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/workspace/adapters/inbound/react/executeAtlasCapabilityAsync.ts",
+        "toSymbol": "openRepositorySourceSession",
+        "callExpression": "openRepositorySourceSession",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeAtlasCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "executeAtlasCapabilityAsync",
+        "toSymbol": "executeSavedWorkspaceCapabilityAsync",
+        "callExpression": "executeSavedWorkspaceCapabilityAsync",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeAtlasCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "executeAtlasCapabilityAsync",
+        "toSymbol": "executeRepositorySelectionCapabilityAsync",
+        "callExpression": "executeRepositorySelectionCapabilityAsync",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeAtlasCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "executeAtlasCapabilityAsync",
+        "toSymbol": "executeRepositorySourceCapabilityAsync",
+        "callExpression": "executeRepositorySourceCapabilityAsync",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeAtlasCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "executeRepositorySelectionCapabilityAsync",
+        "toSymbol": "openRepositorySourceSession",
+        "callExpression": "openRepositorySourceSession",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeRepositorySelectionCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "executeRepositorySelectionCapabilityAsync",
+        "toSymbol": "readStarted",
+        "callExpression": "readStarted",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeRepositorySelectionCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "initialize",
+        "toSymbol": "initializeRepositoryDefaultBranchesAsync",
+        "callExpression": "initializeRepositoryDefaultBranchesAsync",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeRepositorySelectionCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "executeRepositorySelectionCapabilityAsync",
+        "toSymbol": "initialize",
+        "callExpression": "initialize",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeRepositorySelectionCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/workspace/adapters/inbound/react/executeRepositorySelectionCapabilityAsync.ts",
+        "toSymbol": "publish",
+        "callExpression": "publish",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeRepositorySelectionCapabilityAsync.ts"
       },
       {
         "fromSymbol": "executeRepositorySourceCapabilityAsync",
@@ -32441,6 +33776,408 @@
         "sourcePath": "src/features/workspace/adapters/inbound/react/executeRepositorySourceCapabilityAsync.ts"
       },
       {
+        "fromSymbol": "executeSavedWorkspaceCapabilityAsync",
+        "toSymbol": "loadSavedWorkspaces",
+        "callExpression": "loadSavedWorkspaces",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "executeSavedWorkspaceCapabilityAsync",
+        "toSymbol": "openSavedWorkspace",
+        "callExpression": "openSavedWorkspace",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "executeSavedWorkspaceCapabilityAsync",
+        "toSymbol": "readId",
+        "callExpression": "readId",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "executeSavedWorkspaceCapabilityAsync",
+        "toSymbol": "saveWorkspace",
+        "callExpression": "saveWorkspace",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "executeSavedWorkspaceCapabilityAsync",
+        "toSymbol": "renameWorkspace",
+        "callExpression": "renameWorkspace",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "executeSavedWorkspaceCapabilityAsync",
+        "toSymbol": "deleteWorkspace",
+        "callExpression": "deleteWorkspace",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "loadSavedWorkspaces",
+        "toSymbol": "publishDefinitions",
+        "callExpression": "publishDefinitions",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "loadSavedWorkspaces",
+        "toSymbol": "load",
+        "callExpression": "readStore().load",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "loadSavedWorkspaces",
+        "toSymbol": "readStore",
+        "callExpression": "readStore",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts",
+        "toSymbol": "publishUnsavedState",
+        "callExpression": "publishUnsavedState",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "loadSavedWorkspaces",
+        "toSymbol": "consume",
+        "callExpression": "createBrowserWorkspaceSessionStore(window.sessionStorage).consume",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "loadSavedWorkspaces",
+        "toSymbol": "createBrowserWorkspaceSessionStore",
+        "callExpression": "createBrowserWorkspaceSessionStore",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "loadSavedWorkspaces",
+        "toSymbol": "readDefinition",
+        "callExpression": "readDefinition",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "loadSavedWorkspaces",
+        "toSymbol": "applyDefinitionSettings",
+        "callExpression": "applyDefinitionSettings",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "loadSavedWorkspaces",
+        "toSymbol": "createWorkspaceOpenDetail",
+        "callExpression": "createWorkspaceOpenDetail",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "loadSavedWorkspaces",
+        "toSymbol": "readSettings",
+        "callExpression": "openRepositorySourceSession(stateAdapter).readSettings",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "loadSavedWorkspaces",
+        "toSymbol": "openRepositorySourceSession",
+        "callExpression": "openRepositorySourceSession",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "loadSavedWorkspaces",
+        "toSymbol": "activateWorkspace",
+        "callExpression": "activateWorkspace",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "openSavedWorkspace",
+        "toSymbol": "readDefinition",
+        "callExpression": "readDefinition",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "openSavedWorkspace",
+        "toSymbol": "createWorkspaceOpenDetail",
+        "callExpression": "createWorkspaceOpenDetail",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "openSavedWorkspace",
+        "toSymbol": "applyDefinitionSettings",
+        "callExpression": "applyDefinitionSettings",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "openSavedWorkspace",
+        "toSymbol": "activateWorkspace",
+        "callExpression": "activateWorkspace",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "applyDefinitionSettings",
+        "toSymbol": "applyWorkspacePresentationSettings",
+        "callExpression": "applyWorkspacePresentationSettings",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "applyDefinitionSettings",
+        "toSymbol": "readSettings",
+        "callExpression": "openRepositorySourceSession(stateAdapter).readSettings",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "applyDefinitionSettings",
+        "toSymbol": "openRepositorySourceSession",
+        "callExpression": "openRepositorySourceSession",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "activateWorkspace",
+        "toSymbol": "openRepositorySourceSession",
+        "callExpression": "openRepositorySourceSession",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "activateWorkspace",
+        "toSymbol": "publishedSelectionKey",
+        "callExpression": "publisher.publishedSelectionKey",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "activateWorkspace",
+        "toSymbol": "restoreSavedWorkspaceAsync",
+        "callExpression": "restoreSavedWorkspaceAsync",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "onRestored",
+        "toSymbol": "isRestoredSelectionNew",
+        "callExpression": "publisher.isRestoredSelectionNew",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "onRestored",
+        "toSymbol": "publish",
+        "callExpression": "publish",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "saveWorkspace",
+        "toSymbol": "load",
+        "callExpression": "readStore().load",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "saveWorkspace",
+        "toSymbol": "readStore",
+        "callExpression": "readStore",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "saveWorkspace",
+        "toSymbol": "readDefinition",
+        "callExpression": "readDefinition",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "saveWorkspace",
+        "toSymbol": "readActiveWorkspaceId",
+        "callExpression": "readActiveWorkspaceId",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "saveWorkspace",
+        "toSymbol": "openRepositorySourceSession",
+        "callExpression": "openRepositorySourceSession",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "saveWorkspace",
+        "toSymbol": "materializeSelection",
+        "callExpression": "session.sourceRuntime.materializeSelection",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "saveWorkspace",
+        "toSymbol": "createWorkspaceDefinition",
+        "callExpression": "createWorkspaceDefinition",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "saveWorkspace",
+        "toSymbol": "createWorkspaceId",
+        "callExpression": "createWorkspaceId",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "saveWorkspace",
+        "toSymbol": "readWorkspacePresentationSettings",
+        "callExpression": "readWorkspacePresentationSettings",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "saveWorkspace",
+        "toSymbol": "readSettings",
+        "callExpression": "session.readSettings",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "saveWorkspace",
+        "toSymbol": "publishDefinitions",
+        "callExpression": "publishDefinitions",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "saveWorkspace",
+        "toSymbol": "apply",
+        "callExpression": "readStore().apply",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "saveWorkspace",
+        "toSymbol": "openSavedWorkspace",
+        "callExpression": "openSavedWorkspace",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "renameWorkspace",
+        "toSymbol": "readDefinition",
+        "callExpression": "readDefinition",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "renameWorkspace",
+        "toSymbol": "readActiveWorkspaceId",
+        "callExpression": "readActiveWorkspaceId",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "renameWorkspace",
+        "toSymbol": "publishDefinitions",
+        "callExpression": "publishDefinitions",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "renameWorkspace",
+        "toSymbol": "apply",
+        "callExpression": "readStore().apply",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "renameWorkspace",
+        "toSymbol": "readStore",
+        "callExpression": "readStore",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "deleteWorkspace",
+        "toSymbol": "readDefinition",
+        "callExpression": "readDefinition",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "deleteWorkspace",
+        "toSymbol": "readActiveWorkspaceId",
+        "callExpression": "readActiveWorkspaceId",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "deleteWorkspace",
+        "toSymbol": "publishDefinitions",
+        "callExpression": "publishDefinitions",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "deleteWorkspace",
+        "toSymbol": "apply",
+        "callExpression": "readStore().apply",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "deleteWorkspace",
+        "toSymbol": "readStore",
+        "callExpression": "readStore",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "deleteWorkspace",
+        "toSymbol": "publishUnsavedState",
+        "callExpression": "publishUnsavedState",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "publishDefinitions",
+        "toSymbol": "publishUnsavedState",
+        "callExpression": "publishUnsavedState",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "publishUnsavedState",
+        "toSymbol": "openRepositorySourceSession",
+        "callExpression": "openRepositorySourceSession",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "publishUnsavedState",
+        "toSymbol": "materializeSelection",
+        "callExpression": "session.sourceRuntime.materializeSelection",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "publishUnsavedState",
+        "toSymbol": "hasUnsavedWorkspaceChanges",
+        "callExpression": "hasUnsavedWorkspaceChanges",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "publishUnsavedState",
+        "toSymbol": "readDefinition",
+        "callExpression": "readDefinition",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "publishUnsavedState",
+        "toSymbol": "readActiveWorkspaceId",
+        "callExpression": "readActiveWorkspaceId",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "publishUnsavedState",
+        "toSymbol": "readWorkspacePresentationSettings",
+        "callExpression": "readWorkspacePresentationSettings",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "publishUnsavedState",
+        "toSymbol": "readSettings",
+        "callExpression": "session.readSettings",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "readDefinition",
+        "toSymbol": "load",
+        "callExpression": "readStore()\n    .load",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "readDefinition",
+        "toSymbol": "readStore",
+        "callExpression": "readStore",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "readStore",
+        "toSymbol": "createBrowserWorkspaceStore",
+        "callExpression": "createBrowserWorkspaceStore",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "readId",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "hasUnsavedWorkspaceChanges",
+        "toSymbol": "createWorkspaceDefinition",
+        "callExpression": "createWorkspaceDefinition",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/hasUnsavedWorkspaceChanges.ts"
+      },
+      {
         "fromSymbol": "initializeRepositoryDefaultBranchesAsync",
         "toSymbol": "readUnresolvedRepositories",
         "callExpression": "readUnresolvedRepositories",
@@ -32577,6 +34314,66 @@
         "toSymbol": "useSettings",
         "callExpression": "useSettings",
         "sourcePath": "src/features/workspace/adapters/inbound/react/MobileWorkspaceTools.tsx"
+      },
+      {
+        "fromSymbol": "openRepositorySourceSession",
+        "toSymbol": "initializeRepositorySourceState",
+        "callExpression": "initializeRepositorySourceState",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/openRepositorySourceSession.ts"
+      },
+      {
+        "fromSymbol": "readSettings",
+        "toSymbol": "createBrowserSettings",
+        "callExpression": "createBrowserSettings",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/openRepositorySourceSession.ts"
+      },
+      {
+        "fromSymbol": "readSettings",
+        "toSymbol": "readActiveWorkspaceId",
+        "callExpression": "readActiveWorkspaceId",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/openRepositorySourceSession.ts"
+      },
+      {
+        "fromSymbol": "openRepositorySourceSession",
+        "toSymbol": "bindRepositorySourceRuntime",
+        "callExpression": "bindRepositorySourceRuntime",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/openRepositorySourceSession.ts"
+      },
+      {
+        "fromSymbol": "openRepositorySourceSession",
+        "toSymbol": "readSettings",
+        "callExpression": "readSettings",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/openRepositorySourceSession.ts"
+      },
+      {
+        "fromSymbol": "setRepositoryColor",
+        "toSymbol": "setRepositoryColor",
+        "callExpression": "readSettings().setRepositoryColor",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/openRepositorySourceSession.ts"
+      },
+      {
+        "fromSymbol": "setRepositoryColor",
+        "toSymbol": "readSettings",
+        "callExpression": "readSettings",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/openRepositorySourceSession.ts"
+      },
+      {
+        "fromSymbol": "openRepositorySourceSession",
+        "toSymbol": "createSelectionPublisher",
+        "callExpression": "createSelectionPublisher",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/openRepositorySourceSession.ts"
+      },
+      {
+        "fromSymbol": "publish",
+        "toSymbol": "takePublication",
+        "callExpression": "publisher.takePublication",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/openRepositorySourceSession.ts"
+      },
+      {
+        "fromSymbol": "initializeRepositorySourceState",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/openRepositorySourceSession.ts"
       },
       {
         "fromSymbol": "ProjectSourceForm",
@@ -32742,8 +34539,20 @@
       },
       {
         "fromSymbol": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickerEntry.tsx",
+        "toSymbol": "readActiveWorkspaceId",
+        "callExpression": "readActiveWorkspaceId",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickerEntry.tsx"
+      },
+      {
+        "fromSymbol": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickerEntry.tsx",
         "toSymbol": "seedRepositoryColorState",
         "callExpression": "seedRepositoryColorState",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickerEntry.tsx"
+      },
+      {
+        "fromSymbol": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickerEntry.tsx",
+        "toSymbol": "createBrowserSettings",
+        "callExpression": "createBrowserSettings",
         "sourcePath": "src/features/workspace/adapters/inbound/react/RepositorySourceColorPickerEntry.tsx"
       },
       {
@@ -32945,6 +34754,30 @@
         "sourcePath": "src/features/workspace/adapters/inbound/react/RepositorySourceRuntime.tsx"
       },
       {
+        "fromSymbol": "resolveAtlasBindingContext",
+        "toSymbol": "read",
+        "callExpression": "read",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/resolveAtlasBindingContext.ts"
+      },
+      {
+        "fromSymbol": "resolveAtlasBindingContext",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/resolveAtlasBindingContext.ts"
+      },
+      {
+        "fromSymbol": "resolveAtlasBindingContext",
+        "toSymbol": "resolveRepositorySourceBindingContext",
+        "callExpression": "resolveRepositorySourceBindingContext",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/resolveAtlasBindingContext.ts"
+      },
+      {
+        "fromSymbol": "resolveAtlasBindingContext",
+        "toSymbol": "listAccountActions",
+        "callExpression": "listAccountActions",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/resolveAtlasBindingContext.ts"
+      },
+      {
         "fromSymbol": "resolveRepositorySourceBindingContext",
         "toSymbol": "createRepositorySourceBindingContext",
         "callExpression": "createRepositorySourceBindingContext",
@@ -32985,6 +34818,24 @@
         "toSymbol": "isRecord",
         "callExpression": "isRecord",
         "sourcePath": "src/features/workspace/adapters/inbound/react/restoreSavedWorkspaceAsync.ts"
+      },
+      {
+        "fromSymbol": "saveAuthRedirectSelection",
+        "toSymbol": "isWorkspaceSelectionSource",
+        "callExpression": "isWorkspaceSelectionSource",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/saveAuthRedirectSelection.ts"
+      },
+      {
+        "fromSymbol": "saveAuthRedirectSelection",
+        "toSymbol": "save",
+        "callExpression": "createBrowserWorkspaceSessionStore(storage).save",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/saveAuthRedirectSelection.ts"
+      },
+      {
+        "fromSymbol": "saveAuthRedirectSelection",
+        "toSymbol": "createBrowserWorkspaceSessionStore",
+        "callExpression": "createBrowserWorkspaceSessionStore",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/saveAuthRedirectSelection.ts"
       },
       {
         "fromSymbol": "seedRepositoryColorState",
@@ -33036,26 +34887,14 @@
       },
       {
         "fromSymbol": "saveBeforeRedirect",
+        "toSymbol": "saveAuthRedirectSelection",
+        "callExpression": "saveAuthRedirectSelection",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/useAuthRedirectWorkspaceRestore.ts"
+      },
+      {
+        "fromSymbol": "saveBeforeRedirect",
         "toSymbol": "materializeSelection",
         "callExpression": "sourceRuntime.materializeSelection",
-        "sourcePath": "src/features/workspace/adapters/inbound/react/useAuthRedirectWorkspaceRestore.ts"
-      },
-      {
-        "fromSymbol": "saveBeforeRedirect",
-        "toSymbol": "isWorkspaceSelectionSource",
-        "callExpression": "isWorkspaceSelectionSource",
-        "sourcePath": "src/features/workspace/adapters/inbound/react/useAuthRedirectWorkspaceRestore.ts"
-      },
-      {
-        "fromSymbol": "saveBeforeRedirect",
-        "toSymbol": "save",
-        "callExpression": "createBrowserWorkspaceSessionStore(window.sessionStorage).save",
-        "sourcePath": "src/features/workspace/adapters/inbound/react/useAuthRedirectWorkspaceRestore.ts"
-      },
-      {
-        "fromSymbol": "saveBeforeRedirect",
-        "toSymbol": "createBrowserWorkspaceSessionStore",
-        "callExpression": "createBrowserWorkspaceSessionStore",
         "sourcePath": "src/features/workspace/adapters/inbound/react/useAuthRedirectWorkspaceRestore.ts"
       },
       {
@@ -33144,20 +34983,14 @@
       },
       {
         "fromSymbol": "useSelectionPublisher",
-        "toSymbol": "useRef",
-        "callExpression": "useRef",
+        "toSymbol": "useState",
+        "callExpression": "useState",
         "sourcePath": "src/features/workspace/adapters/inbound/react/useRepositorySourcePublication.ts"
       },
       {
-        "fromSymbol": "useSelectionPublisher",
-        "toSymbol": "createSelectionKey",
-        "callExpression": "createSelectionKey",
-        "sourcePath": "src/features/workspace/adapters/inbound/react/useRepositorySourcePublication.ts"
-      },
-      {
-        "fromSymbol": "useSelectionPublisher",
-        "toSymbol": "materializeSelection",
-        "callExpression": "sourceRuntime.materializeSelection",
+        "fromSymbol": "src/features/workspace/adapters/inbound/react/useRepositorySourcePublication.ts",
+        "toSymbol": "createSelectionPublisher",
+        "callExpression": "createSelectionPublisher",
         "sourcePath": "src/features/workspace/adapters/inbound/react/useRepositorySourcePublication.ts"
       },
       {
@@ -33168,20 +35001,8 @@
       },
       {
         "fromSymbol": "src/features/workspace/adapters/inbound/react/useRepositorySourcePublication.ts",
-        "toSymbol": "ensureRepositoryColors",
-        "callExpression": "sourceRuntime.ensureRepositoryColors",
-        "sourcePath": "src/features/workspace/adapters/inbound/react/useRepositorySourcePublication.ts"
-      },
-      {
-        "fromSymbol": "src/features/workspace/adapters/inbound/react/useRepositorySourcePublication.ts",
-        "toSymbol": "materializeSelection",
-        "callExpression": "sourceRuntime.materializeSelection",
-        "sourcePath": "src/features/workspace/adapters/inbound/react/useRepositorySourcePublication.ts"
-      },
-      {
-        "fromSymbol": "src/features/workspace/adapters/inbound/react/useRepositorySourcePublication.ts",
-        "toSymbol": "createSelectionKey",
-        "callExpression": "createSelectionKey",
+        "toSymbol": "takePublication",
+        "callExpression": "publisher.takePublication",
         "sourcePath": "src/features/workspace/adapters/inbound/react/useRepositorySourcePublication.ts"
       },
       {
@@ -33216,20 +35037,20 @@
       },
       {
         "fromSymbol": "src/features/workspace/adapters/inbound/react/useRepositorySourcePublication.ts",
+        "toSymbol": "publishedSelectionKey",
+        "callExpression": "publisher.publishedSelectionKey",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/useRepositorySourcePublication.ts"
+      },
+      {
+        "fromSymbol": "src/features/workspace/adapters/inbound/react/useRepositorySourcePublication.ts",
         "toSymbol": "restoreSavedWorkspaceAsync",
         "callExpression": "restoreSavedWorkspaceAsync",
         "sourcePath": "src/features/workspace/adapters/inbound/react/useRepositorySourcePublication.ts"
       },
       {
         "fromSymbol": "onRestored",
-        "toSymbol": "createSelectionKey",
-        "callExpression": "createSelectionKey",
-        "sourcePath": "src/features/workspace/adapters/inbound/react/useRepositorySourcePublication.ts"
-      },
-      {
-        "fromSymbol": "onRestored",
-        "toSymbol": "materializeSelection",
-        "callExpression": "sourceRuntime.materializeSelection",
+        "toSymbol": "isRestoredSelectionNew",
+        "callExpression": "publisher.isRestoredSelectionNew",
         "sourcePath": "src/features/workspace/adapters/inbound/react/useRepositorySourcePublication.ts"
       },
       {
@@ -33630,8 +35451,14 @@
       },
       {
         "fromSymbol": "WorkspaceControls",
-        "toSymbol": "hasUnsavedChanges",
-        "callExpression": "hasUnsavedChanges",
+        "toSymbol": "hasUnsavedWorkspaceChanges",
+        "callExpression": "hasUnsavedWorkspaceChanges",
+        "sourcePath": "src/features/workspace/adapters/inbound/react/WorkspaceControls.tsx"
+      },
+      {
+        "fromSymbol": "WorkspaceControls",
+        "toSymbol": "readWorkspacePresentationSettings",
+        "callExpression": "readWorkspacePresentationSettings",
         "sourcePath": "src/features/workspace/adapters/inbound/react/WorkspaceControls.tsx"
       },
       {
@@ -33668,18 +35495,6 @@
         "fromSymbol": "WorkspaceSettingsRestore",
         "toSymbol": "useWorkspaceSettingsRestore",
         "callExpression": "useWorkspaceSettingsRestore",
-        "sourcePath": "src/features/workspace/adapters/inbound/react/WorkspaceControls.tsx"
-      },
-      {
-        "fromSymbol": "hasUnsavedChanges",
-        "toSymbol": "createWorkspaceDefinition",
-        "callExpression": "createWorkspaceDefinition",
-        "sourcePath": "src/features/workspace/adapters/inbound/react/WorkspaceControls.tsx"
-      },
-      {
-        "fromSymbol": "hasUnsavedChanges",
-        "toSymbol": "readWorkspacePresentationSettings",
-        "callExpression": "readWorkspacePresentationSettings",
         "sourcePath": "src/features/workspace/adapters/inbound/react/WorkspaceControls.tsx"
       },
       {
