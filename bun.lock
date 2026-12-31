@@ -10,7 +10,7 @@
         "@ankhorage/auth-github": "^0.2.1",
         "@ankhorage/capability": "^0.2.4",
         "@ankhorage/color-theory": "^0.5.0",
-        "@ankhorage/contracts": "^31.17.0",
+        "@ankhorage/contracts": "^31.17.1",
         "@ankhorage/dependency-graph": "1.5.3",
         "@ankhorage/graph": "^0.5.0",
         "@ankhorage/graph-cytoscape": "^0.3.0",
@@ -78,7 +78,7 @@
 
     "@ankhorage/connection": ["@ankhorage/connection@0.3.0", "", {}, "sha512-pxXaBy8eTtBdUpbCDzh+MKc/F/br+w1tpWb/gZqB+Q3WRPy9ADZzE7rICXqb9IIzez3C5D62zSbF75xCzEonBw=="],
 
-    "@ankhorage/contracts": ["@ankhorage/contracts@31.17.0", "", { "dependencies": { "@ankhorage/color-theory": "^0.5.0", "@ankhorage/structure": "^0.5.1", "@ankhorage/utility": "^1.15.2" } }, "sha512-dAfyPBf8IiebdKACbLwTWlhndcq3HPuCUpAcp25fPZIKZwHxM4NaB8c/QY6A3t7tPK0IPBwQw3qL/I3yXeGx+g=="],
+    "@ankhorage/contracts": ["@ankhorage/contracts@31.17.1", "", { "dependencies": { "@ankhorage/color-theory": "^0.5.0", "@ankhorage/structure": "^0.5.1", "@ankhorage/utility": "^1.15.3" } }, "sha512-G1OzRCmv9L/9jlCrT9h/pnRPTpT3zu69zDV37XQIwyi6Qqk1YHS4NXlhwiW0Wn+VRmzy4HoGEE9Aot9Qfdd58A=="],
 
     "@ankhorage/data-sources": ["@ankhorage/data-sources@2.18.4", "", { "dependencies": { "@ankhorage/contracts": "^31.17.0", "h5wasm": "^0.11.1", "proj4": "^2.23.1" } }, "sha512-qjOdLx7xpEemRKdXS3jP8MvCv5VNMrGv7P5Gd4fZyoW5mKBRYbsh+oX5BZi0vXTDTI4gqM9CMWR71zLtoWP/wg=="],
 
