@@ -12,3 +12,6 @@ The materialized application now bundles its application-owned modules in one bu
 
 The materialized application now centers its loading indicator, applies the page stylesheet, pads the
 manifest header like the served header, and keeps the compact ZORA web TreeView with its node icons.
+
+The header groups its source controls and theme toggle like the served header, with the account menu
+inside the source controls behind a single icon trigger.
