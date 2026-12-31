@@ -1,5 +1,49 @@
 # Changelog
 
+## 0.24.206
+
+### Patch Changes
+
+- e5e008c: Update dependencies: `@ankhorage/utility`.
+
+## 0.24.205
+
+### Patch Changes
+
+- 271eb92: Update dependencies: `@ankhorage/zora`.
+
+## 0.24.204
+
+### Patch Changes
+
+- e2f2def: Update dependencies: `@ankhorage/runtime`.
+
+## 0.24.203
+
+### Patch Changes
+
+- 92091dc: Update dependencies: `@ankhorage/zora`.
+
+## 0.24.202
+
+### Patch Changes
+
+- 425dbef: Update dependencies: `@ankhorage/repository`.
+- 6b1c731: Update dependencies: `@ankhorage/infra`.
+- e1a1e74: Update dependencies: `@ankhorage/runtime`.
+
+## 0.24.201
+
+### Patch Changes
+
+- fc0c87a: Update dependencies: `@ankhorage/contracts`.
+
+## 0.24.200
+
+### Patch Changes
+
+- ddff9ba: Update dependencies: `@ankhorage/contracts`.
+
 ## 0.24.199
 
 ### Patch Changes
