@@ -101,6 +101,7 @@
   "navigator": {
     "type": "stack",
     "initialRouteName": "workspace",
+    "options": { "headerShown": false },
     "routes": [
       {
         "name": "workspace",
