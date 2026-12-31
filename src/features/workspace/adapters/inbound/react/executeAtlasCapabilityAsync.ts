@@ -5,6 +5,7 @@ import type {
 } from '@ankhorage/runtime';
 
 import { executeAccountCapabilityAsync } from '@/features/github-auth/adapters/inbound/react/executeAccountCapabilityAsync';
+import { copySelectedRepositoryLinksAsync } from '@/features/workspace/adapters/inbound/react/copySelectedRepositoryLinksAsync';
 import { executeRepositorySelectionCapabilityAsync } from '@/features/workspace/adapters/inbound/react/executeRepositorySelectionCapabilityAsync';
 import { executeRepositorySourceCapabilityAsync } from '@/features/workspace/adapters/inbound/react/executeRepositorySourceCapabilityAsync';
 import { executeSavedWorkspaceCapabilityAsync } from '@/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync';
@@ -28,6 +29,8 @@ export function executeAtlasCapabilityAsync(
     return executeWorkspaceAnalysisCapabilityAsync(args, stateAdapter);
   if (args.capability.startsWith('savedWorkspaces.'))
     return executeSavedWorkspaceCapabilityAsync(args, stateAdapter);
+  if (args.capability === 'repository.copyLinks')
+    return copySelectedRepositoryLinksAsync(stateAdapter);
   if (SELECTION_CAPABILITIES.has(args.capability))
     return executeRepositorySelectionCapabilityAsync(args, stateAdapter);
   return executeRepositorySourceCapabilityAsync(args, stateAdapter);

@@ -131,6 +131,7 @@ describe('[package manifest]', () => {
       [
         ['workspace-brand-identity', 'View'],
         ['repository-source-controls', 'View'],
+        ['repository-source-copy-links', 'IconButton'],
         ['saved-workspaces', 'Popover'],
         ['account-identity', 'View'],
         ['workspace-theme-mode-toggle', 'ThemeModeToggle'],

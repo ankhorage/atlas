@@ -339,6 +339,16 @@
                 ]
               },
               {
+                "id": "repository-source-copy-links",
+                "type": "IconButton",
+                "props": {
+                  "iconName": "copy-outline",
+                  "label": "Copy selected repository links",
+                  "size": "s",
+                  "variant": "ghost"
+                }
+              },
+              {
                 "id": "saved-workspaces",
                 "type": "Popover",
                 "props": {
@@ -561,6 +571,26 @@
     }
   },
   "dataBindings": {
+    "repository-source-copy-links": {
+      "componentId": "repository-source-copy-links",
+      "componentType": "IconButton",
+      "props": {
+        "disabled": {
+          "value": {
+            "capability": "context.noSelection"
+          }
+        }
+      },
+      "events": {
+        "press": [
+          {
+            "target": {
+              "capability": "repository.copyLinks"
+            }
+          }
+        ]
+      }
+    },
     "repository-source-picker": {
       "componentId": "repository-source-picker",
       "componentType": "Popover",
