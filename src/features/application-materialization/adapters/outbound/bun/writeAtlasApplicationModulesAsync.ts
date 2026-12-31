@@ -48,6 +48,7 @@ export async function writeAtlasApplicationModulesAsync(input: {
 /***
  * Keep stylesheets external and move ZORA web-artifact imports to the entrypoints the generated shell
  * uses, so application components read the shell's theme. GraphView is published only as a web artifact.
+ * The TreeView web artifact reads no theme runtime and keeps the compact rows and node icons.
  */
 function createApplicationImportPlugin(stylesheets: Set<string>): BunPlugin {
   return {
@@ -67,11 +68,16 @@ function createApplicationImportPlugin(stylesheets: Set<string>): BunPlugin {
 
 /*** Map one ZORA web-artifact specifier to the entrypoint of the same component. */
 function resolveZoraEntrypoint(specifier: string): string {
-  if (specifier === '@ankhorage/zora/web/graph-view') return specifier;
+  if (WEB_ARTIFACT_SPECIFIERS.has(specifier)) return specifier;
   return specifier === '@ankhorage/zora/web/pressable'
     ? '@ankhorage/zora/pressable'
     : '@ankhorage/zora';
 }
+
+const WEB_ARTIFACT_SPECIFIERS: ReadonlySet<string> = new Set([
+  '@ankhorage/zora/web/graph-view',
+  '@ankhorage/zora/web/tree-view',
+]);
 
 interface AtlasApplicationModule {
   readonly declarationSource: string;

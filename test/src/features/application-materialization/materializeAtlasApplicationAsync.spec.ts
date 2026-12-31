@@ -189,7 +189,9 @@ describe('[materializeAtlasApplicationAsync]', () => {
     assert.deepEqual(
       imports.filter(
         ({ path }) =>
-          path.startsWith('@ankhorage/zora/web/') && path !== '@ankhorage/zora/web/graph-view'
+          path.startsWith('@ankhorage/zora/web/') &&
+          path !== '@ankhorage/zora/web/graph-view' &&
+          path !== '@ankhorage/zora/web/tree-view'
       ),
       []
     );

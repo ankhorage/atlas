@@ -5,6 +5,8 @@ import type { StateAdapter } from '@ankhorage/contracts';
 import { useManifestContext } from '@ankhorage/runtime';
 import { ActivityIndicator } from '@ankhorage/zora/web/activity-indicator';
 
+import '../../../../../app/globals.css';
+
 import type { AuditExportActions } from '@/features/audit/adapters/inbound/react/AuditExportPanel';
 import { SettingsContext } from '@/features/settings/adapters/inbound/react/SettingsContext';
 import { createBrowserSettings } from '@/features/settings/adapters/outbound/browser/createBrowserSettings';
@@ -34,7 +36,7 @@ function WorkspacePanelsHost({ stateAdapter }: { readonly stateAdapter: StateAda
   const live = isRecord(analysis) && isRecord(analysis.live) ? analysis.live : undefined;
   if (live === undefined || (isRecord(analysis) && analysis.loading === true))
     return (
-      <div style={PANELS_STYLE}>
+      <div style={LOADING_STYLE}>
         <ActivityIndicator testID="loader" />
       </div>
     );
@@ -156,4 +158,12 @@ const PANELS_STYLE = {
   minHeight: 480,
   minWidth: 0,
   width: '100%',
+} as const;
+
+/** Keep the loading indicator compact and centered, as the served page's loading state does. */
+const LOADING_STYLE = {
+  ...PANELS_STYLE,
+  alignItems: 'flex-start',
+  justifyContent: 'center',
+  padding: 24,
 } as const;

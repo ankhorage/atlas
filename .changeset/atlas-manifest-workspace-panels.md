@@ -9,3 +9,6 @@ Repository and workspace popovers open as bottom sheets on compact widths, the m
 On compact widths the source controls, copy-links and saved-workspace menu move behind one "Open repository source and workspace" button, using the ZORA inline Popover.
 
 The materialized application now bundles its application-owned modules in one build, so the panels and capabilities share one session per StateAdapter, and no longer runs the screen data loader that posted to the dependency-graph action without input.
+
+The materialized application now centers its loading indicator, applies the page stylesheet, pads the
+manifest header like the served header, and keeps the compact ZORA web TreeView with its node icons.

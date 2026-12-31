@@ -126,6 +126,8 @@
             "id": "workspace-header",
             "type": "View",
             "props": {
+              "px": "m",
+              "py": "s",
               "direction": "row",
               "align": "center",
               "justify": "space-between",
@@ -515,6 +517,7 @@
                     "id": "account-avatar",
                     "type": "Avatar",
                     "props": {
+                      "iconFallback": { "name": "person-outline" },
                       "size": "s",
                       "label": "GitHub account"
                     }
