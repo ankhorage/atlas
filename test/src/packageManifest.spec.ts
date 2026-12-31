@@ -130,14 +130,24 @@ describe('[package manifest]', () => {
       header?.children?.map(node => [node.id, node.type]),
       [
         ['workspace-brand-identity', 'View'],
-        ['repository-source-controls', 'View'],
-        ['repository-source-copy-links', 'IconButton'],
-        ['saved-workspaces', 'Popover'],
+        ['repository-source-entry', 'Popover'],
         ['account-identity', 'View'],
         ['workspace-theme-mode-toggle', 'ThemeModeToggle'],
       ]
     );
-    const source = header?.children?.find(node => node.id === 'repository-source-controls');
+    const entry = header?.children?.find(node => node.id === 'repository-source-entry');
+    assert.equal(entry?.props?.presentation, 'inline');
+    const tools = entry?.children?.find(node => node.id === 'repository-source-tools');
+    assert.deepEqual(
+      tools?.children?.map(node => [node.id, node.type]),
+      [
+        ['repository-source-heading-region', 'View'],
+        ['repository-source-controls', 'View'],
+        ['repository-source-copy-links', 'IconButton'],
+        ['saved-workspaces', 'Popover'],
+      ]
+    );
+    const source = tools?.children?.find(node => node.id === 'repository-source-controls');
     assert.deepEqual(
       source?.children?.map(node => [node.id, node.type]),
       [

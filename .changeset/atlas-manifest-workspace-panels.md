@@ -5,3 +5,5 @@
 Show the analyzed workspace in the materialized Atlas application: direct repository URL and multi-source restoration, manifest breadcrumbs, a copy-repository-links header action, and the existing graph, tree, rules, audit export, filter and settings panels. Same-origin `GET /api/workspace/load` and `GET /api/audit` routes serve the workspace and its audit exports.
 
 Repository and workspace popovers open as bottom sheets on compact widths, the manifest header uses the inverted surface, and the header wraps within the 180px limit with 48px touch targets.
+
+On compact widths the source controls, copy-links and saved-workspace menu move behind one "Open repository source and workspace" button, using the ZORA inline Popover.
