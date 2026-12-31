@@ -1,6 +1,6 @@
 {
   "name": "@ankhorage/atlas",
-  "version": "0.24.209",
+  "version": "0.24.211",
   "description": "Analyze and visualize codebases, dependencies, architecture rules, and audit evidence.",
   "keywords": [
     "architecture",
@@ -237,7 +237,7 @@
     "@ankhorage/rules-architecture": "^0.8.0",
     "@ankhorage/runtime": "^6.15.6",
     "@ankhorage/utility": "^1.15.2",
-    "@ankhorage/zora": "36.15.0",
+    "@ankhorage/zora": "36.15.1",
     "@artiphishle/testosterone": "^0.3.11",
     "ankh-hooks": "^1.5.2",
     "cytoscape": "^3.35.1",
