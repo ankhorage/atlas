@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.24.209
+
+### Patch Changes
+
+- 0f8a328: Update dependencies: `@ankhorage/repository`.
+
 ## 0.24.208
 
 ### Patch Changes
