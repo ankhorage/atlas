@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.24.215
+
+### Patch Changes
+
+- 30698d0: Update dependencies: `@ankhorage/infra`.
+- 7cee86d: Update dependencies: `@ankhorage/runtime`.
+
 ## 0.24.214
 
 ### Patch Changes
