@@ -3,37 +3,46 @@ import { copyFile, mkdir, writeFile } from 'node:fs/promises';
 import { basename, dirname, resolve } from 'node:path';
 
 /***
- * Bundle one application-owned module into the materialized application. React and published
- * Ankhorage packages stay imports so the generated application resolves its own released copies.
- * Imported stylesheets travel next to the module for the application's own CSS pipeline.
+ * Bundle the application-owned modules into the materialized application in one build, so code and
+ * module state they share, such as the sessions held per StateAdapter, exist exactly once. React and
+ * published Ankhorage packages stay imports so the generated application resolves its own released
+ * copies. Imported stylesheets travel next to the modules for the application's own CSS pipeline.
  */
-export async function writeAtlasApplicationModuleAsync(input: {
+export async function writeAtlasApplicationModulesAsync(input: {
   readonly applicationDirectory: string;
-  readonly declarationSource: string;
-  readonly moduleSpecifier: string;
-  readonly sourcePath: string;
+  readonly modules: readonly AtlasApplicationModule[];
   readonly targetDirectory: string;
 }) {
   const stylesheets = new Set<string>();
+  const [directory, ...others] = new Set(
+    input.modules.map(entry => dirname(entry.moduleSpecifier.replace('@/', 'src/')))
+  );
+  if (others.length > 0) throw new Error('Application modules must share one target directory.');
+  const moduleDirectory = resolve(input.targetDirectory, directory);
   const result = await build({
-    entrypoints: [resolve(input.applicationDirectory, input.sourcePath)],
+    entrypoints: input.modules.map(entry => resolve(input.applicationDirectory, entry.sourcePath)),
     external: ['@ankhorage/*', 'react', 'react/*'],
     format: 'esm',
     jsx: { development: false, runtime: 'automatic' },
+    naming: { chunk: 'shared-[hash].[ext]', entry: '[name].[ext]' },
     plugins: [createApplicationImportPlugin(stylesheets)],
+    splitting: true,
     target: 'browser',
     tsconfig: resolve(input.applicationDirectory, 'tsconfig.json'),
   });
-  const [bundle] = result.outputs;
   if (!result.success) {
     throw new Error(result.logs.map(log => log.message).join('\n'));
   }
-  const modulePath = resolve(input.targetDirectory, input.moduleSpecifier.replace('@/', 'src/'));
-  await mkdir(dirname(modulePath), { recursive: true });
-  await writeFile(`${modulePath}.js`, await bundle.text());
-  await writeFile(`${modulePath}.d.ts`, input.declarationSource);
+  await mkdir(moduleDirectory, { recursive: true });
+  for (const output of result.outputs)
+    await writeFile(resolve(moduleDirectory, basename(output.path)), await output.text());
+  for (const entry of input.modules)
+    await writeFile(
+      resolve(moduleDirectory, `${basename(entry.moduleSpecifier)}.d.ts`),
+      entry.declarationSource
+    );
   for (const stylesheet of stylesheets)
-    await copyFile(stylesheet, resolve(dirname(modulePath), basename(stylesheet)));
+    await copyFile(stylesheet, resolve(moduleDirectory, basename(stylesheet)));
 }
 
 /***
@@ -62,4 +71,10 @@ function resolveZoraEntrypoint(specifier: string): string {
   return specifier === '@ankhorage/zora/web/pressable'
     ? '@ankhorage/zora/pressable'
     : '@ankhorage/zora';
+}
+
+interface AtlasApplicationModule {
+  readonly declarationSource: string;
+  readonly moduleSpecifier: string;
+  readonly sourcePath: string;
 }

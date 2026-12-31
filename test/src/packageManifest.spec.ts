@@ -90,10 +90,6 @@ describe('[package manifest]', () => {
       { capability: 'savedWorkspaces.load' },
       { capability: 'workspace.start' },
       { capability: 'account.load' },
-      {
-        capability: 'api.dependency-graph.dependency-graph',
-        result: 'dependency-graph',
-      },
     ]);
     assert.equal(manifest.themes[manifest.activeThemeId]?.id, manifest.metadata.themeId);
     const compute = manifest.infra.environments.local.deployment.compute;

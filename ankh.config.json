@@ -620,10 +620,6 @@
         },
         {
           "capability": "account.load"
-        },
-        {
-          "capability": "api.dependency-graph.dependency-graph",
-          "result": "dependency-graph"
         }
       ]
     }
