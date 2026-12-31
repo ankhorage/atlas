@@ -4,6 +4,7 @@ import { Avatar } from '@ankhorage/zora/web/avatar';
 import { PopoverMenu } from '@ankhorage/zora/web/popover-menu';
 
 import type { GitHubAuthView } from '@/features/github-auth/adapters/inbound/next/readGitHubAuthViewAsync';
+import { GITHUB_ACCOUNT_ACTIONS } from '@/features/github-auth/constants/accountActions';
 
 /*** Keep account access in one compact avatar menu without exposing credentials to the client. */
 export function GitHubAuthControls({ auth, onWorkspaceOpen }: GitHubAuthControlsProps) {
@@ -62,33 +63,23 @@ function createAuthenticatedActions(
   requestPrivateAccess: () => void,
   signOut: () => void
 ): readonly PopoverMenuAction[] {
+  const [workspace, privateRepositories, signOutAction] = GITHUB_ACCOUNT_ACTIONS.authenticated;
   return [
+    { ...workspace, icon: { name: 'folder-outline' }, onPress: onWorkspaceOpen },
     {
-      id: 'workspace',
-      title: 'Workspace',
-      icon: { name: 'folder-outline' },
-      onPress: onWorkspaceOpen,
-    },
-    {
-      id: 'private-repositories',
-      title: 'Show private repositories',
+      ...privateRepositories,
       icon: { name: 'lock-closed-outline' },
       selected: privateRepositoryAccess,
       onPress: requestPrivateAccess,
     },
-    {
-      id: 'sign-out',
-      title: 'Sign out',
-      icon: { name: 'log-out-outline' },
-      intent: 'danger',
-      onPress: signOut,
-    },
+    { ...signOutAction, icon: { name: 'log-out-outline' }, intent: 'danger', onPress: signOut },
   ];
 }
 
 /*** Limit anonymous account actions to the single possible next step. */
 function createAnonymousActions(signIn: () => void): readonly PopoverMenuAction[] {
-  return [{ id: 'sign-in', title: 'Sign in', icon: { name: 'log-in-outline' }, onPress: signIn }];
+  const [signInAction] = GITHUB_ACCOUNT_ACTIONS.anonymous;
+  return [{ ...signInAction, icon: { name: 'log-in-outline' }, onPress: signIn }];
 }
 
 /*** Submit a nearby form only in response to a menu action, never while rendering. */

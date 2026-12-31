@@ -11,7 +11,9 @@ import {
   readWorkspacePresentationSettings,
 } from '@/features/workspace/adapters/inbound/react/applyWorkspacePresentationSettings';
 import { createWorkspaceDefinition } from '@/features/workspace/adapters/inbound/react/createWorkspaceDefinition';
+import { createWorkspaceId } from '@/features/workspace/adapters/inbound/react/createWorkspaceId';
 import { createWorkspaceOpenDetail } from '@/features/workspace/adapters/inbound/react/createWorkspaceOpenDetail';
+import { hasUnsavedWorkspaceChanges } from '@/features/workspace/adapters/inbound/react/hasUnsavedWorkspaceChanges';
 import type {
   WorkspaceControlsProps,
   WorkspaceMenuProps,
@@ -29,10 +31,10 @@ export function WorkspaceControls(props: WorkspaceControlsProps) {
     <WorkspaceMenu
       activeWorkspaceId={props.activeWorkspaceId}
       definitions={definitions}
-      isDirty={hasUnsavedChanges(
+      isDirty={hasUnsavedWorkspaceChanges(
         definitions.find(definition => definition.id === props.activeWorkspaceId),
         props,
-        props.settings
+        readWorkspacePresentationSettings(props.settings)
       )}
       open={props.open}
       onDelete={() =>
@@ -66,24 +68,6 @@ export function WorkspaceSettingsRestore({
   const [definitions] = useSavedWorkspaceDefinitions();
   useWorkspaceSettingsRestore(activeWorkspaceId, definitions, settings);
   return null;
-}
-
-/*** Compare the staged source and presentation values with the active saved configuration only. */
-function hasUnsavedChanges(
-  workspace: undefined | WorkspaceDefinition,
-  props: WorkspaceControlsProps,
-  settings: SettingsContextValue
-): boolean {
-  if (workspace === undefined) return false;
-  const current = createWorkspaceDefinition({
-    ...workspace,
-    branchSelections: props.branchSelections,
-    repositories: props.repositories,
-    selectedIds: props.selectedIds,
-    settings: readWorkspacePresentationSettings(settings),
-    source: props.source,
-  });
-  return current === null || JSON.stringify(current) !== JSON.stringify(workspace);
 }
 
 /*** Reads browser persistence after hydration, retaining the server's empty initial snapshot. */
@@ -207,20 +191,6 @@ function saveWorkspace(
     createBrowserWorkspaceStore(window.localStorage).apply({ kind: 'save', workspace })
   );
   open(workspace);
-}
-
-/*** Derive a stable readable browser-local id while avoiding collisions with existing definitions. */
-function createWorkspaceId(name: string, definitions: readonly WorkspaceDefinition[]): string {
-  const base =
-    name
-      .toLowerCase()
-      .trim()
-      .replace(/[^a-z0-9]+/gu, '-')
-      .replace(/^-+|-+$/gu, '')
-      .slice(0, 56) || 'workspace';
-  return new Set(definitions.map(definition => definition.id)).has(base)
-    ? `${base}-${crypto.randomUUID().slice(0, 7)}`
-    : base;
 }
 
 /*** Rename only the active persisted definition. */

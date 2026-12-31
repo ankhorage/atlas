@@ -84,6 +84,11 @@ describe('[package manifest]', () => {
     );
     assert.deepEqual(manifest.infra.apis?.['dependency-graph'], dependencyGraphApi.definition);
     assert.deepEqual(manifest.screens.workspace?.dataLoaders, [
+      { capability: 'repository.initializeDefaultBranches' },
+      { capability: 'repository.publishSelection' },
+      { capability: 'repository.persistColors' },
+      { capability: 'savedWorkspaces.load' },
+      { capability: 'account.load' },
       {
         capability: 'api.dependency-graph.dependency-graph',
         result: 'dependency-graph',
@@ -123,8 +128,10 @@ describe('[package manifest]', () => {
     assert.deepEqual(
       header?.children?.map(node => [node.id, node.type]),
       [
-        ['workspace-brand', 'Heading'],
+        ['workspace-brand-identity', 'View'],
         ['repository-source-controls', 'View'],
+        ['saved-workspaces', 'Popover'],
+        ['account-identity', 'View'],
         ['workspace-theme-mode-toggle', 'ThemeModeToggle'],
       ]
     );

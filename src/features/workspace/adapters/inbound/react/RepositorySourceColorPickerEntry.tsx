@@ -4,8 +4,10 @@ import { useEffect } from 'react';
 import { useManifestContext } from '@ankhorage/runtime';
 import { GradientRendererProvider } from '@ankhorage/zora/web/gradient-renderer-provider';
 
+import { createBrowserSettings } from '@/features/settings/adapters/outbound/browser/createBrowserSettings';
 import { ZoraGradientRenderer } from '@/features/theme/adapters/inbound/react/ZoraGradientRenderer';
 
+import { readActiveWorkspaceId } from './readActiveWorkspaceId';
 import { RepositorySourceColorPicker } from './RepositorySourceColorPickers';
 import { seedRepositoryColorState } from './seedRepositoryColorState';
 
@@ -24,7 +26,13 @@ export function RepositorySourceColorPickerEntry({
 }) {
   const { stateAdapter } = useManifestContext();
   useEffect(() => {
-    if (stateAdapter !== undefined) seedRepositoryColorState(stateAdapter, repositoryId);
+    if (stateAdapter === undefined) return;
+    const scope = readActiveWorkspaceId(stateAdapter) ?? 'default';
+    seedRepositoryColorState(
+      stateAdapter,
+      repositoryId,
+      createBrowserSettings(window.localStorage, scope).repositoryColors
+    );
   }, [repositoryId, stateAdapter]);
   if (stateAdapter === undefined) return null;
   return (

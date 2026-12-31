@@ -2,9 +2,9 @@
 import { useEffect, useRef } from 'react';
 
 import type { createRepositorySourceRuntime } from '@/features/workspace/adapters/inbound/react/createRepositorySourceRuntime';
+import { saveAuthRedirectSelection } from '@/features/workspace/adapters/inbound/react/saveAuthRedirectSelection';
 import type { WorkspaceRestoreDetail } from '@/features/workspace/adapters/inbound/react/workspaceControlTypes';
 import { createBrowserWorkspaceSessionStore } from '@/features/workspace/adapters/outbound/browser/createBrowserWorkspaceSessionStore';
-import { isWorkspaceSelectionSource } from '@/features/workspace/application/use-cases/isWorkspaceSelectionSource';
 
 /*** Carries the current owner, exclusions, and branches across a GitHub sign-in or sign-out redirect. */
 export function useAuthRedirectWorkspaceRestore(input: AuthRedirectWorkspaceRestoreInput): void {
@@ -28,17 +28,8 @@ export function useAuthRedirectWorkspaceRestore(input: AuthRedirectWorkspaceRest
   }, []);
   useEffect(() => {
     const saveBeforeRedirect = (event: SubmitEvent) => {
-      if (!isAuthRedirectForm(event.target)) return;
-      const selection = sourceRuntime.materializeSelection();
-      if (!isWorkspaceSelectionSource(selection.source)) return;
-      const selectedIds = new Set(selection.selectedIds);
-      createBrowserWorkspaceSessionStore(window.sessionStorage).save({
-        branchSelections: selection.branchSelections,
-        excludedRepositoryIds: selection.repositories
-          .filter(repository => !selectedIds.has(repository.id))
-          .map(repository => repository.id),
-        source: selection.source,
-      });
+      if (isAuthRedirectForm(event.target))
+        saveAuthRedirectSelection(sourceRuntime.materializeSelection(), window.sessionStorage);
     };
     document.addEventListener('submit', saveBeforeRedirect);
     return () => document.removeEventListener('submit', saveBeforeRedirect);

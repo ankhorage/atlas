@@ -131,13 +131,34 @@
             },
             "children": [
               {
-                "id": "workspace-brand",
-                "type": "Heading",
+                "id": "workspace-brand-identity",
+                "type": "View",
                 "props": {
-                  "text": "Atlas",
-                  "level": 3,
-                  "size": "h5"
-                }
+                  "direction": "row",
+                  "gap": "s",
+                  "align": "center"
+                },
+                "children": [
+                  {
+                    "id": "workspace-brand-icon",
+                    "type": "Image",
+                    "props": {
+                      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACVklEQVR4nG2TTYiNURjHf895z/veufcyvilkgzJkMUjCRNIMJWUMyiRpViYmCwtLaw1SFpaifKaIsmEzpYgUWQgp8pUYd77unfu+7zmPxTtzXZff7jzn/3z0f84Rtp3LBSPJGQnCA/i0CGqYIAgMAqTO8wfxiK0o7oZrckdtMBqflmhKL8kYjVSHxwElKOaQWlQNmhQlLB6ylbGc2A39CSIGVCDTiYDGjhM96ynkQk5eGMAHprG+R4wxCHZi7FoTBRzQ17WK4/vXgDX4ekGGQb3+U9aI4GPH/DlTKY1W+TZYZtG8ZjROESONcvmngJisQO+eVh48/cCdgXcc7mwF36icHKOOwAjVoQodm5dSjR33H7/n0ctPfP4xSlfHcuJShaDBi79OIkLUFNLd3sKpy0842rWK4/vXcvbaM3a2LWbK9Dx4/cuLPzs3wvjnErvaW3jz8ReHdqxkycIZzJ6W59i+1bx4+51921dQ/VLC1Hlhs87gU8+B7rWcOLiOcjXh5oPXbOm9ilfo3LSUzvYWZjXnCYCL917VViJhW786rxRCS+lhH4Ex3Hr4mq8/yzRPzYHA8EiVudPy7N66jMAIc7ed58dwBWsDrCoExlCuxGw5cp048Tx+/hFbjHBpZn1gDelYTOuVBcxsbmJwqIINDaqK2I39ms0CaTkBgagQ4evMUsAYIa4k4Dy2GGVBUIviEBFUTa4YoYD3WkucxHslyocI4LL77CkrXCIsGFB1XmvJ/8N7nUhWJSwYvLttnR3ps4lEmHAv3gX13/n/iEesJxm/m0ra8xvdevOqWP1lxwAAAABJRU5ErkJggg==",
+                      "alt": "Atlas",
+                      "width": 24,
+                      "height": 24
+                    }
+                  },
+                  {
+                    "id": "workspace-brand",
+                    "type": "Heading",
+                    "props": {
+                      "text": "Atlas",
+                      "level": 3,
+                      "size": "h5"
+                    }
+                  }
+                ]
               },
               {
                 "id": "repository-source-controls",
@@ -307,6 +328,187 @@
                 ]
               },
               {
+                "id": "saved-workspaces",
+                "type": "Popover",
+                "props": {
+                  "open": false,
+                  "placement": "bottom-end",
+                  "offset": 8,
+                  "triggerLabel": "Workspace"
+                },
+                "children": [
+                  {
+                    "id": "saved-workspaces-content",
+                    "type": "Card",
+                    "props": {
+                      "compact": true,
+                      "padding": "s",
+                      "tone": "default"
+                    },
+                    "children": [
+                      {
+                        "id": "saved-workspaces-layout",
+                        "type": "View",
+                        "props": {
+                          "direction": "column",
+                          "gap": "xs"
+                        },
+                        "children": [
+                          {
+                            "id": "saved-workspace-select",
+                            "type": "Select",
+                            "props": {
+                              "placeholder": "Saved workspace",
+                              "options": [],
+                              "value": ""
+                            }
+                          },
+                          {
+                            "id": "saved-workspace-status",
+                            "type": "Text",
+                            "props": {
+                              "children": ""
+                            }
+                          },
+                          {
+                            "id": "saved-workspace-actions",
+                            "type": "View",
+                            "props": {
+                              "direction": "row",
+                              "gap": "xs",
+                              "wrap": "wrap"
+                            },
+                            "children": [
+                              {
+                                "id": "saved-workspace-save",
+                                "type": "Button",
+                                "props": {
+                                  "children": "Save",
+                                  "size": "s",
+                                  "variant": "ghost"
+                                }
+                              },
+                              {
+                                "id": "saved-workspace-saveas",
+                                "type": "Button",
+                                "props": {
+                                  "children": "Save as",
+                                  "size": "s",
+                                  "variant": "ghost"
+                                }
+                              },
+                              {
+                                "id": "saved-workspace-rename",
+                                "type": "Button",
+                                "props": {
+                                  "children": "Rename",
+                                  "size": "s",
+                                  "variant": "ghost"
+                                }
+                              },
+                              {
+                                "id": "saved-workspace-delete",
+                                "type": "Button",
+                                "props": {
+                                  "children": "Delete",
+                                  "size": "s",
+                                  "variant": "ghost"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "account-identity",
+                "type": "View",
+                "props": {
+                  "direction": "row",
+                  "gap": "xs",
+                  "align": "center"
+                },
+                "children": [
+                  {
+                    "id": "account-avatar",
+                    "type": "Avatar",
+                    "props": {
+                      "size": "s",
+                      "label": "GitHub account"
+                    }
+                  },
+                  {
+                    "id": "account-menu",
+                    "type": "Popover",
+                    "props": {
+                      "open": false,
+                      "placement": "bottom-end",
+                      "offset": 8,
+                      "triggerLabel": "GitHub account"
+                    },
+                    "children": [
+                      {
+                        "id": "account-menu-content",
+                        "type": "Card",
+                        "props": {
+                          "compact": true,
+                          "padding": "s",
+                          "tone": "default"
+                        },
+                        "children": [
+                          {
+                            "id": "account-menu-layout",
+                            "type": "View",
+                            "props": {
+                              "direction": "column",
+                              "gap": "xs"
+                            },
+                            "children": [
+                              {
+                                "id": "account-message",
+                                "type": "Text",
+                                "props": {
+                                  "children": ""
+                                }
+                              },
+                              {
+                                "id": "account-actions",
+                                "type": "View",
+                                "props": {
+                                  "direction": "column",
+                                  "gap": "xs"
+                                },
+                                "children": [
+                                  {
+                                    "id": "account-action",
+                                    "type": "Button",
+                                    "props": {
+                                      "children": "",
+                                      "size": "s",
+                                      "variant": "ghost"
+                                    }
+                                  }
+                                ],
+                                "repeat": {
+                                  "source": {
+                                    "capability": "context.accountActions"
+                                  },
+                                  "itemAlias": "accountAction",
+                                  "keyPath": "id"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
                 "id": "workspace-theme-mode-toggle",
                 "type": "ThemeModeToggle",
                 "props": {
@@ -318,6 +520,21 @@
         ]
       },
       "dataLoaders": [
+        {
+          "capability": "repository.initializeDefaultBranches"
+        },
+        {
+          "capability": "repository.publishSelection"
+        },
+        {
+          "capability": "repository.persistColors"
+        },
+        {
+          "capability": "savedWorkspaces.load"
+        },
+        {
+          "capability": "account.load"
+        },
         {
           "capability": "api.dependency-graph.dependency-graph",
           "result": "dependency-graph"
@@ -1131,6 +1348,265 @@
               "kind": "literal",
               "value": ""
             }
+          }
+        }
+      }
+    },
+    "saved-workspace-select": {
+      "componentId": "saved-workspace-select",
+      "componentType": "Select",
+      "props": {
+        "value": {
+          "value": {
+            "kind": "fallback",
+            "value": {
+              "capability": "state.savedWorkspaces.activeId"
+            },
+            "fallback": {
+              "kind": "literal",
+              "value": ""
+            }
+          }
+        },
+        "options": {
+          "value": {
+            "capability": "context.savedWorkspaceOptions"
+          }
+        }
+      },
+      "events": {
+        "valueChange": [
+          {
+            "target": {
+              "capability": "savedWorkspaces.open",
+              "input": {
+                "id": {
+                  "capability": "select.valueChange",
+                  "path": "payload.value"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "saved-workspace-status": {
+      "componentId": "saved-workspace-status",
+      "componentType": "Text",
+      "props": {
+        "children": {
+          "value": {
+            "capability": "context.savedWorkspaceStatus"
+          }
+        }
+      }
+    },
+    "saved-workspace-save": {
+      "componentId": "saved-workspace-save",
+      "componentType": "Button",
+      "events": {
+        "press": [
+          {
+            "target": {
+              "capability": "savedWorkspaces.save"
+            }
+          }
+        ]
+      }
+    },
+    "saved-workspace-saveas": {
+      "componentId": "saved-workspace-saveas",
+      "componentType": "Button",
+      "events": {
+        "press": [
+          {
+            "target": {
+              "capability": "savedWorkspaces.saveAs"
+            }
+          }
+        ]
+      }
+    },
+    "saved-workspace-rename": {
+      "componentId": "saved-workspace-rename",
+      "componentType": "Button",
+      "props": {
+        "disabled": {
+          "value": {
+            "capability": "context.noActiveWorkspace"
+          }
+        }
+      },
+      "events": {
+        "press": [
+          {
+            "target": {
+              "capability": "savedWorkspaces.rename"
+            }
+          }
+        ]
+      }
+    },
+    "saved-workspace-delete": {
+      "componentId": "saved-workspace-delete",
+      "componentType": "Button",
+      "props": {
+        "disabled": {
+          "value": {
+            "capability": "context.noActiveWorkspace"
+          }
+        }
+      },
+      "events": {
+        "press": [
+          {
+            "target": {
+              "capability": "savedWorkspaces.delete"
+            }
+          }
+        ]
+      }
+    },
+    "saved-workspaces": {
+      "componentId": "saved-workspaces",
+      "componentType": "Popover",
+      "props": {
+        "open": {
+          "value": {
+            "kind": "fallback",
+            "value": {
+              "capability": "state.savedWorkspaces.open"
+            },
+            "fallback": {
+              "kind": "literal",
+              "value": false
+            }
+          }
+        }
+      },
+      "events": {
+        "openChange": [
+          {
+            "target": {
+              "capability": "state.set",
+              "input": {
+                "path": {
+                  "kind": "literal",
+                  "value": "savedWorkspaces.open"
+                },
+                "value": {
+                  "capability": "popover.openChange",
+                  "path": "payload.open"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "account-message": {
+      "componentId": "account-message",
+      "componentType": "Text",
+      "props": {
+        "children": {
+          "value": {
+            "capability": "context.accountMessage"
+          }
+        }
+      }
+    },
+    "account-action": {
+      "componentId": "account-action",
+      "componentType": "Button",
+      "props": {
+        "children": {
+          "value": {
+            "capability": "context.accountAction",
+            "path": "title"
+          }
+        },
+        "variant": {
+          "value": {
+            "capability": "context.accountAction",
+            "path": "variant"
+          }
+        }
+      },
+      "events": {
+        "press": [
+          {
+            "target": {
+              "capability": "account.perform",
+              "input": {
+                "action": {
+                  "capability": "context.accountAction",
+                  "path": "id"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "account-menu": {
+      "componentId": "account-menu",
+      "componentType": "Popover",
+      "props": {
+        "open": {
+          "value": {
+            "kind": "fallback",
+            "value": {
+              "capability": "state.account.open"
+            },
+            "fallback": {
+              "kind": "literal",
+              "value": false
+            }
+          }
+        },
+        "triggerLabel": {
+          "value": {
+            "capability": "context.accountName"
+          }
+        }
+      },
+      "events": {
+        "openChange": [
+          {
+            "target": {
+              "capability": "state.set",
+              "input": {
+                "path": {
+                  "kind": "literal",
+                  "value": "account.open"
+                },
+                "value": {
+                  "capability": "popover.openChange",
+                  "path": "payload.open"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "account-avatar": {
+      "componentId": "account-avatar",
+      "componentType": "Avatar",
+      "props": {
+        "label": {
+          "value": {
+            "capability": "context.accountName"
+          }
+        },
+        "name": {
+          "value": {
+            "capability": "context.accountName"
+          }
+        },
+        "source": {
+          "value": {
+            "capability": "context.accountAvatarSource"
           }
         }
       }
