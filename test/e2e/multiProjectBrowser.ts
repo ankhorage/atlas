@@ -589,6 +589,14 @@ async function closeMobileRepositorySourceDialogAsync(page: Page): Promise<void>
 async function closeRepositoryPickerAsync(page: Page): Promise<void> {
   const search = page.getByPlaceholder('Search repositories');
   if (await search.isVisible()) {
+    // A compact-width sheet accepts Escape once its opening transition has moved focus into it.
+    await page.waitForFunction(() => {
+      const backdrop = document.querySelector('[aria-label="Close bottom sheet"]');
+      return (
+        backdrop === null ||
+        backdrop.closest('[role="dialog"]')?.contains(document.activeElement) === true
+      );
+    });
     await page.keyboard.press('Escape');
     await search.waitFor({ state: 'hidden' });
   }
@@ -1948,7 +1956,7 @@ async function exerciseMobileInteractionContractAsync(page: Page): Promise<void>
     await page.getByRole('checkbox', { name: 'bulk-pending/repository-0' }).isChecked(),
     'Repository selection was not retained in the mobile dialog.'
   );
-  await page.keyboard.press('Escape');
+  await closeRepositoryPickerAsync(page);
   await page.keyboard.press('Escape');
   await page.getByText('Repository source', { exact: true }).waitFor({ state: 'detached' });
   await sourceEntry.waitFor({ state: 'visible' });

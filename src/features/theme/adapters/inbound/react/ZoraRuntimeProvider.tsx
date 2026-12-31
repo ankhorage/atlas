@@ -12,7 +12,7 @@ export function ZoraRuntimeProvider({ children, initialMode, themeConfig }: Zora
     // Surface renders overlay content (popovers, dialogs) beneath its theme provider, so the gradient
     // renderer must wrap ZoraProvider for overlay content such as the color picker to resolve it.
     <GradientRendererProvider renderer={ZoraGradientRenderer}>
-      <ZoraProvider initialMode={initialMode} themeConfig={{ ...themeConfig }}>
+      <ZoraProvider bottomSheet initialMode={initialMode} themeConfig={{ ...themeConfig }}>
         {children}
       </ZoraProvider>
     </GradientRendererProvider>

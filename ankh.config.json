@@ -101,7 +101,9 @@
   "navigator": {
     "type": "stack",
     "initialRouteName": "workspace",
-    "options": { "headerShown": false },
+    "options": {
+      "headerShown": false
+    },
     "routes": [
       {
         "name": "workspace",
@@ -128,7 +130,9 @@
               "align": "center",
               "justify": "space-between",
               "gap": "m",
-              "wrap": "wrap"
+              "wrap": "wrap",
+              "inverted": true,
+              "bg": "surface"
             },
             "children": [
               {
@@ -164,7 +168,7 @@
                     "type": "Breadcrumbs",
                     "props": {
                       "compact": true,
-                      "separator": "›",
+                      "separator": "\u203a",
                       "items": [],
                       "testID": "workspace-breadcrumbs"
                     }
@@ -178,7 +182,10 @@
                   "direction": "row",
                   "gap": "s",
                   "align": "center",
-                  "wrap": "wrap"
+                  "wrap": "wrap",
+                  "flexShrink": 1,
+                  "minWidth": 0,
+                  "maxWidth": "100%"
                 },
                 "children": [
                   {
@@ -218,7 +225,8 @@
                       "triggerLabel": "Repositories (0/0)",
                       "open": false,
                       "placement": "bottom-start",
-                      "offset": 8
+                      "offset": 8,
+                      "presentation": "responsive"
                     },
                     "children": [
                       {
@@ -355,7 +363,8 @@
                   "open": false,
                   "placement": "bottom-end",
                   "offset": 8,
-                  "triggerLabel": "Workspace"
+                  "triggerLabel": "Workspace",
+                  "presentation": "responsive"
                 },
                 "children": [
                   {
