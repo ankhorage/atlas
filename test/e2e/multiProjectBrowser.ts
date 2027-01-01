@@ -602,11 +602,15 @@ async function closeMobileRepositorySourceDialogAsync(page: Page): Promise<void>
 async function closeRepositoryPickerAsync(page: Page): Promise<void> {
   const search = page.getByPlaceholder('Search repositories');
   if (await search.isVisible()) {
-    // Inside a bottom sheet the picker expands in place, so its trigger collapses it while Escape
-    // would close the sheet that holds it.
-    if ((await page.getByLabel('Close bottom sheet').count()) > 0)
-      await repositoryPickerButton(page).click();
-    else await page.keyboard.press('Escape');
+    // A compact-width sheet accepts Escape once its opening transition has moved focus into it.
+    await page.waitForFunction(() => {
+      const backdrop = document.querySelector('[aria-label="Close bottom sheet"]');
+      return (
+        backdrop === null ||
+        backdrop.closest('[role="dialog"]')?.contains(document.activeElement) === true
+      );
+    });
+    await page.keyboard.press('Escape');
     await search.waitFor({ state: 'hidden' });
   }
 }
@@ -1483,8 +1487,7 @@ const scenarios: readonly Scenario[] = [
       await page.reload({ waitUntil: 'networkidle' });
       await openWorkspaceMenuAsync(page);
       await page
-        .getByTestId('saved-workspace-select-trigger')
-        .getByText('Renamed workspace')
+        .getByRole('button', { name: 'Saved workspace, Renamed workspace', exact: true })
         .waitFor();
       assert(
         new URL(page.url()).searchParams.get('workspace') === 'acceptance-workspace',
@@ -1496,8 +1499,7 @@ const scenarios: readonly Scenario[] = [
       await page.reload({ waitUntil: 'networkidle' });
       await openWorkspaceMenuAsync(page);
       await page
-        .getByTestId('saved-workspace-select-trigger')
-        .getByText('Unsaved workspace')
+        .getByRole('button', { name: 'Saved workspace, Unsaved workspace', exact: true })
         .waitFor();
       return [];
     }

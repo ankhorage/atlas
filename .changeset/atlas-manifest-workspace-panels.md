@@ -20,3 +20,6 @@ The materialized application replaces the Next.js frontend. `bun run build` expo
 into `public/`, and Next.js now hosts only that export and the API routes, for the `atlas` viewer and
 the Docker image too. The `NEXT_PUBLIC_SETTINGS_*` viewer defaults are fixed at that export. The theme
 toggle is named "Use dark mode" / "Use light mode", in the offline report as well.
+
+The "Workspace" trigger is outlined again, Escape closes only the topmost overlay, and the saved
+workspace selector's accessible name includes its label (ZORA 36.24.0, Surface 17.6.0).

@@ -562,6 +562,7 @@
                               "placement": "bottom-end",
                               "offset": 8,
                               "triggerLabel": "Workspace",
+                              "triggerVariant": "outline",
                               "presentation": "responsive"
                             },
                             "children": [
