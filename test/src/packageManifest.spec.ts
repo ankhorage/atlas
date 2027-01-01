@@ -25,6 +25,7 @@ describe('[package manifest]', () => {
     assert.deepEqual(manifest.files, [
       'dist',
       'ankh.config.json',
+      'public',
       '.next/BUILD_ID',
       '.next/*.js',
       '.next/*.json',
@@ -88,11 +89,8 @@ describe('[package manifest]', () => {
       { capability: 'repository.publishSelection' },
       { capability: 'repository.persistColors' },
       { capability: 'savedWorkspaces.load' },
+      { capability: 'workspace.start' },
       { capability: 'account.load' },
-      {
-        capability: 'api.dependency-graph.dependency-graph',
-        result: 'dependency-graph',
-      },
     ]);
     assert.equal(manifest.themes[manifest.activeThemeId]?.id, manifest.metadata.themeId);
     const compute = manifest.infra.environments.local.deployment.compute;
@@ -129,13 +127,34 @@ describe('[package manifest]', () => {
       header?.children?.map(node => [node.id, node.type]),
       [
         ['workspace-brand-identity', 'View'],
-        ['repository-source-controls', 'View'],
-        ['saved-workspaces', 'Popover'],
-        ['account-identity', 'View'],
+        ['workspace-header-actions', 'View'],
+      ]
+    );
+    const actions = header?.children?.find(node => node.id === 'workspace-header-actions');
+    assert.equal(actions?.props?.testID, 'workspace-header-actions');
+    assert.equal(actions?.props?.wrap, 'wrap');
+    assert.deepEqual(
+      actions?.children?.map(node => [node.id, node.type]),
+      [
+        ['repository-source-entry', 'Popover'],
         ['workspace-theme-mode-toggle', 'ThemeModeToggle'],
       ]
     );
-    const source = header?.children?.find(node => node.id === 'repository-source-controls');
+    const entry = actions?.children?.find(node => node.id === 'repository-source-entry');
+    assert.equal(entry?.props?.presentation, 'inline');
+    const tools = entry?.children?.find(node => node.id === 'repository-source-tools');
+    assert.deepEqual(
+      tools?.children?.map(node => [node.id, node.type]),
+      [
+        ['repository-source-heading-region', 'View'],
+        ['account-menu', 'Popover'],
+        ['repository-source-controls', 'View'],
+        ['repository-source-copy-links', 'IconButton'],
+        ['saved-workspaces', 'Popover'],
+        ['repository-source-footer', 'View'],
+      ]
+    );
+    const source = tools?.children?.find(node => node.id === 'repository-source-controls');
     assert.deepEqual(
       source?.children?.map(node => [node.id, node.type]),
       [
@@ -143,7 +162,7 @@ describe('[package manifest]', () => {
         ['repository-source-discovery-status', 'Text'],
         ['repository-source-select-all', 'Button'],
         ['repository-source-deselect-all', 'Button'],
-        ['repository-source-picker', 'Popover'],
+        ['repository-source-picker-region', 'View'],
       ]
     );
     const ownerBindings = toInvocationBindings(
@@ -188,7 +207,9 @@ describe('[package manifest]', () => {
         value: { capability: 'state.repositorySource.owner' },
       });
     }
-    const picker = source?.children?.find(node => node.id === 'repository-source-picker');
+    const picker = source?.children
+      ?.find(node => node.id === 'repository-source-picker-region')
+      ?.children?.find(node => node.id === 'repository-source-picker');
     assert.equal(picker?.type, 'Popover');
     assert.deepEqual(
       manifest.dataBindings?.['repository-source-picker']?.props?.triggerLabel?.value,
@@ -222,7 +243,12 @@ describe('[package manifest]', () => {
     const repositoryRow = repositoryRows?.children?.find(
       node => node.id === 'repository-source-repository-row'
     );
-    assert.deepEqual(repositoryRow?.props, { align: 'center', direction: 'row', gap: 's' });
+    assert.deepEqual(repositoryRow?.props, {
+      align: 'center',
+      direction: 'row',
+      gap: 's',
+      wrap: 'wrap',
+    });
     assert.deepEqual(
       repositoryRow?.children?.map(node => [node.id, node.type]),
       [

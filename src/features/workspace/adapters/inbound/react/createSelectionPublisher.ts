@@ -1,4 +1,4 @@
-import type { WorkspaceSelectionEventDetail } from '@/features/workspace/adapters/inbound/react/ProjectSourceForm';
+import type { WorkspaceSelectionEventDetail } from '@/features/workspace/adapters/inbound/react/workspaceSelectionTypes';
 import type { WorkspaceRepositoryOption } from '@/features/workspace/composition/loadWorkspaceProjectSourceAsync';
 
 /*** Publishes only request-relevant selection changes, optionally superseding the running analysis. */

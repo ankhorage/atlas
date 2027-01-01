@@ -1,4 +1,4 @@
-import '@/app/globals.css';
+import '@/features/theme/adapters/inbound/react/globals.css';
 
 import { createRoot } from 'react-dom/client';
 

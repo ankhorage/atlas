@@ -17,6 +17,8 @@ export async function startViewerAsync(
   const port = await findFreePortAsync(options.port);
   const packageRoot = resolveAtlasPackageRoot();
   const nextBin = resolveNextBin(packageRoot);
+  if (!existsSync(resolve(packageRoot, 'public', 'index.html')))
+    throw new Error('The Atlas application export is missing. Run `bun run build` first.');
   const hasBuild = existsSync(resolve(packageRoot, '.next'));
   const mode = options.prod || hasBuild ? 'start' : 'dev';
   const env: NodeJS.ProcessEnv = {

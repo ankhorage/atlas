@@ -7,67 +7,6 @@ import { WorkspaceView } from '@/features/workspace/adapters/inbound/react/Works
 import appManifest from '../../../../ankh.config.json';
 
 describe('[WorkspaceView]', () => {
-  it('hydrates a saved workspace selector only in the browser and preserves its stable settings scope', async () => {
-    window.localStorage.setItem(
-      'atlas.workspace-definitions.v1',
-      JSON.stringify([
-        {
-          version: 1,
-          id: 'ankhorage-ecosystem',
-          name: 'Ankhorage Ecosystem',
-          sources: [{ kind: 'github-owner', owner: 'ankhorage', excludedRepositoryIds: [] }],
-          settings: {
-            dependencyPrefix: '@ankhorage/',
-            dependencyKinds: ['runtime'],
-            layout: 'concentric',
-            showCompoundNodes: true,
-            showVendorPackages: false,
-            spacing: 1,
-            subPackageDepth: 1,
-          },
-        },
-      ])
-    );
-    const parsed = parseAppManifest(appManifest);
-    assert.equal(parsed.ok, true);
-    if (!parsed.ok) return;
-    const { container, unmount } = render(
-      <ZoraRuntimeProvider
-        initialMode={parsed.manifest.activeThemeMode ?? 'light'}
-        themeConfig={parsed.manifest.themes[parsed.manifest.activeThemeId]}
-      >
-        <WorkspaceView
-          currentSource="ankhorage"
-          projectName="GitHub workspace"
-          workspace={{ ok: false, error: 'Loading.' }}
-          workspaceScope="ankhorage-ecosystem"
-        />
-      </ZoraRuntimeProvider>
-    );
-    await React.act(async () => {
-      await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
-    });
-
-    const sourceEntry = container.querySelector<HTMLButtonElement>(
-      '[aria-label="Open repository source and workspace"]'
-    );
-    await React.act(async () => sourceEntry?.click());
-    await React.act(async () => {
-      await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
-    });
-    const workspaceMenu = [...document.querySelectorAll<HTMLButtonElement>('button')].find(
-      button => button.textContent === 'Workspace'
-    );
-    assert.equal(workspaceMenu?.textContent, 'Workspace');
-    await React.act(async () => workspaceMenu?.click());
-    assert.equal(
-      document.querySelector<HTMLSelectElement>('[aria-label="Saved workspace"]')?.value,
-      'ankhorage-ecosystem'
-    );
-    unmount();
-    window.localStorage.removeItem('atlas.workspace-definitions.v1');
-  });
-
   it('renders the Atlas brand without a Home action and keeps errors inside the ZORA app shell', () => {
     const parsed = parseAppManifest(appManifest);
     assert.equal(parsed.ok, true);
@@ -97,129 +36,6 @@ describe('[WorkspaceView]', () => {
     unmount();
   });
 
-  it('clears the final repository locally without calling an expired selection runtime', async () => {
-    const parsed = parseAppManifest(appManifest);
-    assert.equal(parsed.ok, true);
-    if (!parsed.ok) return;
-    const fetchCalls: (string | URL | Request)[] = [];
-    const originalFetch = globalThis.fetch;
-    globalThis.fetch = Object.assign(
-      async (input: string | URL | Request) => {
-        fetchCalls.push(input);
-        return new Response(null, { status: 410 });
-      },
-      { preconnect: originalFetch.preconnect }
-    );
-    try {
-      const { container, unmount } = render(
-        <ZoraRuntimeProvider
-          initialMode={parsed.manifest.activeThemeMode ?? 'light'}
-          themeConfig={parsed.manifest.themes[parsed.manifest.activeThemeId]}
-        >
-          <WorkspaceView
-            currentSource="ankhorage"
-            projectName="Atlas"
-            repositories={[
-              {
-                id: 'atlas',
-                name: 'atlas',
-                owner: 'ankhorage',
-                selected: true,
-                url: 'https://github.com/ankhorage/atlas',
-                visibility: 'public',
-              },
-            ]}
-            runtimeId="expired-runtime"
-            workspace={{ ok: false, error: 'Dependency analysis failed.' }}
-          />
-        </ZoraRuntimeProvider>
-      );
-      await React.act(async () =>
-        container
-          .querySelector<HTMLButtonElement>('[aria-label="Open repository source and workspace"]')
-          ?.click()
-      );
-      const picker = [...document.querySelectorAll<HTMLButtonElement>('button')].find(button =>
-        button.textContent?.startsWith('Repositories (')
-      );
-      await React.act(async () => picker?.click());
-      const deselectAll = [...document.querySelectorAll<HTMLButtonElement>('button')].find(
-        button => button.textContent === 'Deselect all'
-      );
-      await React.act(async () => deselectAll?.click());
-
-      // Default branch discovery may query the branch route; the expired runtime must never be called.
-      assert.deepEqual(
-        fetchCalls.filter(call => String(call).includes('/api/workspace/selection')),
-        []
-      );
-      assert.equal(
-        container.textContent?.includes('Select one or more repositories to inspect.'),
-        true
-      );
-      unmount();
-    } finally {
-      globalThis.fetch = originalFetch;
-    }
-  });
-
-  it('keeps repository and workspace actions in one accessible mobile source workflow', async () => {
-    const parsed = parseAppManifest(appManifest);
-    assert.equal(parsed.ok, true);
-    if (!parsed.ok) return;
-    const { container, unmount } = render(
-      <ZoraRuntimeProvider
-        initialMode={parsed.manifest.activeThemeMode ?? 'light'}
-        themeConfig={parsed.manifest.themes[parsed.manifest.activeThemeId]}
-      >
-        <WorkspaceView
-          currentSource="ankhorage"
-          projectName="Atlas"
-          repositories={[
-            {
-              id: 'atlas',
-              name: 'atlas',
-              owner: 'ankhorage',
-              selected: true,
-              url: 'https://github.com/ankhorage/atlas',
-              visibility: 'public',
-            },
-          ]}
-          workspace={{ ok: false, error: 'Dependency analysis failed.' }}
-        />
-      </ZoraRuntimeProvider>
-    );
-    const sourceEntry = container.querySelector<HTMLButtonElement>(
-      '[aria-label="Open repository source and workspace"]'
-    );
-
-    assert.equal(sourceEntry !== null, true);
-    await React.act(async () => sourceEntry?.click());
-    assert.equal(document.body.textContent?.includes('Repository source'), true);
-    assert.equal(
-      [...document.body.querySelectorAll<HTMLButtonElement>('button')].some(
-        button => button.textContent === 'Workspace'
-      ),
-      true
-    );
-    assert.equal(
-      document.body.querySelector('[aria-label="Close repository source"]') !== null,
-      true
-    );
-    assert.equal(
-      [...document.body.querySelectorAll('button')].some(button =>
-        button.textContent?.includes('Done')
-      ),
-      true
-    );
-    const close = [...document.body.querySelectorAll<HTMLButtonElement>('button')].find(button =>
-      button.textContent?.includes('Done')
-    );
-    await React.act(async () => close?.click());
-    assert.equal(document.body.textContent?.includes('Repository source'), false);
-    unmount();
-  });
-
   it('reports selected, pending, successful, failed, and cancelled repositories without calling pending work failed', () => {
     const parsed = parseAppManifest(appManifest);
     assert.equal(parsed.ok, true);
@@ -230,7 +46,6 @@ describe('[WorkspaceView]', () => {
         themeConfig={parsed.manifest.themes[parsed.manifest.activeThemeId]}
       >
         <WorkspaceView
-          currentSource="ankhorage"
           projectName="GitHub workspace"
           repositoryStatuses={[
             status('loading'),

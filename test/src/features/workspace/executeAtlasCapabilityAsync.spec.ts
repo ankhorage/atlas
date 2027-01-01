@@ -15,12 +15,14 @@ describe('[executeAtlasCapabilityAsync]', () => {
     Object.defineProperty(globalThis, 'window', {
       configurable: true,
       value: {
+        clearTimeout,
         confirm: () => true,
         history: { pushState: () => undefined, replaceState: () => undefined },
         localStorage: createStorage(),
         location: { search: '' },
         prompt: () => prompts.shift() ?? null,
         sessionStorage: createStorage(),
+        setTimeout,
       },
     });
     globalThis.fetch = Object.assign(

@@ -56,6 +56,7 @@
   "files": [
     "dist",
     "ankh.config.json",
+    "public",
     ".next/BUILD_ID",
     ".next/*.js",
     ".next/*.json",
@@ -179,8 +180,9 @@
     }
   },
   "scripts": {
+    "app:export": "bun src/features/application-materialization/adapters/inbound/bun/runAtlasApplicationExportAsync.ts",
     "app:materialize": "bun src/features/application-materialization/adapters/inbound/bun/runAtlasApplicationMaterializationAsync.ts",
-    "build": "bun run build:package && bun src/features/offline-export/adapters/outbound/bun/buildOfflineWorkspaceBundle.ts && next build",
+    "build": "bun run build:package && bun src/features/offline-export/adapters/outbound/bun/buildOfflineWorkspaceBundle.ts && bun run app:export && next build",
     "build:package": "rm -rf dist && bun build --target=node --format=esm --outdir dist --root src --bundle src/capabilities/index.ts src/cli/index.ts && bun build --target=node --format=esm --outdir dist --root . --bundle bin/atlas.ts && bun x tsc -p tsconfig.package.json",
     "dev": "next dev",
     "devtools:changeset:create": "ankh devtools changeset create",
@@ -237,7 +239,7 @@
     "@ankhorage/rules-architecture": "^0.8.0",
     "@ankhorage/runtime": "^6.15.9",
     "@ankhorage/utility": "^1.15.3",
-    "@ankhorage/zora": "36.23.0",
+    "@ankhorage/zora": "36.24.0",
     "@artiphishle/testosterone": "^0.3.11",
     "ankh-hooks": "^1.5.2",
     "cytoscape": "^3.35.1",

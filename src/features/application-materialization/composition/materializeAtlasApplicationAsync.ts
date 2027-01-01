@@ -8,10 +8,13 @@ import {
 } from '@ankhorage/projects';
 
 import { readAtlasApplicationDependenciesAsync } from '@/features/application-materialization/adapters/outbound/bun/readAtlasApplicationDependenciesAsync';
-import { writeAtlasApplicationModuleAsync } from '@/features/application-materialization/adapters/outbound/bun/writeAtlasApplicationModuleAsync';
+import { writeAtlasApplicationModulesAsync } from '@/features/application-materialization/adapters/outbound/bun/writeAtlasApplicationModulesAsync';
 import { ATLAS_BINDING_CONTEXT } from '@/features/application-materialization/constants/bindingContext';
 import { ATLAS_CAPABILITY_EXECUTOR } from '@/features/application-materialization/constants/capabilityExecutor';
-import { ATLAS_COLOR_PICKER_REGISTRY_ENTRY } from '@/features/application-materialization/constants/componentRegistryEntry';
+import {
+  ATLAS_COLOR_PICKER_REGISTRY_ENTRY,
+  ATLAS_WORKSPACE_PANELS_REGISTRY_ENTRY,
+} from '@/features/application-materialization/constants/componentRegistryEntry';
 
 /***
  * Materialize the Atlas application from its own root manifest through the published Projects and
@@ -31,7 +34,10 @@ export async function materializeAtlasApplicationAsync(input: AtlasApplicationIn
       input.applicationDirectory
     ),
     applicationDirectory: input.applicationDirectory,
-    componentRegistryEntries: [ATLAS_COLOR_PICKER_REGISTRY_ENTRY],
+    componentRegistryEntries: [
+      ATLAS_COLOR_PICKER_REGISTRY_ENTRY,
+      ATLAS_WORKSPACE_PANELS_REGISTRY_ENTRY,
+    ],
     navigator: {
       bindings: { guards: {}, screens: {} },
       expoRouterVersion: EXPO_ROUTER_VERSION,
@@ -59,23 +65,30 @@ export async function materializeAtlasApplicationAsync(input: AtlasApplicationIn
 
 /*** Write the application-owned modules that the generated shell and registry import. */
 async function writeApplicationModulesAsync(input: AtlasApplicationInput) {
-  await writeAtlasApplicationModuleAsync({
+  await writeAtlasApplicationModulesAsync({
     ...input,
-    declarationSource: CAPABILITY_EXECUTOR_DECLARATION,
-    moduleSpecifier: ATLAS_CAPABILITY_EXECUTOR.moduleSpecifier,
-    sourcePath: `${APPLICATION_MODULE_SOURCE_DIRECTORY}/${ATLAS_CAPABILITY_EXECUTOR.exportName}.ts`,
-  });
-  await writeAtlasApplicationModuleAsync({
-    ...input,
-    declarationSource: BINDING_CONTEXT_DECLARATION,
-    moduleSpecifier: ATLAS_BINDING_CONTEXT.moduleSpecifier,
-    sourcePath: `${APPLICATION_MODULE_SOURCE_DIRECTORY}/${ATLAS_BINDING_CONTEXT.exportName}.ts`,
-  });
-  await writeAtlasApplicationModuleAsync({
-    ...input,
-    declarationSource: COLOR_PICKER_DECLARATION,
-    moduleSpecifier: ATLAS_COLOR_PICKER_REGISTRY_ENTRY.moduleSpecifier,
-    sourcePath: `${APPLICATION_MODULE_SOURCE_DIRECTORY}/${ATLAS_COLOR_PICKER_REGISTRY_ENTRY.exportName}.tsx`,
+    modules: [
+      {
+        declarationSource: CAPABILITY_EXECUTOR_DECLARATION,
+        moduleSpecifier: ATLAS_CAPABILITY_EXECUTOR.moduleSpecifier,
+        sourcePath: `${APPLICATION_MODULE_SOURCE_DIRECTORY}/${ATLAS_CAPABILITY_EXECUTOR.exportName}.ts`,
+      },
+      {
+        declarationSource: BINDING_CONTEXT_DECLARATION,
+        moduleSpecifier: ATLAS_BINDING_CONTEXT.moduleSpecifier,
+        sourcePath: `${APPLICATION_MODULE_SOURCE_DIRECTORY}/${ATLAS_BINDING_CONTEXT.exportName}.ts`,
+      },
+      {
+        declarationSource: COLOR_PICKER_DECLARATION,
+        moduleSpecifier: ATLAS_COLOR_PICKER_REGISTRY_ENTRY.moduleSpecifier,
+        sourcePath: `${APPLICATION_MODULE_SOURCE_DIRECTORY}/${ATLAS_COLOR_PICKER_REGISTRY_ENTRY.exportName}.tsx`,
+      },
+      {
+        declarationSource: WORKSPACE_PANELS_DECLARATION,
+        moduleSpecifier: ATLAS_WORKSPACE_PANELS_REGISTRY_ENTRY.moduleSpecifier,
+        sourcePath: `${APPLICATION_MODULE_SOURCE_DIRECTORY}/${ATLAS_WORKSPACE_PANELS_REGISTRY_ENTRY.exportName}.tsx`,
+      },
+    ],
   });
 }
 
@@ -108,6 +121,11 @@ export declare function ${ATLAS_COLOR_PICKER_REGISTRY_ENTRY.exportName}(props: {
   readonly repositoryId: string;
   readonly repositoryLabel: string;
 }): ReactNode;
+`;
+
+const WORKSPACE_PANELS_DECLARATION = `import type { ReactNode } from 'react';
+
+export declare function ${ATLAS_WORKSPACE_PANELS_REGISTRY_ENTRY.exportName}(): ReactNode;
 `;
 
 interface AtlasApplicationInput {

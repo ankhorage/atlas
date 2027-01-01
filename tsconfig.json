@@ -24,7 +24,7 @@
     "strict": true,
     "target": "ES2022"
   },
-  "exclude": ["node_modules", "examples"],
+  "exclude": ["node_modules", "examples", "test/e2e/next-fixture-app/build*"],
   "include": [
     "next-env.d.ts",
     "**/*.ts",

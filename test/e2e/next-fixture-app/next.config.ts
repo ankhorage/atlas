@@ -12,6 +12,7 @@ const nextConfig: NextConfig = {
   distDir: process.env.ATLAS_FIXTURE_DIST_DIR ?? 'build',
   env: { ATLAS_FIXTURE_ROOT: resolve(root, 'test/fixtures/workspace-multi') },
   experimental: { externalDir: true },
+  rewrites: () => Promise.resolve([{ source: '/', destination: '/index.html' }]),
   outputFileTracingRoot: root,
   typescript: { tsconfigPath: 'tsconfig.next.json' },
   turbopack: { root, resolveAlias: aliases },

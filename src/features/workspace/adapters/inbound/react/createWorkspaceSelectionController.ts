@@ -1,65 +1,46 @@
-'use client';
 /* eslint-disable max-lines */
-import { useCallback, useEffect, useRef } from 'react';
-
-import type { WorkspaceSelectionEventDetail } from '@/features/workspace/adapters/inbound/react/ProjectSourceForm';
 import {
   streamWorkspaceSelectionAsync,
   type WorkspaceProgressFrame,
   WorkspaceSelectionError,
   type WorkspaceSelectionRequest,
 } from '@/features/workspace/adapters/inbound/react/workspaceSelectionTransport';
+import type { WorkspaceSelectionEventDetail } from '@/features/workspace/adapters/inbound/react/workspaceSelectionTypes';
 import { isWorkspaceSelectionSource } from '@/features/workspace/application/use-cases/isWorkspaceSelectionSource';
 import type { WorkspaceLoadResult, WorkspaceRepositoryLoadStatus } from '@/types/workspace';
 
-/*** Applies the newest streamed repository-selection operation without replacing the graph runtime. */
-export function useWorkspaceRepositorySelection(
-  initialSource: string | undefined,
-  initialSelectedIds: readonly string[],
-  liveWorkspace: LiveWorkspace,
-  setLiveWorkspace: (value: ((current: LiveWorkspace) => LiveWorkspace) | LiveWorkspace) => void
-): (detail: WorkspaceSelectionEventDetail) => void {
-  const operation = useWorkspaceSelectionOperation(
-    initialSource,
-    initialSelectedIds,
-    liveWorkspace,
-    setLiveWorkspace
-  );
-  return useCallback(detail => void operation.current(detail), [operation]);
-}
-
-/*** Owns request generation, cancellation, and the latest browser selection outside render closures. */
-function useWorkspaceSelectionOperation(
-  initialSource: string | undefined,
-  initialSelectedIds: readonly string[],
-  liveWorkspace: LiveWorkspace,
-  setLiveWorkspace: (value: ((current: LiveWorkspace) => LiveWorkspace) | LiveWorkspace) => void
-) {
-  const state = useRef<WorkspaceSelectionState>({
+/***
+ * Own request generation, cancellation, and the latest selection of one analyzed workspace, outside
+ * any UI framework, so every host streams selection changes the same way.
+ */
+export function createWorkspaceSelectionController(input: WorkspaceSelectionControllerInput) {
+  const { setLiveWorkspace } = input;
+  const state: WorkspaceSelectionState = {
     controller: undefined,
     branchSelections: {},
     generation: 0,
     inFlight: false,
     pendingSelection: undefined,
-    selectedIds: new Set(initialSelectedIds),
-    source: normalizeSource(initialSource),
+    selectedIds: new Set(input.initialSelectedIds),
+    source: normalizeSource(input.initialSource),
     supersedes: false,
     timer: undefined,
-    workspace: liveWorkspace,
-  });
-  useEffect(() => {
-    state.current.workspace = liveWorkspace;
-  }, [liveWorkspace]);
-  useEffect(
-    () => () => {
-      if (state.current.timer !== undefined) window.clearTimeout(state.current.timer);
-      state.current.controller?.abort();
+    workspace: input.liveWorkspace,
+  };
+  return {
+    /** Stop the debounce and the running stream when the owning host goes away. */
+    dispose: () => {
+      if (state.timer !== undefined) window.clearTimeout(state.timer);
+      state.controller?.abort();
+      state.generation += 1;
     },
-    []
-  );
-  return useRef((detail: WorkspaceSelectionEventDetail) =>
-    scheduleWorkspaceSelection(state.current, detail, setLiveWorkspace)
-  );
+    select: (detail: WorkspaceSelectionEventDetail) =>
+      scheduleWorkspaceSelection(state, detail, setLiveWorkspace),
+    /** Record the workspace the host currently shows. */
+    setWorkspace: (workspace: LiveWorkspace) => {
+      state.workspace = workspace;
+    },
+  };
 }
 
 /*** Coalesce picker changes before opening a stream; later changes wait for the active stream. */
@@ -427,4 +408,13 @@ export interface LiveWorkspace {
 interface LiveSelection {
   readonly repositoryIds: readonly string[];
   readonly source: string;
+}
+
+interface WorkspaceSelectionControllerInput {
+  readonly initialSelectedIds: readonly string[];
+  readonly initialSource: string | undefined;
+  readonly liveWorkspace: LiveWorkspace;
+  readonly setLiveWorkspace: (
+    value: ((current: LiveWorkspace) => LiveWorkspace) | LiveWorkspace
+  ) => void;
 }

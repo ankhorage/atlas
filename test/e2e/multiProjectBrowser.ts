@@ -155,6 +155,7 @@ async function runAcceptanceAsync(): Promise<void> {
   try {
     assertScenarioRegistry();
     await prepareFixtureBuildAsync();
+    await exportFixtureApplicationAsync();
     await buildFixtureAsync();
     await assertFixtureBuildAsync(fixtureBuildDirectory);
     await startFixtureServerAsync();
@@ -189,6 +190,18 @@ async function prepareFixtureBuildAsync(): Promise<void> {
   await stopPreviousFixtureServerAsync();
   await assertFixtureBuildIsUnusedAsync();
   await rm(fixtureBuildDirectory, { force: true, recursive: true });
+}
+
+/*** Exports the materialized Atlas application that the fixture serves beside its fixture APIs. */
+async function exportFixtureApplicationAsync(): Promise<void> {
+  const output = await runProcessAsync(
+    'bun',
+    ['run', 'app:export', resolve(fixtureApplication, 'public')],
+    process.cwd(),
+    [0],
+    fixtureEnvironment
+  );
+  await writeFile(resolve(evidenceDirectory, 'fixture-export.log'), output);
 }
 
 /*** Builds the isolated Next fixture to completion before its single owned server starts. */
@@ -589,6 +602,14 @@ async function closeMobileRepositorySourceDialogAsync(page: Page): Promise<void>
 async function closeRepositoryPickerAsync(page: Page): Promise<void> {
   const search = page.getByPlaceholder('Search repositories');
   if (await search.isVisible()) {
+    // A compact-width sheet accepts Escape once its opening transition has moved focus into it.
+    await page.waitForFunction(() => {
+      const backdrop = document.querySelector('[aria-label="Close bottom sheet"]');
+      return (
+        backdrop === null ||
+        backdrop.closest('[role="dialog"]')?.contains(document.activeElement) === true
+      );
+    });
     await page.keyboard.press('Escape');
     await search.waitFor({ state: 'hidden' });
   }
@@ -1465,8 +1486,11 @@ const scenarios: readonly Scenario[] = [
       await rename.click();
       await page.reload({ waitUntil: 'networkidle' });
       await openWorkspaceMenuAsync(page);
+      await page
+        .getByRole('button', { name: 'Saved workspace, Renamed workspace', exact: true })
+        .waitFor();
       assert(
-        (await page.getByLabel('Saved workspace').inputValue()) === 'acceptance-workspace',
+        new URL(page.url()).searchParams.get('workspace') === 'acceptance-workspace',
         'Renamed workspace did not persist its stable workspace identity.'
       );
       page.once('dialog', dialog => dialog.accept());
@@ -1474,10 +1498,9 @@ const scenarios: readonly Scenario[] = [
       await page.waitForURL(openedUrl => openedUrl.searchParams.get('workspace') === null);
       await page.reload({ waitUntil: 'networkidle' });
       await openWorkspaceMenuAsync(page);
-      assert(
-        (await page.getByLabel('Saved workspace').inputValue()) === '',
-        'Deleted workspace was restored after reload.'
-      );
+      await page
+        .getByRole('button', { name: 'Saved workspace, Unsaved workspace', exact: true })
+        .waitFor();
       return [];
     }
   ),
@@ -1590,8 +1613,8 @@ const scenarios: readonly Scenario[] = [
   ),
   scenario('theme-behavior', 'Switches ZORA light and dark themes.', async page => {
     await openWorkspaceAsync(page);
-    await page.getByRole('button', { name: 'Switch to dark mode' }).click();
-    await page.getByRole('button', { name: 'Switch to light mode' }).waitFor();
+    await page.getByRole('button', { name: 'Use dark mode' }).click();
+    await page.getByRole('button', { name: 'Use light mode' }).waitFor();
     return [];
   }),
   scenario(
@@ -1610,11 +1633,11 @@ const scenarios: readonly Scenario[] = [
         'Header actions do not retain their responsive layout policy.'
       );
       await assertTopmostControlAsync(
-        page.getByRole('button', { name: 'Switch to dark mode' }),
+        page.getByRole('button', { name: 'Use dark mode' }),
         'Theme control'
       );
-      await page.getByRole('button', { name: 'Switch to dark mode' }).click();
-      await page.getByRole('button', { name: 'Switch to light mode' }).waitFor();
+      await page.getByRole('button', { name: 'Use dark mode' }).click();
+      await page.getByRole('button', { name: 'Use light mode' }).waitFor();
       return [];
     }
   ),
@@ -1802,7 +1825,7 @@ async function captureResponsiveEvidenceAsync(
   viewport: { readonly height: number; readonly width: number },
   theme: 'dark' | 'light'
 ) {
-  const expectedThemeActionName = `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`;
+  const expectedThemeActionName = `Use ${theme === 'dark' ? 'light' : 'dark'} mode`;
   const themeAction = page.getByRole('button', { exact: true, name: expectedThemeActionName });
   await themeAction.waitFor();
   const evidence = await page.evaluate(() => {
@@ -1822,9 +1845,12 @@ async function captureResponsiveEvidenceAsync(
         button.getAttribute('aria-label') === 'Fit graph and optimize spacing for readability'
     );
     const zoom = document.querySelector('[aria-label="Zoom"]');
-    const repositoryEntry = document.querySelector(
-      '[aria-label="Open repository source and workspace"]'
-    );
+    // Compact widths offer the entry trigger; wider ones show the source controls it would open.
+    const repositoryEntry = [
+      ...document.querySelectorAll(
+        '[aria-label="Open repository source and workspace"], [placeholder="@me or GitHub owner"]'
+      ),
+    ].find(element => element.checkVisibility({ opacityProperty: true }));
     const selected = document.querySelector('[role="application"][aria-label="Graph"]');
     return {
       document: {
@@ -1948,7 +1974,7 @@ async function exerciseMobileInteractionContractAsync(page: Page): Promise<void>
     await page.getByRole('checkbox', { name: 'bulk-pending/repository-0' }).isChecked(),
     'Repository selection was not retained in the mobile dialog.'
   );
-  await page.keyboard.press('Escape');
+  await closeRepositoryPickerAsync(page);
   await page.keyboard.press('Escape');
   await page.getByText('Repository source', { exact: true }).waitFor({ state: 'detached' });
   await sourceEntry.waitFor({ state: 'visible' });
@@ -2511,25 +2537,25 @@ function assertDimensionsEqual(
 
 /*** Toggles whichever theme action is currently exposed without assuming the browser's initial color scheme. */
 async function toggleThemeAsync(page: Page) {
-  const darkAction = page.getByRole('button', { exact: true, name: 'Switch to dark mode' });
+  const darkAction = page.getByRole('button', { exact: true, name: 'Use dark mode' });
   if (await darkAction.isVisible()) {
     await darkAction.click();
-    await page.getByRole('button', { exact: true, name: 'Switch to light mode' }).waitFor();
+    await page.getByRole('button', { exact: true, name: 'Use light mode' }).waitFor();
     return;
   }
-  await page.getByRole('button', { exact: true, name: 'Switch to light mode' }).click();
+  await page.getByRole('button', { exact: true, name: 'Use light mode' }).click();
   await darkAction.waitFor();
 }
 
 /*** Selects a concrete ZORA theme without depending on the context's initial color preference. */
 async function setThemeAsync(page: Page, theme: 'dark' | 'light') {
-  const currentAction = `Switch to ${theme === 'dark' ? 'dark' : 'light'} mode`;
+  const currentAction = `Use ${theme === 'dark' ? 'dark' : 'light'} mode`;
   const action = page.getByRole('button', { exact: true, name: currentAction });
   if (await action.isVisible()) await action.click();
   await page
     .getByRole('button', {
       exact: true,
-      name: `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`,
+      name: `Use ${theme === 'dark' ? 'light' : 'dark'} mode`,
     })
     .waitFor();
 }
@@ -2637,13 +2663,13 @@ async function waitForServerAsync(): Promise<void> {
   throw new Error('Timed out waiting for the fixture application.');
 }
 
-/*** Fetches every initial Next script and stylesheet before the browser matrix starts. */
+/*** Fetches every initial application script and stylesheet before the browser matrix starts. */
 async function assertFixtureAssetsAsync(): Promise<void> {
   const response = await fetch(url);
   assert(response.ok, `Fixture root returned ${response.status}.`);
   const document = await response.text();
-  const assets = [...document.matchAll(/(?:src|href)="(\/_next\/[^"?]+)/gu)].map(match => match[1]);
-  assert(assets.length > 0, 'Fixture root did not reference any generated Next assets.');
+  const assets = [...document.matchAll(/(?:src|href)="(\/_expo\/[^"?]+)/gu)].map(match => match[1]);
+  assert(assets.length > 0, 'Fixture root did not reference any exported application assets.');
   await Promise.all(
     assets.map(async asset => {
       const assetResponse = await fetch(`${url}${asset}`);

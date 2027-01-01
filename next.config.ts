@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
     '/*': ['./examples/typescript/my-app/**/*'],
   },
   output: 'standalone',
+  // The UI is the exported Ankhorage application in `public`; Next.js hosts it and the API routes.
+  rewrites: () => Promise.resolve([{ source: '/', destination: '/index.html' }]),
   turbopack: {
     resolveAlias: { 'react-native': 'react-native-web' },
   },

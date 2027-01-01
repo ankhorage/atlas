@@ -4,7 +4,8 @@ import type { StateAdapter } from '@ankhorage/contracts';
 import { createBrowserSettings } from '@/features/settings/adapters/outbound/browser/createBrowserSettings';
 import { bindRepositorySourceRuntime } from '@/features/workspace/adapters/inbound/react/createRepositorySourceRuntime';
 import { createSelectionPublisher } from '@/features/workspace/adapters/inbound/react/createSelectionPublisher';
-import { readActiveWorkspaceId } from '@/features/workspace/adapters/inbound/react/readActiveWorkspaceId';
+import { openSettingsStorage } from '@/features/workspace/adapters/inbound/react/openSettingsStorage';
+import { readSettingsScope } from '@/features/workspace/adapters/inbound/react/readSettingsScope';
 import { toRuntimeColorTone } from '@/features/workspace/adapters/inbound/react/toRuntimeColorTone';
 
 import { isRecord } from './isRecord';
@@ -18,10 +19,7 @@ export function openRepositorySourceSession(stateAdapter: StateAdapter) {
   if (existing !== undefined) return existing;
   initializeRepositorySourceState(stateAdapter);
   const readSettings = () =>
-    createBrowserSettings(
-      window.localStorage,
-      readActiveWorkspaceId(stateAdapter) ?? DEFAULT_WORKSPACE_SCOPE
-    );
+    createBrowserSettings(openSettingsStorage(stateAdapter), readSettingsScope(stateAdapter));
   const sourceRuntime = bindRepositorySourceRuntime(stateAdapter, {
     get repositoryColors() {
       return readSettings().repositoryColors;
@@ -62,7 +60,6 @@ function initializeRepositorySourceState(stateAdapter: StateAdapter): void {
   });
 }
 
-const DEFAULT_WORKSPACE_SCOPE = 'default';
 const sessions = new WeakMap<StateAdapter, RepositorySourceSession>();
 
 interface RepositorySourceSession {

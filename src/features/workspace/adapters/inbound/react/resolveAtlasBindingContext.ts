@@ -2,6 +2,8 @@ import type { StateAdapter } from '@ankhorage/contracts';
 
 import { GITHUB_ACCOUNT_ACTIONS } from '@/features/github-auth/constants/accountActions';
 import { resolveRepositorySourceBindingContext } from '@/features/workspace/adapters/inbound/react/resolveRepositorySourceBindingContext';
+import { createWorkspaceBreadcrumbItems } from '@/features/workspace/application/use-cases/createWorkspaceBreadcrumbItems';
+import type { ProjectTreeNode } from '@/types/projectTree';
 
 import { isRecord } from './isRecord';
 
@@ -18,10 +20,15 @@ export function resolveAtlasBindingContext(stateAdapter: StateAdapter): Record<s
   const activeId = read('savedWorkspaces.activeId');
   return {
     ...resolveRepositorySourceBindingContext(stateAdapter),
+    breadcrumbs: listBreadcrumbs(read),
     accountActions: listAccountActions(account),
     accountAvatarSource:
       typeof account.avatarUrl === 'string' ? { uri: account.avatarUrl } : undefined,
     accountMessage: account.status === 'unavailable' ? account.message : '',
+    accountMenuLabel:
+      typeof account.displayName === 'string'
+        ? `${account.displayName} account menu`
+        : 'GitHub account menu',
     accountName: typeof account.displayName === 'string' ? account.displayName : 'GitHub account',
     noActiveWorkspace: typeof activeId !== 'string' || activeId === '',
     savedWorkspaceOptions: Array.isArray(options) ? options : [],
@@ -32,6 +39,18 @@ export function resolveAtlasBindingContext(stateAdapter: StateAdapter): Record<s
           ? 'Unsaved changes'
           : '',
   };
+}
+
+/*** Name the package scope of the analyzed workspace as the served header does. */
+function listBreadcrumbs(read: (path: string) => unknown) {
+  const projectName = read('workspaceAnalysis.live.projectName');
+  const tree = read('workspaceAnalysis.live.workspace.value.tree');
+  const currentPackage = read('workspaceNavigation.currentPackage');
+  return createWorkspaceBreadcrumbItems(
+    typeof currentPackage === 'string' ? currentPackage : '',
+    typeof projectName === 'string' ? projectName : '',
+    Array.isArray(tree) ? (tree as readonly ProjectTreeNode[]) : []
+  );
 }
 
 /*** Offer exactly the actions that the served account menu offers for this session. */

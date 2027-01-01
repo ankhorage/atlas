@@ -1,6 +1,7 @@
 .git
 .next
 .ankh
+public
 node_modules
 test
 coverage

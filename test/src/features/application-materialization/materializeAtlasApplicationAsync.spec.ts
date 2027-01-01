@@ -1,6 +1,6 @@
 import { mkdtemp, readdir, readFile, rm, symlink } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { resolve } from 'node:path';
+import { dirname, resolve } from 'node:path';
 
 import { createRuntimeMemoryStateAdapter } from '@ankhorage/runtime';
 import { after, assert, before, describe, it } from '@artiphishle/testosterone';
@@ -46,8 +46,7 @@ describe('[materializeAtlasApplicationAsync]', () => {
 
   it('writes the application executor as a self-contained module', async () => {
     const modulePath = resolve(targetDirectory, 'src/atlas/executeAtlasCapabilityAsync.js');
-    const source = await readFile(modulePath, 'utf8');
-    const imports = new Bun.Transpiler({ loader: 'js' }).scanImports(source);
+    const { imports } = await readModuleGraphAsync(modulePath);
 
     assert.deepEqual(
       imports.filter(({ path }) => !path.startsWith('@ankhorage/')),
@@ -61,16 +60,30 @@ describe('[materializeAtlasApplicationAsync]', () => {
     assert.deepEqual(result, { data: { owner: 'ankhorage' }, ok: true });
   });
 
+  it('bundles the per-StateAdapter sessions once for every application module', async () => {
+    const directory = resolve(targetDirectory, 'src/atlas');
+    const sources = await Promise.all(
+      (await readdir(directory))
+        .filter(name => name.endsWith('.js'))
+        .map(name => readFile(resolve(directory, name), 'utf8'))
+    );
+
+    for (const declaration of [
+      'function openWorkspaceAnalysisSession(',
+      'function openRepositorySourceSession(',
+    ]) {
+      assert.equal(sources.filter(source => source.includes(declaration)).length, 1);
+    }
+  });
+
   it('registers the existing color picker with the shared Runtime StateAdapter', async () => {
     const registry = await readFile(
       resolve(targetDirectory, 'src/generated/runtimeComponentRegistry.tsx'),
       'utf8'
     );
-    const source = await readFile(
-      resolve(targetDirectory, 'src/atlas/RepositorySourceColorPickerEntry.js'),
-      'utf8'
+    const { imports, source } = await readModuleGraphAsync(
+      resolve(targetDirectory, 'src/atlas/RepositorySourceColorPickerEntry.js')
     );
-    const imports = new Bun.Transpiler({ loader: 'js' }).scanImports(source);
 
     assert.equal(registry.includes("from '@/atlas/RepositorySourceColorPickerEntry';"), true);
     assert.equal(registry.includes("'RepositorySourceColorPicker': "), true);
@@ -97,7 +110,12 @@ describe('[materializeAtlasApplicationAsync]', () => {
     const stateAdapter = createRuntimeMemoryStateAdapter();
 
     assert.equal(shell.includes('<GeneratedApplicationBindingContext'), true);
-    assert.equal(shell.includes('["account","repositorySource","savedWorkspaces"]'), true);
+    assert.equal(
+      shell.includes(
+        '["account","repositorySource","savedWorkspaces","workspaceAnalysis","workspaceNavigation"]'
+      ),
+      true
+    );
     assert.equal(resolveAtlasBindingContext(stateAdapter).triggerLabel, 'Repositories (0/0)');
     await stateAdapter.set('repositorySource', {
       branches: {},
@@ -129,6 +147,7 @@ describe('[materializeAtlasApplicationAsync]', () => {
     );
     const packageNames = sources
       .flatMap(source => new Bun.Transpiler({ loader: 'js' }).scanImports(source))
+      .filter(({ path }) => !path.startsWith('./'))
       .map(({ path }) =>
         path
           .split('/')
@@ -154,4 +173,50 @@ describe('[materializeAtlasApplicationAsync]', () => {
     assert.equal(registry.includes('Avatar'), true);
     assert.equal(registry.includes('Image'), true);
   });
+
+  it('registers the existing workspace panels with their stylesheets', async () => {
+    const registry = await readFile(
+      resolve(targetDirectory, 'src/generated/runtimeComponentRegistry.tsx'),
+      'utf8'
+    );
+    const { imports } = await readModuleGraphAsync(
+      resolve(targetDirectory, 'src/atlas/WorkspacePanelsEntry.js')
+    );
+    const files = await readdir(resolve(targetDirectory, 'src/atlas'));
+
+    assert.equal(registry.includes("'AtlasWorkspacePanels': "), true);
+    assert.equal(registry.includes('Breadcrumbs'), true);
+    assert.deepEqual(
+      imports.filter(
+        ({ path }) =>
+          path.startsWith('@ankhorage/zora/web/') &&
+          path !== '@ankhorage/zora/web/graph-view' &&
+          path !== '@ankhorage/zora/web/tree-view'
+      ),
+      []
+    );
+    assert.deepEqual(
+      imports.filter(({ path }) => path.endsWith('.css') && !files.includes(path.slice(2))),
+      []
+    );
+    assert.equal(files.includes('DependencyGraphView.module.css'), true);
+  });
 });
+
+/*** Read one generated module together with the chunks it shares with its siblings. */
+async function readModuleGraphAsync(entryPath: string) {
+  const pending = [entryPath];
+  const sources = new Map<string, string>();
+  const imports: { readonly path: string }[] = [];
+  for (let path = pending.pop(); path !== undefined; path = pending.pop()) {
+    if (sources.has(path)) continue;
+    const source = await readFile(path, 'utf8');
+    sources.set(path, source);
+    for (const imported of new Bun.Transpiler({ loader: 'js' }).scanImports(source)) {
+      if (imported.path.startsWith('./') && imported.path.endsWith('.js'))
+        pending.push(resolve(dirname(path), imported.path));
+      else imports.push(imported);
+    }
+  }
+  return { imports, source: [...sources.values()].join('\n') };
+}

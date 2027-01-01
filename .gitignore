@@ -28,6 +28,8 @@ yarn.lock
 # production
 /build
 /dist
+/public/
+/test/e2e/next-fixture-app/public/
 
 # misc
 .DS_Store

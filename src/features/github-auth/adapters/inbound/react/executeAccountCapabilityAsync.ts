@@ -10,8 +10,7 @@ import type {
  */
 export async function executeAccountCapabilityAsync(
   args: RuntimeCapabilityExecutionArgs,
-  stateAdapter: StateAdapter,
-  beforeRedirect: () => void
+  stateAdapter: StateAdapter
 ): Promise<RuntimeCapabilityExecutionResult> {
   if (args.capability === 'account.load') return loadAccountAsync(stateAdapter);
   const action = readAction(args.input);
@@ -19,10 +18,7 @@ export async function executeAccountCapabilityAsync(
     return accountFailure('missing-operation', args.capability);
   void stateAdapter.set('account.open', false);
   if (action === 'workspace') void stateAdapter.set('savedWorkspaces.open', true);
-  else {
-    beforeRedirect();
-    submitAccountForm(action);
-  }
+  else submitAccountForm(action);
   return { data: null, ok: true };
 }
 

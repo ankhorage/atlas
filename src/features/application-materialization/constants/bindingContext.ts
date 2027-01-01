@@ -2,5 +2,11 @@
 export const ATLAS_BINDING_CONTEXT = {
   exportName: 'resolveAtlasBindingContext',
   moduleSpecifier: '@/atlas/resolveAtlasBindingContext',
-  statePaths: ['repositorySource', 'savedWorkspaces', 'account'],
+  statePaths: [
+    'repositorySource',
+    'savedWorkspaces',
+    'account',
+    'workspaceAnalysis',
+    'workspaceNavigation',
+  ],
 } as const;

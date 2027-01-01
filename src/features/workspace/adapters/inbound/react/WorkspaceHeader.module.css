@@ -27,13 +27,9 @@
   min-width: 0;
 }
 
+/* The source controls wrap together with the other header actions instead of claiming a row. */
 .desktopSourceControls {
-  align-items: center;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  justify-content: flex-end;
-  min-width: 0;
+  display: contents;
 }
 
 .mobileSourceControls {
