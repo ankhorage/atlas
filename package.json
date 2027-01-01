@@ -220,7 +220,7 @@
   "dependencies": {
     "@ankhorage/api-nextjs": "^0.2.1",
     "@ankhorage/auth": "^0.4.0",
-    "@ankhorage/auth-github": "^0.2.1",
+    "@ankhorage/auth-github": "^0.3.0",
     "@ankhorage/capability": "^0.2.4",
     "@ankhorage/color-theory": "^0.5.0",
     "@ankhorage/contracts": "^31.17.1",
@@ -237,7 +237,7 @@
     "@ankhorage/rules-architecture": "^0.8.0",
     "@ankhorage/runtime": "^6.15.9",
     "@ankhorage/utility": "^1.15.3",
-    "@ankhorage/zora": "36.23.0",
+    "@ankhorage/zora": "36.24.0",
     "@artiphishle/testosterone": "^0.3.11",
     "ankh-hooks": "^1.5.2",
     "cytoscape": "^3.35.1",
