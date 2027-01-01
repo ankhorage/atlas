@@ -20,8 +20,8 @@ Build the image before any mutating lifecycle operation:
 `bun run image:build`
 
 Image construction is deliberately separate from the Infra lifecycle. The multi-stage Dockerfile
-creates a standalone production Next.js server with its static assets and the trusted fixture;
-Infra consumes the already available image and never builds application source.
+creates a standalone production Next.js server with the exported application, its static assets and
+the trusted fixture; Infra consumes the already available image and never builds application source.
 
 From the repository root, use the released `@ankhorage/infra` project lifecycle through Atlas's thin
 path adapter:
@@ -37,10 +37,16 @@ path adapter:
 local resources and require an explicit operator workflow. No CI or pull request should run them,
 and no production provider or remote infrastructure is configured by the Atlas manifest.
 
-For online development, set `ATLAS_PROJECT_PATH` to the trusted server-side project directory and
-start Next.js with `bun run dev` or `bun run start` after a production build. The browser talks only
-to `POST /api/dependency-graph`; project paths never cross the browser boundary. Do not derive API
-origins from `Host` headers.
+The user interface is the Ankhorage application materialized from `ankh.config.json` and exported
+for the web into `public/`. Next.js hosts that export and the API routes; it renders no pages of its
+own. `bun run build` exports the application, which installs the generated application's
+dependencies from the package registry. The `NEXT_PUBLIC_SETTINGS_*` viewer defaults are fixed at
+that export.
+
+For online development, set `ATLAS_PROJECT_PATH` to the trusted server-side project directory, run
+`bun run app:export` after changing the application, and start the host with `bun run dev`, or with
+`bun run start` after a production build. The browser talks only to same-origin routes under `/api`;
+project paths never cross the browser boundary. Do not derive API origins from `Host` headers.
 
 To roll back generated local state, stop using the generated artifacts and remove only the matching
 `.ankh/` state through the published Infra lifecycle after inspecting its plan. This does not affect

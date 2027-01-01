@@ -5,9 +5,9 @@ import type { ProjectFileMetadata } from '@/types/projectFiles';
 
 import { beforeEach } from 'node:test';
 import { describe, expect, it, resolve } from '@artiphishle/testosterone';
-import { getAuditAction } from '@/app/actions/audit.actions';
+import { createProjectSourceAuditAsync } from '@/features/project-source/composition/createProjectSourceAuditAsync';
 
-describe('[getAuditAction]', () => {
+describe('[createProjectSourceAuditAsync]', () => {
   beforeEach(() => {
     // keep tests deterministic; set path fresh for each test
     process.env.ATLAS_PROJECT_PATH = resolve(process.cwd(), 'examples/java/my-app');
@@ -15,7 +15,7 @@ describe('[getAuditAction]', () => {
 
   // Test: Audit output contains 'App.java' which is matched correctly, also audit.meta is correct
   it('generates correct Audit (App.java & meta property)', async () => {
-    const audit = await getAuditAction();
+    const audit = await createProjectSourceAuditAsync();
 
     const appJava = {
       className: 'App',

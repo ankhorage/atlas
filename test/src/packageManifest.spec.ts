@@ -25,6 +25,7 @@ describe('[package manifest]', () => {
     assert.deepEqual(manifest.files, [
       'dist',
       'ankh.config.json',
+      'public',
       '.next/BUILD_ID',
       '.next/*.js',
       '.next/*.json',
@@ -150,6 +151,7 @@ describe('[package manifest]', () => {
         ['repository-source-controls', 'View'],
         ['repository-source-copy-links', 'IconButton'],
         ['saved-workspaces', 'Popover'],
+        ['repository-source-footer', 'View'],
       ]
     );
     const source = tools?.children?.find(node => node.id === 'repository-source-controls');
@@ -160,7 +162,7 @@ describe('[package manifest]', () => {
         ['repository-source-discovery-status', 'Text'],
         ['repository-source-select-all', 'Button'],
         ['repository-source-deselect-all', 'Button'],
-        ['repository-source-picker', 'Popover'],
+        ['repository-source-picker-region', 'View'],
       ]
     );
     const ownerBindings = toInvocationBindings(
@@ -205,7 +207,9 @@ describe('[package manifest]', () => {
         value: { capability: 'state.repositorySource.owner' },
       });
     }
-    const picker = source?.children?.find(node => node.id === 'repository-source-picker');
+    const picker = source?.children
+      ?.find(node => node.id === 'repository-source-picker-region')
+      ?.children?.find(node => node.id === 'repository-source-picker');
     assert.equal(picker?.type, 'Popover');
     assert.deepEqual(
       manifest.dataBindings?.['repository-source-picker']?.props?.triggerLabel?.value,
@@ -239,7 +243,12 @@ describe('[package manifest]', () => {
     const repositoryRow = repositoryRows?.children?.find(
       node => node.id === 'repository-source-repository-row'
     );
-    assert.deepEqual(repositoryRow?.props, { align: 'center', direction: 'row', gap: 's' });
+    assert.deepEqual(repositoryRow?.props, {
+      align: 'center',
+      direction: 'row',
+      gap: 's',
+      wrap: 'wrap',
+    });
     assert.deepEqual(
       repositoryRow?.children?.map(node => [node.id, node.type]),
       [

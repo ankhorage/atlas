@@ -5,8 +5,8 @@ import {
   type LiveWorkspace,
 } from '@/features/workspace/adapters/inbound/react/createWorkspaceSelectionController';
 import { openRepositorySourceSession } from '@/features/workspace/adapters/inbound/react/openRepositorySourceSession';
-import type { WorkspaceSelectionEventDetail } from '@/features/workspace/adapters/inbound/react/ProjectSourceForm';
 import { requestWorkspaceRetryAsync } from '@/features/workspace/adapters/inbound/react/requestWorkspaceRetryAsync';
+import type { WorkspaceSelectionEventDetail } from '@/features/workspace/adapters/inbound/react/workspaceSelectionTypes';
 import {
   createBrowserWorkspaceGraphCache,
   createWorkspaceGraphCacheKey,

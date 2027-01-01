@@ -145,7 +145,7 @@
                   "gap": "s",
                   "align": "center",
                   "flex": 1,
-                  "minWidth": 0
+                  "minWidth": 128
                 },
                 "children": [
                   {
@@ -214,7 +214,18 @@
                           "wrap": "wrap",
                           "flexShrink": 1,
                           "minWidth": 0,
-                          "maxWidth": "100%"
+                          "maxWidth": "100%",
+                          "flexGrow": {
+                            "base": 0,
+                            "md": 1
+                          },
+                          "flexBasis": {
+                            "md": 0
+                          },
+                          "justify": {
+                            "base": "flex-start",
+                            "md": "flex-end"
+                          }
                         },
                         "children": [
                           {
@@ -225,7 +236,10 @@
                                 "base": true,
                                 "md": false
                               },
-                              "width": "100%"
+                              "width": "100%",
+                              "direction": "row",
+                              "align": "center",
+                              "justify": "space-between"
                             },
                             "children": [
                               {
@@ -234,6 +248,18 @@
                                 "props": {
                                   "children": "Repository source",
                                   "level": 2
+                                }
+                              },
+                              {
+                                "id": "repository-source-close",
+                                "type": "IconButton",
+                                "props": {
+                                  "icon": {
+                                    "name": "close-outline"
+                                  },
+                                  "label": "Close repository source",
+                                  "size": "s",
+                                  "variant": "ghost"
                                 }
                               }
                             ]
@@ -328,8 +354,23 @@
                               "align": "center",
                               "wrap": "wrap",
                               "flexShrink": 1,
-                              "minWidth": 0,
-                              "maxWidth": "100%"
+                              "minWidth": {
+                                "base": 0,
+                                "md": 240
+                              },
+                              "maxWidth": "100%",
+                              "justify": {
+                                "base": "flex-start",
+                                "md": "flex-end"
+                              },
+                              "flexGrow": {
+                                "base": 0,
+                                "md": 1
+                              },
+                              "flexBasis": {
+                                "base": "100%",
+                                "md": 0
+                              }
                             },
                             "children": [
                               {
@@ -363,116 +404,129 @@
                                 }
                               },
                               {
-                                "id": "repository-source-picker",
-                                "type": "Popover",
+                                "id": "repository-source-picker-region",
+                                "type": "View",
                                 "props": {
-                                  "triggerLabel": "Repositories (0/0)",
-                                  "open": false,
-                                  "placement": "bottom-start",
-                                  "offset": 8,
-                                  "presentation": "responsive"
+                                  "gap": "xs",
+                                  "flexShrink": 1,
+                                  "minWidth": 0,
+                                  "maxWidth": "100%"
                                 },
                                 "children": [
                                   {
-                                    "id": "repository-source-picker-content",
-                                    "type": "Card",
+                                    "id": "repository-source-picker",
+                                    "type": "Popover",
                                     "props": {
-                                      "compact": true,
-                                      "padding": "s",
-                                      "tone": "default"
+                                      "triggerLabel": "Repositories (0/0)",
+                                      "open": false,
+                                      "placement": "bottom-start",
+                                      "offset": 8,
+                                      "presentation": "responsive"
                                     },
                                     "children": [
                                       {
-                                        "id": "repository-source-picker-layout",
-                                        "type": "View",
+                                        "id": "repository-source-picker-content",
+                                        "type": "Card",
                                         "props": {
-                                          "direction": "column",
-                                          "gap": "xs"
+                                          "compact": true,
+                                          "padding": "s",
+                                          "tone": "default"
                                         },
                                         "children": [
                                           {
-                                            "id": "repository-source-search",
-                                            "type": "TextInput",
+                                            "id": "repository-source-picker-layout",
+                                            "type": "View",
                                             "props": {
-                                              "accessibilityLabel": "Search repositories",
-                                              "placeholder": "Search repositories",
-                                              "size": "s",
-                                              "value": ""
-                                            }
-                                          },
-                                          {
-                                            "id": "repository-source-repositories-scroll",
-                                            "type": "ScrollView",
-                                            "props": {
-                                              "maxHeight": 360
+                                              "direction": "column",
+                                              "gap": "xs"
                                             },
                                             "children": [
                                               {
-                                                "id": "repository-source-repositories",
-                                                "type": "View",
+                                                "id": "repository-source-search",
+                                                "type": "TextInput",
                                                 "props": {
-                                                  "direction": "column",
-                                                  "gap": "xs"
-                                                },
-                                                "repeat": {
-                                                  "source": {
-                                                    "capability": "context.visibleRepositories"
-                                                  },
-                                                  "itemAlias": "repository",
-                                                  "keyPath": "id",
-                                                  "empty": [
-                                                    {
-                                                      "id": "repository-source-repositories-empty",
-                                                      "type": "Text",
-                                                      "props": {
-                                                        "children": "No repositories match this search."
-                                                      }
-                                                    }
-                                                  ]
+                                                  "accessibilityLabel": "Search repositories",
+                                                  "placeholder": "Search repositories",
+                                                  "size": "s",
+                                                  "value": ""
+                                                }
+                                              },
+                                              {
+                                                "id": "repository-source-repositories-scroll",
+                                                "type": "ScrollView",
+                                                "props": {
+                                                  "maxHeight": 360
                                                 },
                                                 "children": [
                                                   {
-                                                    "id": "repository-source-repository-row",
+                                                    "id": "repository-source-repositories",
                                                     "type": "View",
                                                     "props": {
-                                                      "align": "center",
-                                                      "direction": "row",
-                                                      "gap": "s"
+                                                      "direction": "column",
+                                                      "gap": "xs"
+                                                    },
+                                                    "repeat": {
+                                                      "source": {
+                                                        "capability": "context.visibleRepositories"
+                                                      },
+                                                      "itemAlias": "repository",
+                                                      "keyPath": "id",
+                                                      "empty": [
+                                                        {
+                                                          "id": "repository-source-repositories-empty",
+                                                          "type": "Text",
+                                                          "props": {
+                                                            "children": "No repositories match this search."
+                                                          }
+                                                        }
+                                                      ]
                                                     },
                                                     "children": [
                                                       {
-                                                        "id": "repository-source-repository-selection",
-                                                        "type": "Checkbox",
-                                                        "props": {
-                                                          "size": "s"
-                                                        }
-                                                      },
-                                                      {
-                                                        "id": "repository-source-repository-color",
-                                                        "type": "RepositorySourceColorPicker",
-                                                        "props": {
-                                                          "repositoryId": "",
-                                                          "repositoryLabel": ""
-                                                        }
-                                                      },
-                                                      {
-                                                        "id": "repository-source-repository-branch-container",
+                                                        "id": "repository-source-repository-row",
                                                         "type": "View",
                                                         "props": {
-                                                          "flex": 1,
-                                                          "minWidth": 160
+                                                          "align": "center",
+                                                          "direction": "row",
+                                                          "wrap": "wrap",
+                                                          "gap": "s"
                                                         },
                                                         "children": [
                                                           {
-                                                            "id": "repository-source-repository-branch",
-                                                            "type": "Select",
+                                                            "id": "repository-source-repository-selection",
+                                                            "type": "Checkbox",
                                                             "props": {
-                                                              "placeholder": "Select branch",
-                                                              "searchable": true,
-                                                              "searchPlaceholder": "Search branches",
-                                                              "options": [],
-                                                              "value": ""
+                                                              "size": "s"
                                                             }
+                                                          },
+                                                          {
+                                                            "id": "repository-source-repository-color",
+                                                            "type": "RepositorySourceColorPicker",
+                                                            "props": {
+                                                              "repositoryId": "",
+                                                              "repositoryLabel": ""
+                                                            }
+                                                          },
+                                                          {
+                                                            "id": "repository-source-repository-branch-container",
+                                                            "type": "View",
+                                                            "props": {
+                                                              "flex": 1,
+                                                              "minWidth": 160
+                                                            },
+                                                            "children": [
+                                                              {
+                                                                "id": "repository-source-repository-branch",
+                                                                "type": "Select",
+                                                                "props": {
+                                                                  "placeholder": "Select branch",
+                                                                  "searchable": true,
+                                                                  "searchPlaceholder": "Search branches",
+                                                                  "options": [],
+                                                                  "value": ""
+                                                                }
+                                                              }
+                                                            ]
                                                           }
                                                         ]
                                                       }
@@ -532,6 +586,7 @@
                                         "id": "saved-workspace-select",
                                         "type": "Select",
                                         "props": {
+                                          "label": "Saved workspace",
                                           "placeholder": "Saved workspace",
                                           "options": [],
                                           "value": ""
@@ -594,6 +649,28 @@
                                     ]
                                   }
                                 ]
+                              }
+                            ]
+                          },
+                          {
+                            "id": "repository-source-footer",
+                            "type": "View",
+                            "props": {
+                              "when": {
+                                "base": true,
+                                "md": false
+                              },
+                              "width": "100%"
+                            },
+                            "children": [
+                              {
+                                "id": "repository-source-done",
+                                "type": "Button",
+                                "props": {
+                                  "children": "Done",
+                                  "size": "s",
+                                  "variant": "solid"
+                                }
                               }
                             ]
                           }
@@ -1748,6 +1825,89 @@
                 "id": {
                   "capability": "breadcrumbs.itemPress",
                   "path": "payload.id"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "repository-source-entry": {
+      "componentId": "repository-source-entry",
+      "componentType": "Popover",
+      "props": {
+        "open": {
+          "value": {
+            "kind": "fallback",
+            "value": {
+              "capability": "state.repositorySource.entryOpen"
+            },
+            "fallback": {
+              "kind": "literal",
+              "value": false
+            }
+          }
+        }
+      },
+      "events": {
+        "openChange": [
+          {
+            "target": {
+              "capability": "state.set",
+              "input": {
+                "path": {
+                  "kind": "literal",
+                  "value": "repositorySource.entryOpen"
+                },
+                "value": {
+                  "capability": "popover.openChange",
+                  "path": "payload.open"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "repository-source-close": {
+      "componentId": "repository-source-close",
+      "componentType": "IconButton",
+      "events": {
+        "press": [
+          {
+            "target": {
+              "capability": "state.set",
+              "input": {
+                "path": {
+                  "kind": "literal",
+                  "value": "repositorySource.entryOpen"
+                },
+                "value": {
+                  "kind": "literal",
+                  "value": false
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "repository-source-done": {
+      "componentId": "repository-source-done",
+      "componentType": "Button",
+      "events": {
+        "press": [
+          {
+            "target": {
+              "capability": "state.set",
+              "input": {
+                "path": {
+                  "kind": "literal",
+                  "value": "repositorySource.entryOpen"
+                },
+                "value": {
+                  "kind": "literal",
+                  "value": false
                 }
               }
             }

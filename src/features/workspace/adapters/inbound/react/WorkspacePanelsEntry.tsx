@@ -5,7 +5,7 @@ import type { StateAdapter } from '@ankhorage/contracts';
 import { useManifestContext } from '@ankhorage/runtime';
 import { ActivityIndicator } from '@ankhorage/zora/web/activity-indicator';
 
-import '../../../../../app/globals.css';
+import '../../../../theme/adapters/inbound/react/globals.css';
 
 import type { AuditExportActions } from '@/features/audit/adapters/inbound/react/AuditExportPanel';
 import { SettingsContext } from '@/features/settings/adapters/inbound/react/SettingsContext';

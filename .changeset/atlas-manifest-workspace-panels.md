@@ -15,3 +15,8 @@ manifest header like the served header, and keeps the compact ZORA web TreeView 
 
 The header groups its source controls and theme toggle like the served header, with the account menu
 inside the source controls behind a single icon trigger.
+
+The materialized application replaces the Next.js frontend. `bun run build` exports it for the web
+into `public/`, and Next.js now hosts only that export and the API routes, for the `atlas` viewer and
+the Docker image too. The `NEXT_PUBLIC_SETTINGS_*` viewer defaults are fixed at that export. The theme
+toggle is named "Use dark mode" / "Use light mode", in the offline report as well.

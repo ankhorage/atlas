@@ -1,11 +1,11 @@
 /* eslint-disable max-lines */
-import type { WorkspaceSelectionEventDetail } from '@/features/workspace/adapters/inbound/react/ProjectSourceForm';
 import {
   streamWorkspaceSelectionAsync,
   type WorkspaceProgressFrame,
   WorkspaceSelectionError,
   type WorkspaceSelectionRequest,
 } from '@/features/workspace/adapters/inbound/react/workspaceSelectionTransport';
+import type { WorkspaceSelectionEventDetail } from '@/features/workspace/adapters/inbound/react/workspaceSelectionTypes';
 import { isWorkspaceSelectionSource } from '@/features/workspace/application/use-cases/isWorkspaceSelectionSource';
 import type { WorkspaceLoadResult, WorkspaceRepositoryLoadStatus } from '@/types/workspace';
 

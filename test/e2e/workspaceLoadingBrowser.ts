@@ -96,7 +96,7 @@ async function waitForServerAsync(): Promise<void> {
   const deadline = performance.now() + 15_000;
   while (performance.now() < deadline) {
     try {
-      const response = await fetch(url);
+      const response = await fetch(`${url}/loading?mode=light`);
       if (response.ok) return;
     } catch {
       // The server is still starting; readiness is proven by an HTTP response.

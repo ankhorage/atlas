@@ -20,6 +20,7 @@ export async function writeAtlasApplicationModulesAsync(input: {
   if (others.length > 0) throw new Error('Application modules must share one target directory.');
   const moduleDirectory = resolve(input.targetDirectory, directory);
   const result = await build({
+    define: readPublicSettingsDefines(),
     entrypoints: input.modules.map(entry => resolve(input.applicationDirectory, entry.sourcePath)),
     external: ['@ankhorage/*', 'react', 'react/*'],
     format: 'esm',
@@ -44,6 +45,26 @@ export async function writeAtlasApplicationModulesAsync(input: {
   for (const stylesheet of stylesheets)
     await copyFile(stylesheet, resolve(moduleDirectory, basename(stylesheet)));
 }
+
+/*** Fix the public viewer defaults at build time, because the exported application has no server. */
+function readPublicSettingsDefines(): Record<string, string> {
+  const environment = new Map(Object.entries(process.env));
+  return Object.fromEntries(
+    PUBLIC_SETTINGS_VARIABLES.map(name => {
+      const value = environment.get(name);
+      return [`process.env.${name}`, value === undefined ? 'undefined' : JSON.stringify(value)];
+    })
+  );
+}
+
+const PUBLIC_SETTINGS_VARIABLES = [
+  'NEXT_PUBLIC_SETTINGS_SHOW_CYCLES',
+  'NEXT_PUBLIC_SETTINGS_LAYOUT',
+  'NEXT_PUBLIC_SETTINGS_LAYOUT_SPACING',
+  'NEXT_PUBLIC_SETTINGS_SHOW_COMPOUNDNODES',
+  'NEXT_PUBLIC_SETTINGS_SHOW_VENDORPACKAGES',
+  'NEXT_PUBLIC_SETTINGS_SUBPACKAGE_DEPTH',
+] as const;
 
 /***
  * Keep stylesheets external and move ZORA web-artifact imports to the entrypoints the generated shell

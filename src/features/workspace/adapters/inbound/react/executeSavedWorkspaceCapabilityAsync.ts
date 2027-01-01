@@ -16,6 +16,7 @@ import { openRepositorySourceSession } from '@/features/workspace/adapters/inbou
 import { openWorkspaceAnalysisSession } from '@/features/workspace/adapters/inbound/react/openWorkspaceAnalysisSession';
 import { readActiveWorkspaceId } from '@/features/workspace/adapters/inbound/react/readActiveWorkspaceId';
 import { restoreSavedWorkspaceAsync } from '@/features/workspace/adapters/inbound/react/restoreSavedWorkspaceAsync';
+import { saveSelectionOnAuthRedirect } from '@/features/workspace/adapters/inbound/react/saveSelectionOnAuthRedirect';
 import type { WorkspaceRestoreDetail } from '@/features/workspace/adapters/inbound/react/workspaceControlTypes';
 import { createBrowserWorkspaceSessionStore } from '@/features/workspace/adapters/outbound/browser/createBrowserWorkspaceSessionStore';
 import { createBrowserWorkspaceStore } from '@/features/workspace/adapters/outbound/browser/createBrowserWorkspaceStore';
@@ -55,6 +56,7 @@ function loadSavedWorkspaces(stateAdapter: StateAdapter): void {
   if (loadedStates.has(stateAdapter)) return;
   loadedStates.add(stateAdapter);
   publishDefinitions(stateAdapter, readStore().load());
+  saveSelectionOnAuthRedirect(openRepositorySourceSession(stateAdapter).sourceRuntime);
   stateAdapter.subscribe('repositorySource', () => publishUnsavedState(stateAdapter));
   stateAdapter.subscribe('workspaceSettings.revision', () => publishUnsavedState(stateAdapter));
   const redirected = createBrowserWorkspaceSessionStore(window.sessionStorage).consume();

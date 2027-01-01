@@ -10,8 +10,6 @@ import { executeRepositorySelectionCapabilityAsync } from '@/features/workspace/
 import { executeRepositorySourceCapabilityAsync } from '@/features/workspace/adapters/inbound/react/executeRepositorySourceCapabilityAsync';
 import { executeSavedWorkspaceCapabilityAsync } from '@/features/workspace/adapters/inbound/react/executeSavedWorkspaceCapabilityAsync';
 import { executeWorkspaceAnalysisCapabilityAsync } from '@/features/workspace/adapters/inbound/react/executeWorkspaceAnalysisCapabilityAsync';
-import { openRepositorySourceSession } from '@/features/workspace/adapters/inbound/react/openRepositorySourceSession';
-import { saveAuthRedirectSelection } from '@/features/workspace/adapters/inbound/react/saveAuthRedirectSelection';
 
 /*** Route each application-owned capability of the materialized application to its adapter. */
 export function executeAtlasCapabilityAsync(
@@ -19,12 +17,7 @@ export function executeAtlasCapabilityAsync(
   stateAdapter: StateAdapter
 ): Promise<RuntimeCapabilityExecutionResult> {
   if (args.capability.startsWith('account.'))
-    return executeAccountCapabilityAsync(args, stateAdapter, () =>
-      saveAuthRedirectSelection(
-        openRepositorySourceSession(stateAdapter).sourceRuntime.materializeSelection(),
-        window.sessionStorage
-      )
-    );
+    return executeAccountCapabilityAsync(args, stateAdapter);
   if (args.capability.startsWith('workspace.'))
     return executeWorkspaceAnalysisCapabilityAsync(args, stateAdapter);
   if (args.capability.startsWith('savedWorkspaces.'))

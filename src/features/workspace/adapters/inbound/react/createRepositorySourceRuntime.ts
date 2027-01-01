@@ -3,9 +3,9 @@ import type { StateAdapter } from '@ankhorage/contracts';
 import { createRuntimeMemoryStateAdapter } from '@ankhorage/runtime';
 
 import { createRuntimeRepositoryColor } from '@/features/workspace/adapters/inbound/react/createRuntimeRepositoryColor';
-import type { WorkspaceSelectionEventDetail } from '@/features/workspace/adapters/inbound/react/ProjectSourceForm';
 import { toRuntimeColorTone } from '@/features/workspace/adapters/inbound/react/toRuntimeColorTone';
 import { toRuntimeRepository } from '@/features/workspace/adapters/inbound/react/toRuntimeRepository';
+import type { WorkspaceSelectionEventDetail } from '@/features/workspace/adapters/inbound/react/workspaceSelectionTypes';
 import { isWorkspaceSelectionSource } from '@/features/workspace/application/use-cases/isWorkspaceSelectionSource';
 import type { WorkspaceRepositoryOption } from '@/features/workspace/composition/loadWorkspaceProjectSourceAsync';
 import type { SettingsContextValue } from '@/types/settings';
