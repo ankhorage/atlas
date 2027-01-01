@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.24.219
+
+### Patch Changes
+
+- 3ecd11e: Update dependencies: `@ankhorage/zora`.
+
+## 0.24.218
+
+### Patch Changes
+
+- d11a8e0: Update dependencies: `@ankhorage/repository`.
+
 ## 0.24.217
 
 ### Patch Changes
