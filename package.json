@@ -1,6 +1,6 @@
 {
   "name": "@ankhorage/atlas",
-  "version": "0.24.220",
+  "version": "0.24.222",
   "description": "Analyze and visualize codebases, dependencies, architecture rules, and audit evidence.",
   "keywords": [
     "architecture",
@@ -230,7 +230,7 @@
     "@ankhorage/graph": "^0.5.0",
     "@ankhorage/graph-cytoscape": "^0.3.0",
     "@ankhorage/graph-hydradb": "^1.0.0",
-    "@ankhorage/infra": "^7.11.3",
+    "@ankhorage/infra": "^7.11.4",
     "@ankhorage/infra-local": "^0.3.40",
     "@ankhorage/infra-minikube": "^0.4.139",
     "@ankhorage/project-detector": "^0.3.7",
@@ -239,7 +239,7 @@
     "@ankhorage/rules-architecture": "^0.8.0",
     "@ankhorage/runtime": "^6.15.9",
     "@ankhorage/utility": "^1.15.3",
-    "@ankhorage/zora": "36.19.0",
+    "@ankhorage/zora": "36.23.0",
     "@artiphishle/testosterone": "^0.3.11",
     "ankh-hooks": "^1.5.2",
     "cytoscape": "^3.35.1",
@@ -253,7 +253,7 @@
   },
   "devDependencies": {
     "@ankhorage/ankh": "^0.13.70",
-    "@ankhorage/devtools": "^4.0.89",
+    "@ankhorage/devtools": "^4.0.91",
     "@ankhorage/paradox": "^0.7.8",
     "@ankhorage/projects": "^2.25.0",
     "@types/bun": "^1.4.5",
