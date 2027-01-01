@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.24.224
+
+### Patch Changes
+
+- d71b064: Update @ankhorage dependencies to their latest compatible releases and synchronize Devtools 4.0.92 managed files.
+
 ## 0.24.223
 
 ### Patch Changes
