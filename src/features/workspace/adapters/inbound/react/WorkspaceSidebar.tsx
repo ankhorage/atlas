@@ -26,7 +26,7 @@ import styles from './WorkspaceSidebar.module.css';
 
 /*** Compose workspace tools and persistent graph settings from generated ZORA elements. */
 export function WorkspaceSidebar({ mobile = false, ...props }: WorkspaceSidebarProps) {
-  const { theme } = useZoraTheme();
+  const { mode, theme } = useZoraTheme();
   const [uncontrolledActiveTool, setUncontrolledActiveTool] = React.useState('tree');
   const activeTool = props.activeTool ?? uncontrolledActiveTool;
 
@@ -42,7 +42,9 @@ export function WorkspaceSidebar({ mobile = false, ...props }: WorkspaceSidebarP
       className={mobile ? styles.mobile : styles.desktop}
       style={{
         alignSelf: 'stretch',
-        borderRight: `1px solid ${theme.semantics.border.subtle}`,
+        color: theme.semantics.content.default,
+        colorScheme: mode,
+        borderColor: theme.semantics.border.subtle,
         flexDirection: 'column',
         flexShrink: 0,
         maxWidth: 256,

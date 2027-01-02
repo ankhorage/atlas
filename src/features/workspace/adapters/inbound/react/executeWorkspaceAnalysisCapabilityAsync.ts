@@ -4,8 +4,8 @@ import type {
   RuntimeCapabilityExecutionResult,
 } from '@ankhorage/runtime';
 
+import { loadWorkspacePageAddress } from '@/features/workspace/adapters/inbound/react/loadWorkspacePageAddress';
 import { openWorkspaceAnalysisSession } from '@/features/workspace/adapters/inbound/react/openWorkspaceAnalysisSession';
-import { readWorkspaceRequest } from '@/features/workspace/application/use-cases/readWorkspaceRequest';
 import { resolveBreadcrumbNavigationPath } from '@/features/workspace/application/use-cases/resolveBreadcrumbNavigationPath';
 
 import { isRecord } from './isRecord';
@@ -39,13 +39,6 @@ export function executeWorkspaceAnalysisCapabilityAsync(
 
 /*** Load the address once, unless a saved workspace or redirect restore already replaced it. */
 function startWorkspace(stateAdapter: StateAdapter): void {
-  const session = openWorkspaceAnalysisSession(stateAdapter);
-  if (session.isClaimed()) return;
-  const params = new URLSearchParams(window.location.search);
-  const { repositoryIds, source } = readWorkspaceRequest({
-    example: params.get('example') ?? undefined,
-    repositories: params.get('repositories') ?? undefined,
-    source: params.get('source') ?? undefined,
-  });
-  void session.loadAsync({ repositoryIds, source });
+  if (openWorkspaceAnalysisSession(stateAdapter).isClaimed()) return;
+  loadWorkspacePageAddress(stateAdapter);
 }

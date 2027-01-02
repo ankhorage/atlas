@@ -1,6 +1,9 @@
 'use client';
 
-import { useZoraTheme } from '@ankhorage/zora/web/runtime';
+import { useZoraTheme, type ZoraRuntimeTheme } from '@ankhorage/zora/web/runtime';
+import { Select } from '@ankhorage/zora/web/select';
+import { Text } from '@ankhorage/zora/web/text';
+import { View } from '@ankhorage/zora/web/view';
 
 import type { AuditExportActions } from '@/features/audit/adapters/inbound/react/AuditExportPanel';
 import { useCycleSelection } from '@/features/audit/adapters/inbound/react/useCycleSelection';
@@ -24,15 +27,16 @@ export function WorkspaceMain({
   selectionRequired,
   workspace,
   onRetry,
+  onSelectExample,
 }: WorkspaceMainProps) {
-  const { theme } = useZoraTheme();
+  const { mode, theme } = useZoraTheme();
   const auditEvaluation = workspace.ok ? workspace.value.evaluation : null;
   const cycleSelection = useWorkspaceCycleSelection(auditEvaluation, workspace, projectName);
   const cycleInspection = useWorkspaceCycleInspection();
   return (
-    <main data-testid="main" style={createWorkspaceMainStyle(theme.semantics.surface.default)}>
+    <main data-testid="main" style={createWorkspaceMainStyle(theme, mode)}>
       {selectionRequired ? (
-        <RepositorySelectionNotice />
+        <RepositorySelectionNotice onSelectExample={onSelectExample} />
       ) : (
         <>
           <WorkspacePanels
@@ -58,9 +62,12 @@ export function WorkspaceMain({
 }
 
 /*** Keep the workspace canvas layout independent from its status and graph content. */
-function createWorkspaceMainStyle(backgroundColor: string) {
+function createWorkspaceMainStyle(theme: ZoraRuntimeTheme, mode: 'dark' | 'light') {
   return {
-    backgroundColor,
+    backgroundColor: theme.semantics.surface.default,
+    // Bare DOM content, including ZORA's web TreeView labels, inherits this foreground.
+    color: theme.semantics.content.default,
+    colorScheme: mode,
     display: 'flex',
     flex: 1,
     flexDirection: 'row' as const,
@@ -81,43 +88,34 @@ function hasIncompleteBulkSelection(
 }
 
 /*** Explain the discover-before-open state without representing it as a repository failure. */
-function RepositorySelectionNotice() {
+function RepositorySelectionNotice({
+  onSelectExample,
+}: {
+  readonly onSelectExample?: (example: 'java' | 'typescript') => void;
+}) {
   return (
-    <div
-      role="status"
-      style={{
-        alignItems: 'center',
-        display: 'flex',
-        flex: 1,
-        justifyContent: 'center',
-        padding: 24,
-      }}
-    >
-      <label>
+    <View align="center" flex={1} gap="s" justify="center" p="l">
+      <Text>
         Select one or more repositories to inspect. No repository has been materialized yet.
-        <select
-          aria-label="Load an example"
-          defaultValue=""
-          onChange={event => {
-            const example = exampleDestination(event.target.value);
-            if (example !== undefined) window.location.assign(example);
+      </Text>
+      {onSelectExample === undefined ? null : (
+        <Select
+          options={EXAMPLE_OPTIONS}
+          placeholder="Or explore an example…"
+          testID="load-example"
+          onValueChange={value => {
+            if (value === 'java' || value === 'typescript') onSelectExample(value);
           }}
-        >
-          <option value="">Or explore an example…</option>
-          <option value="java">Java example</option>
-          <option value="typescript">TypeScript example</option>
-        </select>
-      </label>
-    </div>
+        />
+      )}
+    </View>
   );
 }
 
-/*** Maps the finite example selector values without interpolating browser-controlled text into a URL. */
-function exampleDestination(value: string): string | undefined {
-  if (value === 'java') return '?example=java';
-  if (value === 'typescript') return '?example=typescript';
-  return undefined;
-}
+const EXAMPLE_OPTIONS = [
+  { label: 'Java example', value: 'java' },
+  { label: 'TypeScript example', value: 'typescript' },
+];
 
 /*** Connects visible cycle evidence to the portable project scope that owns its preferences. */
 function useWorkspaceCycleSelection(
@@ -151,4 +149,5 @@ interface WorkspaceMainProps {
   readonly selectionError?: string;
   readonly selectionRequired?: boolean;
   readonly onRetry?: (repositoryId: string) => Promise<void>;
+  readonly onSelectExample?: (example: 'java' | 'typescript') => void;
 }

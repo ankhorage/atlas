@@ -4,6 +4,7 @@ import React from 'react';
 
 import type { RuleEvaluationPlanFacet, RuleEvaluationResult } from '@ankhorage/rules';
 import { GraphView, type GraphViewNode } from '@ankhorage/zora/web/graph-view';
+import { useZoraTheme, type ZoraRuntimeTheme } from '@ankhorage/zora/web/runtime';
 import { Select } from '@ankhorage/zora/web/select';
 import { Tab } from '@ankhorage/zora/web/tab';
 import { TabList } from '@ankhorage/zora/web/tab-list';
@@ -115,6 +116,7 @@ function RuleDagVisualization(props: RuleDagContentsProps) {
 
 /*** Renders the stable projected topology through the shared GraphView controller runtime. */
 function RuleDagGraph({ view, edges, nodes, selectedIds, setSelectedIds }: RuleDagContentsProps) {
+  const { theme } = useZoraTheme();
   return (
     <GraphView
       sizeNodesToLabels
@@ -124,7 +126,7 @@ function RuleDagGraph({ view, edges, nodes, selectedIds, setSelectedIds }: RuleD
       nodes={nodes}
       selectedNodeIds={selectedIds}
       style={{ height: 220, width: '100%' }}
-      styleRules={RULE_GRAPH_STYLES}
+      styleRules={createRuleGraphStyles(theme)}
       onNodeEvent={event => {
         if (event.type === 'press') setSelectedIds([event.id]);
       }}
@@ -206,8 +208,12 @@ function toTreeNodes(
 ): readonly TreeItemNode[] {
   return nodes.map(({ id, data }) => ({
     id,
-    label: `${data.ruleId} · ${formatRuleDagStatus(data.status)} · ${data.provenance}`,
-    meta: data.scope,
+    label: (
+      <Text numberOfLines={1} variant="bodySmall">
+        {`${data.ruleId} · ${formatRuleDagStatus(data.status)} · ${data.provenance}`}
+      </Text>
+    ),
+    meta: <Text variant="caption">{data.scope}</Text>,
   }));
 }
 
@@ -223,17 +229,25 @@ function groupFacetsById(
   );
 }
 
-const RULE_GRAPH_STYLES = [
-  {
-    selector: 'node',
-    style: { 'background-color': '#64748b', color: '#0f172a', label: 'data(label)' },
-  },
-  { selector: '.pass', style: { 'background-color': '#16a34a' } },
-  { selector: '.fail', style: { 'background-color': '#dc2626' } },
-  { selector: '.incomplete', style: { 'background-color': '#ca8a04' } },
-  { selector: '.error', style: { 'background-color': '#7f1d1d' } },
-  { selector: '.not-executed', style: { 'background-color': '#64748b' } },
-] as const;
+/*** Map rule outcomes onto the active theme's paired fill and text semantics. */
+function createRuleGraphStyles({ semantics }: ZoraRuntimeTheme) {
+  const paint = (role: { readonly onSoftText: string; readonly softBg: string }) => ({
+    'background-color': role.softBg,
+    color: role.onSoftText,
+  });
+  const unpainted = {
+    'background-color': semantics.surface.subtle,
+    color: semantics.content.default,
+  };
+  return [
+    { selector: 'node', style: { ...unpainted, label: 'data(label)' } },
+    { selector: '.pass', style: paint(semantics.success) },
+    { selector: '.fail', style: paint(semantics.danger) },
+    { selector: '.incomplete', style: paint(semantics.warning) },
+    { selector: '.error', style: paint(semantics.danger) },
+    { selector: '.not-executed', style: unpainted },
+  ];
+}
 
 interface RuleDagExplorerProps {
   readonly evaluation: RuleEvaluationResult;

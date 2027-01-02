@@ -3,6 +3,7 @@
 import React from 'react';
 
 import { Button } from '@ankhorage/zora/web/button';
+import { useZoraTheme } from '@ankhorage/zora/web/runtime';
 import { Surface } from '@ankhorage/zora/web/surface';
 
 import type { AuditExportActions } from '@/features/audit/adapters/inbound/react/AuditExportPanel';
@@ -71,11 +72,12 @@ export function WorkspacePanels(props: WorkspacePanelsProps) {
 
 /*** Renders the graph or the current project-source load error. */
 function WorkspaceContent(props: WorkspaceContentProps) {
+  const { theme } = useZoraTheme();
   return (
     <section
       className={styles.content}
       data-testid="workspace-content"
-      style={workspaceContentStyle}
+      style={{ ...workspaceContentStyle, borderColor: theme.semantics.border.subtle }}
     >
       <div className={styles.toolsControl}>
         <Button

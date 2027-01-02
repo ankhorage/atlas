@@ -27,8 +27,10 @@ export function resolveAtlasBindingContext(stateAdapter: StateAdapter): Record<s
     accountMessage: account.status === 'unavailable' ? account.message : '',
     accountMenuLabel:
       typeof account.displayName === 'string'
-        ? `${account.displayName} account menu`
-        : 'GitHub account menu',
+        ? account.displayName
+        : account.status === 'anonymous'
+          ? 'GitHub sign-in'
+          : 'GitHub account',
     accountName: typeof account.displayName === 'string' ? account.displayName : 'GitHub account',
     noActiveWorkspace: typeof activeId !== 'string' || activeId === '',
     savedWorkspaceOptions: Array.isArray(options) ? options : [],

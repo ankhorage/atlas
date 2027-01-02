@@ -13,6 +13,7 @@ import { createBrowserSettings } from '@/features/settings/adapters/outbound/bro
 import type { LiveWorkspace } from '@/features/workspace/adapters/inbound/react/createWorkspaceSelectionController';
 import { openSettingsStorage } from '@/features/workspace/adapters/inbound/react/openSettingsStorage';
 import { openWorkspaceAnalysisSession } from '@/features/workspace/adapters/inbound/react/openWorkspaceAnalysisSession';
+import { selectWorkspaceExample } from '@/features/workspace/adapters/inbound/react/selectWorkspaceExample';
 import { useWorkspaceNavigation } from '@/features/workspace/adapters/inbound/react/useWorkspaceNavigation';
 import { WorkspaceMain } from '@/features/workspace/adapters/inbound/react/WorkspaceMain';
 
@@ -108,6 +109,7 @@ function WorkspaceAnalysis({
             ? undefined
             : openWorkspaceAnalysisSession(stateAdapter).retryAsync
         }
+        onSelectExample={example => selectWorkspaceExample(stateAdapter, example)}
       />
     </div>
   );
