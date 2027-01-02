@@ -11,6 +11,7 @@ import {
   createWorkspaceAnalysisCache,
   type WorkspaceAnalysisCache,
 } from '@/features/workspace/application/use-cases/createWorkspaceAnalysisCache';
+import { selectWorkspaceRetryRepositories } from '@/features/workspace/application/use-cases/selectWorkspaceRetryRepositories';
 import { analyzeWorkspaceRepositoryAsync } from '@/features/workspace/composition/analyzeWorkspaceRepositoryAsync';
 import type { WorkspaceRepositoryRuntimeResult } from '@/features/workspace/composition/composeWorkspaceRepositoryRuntimeResult';
 import type {
@@ -136,7 +137,7 @@ async function retryWorkspaceRuntimeAsync(
     operationSignal =>
       loadWorkspaceRepositoriesAsync(
         workspace,
-        [repository],
+        selectWorkspaceRetryRepositories(workspace.repositories, workspace.statuses, repository),
         runtimeId,
         cache,
         dependencies,
