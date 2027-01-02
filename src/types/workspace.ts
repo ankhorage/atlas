@@ -58,6 +58,8 @@ export interface WorkspaceRepositoryFailure {
   /** An opaque identifier that lets support correlate one safe repository-operation failure. */
   readonly correlationId?: string;
   readonly retryAfterSeconds?: number;
+  /** The repository was not loaded because the GitHub limit shared by its whole batch was reached. */
+  readonly sharedRateLimit?: true;
   /** The Atlas boundary at which the repository operation stopped. */
   readonly stage?: WorkspaceRepositoryFailureStage;
 }

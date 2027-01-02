@@ -9,11 +9,13 @@ import type { AuditExportActions } from '@/features/audit/adapters/inbound/react
 import type { useCycleSelection } from '@/features/audit/adapters/inbound/react/useCycleSelection';
 import { MobileWorkspaceTools } from '@/features/workspace/adapters/inbound/react/MobileWorkspaceTools';
 import { RepositoryLoadFailures } from '@/features/workspace/adapters/inbound/react/RepositoryLoadFailures';
+import { RepositoryRateLimitSummary } from '@/features/workspace/adapters/inbound/react/RepositoryRateLimitSummary';
 import { useMobileWorkspace } from '@/features/workspace/adapters/inbound/react/useMobileWorkspace';
 import type { useWorkspaceCycleInspection } from '@/features/workspace/adapters/inbound/react/useWorkspaceCycleInspection';
 import type { useWorkspaceNavigation } from '@/features/workspace/adapters/inbound/react/useWorkspaceNavigation';
 import { WorkspaceGraph } from '@/features/workspace/adapters/inbound/react/WorkspaceGraph';
 import { WorkspaceSidebar } from '@/features/workspace/adapters/inbound/react/WorkspaceSidebar';
+import { summarizeWorkspaceRepositoryStatuses } from '@/features/workspace/application/use-cases/summarizeWorkspaceRepositoryStatuses';
 import type { Audit } from '@/types/audit';
 import type { WorkspaceRepositoryLoadStatus } from '@/types/workspace';
 
@@ -127,11 +129,11 @@ function RepositoryLoadStatus({
   readonly selectionError?: string;
   readonly onRetry?: (repositoryId: string) => Promise<void>;
 }) {
-  const summary = repositoryLoadSummary(statuses ?? []);
-  const showProgress = summary.pending > 0 || summary.failed > 0 || summary.cancelled > 0;
+  const summary = summarizeWorkspaceRepositoryStatuses(statuses ?? []);
+  const showProgress =
+    summary.selected > 0 && (summary.successful < summary.selected || summary.pending > 0);
   if (!hasRepositoryLoadStatus(selectionError, showAnonymousBulkLoginHint, showProgress))
     return null;
-  const failures = (statuses ?? []).filter(status => status.status === 'failed');
   return (
     <section aria-label="Repository loading status" role="status" style={repositoryStatusStyle}>
       <Surface style={{ padding: 8 }} variant="raised">
@@ -148,7 +150,13 @@ function RepositoryLoadStatus({
             Sign in with GitHub to analyze many repositories with authenticated GitHub limits.
           </p>
         ) : null}
-        <RepositoryLoadFailures failures={failures} onRetry={onRetry} />
+        <RepositoryRateLimitSummary
+          rateLimited={summary.rateLimited}
+          retryAfterSeconds={summary.retryAfterSeconds}
+          selected={summary.selected}
+          onRetry={onRetry}
+        />
+        <RepositoryLoadFailures failures={summary.failures} onRetry={onRetry} />
       </Surface>
     </section>
   );
@@ -180,36 +188,6 @@ const repositoryStatusStyle = {
   top: 0,
   zIndex: 1,
 };
-
-/*** Count each selected repository exactly once so pending and cancellation are never presented as failures. */
-function repositoryLoadSummary(statuses: readonly WorkspaceRepositoryLoadStatus[]) {
-  const counts = statuses.reduce(countRepositoryLoadStatus, initialRepositoryLoadCounts);
-  return {
-    cancelled: counts.cancelled,
-    completed: counts.cancelled + counts.failed + counts.successful,
-    failed: counts.failed,
-    pending: counts.loading,
-    selected: statuses.length,
-    successful: counts.successful,
-  };
-}
-
-/*** Count one repository outcome through its explicit finite status vocabulary. */
-function countRepositoryLoadStatus(
-  counts: RepositoryLoadCounts,
-  { status }: WorkspaceRepositoryLoadStatus
-): RepositoryLoadCounts {
-  switch (status) {
-    case 'cancelled':
-      return { ...counts, cancelled: counts.cancelled + 1 };
-    case 'failed':
-      return { ...counts, failed: counts.failed + 1 };
-    case 'loading':
-      return { ...counts, loading: counts.loading + 1 };
-    case 'successful':
-      return { ...counts, successful: counts.successful + 1 };
-  }
-}
 
 /*** Renders the persistent project-load failure state. */
 function WorkspaceError({ message }: { readonly message: string }) {
@@ -260,17 +238,3 @@ interface WorkspaceContentProps {
   readonly onRevealCycle: () => void;
   readonly onRetry?: (repositoryId: string) => Promise<void>;
 }
-
-interface RepositoryLoadCounts {
-  readonly cancelled: number;
-  readonly failed: number;
-  readonly loading: number;
-  readonly successful: number;
-}
-
-const initialRepositoryLoadCounts: RepositoryLoadCounts = {
-  cancelled: 0,
-  failed: 0,
-  loading: 0,
-  successful: 0,
-};

@@ -26,6 +26,8 @@ export function classifyWorkspaceRepositoryFailure(error: unknown): WorkspaceRep
 /*** Classify stable Repository package codes without retaining a provider error object. */
 function repositoryErrorCategory(error: unknown): undefined | WorkspaceRepositoryFailureCategory {
   switch (repositoryErrorCode(error)) {
+    case 'cancelled':
+      return 'cancelled';
     case 'owner-not-found':
       return 'not-found';
     case 'permission-denied':
