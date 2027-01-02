@@ -149,8 +149,7 @@ describe('[package manifest]', () => {
         ['repository-source-heading-region', 'View'],
         ['account-menu', 'Popover'],
         ['repository-source-controls', 'View'],
-        ['repository-source-copy-links', 'IconButton'],
-        ['saved-workspaces', 'Popover'],
+        ['repository-source-workspace-actions', 'View'],
         ['repository-source-footer', 'View'],
       ]
     );
@@ -160,9 +159,28 @@ describe('[package manifest]', () => {
       [
         ['repository-source-owner', 'TextInput'],
         ['repository-source-discovery-status', 'Text'],
+        ['repository-source-selection-actions', 'View'],
+      ]
+    );
+    const selectionActions = source?.children?.find(
+      node => node.id === 'repository-source-selection-actions'
+    );
+    assert.deepEqual(
+      selectionActions?.children?.map(node => [node.id, node.type]),
+      [
         ['repository-source-select-all', 'Button'],
         ['repository-source-deselect-all', 'Button'],
         ['repository-source-picker-region', 'View'],
+      ]
+    );
+    const workspaceActions = tools?.children?.find(
+      node => node.id === 'repository-source-workspace-actions'
+    );
+    assert.deepEqual(
+      workspaceActions?.children?.map(node => [node.id, node.type]),
+      [
+        ['repository-source-copy-links', 'IconButton'],
+        ['saved-workspaces', 'Popover'],
       ]
     );
     const ownerBindings = toInvocationBindings(
@@ -207,7 +225,7 @@ describe('[package manifest]', () => {
         value: { capability: 'state.repositorySource.owner' },
       });
     }
-    const picker = source?.children
+    const picker = selectionActions?.children
       ?.find(node => node.id === 'repository-source-picker-region')
       ?.children?.find(node => node.id === 'repository-source-picker');
     assert.equal(picker?.type, 'Popover');

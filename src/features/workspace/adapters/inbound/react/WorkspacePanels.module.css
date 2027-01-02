@@ -1,6 +1,6 @@
 .content {
-  background: linear-gradient(145deg, #fcfcff 0%, #f4f6fd 100%);
-  border: 1px solid #d8deef;
+  border-style: solid;
+  border-width: 1px;
   border-radius: 16px;
   box-shadow: 0 12px 32px rgb(24 47 91 / 16%);
   margin: 12px 12px 12px 0;

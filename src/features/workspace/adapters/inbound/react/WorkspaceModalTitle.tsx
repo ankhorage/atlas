@@ -1,4 +1,5 @@
 import { IconButton } from '@ankhorage/zora/web/icon-button';
+import { Text } from '@ankhorage/zora/web/text';
 
 import styles from './WorkspaceHeader.module.css';
 
@@ -6,7 +7,9 @@ import styles from './WorkspaceHeader.module.css';
 export function WorkspaceModalTitle({ label, onDismiss, title }: WorkspaceModalTitleProps) {
   return (
     <span className={styles.modalTitle}>
-      <span>{title}</span>
+      <Text variant="label" weight="bold">
+        {title}
+      </Text>
       <IconButton
         icon={{ name: 'close-outline' }}
         label={label}

@@ -235,7 +235,14 @@ function DependencyGraphCanvas(props: DependencyGraphCanvasProps) {
         />
         {props.overlay}
       </div>
-      <div className={styles.zoomControls}>
+      <div
+        className={styles.zoomControls}
+        style={{
+          backgroundColor: props.theme.semantics.surface.raised,
+          borderColor: props.theme.semantics.border.subtle,
+          color: props.theme.semantics.content.default,
+        }}
+      >
         <GraphZoomControls
           controller={viewport.controller}
           maxZoom={viewport.max}

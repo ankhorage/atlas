@@ -132,8 +132,10 @@
               "align": "center",
               "justify": "space-between",
               "gap": "m",
-              "wrap": "nowrap",
-              "inverted": true,
+              "wrap": {
+                "base": "nowrap",
+                "md": "wrap"
+              },
               "bg": "surface"
             },
             "children": [
@@ -144,8 +146,14 @@
                   "direction": "row",
                   "gap": "s",
                   "align": "center",
-                  "flex": 1,
-                  "minWidth": 128
+                  "flex": {
+                    "base": 1,
+                    "md": 1000
+                  },
+                  "minWidth": {
+                    "base": 128,
+                    "md": 320
+                  }
                 },
                 "children": [
                   {
@@ -190,7 +198,11 @@
                   "gap": "xs",
                   "wrap": "wrap",
                   "flexShrink": 1,
-                  "minWidth": 0
+                  "minWidth": 0,
+                  "flexGrow": {
+                    "base": 0,
+                    "md": 1
+                  }
                 },
                 "children": [
                   {
@@ -208,10 +220,22 @@
                         "id": "repository-source-tools",
                         "type": "View",
                         "props": {
-                          "direction": "row",
-                          "align": "center",
-                          "gap": "xs",
-                          "wrap": "wrap",
+                          "direction": {
+                            "base": "column",
+                            "md": "row"
+                          },
+                          "align": {
+                            "base": "stretch",
+                            "md": "center"
+                          },
+                          "gap": {
+                            "base": "m",
+                            "md": "xs"
+                          },
+                          "wrap": {
+                            "base": "nowrap",
+                            "md": "wrap"
+                          },
                           "flexShrink": 1,
                           "minWidth": 0,
                           "maxWidth": "100%",
@@ -271,11 +295,9 @@
                               "open": false,
                               "placement": "bottom-end",
                               "offset": 8,
-                              "triggerLabel": "GitHub account menu",
-                              "triggerIcon": {
-                                "name": "person-outline"
-                              },
-                              "presentation": "responsive"
+                              "triggerLabel": "GitHub sign-in",
+                              "presentation": "responsive",
+                              "triggerVariant": "outline"
                             },
                             "children": [
                               {
@@ -291,8 +313,19 @@
                                     "id": "account-menu-layout",
                                     "type": "View",
                                     "props": {
-                                      "direction": "column",
-                                      "gap": "xs"
+                                      "direction": {
+                                        "base": "row",
+                                        "md": "column"
+                                      },
+                                      "gap": "xs",
+                                      "align": {
+                                        "base": "center",
+                                        "md": "stretch"
+                                      },
+                                      "wrap": {
+                                        "base": "wrap",
+                                        "md": "nowrap"
+                                      }
                                     },
                                     "children": [
                                       {
@@ -349,9 +382,15 @@
                             "id": "repository-source-controls",
                             "type": "View",
                             "props": {
-                              "direction": "row",
+                              "direction": {
+                                "base": "column",
+                                "md": "row"
+                              },
                               "gap": "xs",
-                              "align": "center",
+                              "align": {
+                                "base": "stretch",
+                                "md": "center"
+                              },
                               "wrap": "wrap",
                               "flexShrink": 1,
                               "minWidth": {
@@ -368,7 +407,7 @@
                                 "md": 1
                               },
                               "flexBasis": {
-                                "base": "100%",
+                                "base": "auto",
                                 "md": 0
                               }
                             },
@@ -390,141 +429,157 @@
                                 }
                               },
                               {
-                                "id": "repository-source-select-all",
-                                "type": "Button",
-                                "props": {
-                                  "children": "Select all"
-                                }
-                              },
-                              {
-                                "id": "repository-source-deselect-all",
-                                "type": "Button",
-                                "props": {
-                                  "children": "Deselect all"
-                                }
-                              },
-                              {
-                                "id": "repository-source-picker-region",
+                                "id": "repository-source-selection-actions",
                                 "type": "View",
                                 "props": {
+                                  "direction": "row",
+                                  "align": "center",
                                   "gap": "xs",
-                                  "flexShrink": 1,
-                                  "minWidth": 0,
-                                  "maxWidth": "100%"
+                                  "wrap": "wrap",
+                                  "justify": {
+                                    "base": "flex-start",
+                                    "md": "flex-end"
+                                  }
                                 },
                                 "children": [
                                   {
-                                    "id": "repository-source-picker",
-                                    "type": "Popover",
+                                    "id": "repository-source-select-all",
+                                    "type": "Button",
                                     "props": {
-                                      "triggerLabel": "Repositories (0/0)",
-                                      "open": false,
-                                      "placement": "bottom-start",
-                                      "offset": 8,
-                                      "presentation": "responsive"
+                                      "children": "Select all"
+                                    }
+                                  },
+                                  {
+                                    "id": "repository-source-deselect-all",
+                                    "type": "Button",
+                                    "props": {
+                                      "children": "Deselect all"
+                                    }
+                                  },
+                                  {
+                                    "id": "repository-source-picker-region",
+                                    "type": "View",
+                                    "props": {
+                                      "gap": "xs",
+                                      "flexShrink": 1,
+                                      "minWidth": 0,
+                                      "maxWidth": "100%"
                                     },
                                     "children": [
                                       {
-                                        "id": "repository-source-picker-content",
-                                        "type": "Card",
+                                        "id": "repository-source-picker",
+                                        "type": "Popover",
                                         "props": {
-                                          "compact": true,
-                                          "padding": "s",
-                                          "tone": "default"
+                                          "triggerLabel": "Repositories (0/0)",
+                                          "open": false,
+                                          "placement": "bottom-start",
+                                          "offset": 8,
+                                          "presentation": "responsive"
                                         },
                                         "children": [
                                           {
-                                            "id": "repository-source-picker-layout",
-                                            "type": "View",
+                                            "id": "repository-source-picker-content",
+                                            "type": "Card",
                                             "props": {
-                                              "direction": "column",
-                                              "gap": "xs"
+                                              "compact": true,
+                                              "padding": "s",
+                                              "tone": "default"
                                             },
                                             "children": [
                                               {
-                                                "id": "repository-source-search",
-                                                "type": "TextInput",
+                                                "id": "repository-source-picker-layout",
+                                                "type": "View",
                                                 "props": {
-                                                  "accessibilityLabel": "Search repositories",
-                                                  "placeholder": "Search repositories",
-                                                  "size": "s",
-                                                  "value": ""
-                                                }
-                                              },
-                                              {
-                                                "id": "repository-source-repositories-scroll",
-                                                "type": "ScrollView",
-                                                "props": {
-                                                  "maxHeight": 360
+                                                  "direction": "column",
+                                                  "gap": "xs"
                                                 },
                                                 "children": [
                                                   {
-                                                    "id": "repository-source-repositories",
-                                                    "type": "View",
+                                                    "id": "repository-source-search",
+                                                    "type": "TextInput",
                                                     "props": {
-                                                      "direction": "column",
-                                                      "gap": "xs"
-                                                    },
-                                                    "repeat": {
-                                                      "source": {
-                                                        "capability": "context.visibleRepositories"
-                                                      },
-                                                      "itemAlias": "repository",
-                                                      "keyPath": "id",
-                                                      "empty": [
-                                                        {
-                                                          "id": "repository-source-repositories-empty",
-                                                          "type": "Text",
-                                                          "props": {
-                                                            "children": "No repositories match this search."
-                                                          }
-                                                        }
-                                                      ]
+                                                      "accessibilityLabel": "Search repositories",
+                                                      "placeholder": "Search repositories",
+                                                      "size": "s",
+                                                      "value": ""
+                                                    }
+                                                  },
+                                                  {
+                                                    "id": "repository-source-repositories-scroll",
+                                                    "type": "ScrollView",
+                                                    "props": {
+                                                      "maxHeight": 360
                                                     },
                                                     "children": [
                                                       {
-                                                        "id": "repository-source-repository-row",
+                                                        "id": "repository-source-repositories",
                                                         "type": "View",
                                                         "props": {
-                                                          "align": "center",
-                                                          "direction": "row",
-                                                          "wrap": "wrap",
-                                                          "gap": "s"
+                                                          "direction": "column",
+                                                          "gap": "xs"
+                                                        },
+                                                        "repeat": {
+                                                          "source": {
+                                                            "capability": "context.visibleRepositories"
+                                                          },
+                                                          "itemAlias": "repository",
+                                                          "keyPath": "id",
+                                                          "empty": [
+                                                            {
+                                                              "id": "repository-source-repositories-empty",
+                                                              "type": "Text",
+                                                              "props": {
+                                                                "children": "No repositories match this search."
+                                                              }
+                                                            }
+                                                          ]
                                                         },
                                                         "children": [
                                                           {
-                                                            "id": "repository-source-repository-selection",
-                                                            "type": "Checkbox",
-                                                            "props": {
-                                                              "size": "s"
-                                                            }
-                                                          },
-                                                          {
-                                                            "id": "repository-source-repository-color",
-                                                            "type": "RepositorySourceColorPicker",
-                                                            "props": {
-                                                              "repositoryId": "",
-                                                              "repositoryLabel": ""
-                                                            }
-                                                          },
-                                                          {
-                                                            "id": "repository-source-repository-branch-container",
+                                                            "id": "repository-source-repository-row",
                                                             "type": "View",
                                                             "props": {
-                                                              "flex": 1,
-                                                              "minWidth": 160
+                                                              "align": "center",
+                                                              "direction": "row",
+                                                              "wrap": "wrap",
+                                                              "gap": "s"
                                                             },
                                                             "children": [
                                                               {
-                                                                "id": "repository-source-repository-branch",
-                                                                "type": "Select",
+                                                                "id": "repository-source-repository-selection",
+                                                                "type": "Checkbox",
                                                                 "props": {
-                                                                  "placeholder": "Select branch",
-                                                                  "searchable": true,
-                                                                  "searchPlaceholder": "Search branches",
-                                                                  "options": [],
-                                                                  "value": ""
+                                                                  "size": "s"
                                                                 }
+                                                              },
+                                                              {
+                                                                "id": "repository-source-repository-color",
+                                                                "type": "RepositorySourceColorPicker",
+                                                                "props": {
+                                                                  "repositoryId": "",
+                                                                  "repositoryLabel": ""
+                                                                }
+                                                              },
+                                                              {
+                                                                "id": "repository-source-repository-branch-container",
+                                                                "type": "View",
+                                                                "props": {
+                                                                  "flex": 1,
+                                                                  "minWidth": 160
+                                                                },
+                                                                "children": [
+                                                                  {
+                                                                    "id": "repository-source-repository-branch",
+                                                                    "type": "Select",
+                                                                    "props": {
+                                                                      "placeholder": "Select branch",
+                                                                      "searchable": true,
+                                                                      "searchPlaceholder": "Search branches",
+                                                                      "options": [],
+                                                                      "value": ""
+                                                                    }
+                                                                  }
+                                                                ]
                                                               }
                                                             ]
                                                           }
@@ -545,105 +600,117 @@
                             ]
                           },
                           {
-                            "id": "repository-source-copy-links",
-                            "type": "IconButton",
+                            "id": "repository-source-workspace-actions",
+                            "type": "View",
                             "props": {
-                              "iconName": "copy-outline",
-                              "label": "Copy selected repository links",
-                              "size": "s",
-                              "variant": "ghost"
-                            }
-                          },
-                          {
-                            "id": "saved-workspaces",
-                            "type": "Popover",
-                            "props": {
-                              "open": false,
-                              "placement": "bottom-end",
-                              "offset": 8,
-                              "triggerLabel": "Workspace",
-                              "triggerVariant": "outline",
-                              "presentation": "responsive"
+                              "direction": "row",
+                              "align": "center",
+                              "wrap": "wrap",
+                              "gap": "xs"
                             },
                             "children": [
                               {
-                                "id": "saved-workspaces-content",
-                                "type": "Card",
+                                "id": "repository-source-copy-links",
+                                "type": "IconButton",
                                 "props": {
-                                  "compact": true,
-                                  "padding": "s",
-                                  "tone": "default"
+                                  "iconName": "copy-outline",
+                                  "label": "Copy selected repository links",
+                                  "size": "s",
+                                  "variant": "ghost"
+                                }
+                              },
+                              {
+                                "id": "saved-workspaces",
+                                "type": "Popover",
+                                "props": {
+                                  "open": false,
+                                  "placement": "bottom-end",
+                                  "offset": 8,
+                                  "triggerLabel": "Workspace",
+                                  "triggerVariant": "outline",
+                                  "presentation": "responsive"
                                 },
                                 "children": [
                                   {
-                                    "id": "saved-workspaces-layout",
-                                    "type": "View",
+                                    "id": "saved-workspaces-content",
+                                    "type": "Card",
                                     "props": {
-                                      "direction": "column",
-                                      "gap": "xs"
+                                      "compact": true,
+                                      "padding": "s",
+                                      "tone": "default"
                                     },
                                     "children": [
                                       {
-                                        "id": "saved-workspace-select",
-                                        "type": "Select",
-                                        "props": {
-                                          "label": "Saved workspace",
-                                          "placeholder": "Saved workspace",
-                                          "options": [],
-                                          "value": ""
-                                        }
-                                      },
-                                      {
-                                        "id": "saved-workspace-status",
-                                        "type": "Text",
-                                        "props": {
-                                          "children": ""
-                                        }
-                                      },
-                                      {
-                                        "id": "saved-workspace-actions",
+                                        "id": "saved-workspaces-layout",
                                         "type": "View",
                                         "props": {
-                                          "direction": "row",
-                                          "gap": "xs",
-                                          "wrap": "wrap"
+                                          "direction": "column",
+                                          "gap": "xs"
                                         },
                                         "children": [
                                           {
-                                            "id": "saved-workspace-save",
-                                            "type": "Button",
+                                            "id": "saved-workspace-select",
+                                            "type": "Select",
                                             "props": {
-                                              "children": "Save",
-                                              "size": "s",
-                                              "variant": "ghost"
+                                              "label": "Saved workspace",
+                                              "placeholder": "Saved workspace",
+                                              "options": [],
+                                              "value": ""
                                             }
                                           },
                                           {
-                                            "id": "saved-workspace-saveas",
-                                            "type": "Button",
+                                            "id": "saved-workspace-status",
+                                            "type": "Text",
                                             "props": {
-                                              "children": "Save as",
-                                              "size": "s",
-                                              "variant": "ghost"
+                                              "children": ""
                                             }
                                           },
                                           {
-                                            "id": "saved-workspace-rename",
-                                            "type": "Button",
+                                            "id": "saved-workspace-actions",
+                                            "type": "View",
                                             "props": {
-                                              "children": "Rename",
-                                              "size": "s",
-                                              "variant": "ghost"
-                                            }
-                                          },
-                                          {
-                                            "id": "saved-workspace-delete",
-                                            "type": "Button",
-                                            "props": {
-                                              "children": "Delete",
-                                              "size": "s",
-                                              "variant": "ghost"
-                                            }
+                                              "direction": "row",
+                                              "gap": "xs",
+                                              "wrap": "wrap"
+                                            },
+                                            "children": [
+                                              {
+                                                "id": "saved-workspace-save",
+                                                "type": "Button",
+                                                "props": {
+                                                  "children": "Save",
+                                                  "size": "s",
+                                                  "variant": "ghost"
+                                                }
+                                              },
+                                              {
+                                                "id": "saved-workspace-saveas",
+                                                "type": "Button",
+                                                "props": {
+                                                  "children": "Save as",
+                                                  "size": "s",
+                                                  "variant": "ghost"
+                                                }
+                                              },
+                                              {
+                                                "id": "saved-workspace-rename",
+                                                "type": "Button",
+                                                "props": {
+                                                  "children": "Rename",
+                                                  "size": "s",
+                                                  "variant": "ghost"
+                                                }
+                                              },
+                                              {
+                                                "id": "saved-workspace-delete",
+                                                "type": "Button",
+                                                "props": {
+                                                  "children": "Delete",
+                                                  "size": "s",
+                                                  "variant": "ghost"
+                                                }
+                                              }
+                                            ]
                                           }
                                         ]
                                       }
